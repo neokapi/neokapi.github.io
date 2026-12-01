@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">E-09: The change contract | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-09-the-change-contract"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="E-09: The change contract | neokapi"><meta data-rh="true" name="description" content="Every change to content, to a review decision or to a context asset is an operation in one change set, kapi.change/v1, applied by one service in core/change through the home that holds the document&#x27;s text."><meta data-rh="true" property="og:description" content="Every change to content, to a review decision or to a context asset is an operation in one change set, kapi.change/v1, applied by one service in core/change through the home that holds the document&#x27;s text."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,core/change,change set,kapi.change/v1,if_match,edition revision,change service,file home,commit check"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-09-the-change-contract"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/e-09-the-change-contract" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-09-the-change-contract" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/e-09-the-change-contract" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/e-09-the-change-contract" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"E-09: The change contract","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine/e-09-the-change-contract"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.53ac295e.css">
-<script src="/next/nb/assets/js/runtime~main.c755fed0.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.b5dcfaa1.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.fd1ba00d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.e1d88b2c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -24,13 +24,13 @@ file home commits by renaming a staged file onto the document under an advisory
 lock, and applies the change again when the file moved since it was read. A
 flow commits each document it writes through the same home and records it as
 the flow&#x27;s edit.</p>
-<p>The service lives below every surface. It imports <code>core/model</code>, <code>core/format</code>
+<p>The service sits below every surface. It imports <code>core/model</code>, <code>core/format</code>
 and <code>core/safeio</code>, and nothing from the host, the CLI or a surface, so the CLI,
 the agent tools, Kapi Desktop and an application that embeds the engine all
 build the same service and differ only in the home and the hooks they give it.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
-<p>A change to content has to answer the same questions wherever it comes from:
-which block it means, whether that block still says what the sender read,
+<p>A change to content raises the same questions wherever it comes from:
+which block it means, whether that block still holds what the sender read,
 whether the result keeps the inline codes and structure the format needs, what
 the change does to the edition&#x27;s status, and whether governance allows it. A
 document that changes in two places at once has to end with both changes or
@@ -49,8 +49,8 @@ are the same operations, applied by the same function, under the same rules.</p>
 <code>mark</code>, <code>remove_edition</code>, <code>annotate</code>, <code>unannotate</code>, <code>insert_block</code>,
 <code>delete_block</code> and <code>native</code>. <code>decide</code> records a review decision, and <code>term</code>,
 <code>memory</code> and <code>recipe</code> change the project&#x27;s terms store, content memory and
-recipe. The envelope carries no actor: the transport that delivers a change set
-says who sent it. A <code>set_content</code> or <code>replace_text</code> may state how a tool
+recipe. The envelope holds no actor. The transport that delivers a change set
+identifies the sender. A <code>set_content</code> or <code>replace_text</code> may state how a tool
 produced its content (<code>origin</code>: the tool, and the kind and engine it drew on),
 as a run printed with <code>--print-ops</code> states each translation it wrote. The
 service records no stated origin: an edit takes the origin its sender&#x27;s edit
@@ -70,7 +70,7 @@ set&#x27;s schema, the result&#x27;s (<code>kapi.change-result/v1</code>,
 <code>changeschema.ResultSchema</code>) and the read&#x27;s (<code>changeschema.ReadSchema</code>), and
 the MCP tool surface, whose tool names may only grow and whose input schemas
 are held to the request rule below. A test walks
-each frozen schema beside the one the Go types generate and refuses a change that
+each frozen schema beside the one the Go types generate and fails on a change that
 breaks the side that depends on it: for a request, a property, <code>$defs</code> entry or
 operation removed or renamed, a type, <code>const</code>, <code>$ref</code>, pattern, format or bound
 changed, a property newly required, an enum value removed, or
@@ -78,9 +78,9 @@ changed, a property newly required, an enum value removed, or
 dropped from <code>required</code> in place of a newly required one. An optional property,
 an operation, an enum value, a <code>$defs</code> entry and any description extend a
 schema. A breaking change needs <code>kapi.change/v2</code> and a new frozen file. Decoding
-stays strict, so an older binary refuses a field a newer sender adds as
-<code>invalid</code>, which the rule accepts: a sender learns the field is not understood
-rather than having it ignored.</p>
+stays strict, so an older binary rejects a field a newer sender adds as
+<code>invalid</code>, which the rule accepts. The sender receives an error for the unknown field,
+and the field is never silently ignored.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="addressing-and-revisions">Addressing and revisions<a href="#addressing-and-revisions" class="hash-link" aria-label="Direkte lenke til Addressing and revisions" title="Direkte lenke til Addressing and revisions" translate="no">​</a></h3>
 <p>An operation addresses <code>{doc, block, edition}</code>. <code>doc</code> is a project-relative
 path, <code>container!entry</code> for an archive member, or another home&#x27;s document key.
@@ -135,7 +135,7 @@ returns one result per operation. It enforces the rules every content operation
 obeys: placeholder text is parsed against a reference code set, inline codes
 keep their editing constraints, plural and select structure is kept, run flags
 survive, and overlays follow the edit on every edition. <code>change.Consequences</code>
-says what an applied edit does to an edition&#x27;s status and origin, and
+returns what an applied edit does to an edition&#x27;s status and origin, and
 <code>change.Diff</code> turns two blocks into the operations between them. The applier
 note describes each rule.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-service">The service<a href="#the-service" class="hash-link" aria-label="Direkte lenke til The service" title="Direkte lenke til The service" translate="no">​</a></h3>
@@ -147,7 +147,7 @@ content as placeholder text, its inline codes with their attributes and the
 attributes <code>set_attribute</code> can write, its plurals and selects with the path to
 each branch, its other editions with their status and staleness, each one&#x27;s
 own plurals and selects and its codes where they differ from the block&#x27;s, and
-the operations it accepts. A read of the file one edition lives in, such as the
+the operations it accepts. A read of the file one edition is in, such as the
 German file of an English page, shows that edition as each block&#x27;s own, with
 the document&#x27;s own edition among the others, so a reference copied from it
 edits the German. A page ends with a cursor; a cursor into a document that
@@ -159,7 +159,7 @@ callback beside the block it was read from, for a command line that streams
 a whole document.</li>
 <li class=""><strong><code>Apply</code></strong> applies a change set in two phases. It checks each operation&#x27;s
 body as <code>Decode</code> does, since a sender in the process never passed the
-decoder, asks the policy about every operation, groups the operations by
+decoder, checks every operation against the policy, groups the operations by
 document, and opens each document in its home. It then prepares every document: the home reads it, the
 service&#x27;s editor applies the operations addressed to each block, and the
 home stages the result. The service refuses an edition the staged file does
@@ -171,7 +171,7 @@ each document, and checks again any document its home applied a second
 time, since that pass is the one that lands. It then commits each document
 and, with the locks still held, applies the decisions and asset operations,
 which bind to the content that landed, and records the change.</li>
-<li class=""><strong><code>Describe</code></strong> says what a format supports. <code>DescribeFormat</code> hands
+<li class=""><strong><code>Describe</code></strong> reports what a format supports. <code>DescribeFormat</code> hands
 <code>FormatOps</code> the operations the format&#x27;s round trip carries (<code>set_content</code> in
 either form, <code>replace_text</code>, and <code>remove_edition</code> where the format holds its
 editions in one file, or keeps each in a file of its own and its writer
@@ -182,17 +182,17 @@ document the declaration is the one its home reports for the document&#x27;s
 writer (<code>DocInfo.Capabilities</code>), which <code>ApplyBlock</code> applies every operation
 with, less the structural operations its home cannot write there.
 <code>WithDescriber</code> replaces <code>DescribeFormat</code>, and that one function is what
-<code>Describe</code> reports, what a read lists per block, and what <code>Apply</code> refuses
-outside of.</li>
+<code>Describe</code> reports, what a read lists per block, and the limit outside which <code>Apply</code>
+refuses an operation.</li>
 <li class=""><strong><code>History</code></strong> lists the recorded changes to one edition, most recent first,
 beside the revision the edition holds now. It reads the block from its home,
-so a reference resolves as a read resolves it, and asks the
-<code>EditionHistories</code> hook for the changes: each with its record, the revisions
+so a reference resolves as a read resolves it, and gets the changes from the
+<code>EditionHistories</code> hook: each with its record, the revisions
 around it, the basis a derived edition was made from, who made it (null when
-nobody knows, as for an edit made outside kapi), through which surface, and
+unknown, as for an edit made outside kapi), through which surface, and
 when.</li>
 </ul>
-<p>A document&#x27;s edition lives in the document (its own edition, or one a bilingual
+<p>A document&#x27;s edition is in the document (its own edition, or one a bilingual
 file holds), in a file of its own (a project&#x27;s target file), or nowhere (a
 monolingual document outside a project, or an edition with a tone or a channel
 in a bilingual file, which keeps one translation per language). An operation
@@ -223,26 +223,26 @@ its own, whether the map names it or not.</li>
 goes <code>after</code> or <code>before</code>, and the content of each edition. The new block goes
 in the object or mapping its key path names, beside its anchor or, with
 neither, last there. The document&#x27;s own edition is required, and any other
-must live in a file of its own. A key a block already answers to is <code>stale</code>,
+must be in a file of its own. A key a block already answers to is <code>stale</code>,
 a neighbour no block answers to is <code>not_found</code>, and the content obeys the
 rules of every content operation: a new block has no inline codes to name,
 so text with a code placeholder is a <code>guard</code> refusal.</li>
 </ul>
-<p>Operations apply in order, and each sees what the ones before it left: a block
+<p>Operations apply in order, and each operates on the result of the ones before it: a block
 can go beside one an earlier operation added, and a block is replaced in its
 place by adding the new one beside it and then removing the old. An operation
 that changes the content of a block the change set adds or removes is refused
-as <code>invalid</code>; a new block&#x27;s content travels in its <code>editions</code>.</p>
+as <code>invalid</code>; a new block&#x27;s content is sent in its <code>editions</code>.</p>
 <p>A home writes the structural edits first and then applies the rest of the
 change set to what the writer wrote. A new block&#x27;s content is therefore what
 the format reads back (an ICU argument in an ARB message reads as the
 protected code it is), and the result&#x27;s <code>after</code> is the revision a later read
 reports. A new block the format reads differently from its content, or does
 not read at all, and a removed block it still reads, are refused as
-<code>unsupported</code>. The commit check sees each new edition as created, and the
+<code>unsupported</code>. The commit check treats each new edition as created, and the
 record holds every edition added or removed.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="homes">Homes<a href="#homes" class="hash-link" aria-label="Direkte lenke til Homes" title="Direkte lenke til Homes" translate="no">​</a></h3>
-<p>A home holds the text of documents and decides when two writers conflict.</p>
+<p>A home holds the text of documents and detects when two writers conflict.</p>
 <div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> Home </span><span class="token keyword" style="color:#00009f">interface</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">	</span><span class="token function" style="color:#d73a49">Name</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">	</span><span class="token function" style="color:#d73a49">Open</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> doc </span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">Session</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
 <p><code>Name</code> is the home as a result reports it: <code>file</code>, <code>workspace</code> or
 <code>stream:&lt;id&gt;</code>. A session reads the document at its head, stages a change by running the
@@ -271,7 +271,7 @@ PO catalog and a JSON file&#x27;s translation in a file of its own; for the proj
 homes the catalog a PO source&#x27;s target template names (<code>po/fr.po</code> beside
 <code>po/en.po</code>) and the JSON file a JSON source&#x27;s names; and for the workspace home
 the French of a PO catalog and of a JSON file, which it keeps while their files
-do not exist. Where the translation lives apart from its source, the suite also
+do not exist. Where the translation is stored apart from its source, the suite also
 checks that the removal is written there and the source keeps its bytes.</p>
 <p><strong>The file home</strong> (<code>core/change/filehome</code>) keeps each document as a file. A
 stage reads the document through its format&#x27;s reader with the writer&#x27;s
@@ -287,7 +287,7 @@ refused as <code>stale</code>, and a file that moves during that second pass as 
 An edition kept in a file of its own is written through that file&#x27;s skeleton,
 so the file is never rewritten from the document; a file that does not exist
 yet is written from the document&#x27;s skeleton. A translation created for a block
-the file does not hold arrives, in a file in its own language, with a block of
+the file does not hold is written to a file in its own language, as a block of
 its own that the format&#x27;s writer adds beside the block it sits by in the
 document, under the key the file gives its keys; in a bilingual file, or where
 the writer adds no block, the edit is refused. A change set that adds or removes
@@ -328,8 +328,8 @@ applied to. The implementation note
 yet: a held-back locale&#x27;s drafts and the edits made to them
 (<a class="" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph#the-workspace-home">C-03</a>). Such
 an edition belongs to a document whose own edition is a file, so the file home
-reaches it: the layout names the file the edition will be delivered to, and a
-keeper (<code>filehome.Keeper</code>) that holds it until then. A read joins the kept
+handles it. The layout names the file the edition will be delivered to, and a
+keeper (<code>filehome.Keeper</code>) holds the edition until then. A read joins the kept
 edition to the document&#x27;s blocks by block key, with the status and origin the
 workspace home keeps beside its runs, and reports the workspace home as its
 home (<code>change.Place.Home</code>, <code>Page.Home</code>). A stage hands the editions the
@@ -476,7 +476,7 @@ gave it and as the writer received it (<code>change.Diff</code>), each guarded b
 revision the service read before the run and each <code>set_content</code> of a
 translation carrying its basis and, as each operation on a translation does,
 the <code>origin</code> the producing tool left. Before a document&#x27;s operations join the change
-set, they are applied to a private copy of the file through the service <code>kapi apply</code> reaches, and they are printed only when the copy then holds the bytes
+set, they are applied to a private copy of the file through the service <code>kapi apply</code> uses, and they are printed only when the copy then holds the bytes
 the run would have written. A run writes a target-language file whole from its
 source, while the service edits the file as it stands, so the two differ when
 the file holds an entry or an order of its own, or when the source gained a
@@ -511,7 +511,7 @@ person&#x27;s overridden findings go to the record.</p>
 An agent may change content, and is refused as <code>not_permitted</code> when it sends a
 <code>term</code>, <code>memory</code> or <code>recipe</code> operation, a <code>decide</code> with any outcome but
 <code>prereview</code>, an <code>if_match</code> of <code>*</code>, or the <code>report</code> gate. A tool in a flow may
-choose <code>report</code> and decides only with <code>prereview</code>, and only a tool sends the
+choose <code>report</code> and sends a <code>decide</code> only with <code>prereview</code>, and only a tool sends the
 in-process provenance operation. A sender of any other kind is refused every
 operation.</p>
 <p>The kapi host&#x27;s recorder writes each change set into the workspace&#x27;s log, one
@@ -551,7 +551,7 @@ recorder is <code>App.EditRecorder</code>, inside a project; a read takes the ba
 derived edition that carries no derivation from the project&#x27;s block history,
 where the most recent recorded change to the edition left the content it holds;
 and a history lists the edition&#x27;s rows of that block history. A decision binds
-to the revision of the edition it decides and of the authoritative edition
+to the revision of the edition it applies to and of the authoritative edition
 beside it (<code>DecisionTarget.Rev</code> and <code>SourceRev</code>), which the decision ledger
 pairs (<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>).</p>
 <p>On the command line, <code>kapi apply</code> hands a decoded change set to the service,
@@ -594,8 +594,8 @@ the contract as JSON in and out: a refusal, a change set that does not decode
 included, is answered as a result. A call of either surface reads a bilingual
 file that holds its translation, such as a PO catalog, in the one language
 other than the source that its read&#x27;s editions or its operations name, as
-<code>kapi apply</code> does. The page names
-the sender, a person unless it says an agent, and in a project an applied
+<code>kapi apply</code> does. The page sets
+the sender, a person unless it marks an agent, and in a project an applied
 change is recorded in the browser&#x27;s workspace log
 (<a class="" href="/next/nb/contribute/implementation/surfaces/wasm-engine-abi#the-change-contract">WASM Engine ABI</a>).</p>
 <p>The verbs that write whole translations build the service with
@@ -616,10 +616,10 @@ change set from the tool <code>merge</code>, and <code>kapi pull</code> sends th
 holds for each pulled translation as the tool <code>pull</code>, each <code>if_match</code> the
 revision the read before it found. A pull hands the writer of a document with
 locale-variant media through <code>ChangeServiceOptions.WriterHook</code>, and writes a
-target in another format than its source, which no edition reaches, with the
+target in another format than its source, which no edition covers, with the
 target&#x27;s own writer. The record names the surface as the origin: <code>merge</code> or
 <code>pull</code>.</p>
-<p>Kapi Desktop reaches the service through four bindings, <code>Read</code>, <code>Apply</code>,
+<p>Kapi Desktop calls the service through four bindings, <code>Read</code>, <code>Apply</code>,
 <code>Describe</code> and <code>History</code>, each taking and returning the contract&#x27;s JSON as a
 string. It builds the service for the tab&#x27;s project with <code>desktop</code> as the
 origin and sends every change set as the person at the keyboard: an edit in the
@@ -628,8 +628,8 @@ as <code>decide</code> (<a class="" href="/next/nb/contribute/architecture/surfa
 <p><code>kapi check</code> gives a finding whose rule names a replacement the operation that
 applies it (<code>check.Fix</code>): a <code>replace_text</code> of the words the finding objects to,
 by the run range the checker reported, under the revision of the block&#x27;s own
-edition the check read. Sent as it is, it lands while the block still says what
-the check read, and is refused as stale once it does not. The fixes of one block
+edition the check read. Sent unchanged, it lands while the block still holds what
+the check read, and is refused as stale once the block changes. The fixes of one block
 name places in the same text, so they compose as the edits of one operation;
 as separate operations of one change set, each would see the text the one
 before it left. A replacement is plain text, and <code>ApplyTextEdits</code> keeps a code
@@ -645,7 +645,7 @@ I/O error stopped the final renames after some files landed, or a store refused
 a decision or an asset operation after the content landed), a record id, one
 entry per file written or read with its home, its digests before and after and
 whether it was written, and one result per operation. An operation&#x27;s status is
-<code>applied</code>, <code>unchanged</code> (its <code>if_match</code> holds and the edition already says what
+<code>applied</code>, <code>unchanged</code> (its <code>if_match</code> holds and the edition already holds what
 it sends), <code>refused</code>, <code>not_applied</code> (blocked by another operation&#x27;s refusal) or
 <code>previewed</code>; it carries its revisions, the positions it resolved, the derived
 editions it left on an older basis (<code>invalidates</code>), and on a refusal an error
@@ -657,7 +657,7 @@ since nothing was written; a change set refused after its documents were read
 lists each with <code>written: false</code>. A resolved position prints its run and its
 offset, a zero offset included. Each document carries the findings the edit
 introduced, failing or not (<code>change.NewFindings</code>), each with the range it found
-where the rule locates one and, for a term rule, the wording it asks for: an
+where the rule locates one and, for a term rule, the required wording: an
 empty list when the check ran and found nothing, and none where no check
 applies. A <code>gate_failed</code> refusal counts the
 failing findings and leaves them on the document. A <code>find</code> that matches nothing
@@ -682,8 +682,8 @@ ask a person.</li>
 is hashed before the read and again under the lock. The lock orders kapi&#x27;s
 own processes, and in the browser, which runs one, the calls of the page;
 an editor that saves between the re-hash and the rename remains a conflict
-the next read sees.</li>
-<li class="">An operation reported <code>applied</code> reached the file. One the format has no
+the next read detects.</li>
+<li class="">An operation reported <code>applied</code> was written to the file. One the format has no
 place for in that file is refused.</li>
 <li class="">Bytes kapi could not read as UTF-8, in a file in another encoding, are never
 overwritten with the U+FFFD a read shows for them: an edit that would write it
@@ -702,6 +702,6 @@ applier and the rules stay one.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/change-applier">The change applier</a></li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/file-home">The file home</a></li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/surfaces/s-03-agent-surfaces">S-03: Agent surfaces</a></li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/e-09-the-change-contract.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/e-08-document-structure-tiers"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">E-08: Document structure tiers</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-01-project-model"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-01: The project model</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-change-set" class="table-of-contents__link toc-highlight">The change set</a></li><li><a href="#addressing-and-revisions" class="table-of-contents__link toc-highlight">Addressing and revisions</a></li><li><a href="#the-applier" class="table-of-contents__link toc-highlight">The applier</a></li><li><a href="#the-service" class="table-of-contents__link toc-highlight">The service</a></li><li><a href="#adding-and-removing-blocks" class="table-of-contents__link toc-highlight">Adding and removing blocks</a></li><li><a href="#homes" class="table-of-contents__link toc-highlight">Homes</a></li><li><a href="#flows" class="table-of-contents__link toc-highlight">Flows</a></li><li><a href="#hooks" class="table-of-contents__link toc-highlight">Hooks</a></li><li><a href="#results-and-errors" class="table-of-contents__link toc-highlight">Results and errors</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:24 UTC · f6aeb14</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/e-09-the-change-contract.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/e-08-document-structure-tiers"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">E-08: Document structure tiers</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-01-project-model"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-01: The project model</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-change-set" class="table-of-contents__link toc-highlight">The change set</a></li><li><a href="#addressing-and-revisions" class="table-of-contents__link toc-highlight">Addressing and revisions</a></li><li><a href="#the-applier" class="table-of-contents__link toc-highlight">The applier</a></li><li><a href="#the-service" class="table-of-contents__link toc-highlight">The service</a></li><li><a href="#adding-and-removing-blocks" class="table-of-contents__link toc-highlight">Adding and removing blocks</a></li><li><a href="#homes" class="table-of-contents__link toc-highlight">Homes</a></li><li><a href="#flows" class="table-of-contents__link toc-highlight">Flows</a></li><li><a href="#hooks" class="table-of-contents__link toc-highlight">Hooks</a></li><li><a href="#results-and-errors" class="table-of-contents__link toc-highlight">Results and errors</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:37 UTC · 9d2ca7b</div></div></div></footer></div>
 </body>
 </html>

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">F-02: The content model | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/foundations/f-02-content-model"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="F-02: The content model | neokapi"><meta data-rh="true" name="description" content="Documents are a stream of Part values; a Block&#x27;s inline content is a flat sequence of Run values; and every interpretation of that content (segmentation, terms, entities, findings) is a stand-off overlay layered over the runs rather than a rewrite of them."><meta data-rh="true" property="og:description" content="Documents are a stream of Part values; a Block&#x27;s inline content is a flat sequence of Run values; and every interpretation of that content (segmentation, terms, entities, findings) is a stand-off overlay layered over the runs rather than a rewrite of them."><meta data-rh="true" name="keywords" content="content model,Part,Block,Run,overlay,stand-off annotation,anchor,geometry,timing,provenance,Origin,variant,target,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/foundations/f-02-content-model"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/foundations/f-02-content-model" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/foundations/f-02-content-model" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/foundations/f-02-content-model" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/foundations/f-02-content-model" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"F-02: The content model","item":"https://neokapi.github.io/next/nb/contribute/architecture/foundations/f-02-content-model"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.53ac295e.css">
-<script src="/next/nb/assets/js/runtime~main.c755fed0.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.b5dcfaa1.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.fd1ba00d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.e1d88b2c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -52,7 +52,7 @@ is non-negotiable: <code>&lt;b class=&quot;emphasis&quot;&gt;</code> must round-
 a generic bold tag.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-embedded-content-challenge">The embedded-content challenge<a href="#the-embedded-content-challenge" class="hash-link" aria-label="Direkte lenke til The embedded-content challenge" title="Direkte lenke til The embedded-content challenge" translate="no">​</a></h3>
 <p>Documents frequently contain content in a different format: HTML inside JSON
-values, HTML in XML CDATA, Markdown in spreadsheet columns. A reader that sees
+values, HTML in XML CDATA, Markdown in spreadsheet columns. A reader that reads
 only <code>&quot;&lt;p&gt;Hello &lt;b&gt;world&lt;/b&gt;&lt;/p&gt;&quot;</code> as a flat string misses the inline formatting
 and produces worse results downstream.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
@@ -93,7 +93,7 @@ channel.</p>
 written in, and one more for every translation, tone or channel a reader or a
 tool attached. Each edition is one run sequence: the whole content,
 unsegmented. There is no <code>Segment</code> container: most blocks <em>are</em> a single string
-and its translations, and the model says exactly that. When
+and its translations, and the model represents exactly that. When
 a workflow needs sentence boundaries (a review surface, exact-match memory keys,
 XLIFF or TMX export), a tool computes them and attaches a segmentation overlay.
 The overlay layers over the runs; the runs are never repartitioned, so
@@ -124,7 +124,7 @@ key. Its overlays sit apart with it, because an overlay naming the zero key is
 on the edition the block was read in: <code>TargetSegmentation(locale)</code> and
 <code>SetTargetSegmentation(locale, spans)</code> reach a translation&#x27;s segmentation by
 the locale the target accessors take, the empty locale included.</p>
-<p>One set of accessors reaches every edition by its key: <code>Edition(k)</code>,
+<p>One set of accessors addresses every edition by its key: <code>Edition(k)</code>,
 <code>SetEdition(k, e)</code>, <code>SetEditionStatus(k, s)</code>, <code>RemoveEdition(k)</code>,
 <code>EditionKeys()</code>, <code>EachEdition</code>, <code>NativeEditions()</code> and <code>Authoritative(policy)</code>,
 the edition every other one is derived from. With no policy that is the first
@@ -133,7 +133,7 @@ source language its recipe declares. The zero key and the source language name
 the edition the block was read in, and a same-language edition with a tone or a
 channel (<code>en;channel=short</code>) is an edition of its own. A bilingual file whose
 two languages are one (an XLIFF file from en-US to en-US) holds an edition under
-the source language; that key then reaches it, and the zero key alone reaches
+the source language. That key then addresses it, and only the zero key addresses
 the source. <code>SetEdition</code> on the edition a block was read in is an edit, and the
 block keeps the source as read (<code>SourceAsRead</code>); a status stamp goes through
 <code>SetEditionStatus</code>, which changes the status alone. <code>EditionKeys()</code> lists the
@@ -141,7 +141,7 @@ keys in a stable order, and <code>EachEdition</code> visits every edition once w
 sorting, the one the block was read in first, for loops over many blocks.
 <code>TargetEdition(locale)</code>, <code>SetTargetEdition(k, e)</code> and the locale accessors
 (<code>TargetText</code>, <code>SetTargetRuns</code>, …) address the editions other than the one the
-block was read in; there the source language reaches an edition only when the
+block was read in. There the source language addresses an edition only when the
 block holds one of its own, and <code>EachTargetEdition</code> visits each under the key it
 is filed under.</p>
 <p>A derived edition&#x27;s derivation is read and graded from the content:
@@ -158,7 +158,7 @@ by content. <code>BasisStanding</code> matches a derivation from the source the 
 where the edition it names is the one the block was read in, or a language the
 block holds no edition in, it reads current while any of those revisions is the
 basis. <code>TranslateAfterLevel.AdmitsDerivation(b, from)</code> is the derivation
-gate: an edition is derived from <code>from</code> only once <code>from</code> reaches the level on
+gate: an edition is derived from <code>from</code> only once <code>from</code> is at that level or above on
 the ladder of its role.</p>
 <p>Code outside <code>core/model</code> reads and writes editions through these accessors, so
 the storage can change inside <code>core/model</code> alone; <code>make fieldguard</code> fails on a
@@ -196,8 +196,8 @@ properties, and the tool IO contract (<a class="" href="/next/nb/contribute/arch
 declares which a tool consumes and produces.</p>
 <p>A property whose key begins with <code>@</code> is <strong>advisory</strong>: carried on the block but
 skipped when hashing. Readers use it for derived locators (the line a block
-starts on, a byte offset): anything that says <em>where to find this</em> rather than
-<em>what this is</em>. A locator moves whenever anything above it moves, so folding one
+starts on, a byte offset): anything that records <em>where to find this</em> and not
+<em>what this is</em>. A locator changes whenever anything above it changes, so folding one
 into the context hash would make an untouched block report as changed every time
 a blank line was added earlier in the file.</p>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="overlays-and-annotations-two-stand-off-carriers">Overlays and annotations: two stand-off carriers<a href="#overlays-and-annotations-two-stand-off-carriers" class="hash-link" aria-label="Direkte lenke til Overlays and annotations: two stand-off carriers" title="Direkte lenke til Overlays and annotations: two stand-off carriers" translate="no">​</a></h4>
@@ -297,9 +297,9 @@ confidence-gated refinement step reads it to decide what to re-examine
 same <code>Origin</code> record; the source&#x27;s is held in the block&#x27;s source-origin
 annotation (<code>SourceOrigin</code>), which every wire and store carries.</p>
 <p><strong>What governed it.</strong> <code>Origin</code> records <em>how</em> a target was produced and
-<em>what governed it</em>: the <code>Profile</code> and <code>ProfileVersion</code> in force, and a
+<em>what governed it</em>: the <code>Profile</code> and <code>ProfileVersion</code> that applied, and a
 <code>ContextFingerprint</code>, a hash of the rendered voice guidance and the terms as they
-actually reached the producer. That second half cannot be reconstructed after the
+were passed to the producer. That second half cannot be reconstructed after the
 fact, because a profile is edited in place and terms carry no version of their
 own, so it is stamped at production time or lost. The fingerprint is a change
 detector, not a snapshot: it answers &quot;have the governing inputs moved since this
@@ -312,7 +312,7 @@ written under one context share a fingerprint whichever engine produced them and
 fall stale together when the context moves. A recycled memory hit resolves its
 <em>own</em> fingerprint from the context governing the collection at fill time rather
 than inheriting the matched entry&#x27;s approving one: a fill asserts the entry as
-valid under the governance in force now, so it must fall stale when that
+valid under the governance that applies now, so it must fall stale when that
 governance moves. Pseudo-translation takes no governing context and stamps none.
 See <a class="" href="/next/nb/contribute/architecture/context/c-05-freshness">C-05: Freshness and the composite ref</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-run-sequence">The Run sequence<a href="#the-run-sequence" class="hash-link" aria-label="Direkte lenke til The Run sequence" title="Direkte lenke til The Run sequence" translate="no">​</a></h3>
@@ -336,14 +336,14 @@ the run sequence without rewriting it.</p>
 <p>The split is by <strong>origin</strong>. A run records what the source document
 structurally contained; an overlay records what something concluded about it.
 So a conclusion never becomes a run, however a format happens to spell it: an
-XLIFF <code>&lt;mrk type=&quot;term&quot;&gt;</code> arrives as a term overlay span rather than as a run
-kind, and a term this engine locates leaves as a <code>&lt;mrk&gt;</code> the writer draws around
+XLIFF <code>&lt;mrk type=&quot;term&quot;&gt;</code> is read as a term overlay span, not as a run
+kind, and a term this engine locates is written as a <code>&lt;mrk&gt;</code> the writer draws around
 runs it does not alter. Because marking is a projection at write time and a
 reading at parse time, the same content round-trips through a format that
 carries marks and one that carries none. What a writer will draw is a declared
 capability (<a class="" href="/next/nb/contribute/architecture/engine/e-02-format-system">E-02</a>).</p>
 <div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> Span </span><span class="token keyword" style="color:#00009f">struct</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ID    </span><span class="token builtin">string</span><span class="token plain">            </span><span class="token comment" style="color:#999988;font-style:italic">// overlay-local id (e.g. a segment id &quot;s1&quot;)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Range Anchor            </span><span class="token comment" style="color:#999988;font-style:italic">// run-anchored, never a flattened-string offset</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Props </span><span class="token keyword" style="color:#00009f">map</span><span class="token punctuation" style="color:#393A34">[</span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">]</span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// type-specific, e.g. the &quot;ignorable&quot; marker</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Value Payload           </span><span class="token comment" style="color:#999988;font-style:italic">// typed payload from the payload registry</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>Anchor</code> is the one type that says where inside a block something is, and every
+<p><code>Anchor</code> is the one type that records where inside a block something is, and every
 producer records positions with it: overlays, check findings, and the stand-off
 annotations an <a class="" href="/next/nb/reference/serialization/overlays">overlay sidecar</a> carries.
 It addresses one of four things, discriminated by <code>Kind</code>: the whole block, one
@@ -361,7 +361,7 @@ them into structure:</p>
 <ul>
 <li class=""><strong>Segmentation is opt-in and dynamic.</strong> Nothing segments by default; a tool
 computes boundaries and writes a <code>segmentation</code> overlay. Whole-block content is
-the norm, which is also what document-level translation wants for coherence. The
+the norm, which is also what document-level translation needs for coherence. The
 engine is pluggable and selected per run; see
 <a class="" href="/next/nb/contribute/architecture/multilingual/m-02-segmentation">M-02: Segmentation</a>.</li>
 <li class=""><strong>It is reversible by construction.</strong> Desegmentation is &quot;drop the overlay.&quot;
@@ -390,7 +390,7 @@ opener&#x27;s behavior. <code>SubRun</code> references a subblock produced by a 
 <code>PluralRun</code> and <code>SelectRun</code> are structured ICU constructs whose branches are
 themselves <code>[]Run</code>.</p>
 <p>Three fields double as <strong>portable cross-format carriers</strong>, so a writer for a
-format that knows nothing about the source markup can still re-synthesize the
+format that has no model of the source markup can still re-synthesize the
 construct natively:</p>
 <ul>
 <li class=""><strong><code>Attrs</code></strong> holds canonical, format-neutral attributes: <code>href</code>, <code>src</code>, <code>alt</code>,
@@ -413,7 +413,7 @@ them never disturbs parity with the reference implementation
 that maps format-specific markup to format-independent semantic types grouped by
 namespace prefix: <code>fmt:</code> for formatting, <code>link:</code> for linking, <code>media:</code> for
 media, <code>struct:</code> for structural constructs, <code>code:</code> for non-modifiable inline
-tokens, <code>entity:</code> for named entities. A vocabulary entry says what a type means,
+tokens, <code>entity:</code> for named entities. A vocabulary entry defines what a type means,
 how it renders and is labeled, and what a translator may do with it. The
 authoritative catalog of types, and the file format for defining new ones, are the
 <a class="" href="/next/nb/framework/vocabularies">Vocabularies</a> concept page and the
@@ -451,7 +451,7 @@ a memory index) is a projection computed on demand.</p>
 <ol>
 <li class=""><strong>There is no single &quot;translator format.&quot;</strong> A user editing in the visual editor
 sees nested chips with semantic formatting; the same Block in an external
-editing tool arrives as XLIFF <code>&lt;pc&gt;</code>; the same Block sent to a model goes as a
+editing tool is exported as XLIFF <code>&lt;pc&gt;</code>; the same Block sent to a model goes as a
 placeholder or semantic-HTML projection. The structural Block is identical.</li>
 <li class=""><strong>Extensions follow the same rule.</strong> A new reader, a new extractor, a new
 translator surface: each emits <code>[]Run</code> and lets the existing projections serve
@@ -548,6 +548,6 @@ ceremony at locale-only call sites.</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/multilingual/m-03-multimodal-content">M-03: Multimodal content</a>: the temporal facet and recognition confidence</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/multilingual/m-04-math-and-equations">M-04: Math and equations</a>: <code>Equiv</code> and <code>Disp</code> as portable math carriers</li>
 <li class=""><a class="" href="/next/nb/framework/vocabularies">Vocabularies</a>: the semantic type system</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/foundations/f-02-content-model.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/foundations/f-01-framework-and-modules"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">F-01: The framework and its modules</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/foundations/f-03-identity"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">F-03: Identity</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a><ul><li><a href="#the-inline-code-challenge" class="table-of-contents__link toc-highlight">The inline-code challenge</a></li><li><a href="#the-embedded-content-challenge" class="table-of-contents__link toc-highlight">The embedded-content challenge</a></li></ul></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#part-and-resource" class="table-of-contents__link toc-highlight">Part and Resource</a></li><li><a href="#block" class="table-of-contents__link toc-highlight">Block</a></li><li><a href="#the-run-sequence" class="table-of-contents__link toc-highlight">The Run sequence</a></li><li><a href="#stand-off-overlays" class="table-of-contents__link toc-highlight">Stand-off overlays are the one interpretation mechanism</a></li><li><a href="#inline-code-runs-carry-their-own-metadata" class="table-of-contents__link toc-highlight">Inline-code runs carry their own metadata</a></li><li><a href="#semantic-types-and-format-specific-refinement" class="table-of-contents__link toc-highlight">Semantic types and format-specific refinement</a></li><li><a href="#run-id-assignment-and-pairing" class="table-of-contents__link toc-highlight">Run ID assignment and pairing</a></li><li><a href="#run-text-projections" class="table-of-contents__link toc-highlight">Run text projections</a></li><li><a href="#boundaries-structural-inside-textual-at-the-edges" class="table-of-contents__link toc-highlight">Boundaries: structural inside, textual at the edges</a></li><li><a href="#reader-and-writer-contracts" class="table-of-contents__link toc-highlight">Reader and writer contracts</a></li><li><a href="#layers-and-embedded-content" class="table-of-contents__link toc-highlight">Layers and embedded content</a></li><li><a href="#subfilter-resolution" class="table-of-contents__link toc-highlight">Subfilter resolution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:24 UTC · f6aeb14</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/foundations/f-02-content-model.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/foundations/f-01-framework-and-modules"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">F-01: The framework and its modules</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/foundations/f-03-identity"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">F-03: Identity</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a><ul><li><a href="#the-inline-code-challenge" class="table-of-contents__link toc-highlight">The inline-code challenge</a></li><li><a href="#the-embedded-content-challenge" class="table-of-contents__link toc-highlight">The embedded-content challenge</a></li></ul></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#part-and-resource" class="table-of-contents__link toc-highlight">Part and Resource</a></li><li><a href="#block" class="table-of-contents__link toc-highlight">Block</a></li><li><a href="#the-run-sequence" class="table-of-contents__link toc-highlight">The Run sequence</a></li><li><a href="#stand-off-overlays" class="table-of-contents__link toc-highlight">Stand-off overlays are the one interpretation mechanism</a></li><li><a href="#inline-code-runs-carry-their-own-metadata" class="table-of-contents__link toc-highlight">Inline-code runs carry their own metadata</a></li><li><a href="#semantic-types-and-format-specific-refinement" class="table-of-contents__link toc-highlight">Semantic types and format-specific refinement</a></li><li><a href="#run-id-assignment-and-pairing" class="table-of-contents__link toc-highlight">Run ID assignment and pairing</a></li><li><a href="#run-text-projections" class="table-of-contents__link toc-highlight">Run text projections</a></li><li><a href="#boundaries-structural-inside-textual-at-the-edges" class="table-of-contents__link toc-highlight">Boundaries: structural inside, textual at the edges</a></li><li><a href="#reader-and-writer-contracts" class="table-of-contents__link toc-highlight">Reader and writer contracts</a></li><li><a href="#layers-and-embedded-content" class="table-of-contents__link toc-highlight">Layers and embedded content</a></li><li><a href="#subfilter-resolution" class="table-of-contents__link toc-highlight">Subfilter resolution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:37 UTC · 9d2ca7b</div></div></div></footer></div>
 </body>
 </html>

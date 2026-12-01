@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">E-02: The format system | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-02-format-system"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="E-02: The format system | neokapi"><meta data-rh="true" name="description" content="Formats are pluggable reader/writer pairs that convert between on-disk files and the Part stream, with one skeleton store for byte-exact write-back and a three-way reader output policy that surfaces non-translatable context as content."><meta data-rh="true" property="og:description" content="Formats are pluggable reader/writer pairs that convert between on-disk files and the Part stream, with one skeleton store for byte-exact write-back and a three-way reader output policy that surfaces non-translatable context as content."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,format system,DataFormatReader,DataFormatWriter,skeleton,streaming,detection,content fidelity,non-translatable content"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-02-format-system"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/e-02-format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/e-02-format-system" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/e-02-format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/e-02-format-system" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"E-02: The format system","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine/e-02-format-system"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.53ac295e.css">
-<script src="/next/nb/assets/js/runtime~main.c755fed0.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.b5dcfaa1.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.fd1ba00d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.e1d88b2c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -33,8 +33,8 @@ exchange-specific (XLIFF, TMX, Gettext).</p>
 <p>Formats also frequently contain embedded content in another format (HTML inside
 JSON, Markdown inside CSV), and the reader/writer contract must accommodate that
 recursion without special cases.</p>
-<p>A second consumer complicates the picture. The translation path wants only the
-prose a human would translate; model ingestion wants <em>all</em> textual context:
+<p>A second consumer complicates the picture. The translation path needs only the
+prose a human would translate. Model ingestion needs <em>all</em> textual context:
 code listings, captions, alt-text, formulas, do-not-translate strings,
 config-excluded values, and comments. A two-way classification, where a fragment
 becomes either a translatable Block or opaque skeleton bytes, makes everything
@@ -76,7 +76,7 @@ document layer)</li>
 delegates lifecycle to the base embed.</p>
 <p>A document&#x27;s <strong>charset</strong> is settled once, at the ingestion seam. Every caller
 that reads a document opens it through <code>format.OpenDocument</code>, which decodes
-the bytes to UTF-8 before the reader sees them: a byte-order mark wins, then
+the bytes to UTF-8 before the reader receives them: a byte-order mark wins, then
 the declared encoding (<code>--encoding</code>, the recipe&#x27;s <code>defaults.encoding</code>), and
 with neither the bytes pass through as UTF-8. The reader records the settled
 encoding on the root <code>Layer</code>, and a reader with a charset heuristic of its own
@@ -158,7 +158,7 @@ and flow runners, the toolbox, project content resolution, merge and the
 desktop. A file resolves to the same format from each, and <code>kapi formats explain</code> prints the decision for one.</p>
 <p>Resolution ranks engines before formats. An engine is a format provider: the
 built-in formats (<code>native</code>) or one plugin. For an extension several engines
-claim, the engine order decides the provider, first to last: a per-format pin
+claim, the engine order selects the provider, first to last: a per-format pin
 (<code>DetectOptions.FormatEngines</code>, from a recipe&#x27;s
 <code>defaults.formats.&lt;name&gt;.engine</code>), the host&#x27;s override (<code>SetEngineOverride</code>,
 from <code>--engine</code>), the detection&#x27;s preference (<code>DetectOptions.Engine</code>, from
@@ -166,10 +166,10 @@ from <code>--engine</code>), the detection&#x27;s preference (<code>DetectOption
 <code>formats.engine</code>), the built-in formats, the ranked plugins
 (<code>DetectOptions.EngineOrder</code>, from <code>plugins.&lt;name&gt;.format_priority</code>), then
 every other source in name order. The first engine with a claimant wins. A
-priority never moves a format across engines: within the chosen engine, the
-file head decides when several of its formats claim the extension (<code>.xliff</code>
-can be XLIFF 1.x or 2.x; <code>.xml</code> is claimed by several formats), and the
-formats&#x27; priorities decide otherwise. <code>DetectOptions</code> also carries
+priority never moves a format across engines. Within the chosen engine, the
+file head selects the format when several of its formats claim the extension (<code>.xliff</code>
+can be XLIFF 1.x or 2.x; <code>.xml</code> is claimed by several formats). Otherwise the
+formats&#x27; priorities select it. <code>DetectOptions</code> also carries
 <code>ExtensionOnly</code> for the deterministic pick without reading the file,
 <code>AllowedSources</code> for the project&#x27;s source restriction, <code>PriorityOverrides</code> for
 per-call priorities and <code>Writer</code> to resolve the format that writes a path.
@@ -192,7 +192,7 @@ registered suffix.</p>
 <p>Non-translatable content is preserved for write-back by one mechanism:
 <code>format.SkeletonStore</code>, an append-only sequence of typed entries the reader
 emits during extraction and the writer replays during reconstruction. The
-pipeline never sees it; tools carry only blocks. A reader that produces one
+pipeline never reads it; tools receive only blocks. A reader that produces one
 implements <code>SkeletonStoreEmitter</code>, a writer that consumes one
 <code>SkeletonStoreConsumer</code>, and nearly every built-in format does both. A skeleton
 is the typed scaffolding of one format, so <code>format.WireSkeleton</code> connects a
@@ -201,7 +201,7 @@ per format&quot; below).</p>
 <p>The store has several backings behind one API: a temp file
 (<code>NewSkeletonStore</code>), memory (<code>NewMemorySkeletonStore</code>), nothing at all for a
 pass that reads a document and writes none (<code>NewDiscardSkeletonStore</code>, which
-<code>format.NewWiredReadSkeleton</code> wires so a read sees the blocks a write would), a
+<code>format.NewWiredReadSkeleton</code> wires so a read returns the blocks a write would), a
 concurrent channel for streaming pairs (<code>NewStreamingSkeletonStore</code>), and a
 persisted file that
 outlives the process (<code>NewSkeletonStoreAt</code> / <code>OpenSkeletonStore</code>,
@@ -259,7 +259,7 @@ interleaved instead of after a flush. Both capabilities are bare markers
 </ol>
 <p>A format streams when both its reader and its writer declare the markers. The
 record- and entry-oriented formats do, holding only the in-progress unit, and
-the generated <a class="" href="/next/nb/formats">Format Reference</a> says which. The file runner decides
+the generated <a class="" href="/next/nb/formats">Format Reference</a> lists which. The file runner chooses
 once per run, in two steps (<code>streamingFeed</code>, then <code>wireSkeleton</code>): a streaming
 reader with no pre-read source is fed concurrently, and a streaming writer then
 receives the channel-backed store; any other pair receives the temp-file store.
@@ -281,8 +281,8 @@ Two <strong>orthogonal</strong> capabilities capture this:</p>
 <li class=""><strong>Generative</strong>: the writer can serialize a complete, valid document from the
 content model (roles, runs, structure) with no skeleton.</li>
 <li class=""><strong>Skeleton-consuming</strong>: the writer uses a skeleton <em>when given one</em>, for
-byte-exact fidelity, via the <code>SkeletonStoreConsumer</code> interface. It says the
-writer will use a skeleton, and says nothing about whether it needs one.</li>
+byte-exact fidelity, via the <code>SkeletonStoreConsumer</code> interface. It declares that the
+writer will use a skeleton. It does not declare whether the writer needs one.</li>
 </ul>
 <p>These compose into three writer classes:</p>
 <ul>
@@ -319,7 +319,7 @@ authoritative source <strong>without loading any plugin</strong>. Neither is der
 <code>SkeletonStoreConsumer</code> (nearly every writer consumes a skeleton if offered, so
 that bit does not distinguish a target) nor probed empirically.</p>
 <p>Two derived flags sit beside them. <code>FormatInfo.RoundTrip</code>, probed from
-<code>SkeletonStoreConsumer</code>, says the writer reconstructs from a skeleton, so an edit
+<code>SkeletonStoreConsumer</code>, means the writer reconstructs from a skeleton, so an edit
 changes only the edited text. <code>FormatInfo.Editable</code> (a reader and a writer, and
 not interchange) is the set a caller-supplied content edit can target.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="marks-a-writer-can-draw">Marks a writer can draw<a href="#marks-a-writer-can-draw" class="hash-link" aria-label="Direkte lenke til Marks a writer can draw" title="Direkte lenke til Marks a writer can draw" translate="no">​</a></h3>
@@ -330,8 +330,8 @@ governance pass concluded about that content rides stand-off on a
 put such a conclusion, and most do not: XLIFF has <code>&lt;mrk&gt;</code>, HTML has <code>&lt;span&gt;</code>,
 plain text has nothing at all.</p>
 <p>So drawing them is a <strong>declared writer capability</strong>, the fourth of the kind
-<code>Generative</code> and <code>Interchange</code> already are. <code>InlineAnnotationWriter</code> names the
-annotation types the writer knows how to draw, and the registry records them on
+<code>Generative</code> and <code>Interchange</code> already are. <code>InlineAnnotationWriter</code> lists the
+annotation types the writer can draw, and the registry records them on
 <code>FormatInfo.InlineAnnotations</code>, probed once from the built-in writer at
 registration; a plugin format declares none. <code>kapi formats</code> and the writer
 selection therefore read one authoritative source without loading any plugin. A
@@ -342,11 +342,11 @@ narrows it:</p>
 <p>Narrowing only, never widening, and two things follow from that direction. A
 format that gains the capability starts projecting without anyone editing a
 recipe, which is what keeps the recipe from being a list a project has to
-maintain against the format catalog. And naming a type a format cannot carry
-asks for nothing rather than failing, because one recipe describes many outputs
-and a project that wants terms marked wherever they can be should not have to
-enumerate which of its formats happen to support it.</p>
-<p>The default is that a document leaves as a document. An annotation travels
+maintain against the format catalog. Naming a type a format cannot write
+has no effect and does not fail. One recipe describes many outputs, and a project
+that needs terms marked wherever possible should not have to
+list which of its formats support it.</p>
+<p>By default a document is written as a document. An annotation is stored
 beside the content in an <a class="" href="/next/nb/reference/serialization/overlays">overlay
 sidecar</a> unless a writer both can draw it and
 was not told otherwise.</p>
@@ -386,20 +386,20 @@ block holds the bytes it is written with, and every write path, skeleton replay
 included, writes them. A plugin&#x27;s writer runs outside the process: the code it
 receives carries the new value among its attributes, or a new code carries its
 type and attributes and no data, and the plugin&#x27;s writer spells it.</p>
-<p>Each declaration also refuses what it cannot write, with the reason in the
-refusal:</p>
-<table><thead><tr><th>Format</th><th>Writes</th><th>Refuses, with a reason</th></tr></thead><tbody><tr><td>HTML</td><td><code>href</code> of <code>link:hyperlink</code>, <code>src</code> of <code>media:image</code>; new <code>fmt:bold</code> and <code>fmt:italic</code> in the elements the format&#x27;s projection of the vocabulary names (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>), and new <code>link:hyperlink</code> (<code>&lt;a href&gt;</code>)</td><td>a title or alt text, which the reader surfaces as a block of its own; a new code in an attribute value, the document title or a textarea; a link inside or around a link or a button, whether that element is a code of the block or markup the block sits inside</td></tr><tr><td>Markdown</td><td>the destination of an inline link or image; new <code>**…**</code>, <code>*…*</code> and <code>[…](href)</code></td><td>a reference link, whose destination is in a definition other links may share; an autolink; a title, which is text of the block; a link after a <code>!</code>, which would read as an image; markup a backslash in the text would escape; emphasis CommonMark would not read as emphasis, such as one starting with a space; a new code in a code span or a literal block</td></tr><tr><td>XML</td><td>any attribute an inline element&#x27;s code records (<code>*</code> for every type and attribute)</td><td>an attribute the element does not spell, since the format has no schema to say which it may carry; a namespace declaration; an attribute the reader surfaces as a block; an attribute the reader reads as an instruction</td></tr></tbody></table>
+<p>Each declaration also rejects what it cannot write, with the reason in the
+rejection:</p>
+<table><thead><tr><th>Format</th><th>Writes</th><th>Rejects, with a reason</th></tr></thead><tbody><tr><td>HTML</td><td><code>href</code> of <code>link:hyperlink</code>, <code>src</code> of <code>media:image</code>; new <code>fmt:bold</code> and <code>fmt:italic</code> in the elements the format&#x27;s projection of the vocabulary names (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>), and new <code>link:hyperlink</code> (<code>&lt;a href&gt;</code>)</td><td>a title or alt text, which the reader surfaces as a block of its own; a new code in an attribute value, the document title or a textarea; a link inside or around a link or a button, whether that element is a code of the block or markup the block sits inside</td></tr><tr><td>Markdown</td><td>the destination of an inline link or image; new <code>**…**</code>, <code>*…*</code> and <code>[…](href)</code></td><td>a reference link, whose destination is in a definition other links may share; an autolink; a title, which is text of the block; a link after a <code>!</code>, which would read as an image; markup a backslash in the text would escape; emphasis CommonMark would not read as emphasis, such as one starting with a space; a new code in a code span or a literal block</td></tr><tr><td>XML</td><td>any attribute an inline element&#x27;s code records (<code>*</code> for every type and attribute)</td><td>an attribute the element does not spell, since the format has no schema to say which it may carry; a namespace declaration; an attribute the reader surfaces as a block; an attribute the reader reads as an instruction</td></tr></tbody></table>
 <p>The XML reader records on an inline element&#x27;s code the attributes
 <code>set_attribute</code> can change, so a read shows them. It leaves out the attributes
-whose value decides how the document reads: <code>xml:lang</code>, <code>xml:space</code> and the
+whose value determines how the document is read: <code>xml:lang</code>, <code>xml:space</code> and the
 other <code>xml:</code> attributes, the ITS attributes, and any attribute a rule of the
 reader&#x27;s configuration or of the document&#x27;s ITS rules selects, tests or points
 at. A change to one of those would change what the next read extracts.</p>
 <p>The Markdown writer parses a new code&#x27;s markup in place, with the text around
 it, using the reader&#x27;s parser, and writes the code only where it reads back as
 that code over exactly the range and leaves every other piece of markup in the
-block reading as before. The refusals above give the common causes a reason of
-their own, and the parse refuses any other. In a table cell a link&#x27;s
+block reading as before. The rejections above give the common causes a reason of
+their own, and the parse rejects any other. In a table cell a link&#x27;s
 destination spells a pipe as <code>\|</code>, and the reader reads it without the
 backslash, so a destination set with a pipe reads back as set.</p>
 <p>An edit that changes a block&#x27;s codes and leaves its text as read (a
@@ -419,7 +419,7 @@ the reason and an unchanged document. <code>TestCapabilityMatrixCoversEveryDecla
 fails the build when a built-in writer declares an attribute, a type, a
 structural or a native operation that no cell proves. A wildcard attribute
 declaration counts as proven only with passing cells on two attributes and a
-cell that refuses one.</p>
+cell that rejects one.</p>
 <p><code>change.FormatOps</code> builds the change service&#x27;s description of a format from
 the operations its round trip carries and these declarations; an operation
 nothing declares is <code>null</code>, and refused as <code>unsupported</code>.</p>
@@ -448,7 +448,7 @@ content-model route every writer shares.</p>
 <p>A skeleton has a slot for every block the reader read and none for a block
 nobody read, so replaying it can change a block&#x27;s content and nothing more.
 Adding a block to a document, or removing one together with the markup around
-it, changes the document&#x27;s structure, and only the format knows what that
+it, changes the document&#x27;s structure, and only the format defines what that
 markup is. In a key-value catalog it is small: a block&#x27;s shell is its key and
 the value beside it.</p>
 <p>A writer that can write such an edit declares it. <code>StructureEditor.Structural</code>
@@ -531,7 +531,7 @@ as they are. The comment layer (<code>core/comment</code>) locates each comment 
 half-open byte span and an inclusive line range, and builds a block from it for
 checking. Those blocks never enter a reader&#x27;s part stream, so round-trip and
 parity are unaffected.</p>
-<p>A file no format reader covers reaches the layer through a language provider.
+<p>A file that no format reader covers is passed to the layer through a language provider.
 The Go provider uses <code>go/parser</code> for positions and <code>go/doc/comment</code> for the
 interior, from the standard library. It classifies directives, generated files,
 the cgo preamble and example output as not addressable, and turns code blocks
@@ -549,7 +549,7 @@ file with the language&#x27;s tree-sitter grammar, so a marker inside a string, 
 template literal, a regular expression, JSX text, a heredoc or an unquoted CSS
 <code>url()</code> is content. It sets aside the directives the language&#x27;s tools read, such
 as <code>eslint-disable</code>, <code># noqa</code>, <code># shellcheck</code> and the shebang, every comment in
-a file whose header says a generator owns it, and blank comment lines. In
+a file whose header marks it as generated, and blank comment lines. In
 TypeScript and JavaScript a <code>/** */</code> block is a doc comment only when nothing
 but whitespace separates it from a declaration, and its tags, inline links and
 code spans are placeholders. In Rust <code>///</code> and <code>/** */</code> document the item after
@@ -570,14 +570,14 @@ the plugin&#x27;s manifest and goes through the plugin beside every real file. W
 installed plugin reads a declared file&#x27;s language, a check over the project
 reports the file unread and names the plugin to install.</p>
 <p>A format whose reader parses a file can supply that file&#x27;s comments too. Such a
-provider scans the bytes and refuses a document whose comments its scan and the
-format&#x27;s parser disagree about, so a comment is never placed approximately. The
+provider scans the bytes and rejects a document when its scan and the
+format&#x27;s parser find different comments, so a comment is never placed approximately. The
 YAML format scans for comments outside quoted scalars and block scalar bodies,
 and holds the scan to the comment lines the YAML parser reports.</p>
 <p>Every format whose reader reads a plain XML file shares the XML format&#x27;s
 provider, registered under each format&#x27;s own name. It scans for <code>&lt;!-- --&gt;</code>
 outside tags, CDATA sections, processing instructions and declarations, and
-holds each comment to the offsets <code>encoding/xml</code> reports. It refuses a document
+checks each comment against the offsets <code>encoding/xml</code> reports. It rejects a document
 the parser rejects, such as one holding <code>--</code> inside a comment, which the XML
 specification forbids, and one with a comment inside its DOCTYPE, which the
 parser reads as part of the declaration. Each comment is named for the element
@@ -590,8 +590,8 @@ supplies no comments, because a comment there has no span in the file.</p>
 such as <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> and <code>&lt;textarea&gt;</code>, closes a comment on <code>--&gt;</code> or
 <code>--!&gt;</code>, and reads <code>&lt;!--&gt;</code> and <code>&lt;!---&gt;</code> as empty comments. It holds each comment
 to the offsets the <code>x/net/html</code> tokenizer reports, and to the comments the HTML
-parser finds, which reads SVG and MathML content by rules of its own. It refuses
-a document the three disagree on, and one that ends inside a comment. A comment
+parser finds, which reads SVG and MathML content by rules of its own. It rejects
+a document where the three results differ, and one that ends inside a comment. A comment
 is named for the element that follows it, as in <code>comment/p[greeting]</code>.
 Conditional comments, server-side includes, markdownlint instructions and the
 markers React writes into a page it renders on the server are directives.</p>
@@ -615,8 +615,8 @@ sit inside one, or sit in content: code or front matter in a Markdown span, whic
 the Markdown format reads, code in the Markdown children of a JSX element, or an
 ESM statement. A document with an expression
 comment inside a JSX element or a paragraph, an HTML comment, which MDX does not
-allow, or an expression holding more than one comment is refused. A file whose
-first comment says <code>DO NOT EDIT</code> belongs to its generator, and its comments are
+allow, or an expression holding more than one comment is rejected. A file whose
+first comment contains <code>DO NOT EDIT</code> is generated, and its comments are
 set aside as generated. Prettier, Docusaurus <code>truncate</code>, markdownlint and ESLint
 instructions are directives.</p>
 <p>The PO format reads a comment as a line that opens with <code>#</code>, other than an
@@ -636,7 +636,7 @@ Okapi&#x27;s extraction directives, such as <code>#_skip</code>, and IntelliJ&#x
 reader&#x27;s blocks for checking, and the file converges through its reader
 unchanged. <code>comments: {only: true}</code> makes the comment blocks the file&#x27;s whole
 content: the format&#x27;s provider locates them, the reader never reads the values,
-and a check that asks for reader validation reports it unsupported. One
+and a check that requests reader validation reports it unsupported. One
 predicate, <code>ResolvedFile.CommentsOnly</code>, holds for such a file and for a file no
 reader covers, and every path that reads values passes over the file by it:
 extraction and drift detection (<code>project.ExtractToBlockStore</code>,
@@ -687,7 +687,7 @@ with an item&#x27;s <code>comments: {channel: ...}</code> or <code>defaults.comm
 check then holds each comment block to the voice and terms of that point and
 each block the reader extracts to the item&#x27;s point
 (<a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a>). The
-layer marks its blocks (<code>comment.IsBlock</code>), which is how a check tells the two
+layer marks its blocks (<code>comment.IsBlock</code>), and a check uses that mark to tell the two
 apart.</p>
 <p>A block also records whether its comment documents a declaration
 (<code>comment.doc</code>) and whether it documents the package or module its file belongs
@@ -749,7 +749,7 @@ a rewrite is held to runs in the plugin&#x27;s grammar and shares no code with t
 renderer. The text is not reflowed, and the entry&#x27;s <code>width</code> does not apply.</p>
 <p>Such a rewrite is held to the formatter the file&#x27;s project uses, which runs in
 the host because its configuration and ignore files belong to the project and
-the plugin sees only bytes. The host looks for the marker files each formatter
+the plugin receives only bytes. The host looks for the marker files each formatter
 the manifest lists, such as <code>.prettierrc</code> or a <code>vite.config.ts</code> that loads
 vite-plus, in the file&#x27;s directory and the directories above it, and runs the
 nearest one&#x27;s command on the file&#x27;s bytes, from <code>node_modules/.bin</code> or <code>PATH</code>.
@@ -769,7 +769,7 @@ the plugins a <code>.prettierrc</code> names, and the vite-plus <code>oxfmt</cod
 (<a class="" href="/next/nb/contribute/architecture/engine/e-06-execution-trust">E-06</a>), decided when an edit would run it. Its record
 is keyed by the configuration file that selected it, and its digest holds the
 formatter&#x27;s name and command, the resolved executable&#x27;s bytes and that file&#x27;s
-bytes, so a new executable or an edited configuration asks again. The digest also
+bytes, so a new executable or an edited configuration requires a new trust decision. The digest also
 holds the interpreter that runs the executable and every configuration file the
 formatter can load between the edited file and that file; what that code imports
 is outside it. <code>kapi apply</code> runs the formatter under <code>KAPI_TRUST_EXEC</code>, on a
@@ -802,10 +802,10 @@ declares, so it has no layout to keep and is refused as <code>layout</code>; no 
 this repository writes one. <code>TestProseP4_typescript</code>, <code>TestProseP4_tsx</code> and
 <code>TestProseP4_javascript</code> rewrite each form with exact bytes, with the plugin
 reading the result and oxfmt agreeing with the file.</p>
-<p><code>kapi apply</code> reaches the rewrite through a <code>set_content</code> operation on the
+<p><code>kapi apply</code> runs the rewrite through a <code>set_content</code> operation on the
 comment&#x27;s block, addressed by file and the id a check reports, its <code>if_match</code>
 the comment&#x27;s revision (<code>r:</code> and the first sixteen hex digits of the
-fingerprint); MCP <code>apply_edits</code> refuses a comment as <code>unsupported</code>. A check gives each finding on a
+fingerprint); MCP <code>apply_edits</code> rejects a comment as <code>unsupported</code>. A check gives each finding on a
 comment <code>location.comment_sha256</code>, the SHA-256 of the comment&#x27;s bytes
 (<code>comment.Fingerprint</code>), and the entry carries it back as the guard: a comment
 whose bytes differ is refused as changed, and one that only moved to other
@@ -840,8 +840,8 @@ reader composes the generic JSON reader but calls
 <code>$value</code>, <code>$type</code>, and <code>$extensions</code> are structured machine data (colours,
 dimensions, font names) rather than contextual prose, so design tokens surface only
 <code>$description</code> as translatable prose and let everything else pass through as
-non-translatable structure. The convention is uniform; each reader decides which
-of its fragments are genuinely <em>context</em> rather than inert data.</p>
+non-translatable structure. The convention is uniform. Each reader determines which
+of its fragments are <em>context</em> and which are inert data.</p>
 <p>Which formats expose the flag, and exactly what each surfaces, is generated into
 the <a class="" href="/next/nb/formats">Format Reference</a>;
 <a class="" href="/next/nb/contribute/implementation/engine/content-fidelity">content-fidelity</a> is the
@@ -1000,6 +1000,6 @@ question still surfaces context.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/skeleton-store">Skeleton store and streaming</a>: the entry format, the wiring seam, the streaming protocol</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/content-fidelity">content-fidelity</a>: the recipe for surfacing non-translatable context</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/foundations/f-03-identity">F-03: Identity</a>: how reader-assigned ids become durable identity</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/e-02-format-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/e-01-processing-engine"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">E-01: The processing engine</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/engine/e-03-tool-system"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">E-03: The tool system</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#reader-and-writer-interfaces" class="table-of-contents__link toc-highlight">Reader and writer interfaces</a></li><li><a href="#baseformatreader-and-baseformatwriter" class="table-of-contents__link toc-highlight">BaseFormatReader and BaseFormatWriter</a></li><li><a href="#built-in-formats" class="table-of-contents__link toc-highlight">Built-in formats</a></li><li><a href="#formatregistry" class="table-of-contents__link toc-highlight">FormatRegistry</a></li><li><a href="#format-detection" class="table-of-contents__link toc-highlight">Format detection</a></li><li><a href="#the-skeleton-store" class="table-of-contents__link toc-highlight">The skeleton store</a></li><li><a href="#streaming-readers-and-bounded-memory-io" class="table-of-contents__link toc-highlight">Streaming readers and bounded-memory I/O</a></li><li><a href="#writer-output-modes-generative-vs-skeleton-bound" class="table-of-contents__link toc-highlight">Writer output modes: generative vs skeleton-bound</a></li><li><a href="#marks-a-writer-can-draw" class="table-of-contents__link toc-highlight">Marks a writer can draw</a></li><li><a href="#edits-a-writer-can-write" class="table-of-contents__link toc-highlight">Edits a writer can write</a></li><li><a href="#blocks-a-writer-can-add-and-remove" class="table-of-contents__link toc-highlight">Blocks a writer can add and remove</a></li><li><a href="#reader-output-policy-three-destinations" class="table-of-contents__link toc-highlight">Reader output policy: three destinations</a></li><li><a href="#reader-assigned-identity" class="table-of-contents__link toc-highlight">Reader-assigned identity</a></li><li><a href="#editions-a-reader-reads-and-a-writer-writes" class="table-of-contents__link toc-highlight">Editions a reader reads and a writer writes</a></li><li><a href="#deciding-translatability" class="table-of-contents__link toc-highlight">Deciding translatability</a></li><li><a href="#subfilters-and-nested-layers" class="table-of-contents__link toc-highlight">Subfilters and nested layers</a></li><li><a href="#implementing-a-new-format" class="table-of-contents__link toc-highlight">Implementing a new format</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:24 UTC · f6aeb14</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/e-02-format-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/e-01-processing-engine"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">E-01: The processing engine</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/engine/e-03-tool-system"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">E-03: The tool system</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#reader-and-writer-interfaces" class="table-of-contents__link toc-highlight">Reader and writer interfaces</a></li><li><a href="#baseformatreader-and-baseformatwriter" class="table-of-contents__link toc-highlight">BaseFormatReader and BaseFormatWriter</a></li><li><a href="#built-in-formats" class="table-of-contents__link toc-highlight">Built-in formats</a></li><li><a href="#formatregistry" class="table-of-contents__link toc-highlight">FormatRegistry</a></li><li><a href="#format-detection" class="table-of-contents__link toc-highlight">Format detection</a></li><li><a href="#the-skeleton-store" class="table-of-contents__link toc-highlight">The skeleton store</a></li><li><a href="#streaming-readers-and-bounded-memory-io" class="table-of-contents__link toc-highlight">Streaming readers and bounded-memory I/O</a></li><li><a href="#writer-output-modes-generative-vs-skeleton-bound" class="table-of-contents__link toc-highlight">Writer output modes: generative vs skeleton-bound</a></li><li><a href="#marks-a-writer-can-draw" class="table-of-contents__link toc-highlight">Marks a writer can draw</a></li><li><a href="#edits-a-writer-can-write" class="table-of-contents__link toc-highlight">Edits a writer can write</a></li><li><a href="#blocks-a-writer-can-add-and-remove" class="table-of-contents__link toc-highlight">Blocks a writer can add and remove</a></li><li><a href="#reader-output-policy-three-destinations" class="table-of-contents__link toc-highlight">Reader output policy: three destinations</a></li><li><a href="#reader-assigned-identity" class="table-of-contents__link toc-highlight">Reader-assigned identity</a></li><li><a href="#editions-a-reader-reads-and-a-writer-writes" class="table-of-contents__link toc-highlight">Editions a reader reads and a writer writes</a></li><li><a href="#deciding-translatability" class="table-of-contents__link toc-highlight">Deciding translatability</a></li><li><a href="#subfilters-and-nested-layers" class="table-of-contents__link toc-highlight">Subfilters and nested layers</a></li><li><a href="#implementing-a-new-format" class="table-of-contents__link toc-highlight">Implementing a new format</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:37 UTC · 9d2ca7b</div></div></div></footer></div>
 </body>
 </html>

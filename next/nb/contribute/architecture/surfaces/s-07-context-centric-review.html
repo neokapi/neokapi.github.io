@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">S-07: The review model | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/s-07-context-centric-review"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="S-07: The review model | neokapi"><meta data-rh="true" name="description" content="A review decision is made at a point. Host assembles one review model per block, from the retrieval primitives every other surface uses, and every review client renders it: the desktop queue, the CLI, the MCP tools, and any host that records a decision with an identity."><meta data-rh="true" property="og:description" content="A review decision is made at a point. Host assembles one review model per block, from the retrieval primitives every other surface uses, and every review client renders it: the desktop queue, the CLI, the MCP tools, and any host that records a decision with an identity."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,review,context,coordinates,voice profile,terms,neighbourhood,prior version,provenance,review queue,MCP"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/s-07-context-centric-review"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/s-07-context-centric-review" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/s-07-context-centric-review" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/s-07-context-centric-review" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/s-07-context-centric-review" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"S-07: The review model","item":"https://neokapi.github.io/next/nb/contribute/architecture/surfaces/s-07-context-centric-review"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.53ac295e.css">
-<script src="/next/nb/assets/js/runtime~main.c755fed0.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.b5dcfaa1.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.fd1ba00d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.e1d88b2c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -40,8 +40,8 @@ block. <code>prompt.Context</code> (<code>core/ai/prompt/context_sections.go</co
 translate prompt carries about a block beyond the block: its key, the blocks
 before it, the blocks after it, and the prior approved version. Each of those is
 a field of the review model, and a reflection test in <code>host</code>
-(<code>TestReviewContextAnswersPromptContext</code>) holds the model to the struct: a field
-added to <code>prompt.Context</code> fails the test until the review model answers for it,
+(<code>TestReviewContextAnswersPromptContext</code>) checks the model against the struct: a field
+added to <code>prompt.Context</code> fails the test until the review model includes it,
 the way <code>check-run-projection.sh</code> holds every run projection to <code>RUN_KINDS</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
 <p>The engine has a context graph, coordinate axes, per-point governance,
@@ -62,10 +62,10 @@ failure.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-model-assembled-in-host">One model, assembled in host<a href="#one-model-assembled-in-host" class="hash-link" aria-label="Direkte lenke til One model, assembled in host" title="Direkte lenke til One model, assembled in host" translate="no">​</a></h3>
 <p>The review model binds a decision to its context. Host assembles it from
 answers that already exist and serves it unchanged to every client.</p>
-<table><thead><tr><th>Layer</th><th>What it carries</th><th>Source</th></tr></thead><tbody><tr><td>Point</td><td>profile, channel, collection, coordinates, the voice in force with its rendered guidance, the terms in force, profile validity</td><td><code>host.ContextAnswer</code>, resolved per file</td></tr><tr><td>Neighbourhood</td><td>the block&#x27;s key, and the blocks before and after it in document order, each with its source and what the locale under review says there</td><td>the file&#x27;s blocks as the reader returns them</td></tr><tr><td>History</td><td>the prior approved version (source and target, and whether the context it was approved under still governs); the content-memory match with its wording and score, and its answer&#x27;s runs when the answer holds a code or a plural, which a surface that uses the match saves</td><td>the version chain, <code>memory.Lookup</code></td></tr><tr><td>Judgement</td><td>check findings anchored to their run positions; the AI pre-review score, model and remarks when one has run</td><td>the checkers bound at the point, <code>core/state</code></td></tr><tr><td>Provenance</td><td>origin of the current target; the decision in force, with identity, time and note; whether that decision was recorded against source wording that has since changed</td><td><code>core/state</code></td></tr></tbody></table>
+<table><thead><tr><th>Layer</th><th>What it carries</th><th>Source</th></tr></thead><tbody><tr><td>Point</td><td>profile, channel, collection, coordinates, the voice that applies with its rendered guidance, the terms that apply, profile validity</td><td><code>host.ContextAnswer</code>, resolved per file</td></tr><tr><td>Neighbourhood</td><td>the block&#x27;s key, and the blocks before and after it in document order, each with its source and the text in the locale under review</td><td>the file&#x27;s blocks as the reader returns them</td></tr><tr><td>History</td><td>the prior approved version (source and target, and whether the context it was approved under still applies); the content-memory match with its wording and score, and its answer&#x27;s runs when the answer holds a code or a plural, which a surface that uses the match saves</td><td>the version chain, <code>memory.Lookup</code></td></tr><tr><td>Judgement</td><td>check findings anchored to their run positions; the AI pre-review score, model and remarks when one has run</td><td>the checkers bound at the point, <code>core/state</code></td></tr><tr><td>Provenance</td><td>origin of the current target; the current decision, with identity, time and note; whether that decision was recorded against source wording that has since changed</td><td><code>core/state</code></td></tr></tbody></table>
 <p>Provenance is named provenance. A card labelled Context that holds only this row
 is mislabelled.</p>
-<p>Provenance carries the decision <strong>in force</strong>. <code>core/state</code> records each
+<p>Provenance carries the <strong>current</strong> decision. <code>core/state</code> records each
 decision as an entry in an append-only, content-addressed ledger, keyed by the
 block, the edition and the pairing it blessed (the source and translation
 revisions), and a checkout&#x27;s view points at the entry for the pairing its files
@@ -111,8 +111,8 @@ is the writer of the change that left it as it is (<code>history.Store.Wrote</co
 a branch switch brings back the author of what the branch holds. On the venue
 the policy reads the venue&#x27;s own block history, where its editor and its
 change route record the person sending each change and an agent&#x27;s change is
-its person&#x27;s. Content written on a checkout reaches it through a push, which
-says for each translation who wrote it. A translation a person or an agent
+its person&#x27;s. Content written on a checkout is sent through a push, which
+records for each translation who wrote it. A translation a person or an agent
 wrote by hand on the checkout (not one a pull or a merge brought in, nor one
 observed) is the pusher&#x27;s. The venue keeps that author for the translation&#x27;s
 revision whether or not it holds the translation (<code>edition_writers</code>), names
@@ -126,7 +126,7 @@ decides it.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="every-client-renders-the-same-object">Every client renders the same object<a href="#every-client-renders-the-same-object" class="hash-link" aria-label="Direkte lenke til Every client renders the same object" title="Direkte lenke til Every client renders the same object" translate="no">​</a></h3>
 <p>The model is one Go type, <code>core/review.Context</code>, which <code>host</code> names
 <code>ReviewContext</code>. <code>App.AssembleReviewContext</code> assembles it and attaches it to
-the block (<code>ReviewUnitInfo.Context</code>) when a client asks for a block with its
+the block (<code>ReviewUnitInfo.Context</code>) when a client requests a block with its
 context. The point carries the language it was resolved for, because a term
 rule resolves per language. The queue itself stays a list of blocks; a file&#x27;s
 point is resolved once per queue and shared by its blocks.</p>
@@ -136,20 +136,20 @@ whole, with the rows only the platform holds beside it: the block&#x27;s own add
 there, the positioned term hits its document surface marks, the block&#x27;s notes,
 and the block&#x27;s voice score against its profile&#x27;s bar. Where the two venues
 hold the same fact, one spelling and one scale carry it: the memory match is an
-integer percent on both, a neighbour carries its rung on both, and the decision
-in force carries its rung on both. The conversions the venues share (the match
+integer percent on both, a neighbour carries its rung on both, and the current
+decision carries its rung on both. The conversions the venues share (the match
 percent, the prior version judged against the fingerprint of the context the
 current target was produced under, the term rules led by the ones bearing on
 the wording) are functions in <code>core/review</code>, and a test in the server holds
 its assembler to the host&#x27;s over one block.</p>
 <p>The TypeScript both frontends read is generated from the same structs
 (<code>packages/contract-types/src/review.gen.ts</code>, by <code>make generate-contract-types</code>,
-drift-gated in CI), so a field added to the model reaches every client or
+drift-gated in CI), so a field added to the model is available to every client or
 fails to compile in the one that ignores it. The clients are:</p>
 <table><thead><tr><th>Client</th><th>How it renders the model</th></tr></thead><tbody><tr><td>Kapi Desktop (<a class="" href="/next/nb/contribute/architecture/surfaces/s-02-kapi-desktop">S-02</a>)</td><td>the queue&#x27;s detail pane: the five shared cards over the model, and the document view opening at the block with review state drawn as marks</td></tr><tr><td><code>kapi status --review</code> (<a class="" href="/next/nb/contribute/architecture/surfaces/s-01-kapi-cli">S-01</a>)</td><td>the queue as a table, <code>--lang</code> narrowing it to one or more languages, and as JSON with <code>--json</code></td></tr><tr><td>MCP <code>review_block</code> (<a class="" href="/next/nb/contribute/architecture/surfaces/s-03-agent-surfaces">S-03</a>)</td><td>the model whole, with the reference and revision of the edition under review, as the read leg before a pre-review sent through <code>apply_edits</code>; <code>review_queue</code> lists the queue with its per-language counts and each row&#x27;s reference</td></tr><tr><td>A review surface over the REST editor</td><td>the queue as a list with the focused block beside it: the same five cards over the same model, the findings anchored on the target, with the three verdicts under them; a card deck opens a block&#x27;s container (<code>GET …/blocks/:ref/:bid/container</code>) laid out by role, deciding its waiting units in place</td></tr></tbody></table>
 <p>A host that records a review decision with an identity is a client of this
 model by shape: the layers are the contract, whatever renders them.</p>
-<p>The rendering is shared. One card per layer lives in <code>@neokapi/ui-primitives</code>
+<p>The rendering is shared. One card per layer is in <code>@neokapi/ui-primitives</code>
 (<code>packages/ui/src/components/review/</code>: <code>PointCard</code>, <code>NeighbourhoodCard</code>,
 <code>HistoryCard</code>, <code>JudgementCard</code> with the AI pre-review inside it, and
 <code>ProvenanceCard</code>, each on the folding <code>LayerCard</code>), and each card takes its
@@ -169,10 +169,10 @@ ordered by the reach of each decision, widest first, and what a person does
 not read is settled by the checks under a policy that person set:</p>
 <ol>
 <li class=""><strong>Coordinates</strong>: the products, channels, brand and languages, and the voice
-each point binds. Each decision governs every block at the point.</li>
+each point binds. Each decision applies to every block at the point.</li>
 <li class=""><strong>Context</strong>: terms and voice rules, the source term first and its
 translation in each target language right after, dealt to the same
-reviewer and ranked by the blocks each one governs.</li>
+reviewer and ranked by the number of blocks each one applies to.</li>
 <li class=""><strong>Exceptions</strong>: what fails a check against the context, grouped by
 the rule it breaks, so one decision about the rule or the source clears
 the group.</li>
@@ -269,7 +269,7 @@ span inside a form is anchored to it, so a surface that draws every form marks
 the term in each and can say which forms miss it. A
 surface that shows &quot;this translation uses the term&quot; therefore shows the
 gate&#x27;s answer. The anchor arithmetic a client needs (<code>runsPlainText</code>,
-<code>charSpanForAnchor</code>, <code>textRunPartsForAnchor</code>) lives once, in
+<code>charSpanForAnchor</code>, <code>textRunPartsForAnchor</code>) is defined once, in
 <code>@neokapi/kapi-format</code>, mirroring <code>model.RunsText</code> and <code>model.RangeAnchor</code>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-ai-actions-inherit-the-point">The AI actions inherit the point<a href="#the-ai-actions-inherit-the-point" class="hash-link" aria-label="Direkte lenke til The AI actions inherit the point" title="Direkte lenke til The AI actions inherit the point" translate="no">​</a></h3>
 <p>An AI action taken from a review client builds its tool through the same
@@ -278,7 +278,7 @@ never from a hand-written map. Eight fields carry context into the translate too
 rules, profile, memory, point, reuse, DNT, context, context window), and an
 equality test holds the review path to the flow path over all eight. The AI
 pre-review judge scores against the same assembly, so it judges the block against
-the voice and vocabulary in force rather than against a bare pair of strings.</p>
+the voice and vocabulary that apply rather than against a bare pair of strings.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="source-review-is-review-in-the-source-language">Source review is review, in the source language<a href="#source-review-is-review-in-the-source-language" class="hash-link" aria-label="Direkte lenke til Source review is review, in the source language" title="Direkte lenke til Source review is review, in the source language" translate="no">​</a></h3>
 <p>Judging the author&#x27;s wording and judging a translation of it are the same act on
 different content, at rungs of the two ladders
@@ -299,7 +299,7 @@ translation gets the same anchor from the loop itself: every document a run
 writes is recorded as the flow&#x27;s <code>content.edit</code>, and the block history keeps,
 for each translation the run produced, the revision and the hash of the source
 it translated and the revision of the target it left (<a class="" href="/next/nb/contribute/architecture/engine/e-09-the-change-contract#flows">E-09</a>).
-The record lives in the project&#x27;s context log, so a checkout that reads the
+The record is in the project&#x27;s context log, so a checkout that reads the
 project&#x27;s context reads it, and it is not a decision, so loop output is never
 counted as a person&#x27;s pending decision. A fresh clone holds the translations
 the repository carries and none of that record until it runs
@@ -353,17 +353,17 @@ by hand records its author.</p>
 rung above translated and every approval a push
 carries to the gate its own review surfaces pass: the pusher&#x27;s review permission
 for that language in that project, and the workspace separation-of-duties
-policy with the pusher as the decider. One function answers for every caller,
+policy with the pusher as the decider. One function serves every caller,
 so the review endpoint, the bulk routes and the ingest worker cannot drift
 apart.</p>
 <p>A verdict made in the venue records what governed it, the way a verdict made in
 a project does: the voice profile the venue&#x27;s own ladder resolves for the
 block&#x27;s collection and locale, and the term rules its workspace holds, folded by
 the function every producer stamps with
-(<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>). It reaches the ledger,
+(<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>). It writes to the ledger,
 the content memory the approval promotes to, and the project&#x27;s record on the
 next pull, so a decision made in either place answers the staleness question
-against one definition of the context in force.</p>
+against one definition of the context that applies.</p>
 <p>A verdict that fails the gate is withheld, not the content: the translation
 lands at translated, the verdict is kept as the basis it carries, and the
 refusal is counted per language and reason and reported back on the push status.
@@ -372,24 +372,24 @@ the payload named. The project&#x27;s own record then retires the refused verdic
 the same basis, which is what stops the next push sending them again.</p>
 <p>A rejection is held to the translation it names before the gate is asked. One
 whose translation the venue has since replaced is dropped: the block keeps its
-rung, its ledger record and its draft mark, the refusal is counted as a demotion
-the venue did not apply, and the venue&#x27;s record travels back for the project to
+rung, its ledger record and its draft mark. The rejection is counted as a demotion
+the venue did not apply, and the venue&#x27;s record is sent back for the project to
 take. A rejection of the translation the venue holds lands, and clears the
 platform&#x27;s mark that it has drafted the block, so the next run drafts it again.</p>
 <p>The other direction is held to one question. A push that lowers a target the
 venue holds at <code>established</code>, keeping the translation and the source the
 decision blessed, is withdrawing it, and the review surfaces let an
 un-review or a rejection do that only for a caller holding review permission
-for the language. The ingest worker asks the same: a withdrawal from a pusher
-without it keeps the venue&#x27;s rung and ledger record, is counted as a demotion
-the venue did not apply, and travels back with the record the venue kept, which
-the project&#x27;s own record is restored to. The separation-of-duties policy is not
-asked, because a withdrawal blesses nothing. A pushed target that changes the
-translation or arrives with a moved source is an edit and lands at
+for the language. The ingest worker applies the same check. A withdrawal from a pusher
+without that permission keeps the venue&#x27;s rung and ledger record, is counted as a demotion
+the venue did not apply, and is sent back with the record the venue kept. The
+project&#x27;s own record is restored to that record. The separation-of-duties policy is not
+checked, because a withdrawal approves nothing. A pushed target that changes the
+translation or is sent with a moved source is an edit and lands at
 <code>translated</code>, as an edit in the editor does.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="context-is-reviewed-as-discovery-in-a-digest">Context is reviewed as discovery, in a digest<a href="#context-is-reviewed-as-discovery-in-a-digest" class="hash-link" aria-label="Direkte lenke til Context is reviewed as discovery, in a digest" title="Direkte lenke til Context is reviewed as discovery, in a digest" translate="no">​</a></h3>
 <p>A context suggestion (a term rule, a note about how the project writes, a
-wording pair) reaches agents and checks from the moment it is recorded, and an
+wording pair) is read by agents and checks from the moment it is recorded, and an
 established rule is what fails a check (<a class="" href="/next/nb/contribute/architecture/context/c-11-context-operations">C-11</a>).
 A suggestion nobody answers keeps being reported. Reviewing context means
 reading the suggestions and answering the few that need a person. Nothing waits
@@ -406,7 +406,7 @@ Every item carries the id the context verbs take, its rule as a sentence, the
 quotation it was seen in, its standing as plain counts and who noticed it.</p>
 <p>The actions are the context operations a person already has, and each is an
 operation in the log, recorded through <code>host.App.DecideContextReview</code>: keep,
-keep with a changed form (<code>--use</code>), drop a suggestion or a rule in force, apply
+keep with a changed form (<code>--use</code>), drop a suggestion or an established rule, apply
 a rule more widely (<code>--widen-to</code>), and choose a side of a conflict
 (<code>host.App.ChooseContextSide</code>, <code>kapi context review --choose</code>), which drops
 each rival, takes a rival established rule back out of the stores, and keeps
@@ -424,7 +424,7 @@ and the answer carries no rendering beyond the sentences and the text form.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direkte lenke til Consequences" title="Direkte lenke til Consequences" translate="no">​</a></h2>
 <p>The context graph gains its first reader on a decision surface. The model is
 retrieval over stores that exist, plus one new fact per written target (its
-basis), which is a state record; what governs a point is still read from the
+basis), which is a state record. The context that applies at a point is still read from the
 graph.</p>
 <p>Rendering stays with each host. The model sits in the framework
 (<code>core/review</code>), which every client already depends on, so no module above
@@ -448,6 +448,6 @@ with the least screen has the same facts as the one with the most.</p>
 <li class=""><a class="" href="/next/nb/contribute/architecture/context/c-11-context-operations">C-11: Context operations</a>: the operations the digest reads and the actions it offers</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/surfaces/s-03-agent-surfaces">S-03: Agent surfaces</a>: the MCP review tools</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/surfaces/s-06-visual-editor">S-06: The visual editor data model</a>: the kit the document view is built on</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/s-07-context-centric-review.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/surfaces/s-06-visual-editor"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">S-06: The visual editor data model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/surfaces/s-08-in-app-help"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">S-08: In-app help</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#one-model-assembled-in-host" class="table-of-contents__link toc-highlight">One model, assembled in host</a></li><li><a href="#one-queue-and-every-block-in-it-belongs-to-a-language" class="table-of-contents__link toc-highlight">One queue, and every block in it belongs to a language</a></li><li><a href="#the-decision-set-is-the-same-on-every-client" class="table-of-contents__link toc-highlight">The decision set is the same on every client</a></li><li><a href="#every-client-renders-the-same-object" class="table-of-contents__link toc-highlight">Every client renders the same object</a></li><li><a href="#review-follows-reach" class="table-of-contents__link toc-highlight">Review follows reach</a></li><li><a href="#a-block-is-reviewed-inside-its-container" class="table-of-contents__link toc-highlight">A block is reviewed inside its container</a></li><li><a href="#codes-are-shown-by-name-never-by-their-native-form" class="table-of-contents__link toc-highlight">Codes are shown by name, never by their native form</a></li><li><a href="#a-surface-draws-the-positions-the-engine-recorded" class="table-of-contents__link toc-highlight">A surface draws the positions the engine recorded</a></li><li><a href="#the-ai-actions-inherit-the-point" class="table-of-contents__link toc-highlight">The AI actions inherit the point</a></li><li><a href="#source-review-is-review-in-the-source-language" class="table-of-contents__link toc-highlight">Source review is review, in the source language</a></li><li><a href="#what-a-source-change-does-to-an-undecided-target" class="table-of-contents__link toc-highlight">What a source change does to an undecided target</a></li><li><a href="#a-push-carries-decisions-the-venue-settles-them" class="table-of-contents__link toc-highlight">A push carries decisions; the venue settles them</a></li><li><a href="#context-is-reviewed-as-discovery-in-a-digest" class="table-of-contents__link toc-highlight">Context is reviewed as discovery, in a digest</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:24 UTC · f6aeb14</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/s-07-context-centric-review.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/surfaces/s-06-visual-editor"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">S-06: The visual editor data model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/surfaces/s-08-in-app-help"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">S-08: In-app help</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#one-model-assembled-in-host" class="table-of-contents__link toc-highlight">One model, assembled in host</a></li><li><a href="#one-queue-and-every-block-in-it-belongs-to-a-language" class="table-of-contents__link toc-highlight">One queue, and every block in it belongs to a language</a></li><li><a href="#the-decision-set-is-the-same-on-every-client" class="table-of-contents__link toc-highlight">The decision set is the same on every client</a></li><li><a href="#every-client-renders-the-same-object" class="table-of-contents__link toc-highlight">Every client renders the same object</a></li><li><a href="#review-follows-reach" class="table-of-contents__link toc-highlight">Review follows reach</a></li><li><a href="#a-block-is-reviewed-inside-its-container" class="table-of-contents__link toc-highlight">A block is reviewed inside its container</a></li><li><a href="#codes-are-shown-by-name-never-by-their-native-form" class="table-of-contents__link toc-highlight">Codes are shown by name, never by their native form</a></li><li><a href="#a-surface-draws-the-positions-the-engine-recorded" class="table-of-contents__link toc-highlight">A surface draws the positions the engine recorded</a></li><li><a href="#the-ai-actions-inherit-the-point" class="table-of-contents__link toc-highlight">The AI actions inherit the point</a></li><li><a href="#source-review-is-review-in-the-source-language" class="table-of-contents__link toc-highlight">Source review is review, in the source language</a></li><li><a href="#what-a-source-change-does-to-an-undecided-target" class="table-of-contents__link toc-highlight">What a source change does to an undecided target</a></li><li><a href="#a-push-carries-decisions-the-venue-settles-them" class="table-of-contents__link toc-highlight">A push carries decisions; the venue settles them</a></li><li><a href="#context-is-reviewed-as-discovery-in-a-digest" class="table-of-contents__link toc-highlight">Context is reviewed as discovery, in a digest</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-01 20:37 UTC · 9d2ca7b</div></div></div></footer></div>
 </body>
 </html>
