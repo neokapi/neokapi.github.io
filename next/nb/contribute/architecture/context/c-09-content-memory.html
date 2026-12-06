@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">C-09: Content memory | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="C-09: Content memory | neokapi"><meta data-rh="true" name="description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup, matches in tiers (generalized, structural, plain, then fuzzy), keeps a governed version chain per block, and is in the project&#x27;s store, which runs populate from committed translations."><meta data-rh="true" property="og:description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup, matches in tiers (generalized, structural, plain, then fuzzy), keeps a governed version chain per block, and is in the project&#x27;s store, which runs populate from committed translations."><meta data-rh="true" name="keywords" content="content memory,runs,multilingual,matching tiers,version chain,governed reuse,SQLite,recycle,TMX,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/c-09-content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"C-09: Content memory","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9d87287c.css">
-<script src="/next/nb/assets/js/runtime~main.1722e5b4.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.b40bd496.js" defer="defer"></script>
+<title data-rh="true">C-09: Content memory | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="C-09: Content memory | neokapi"><meta data-rh="true" name="description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup, reuses an approved answer automatically only for an exact match or a cosmetic edit, sends a substantive change to the AI with the block&#x27;s own prior version under unchanged governance, keeps fuzzy search for a person, and lives in the project&#x27;s store as state."><meta data-rh="true" property="og:description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup, reuses an approved answer automatically only for an exact match or a cosmetic edit, sends a substantive change to the AI with the block&#x27;s own prior version under unchanged governance, keeps fuzzy search for a person, and lives in the project&#x27;s store as state."><meta data-rh="true" name="keywords" content="content memory,runs,multilingual,matching keys,cosmetic edit,prior version,version chain,governed reuse,recycle,TMX,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/c-09-content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"C-09: Content memory","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/c-09-content-memory"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9d87287c.css">
+<script src="/next/nb/assets/js/runtime~main.4a3eed1b.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.3d8bbd5a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -13,406 +13,253 @@
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/nb/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc3<!-- -->, the release in progress. <a href="/next/nb/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Gå til hovedinnhold"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Gå til hovedinnhold</a></div><nav aria-label="Hoved" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Vis/skjul navigasjonslinjen" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/nb/"><div class="navbar__logo"><img src="/next/nb/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/nb/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/nb/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/nb/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/nb/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/nb/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/nb/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/nb/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/nb/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/nb/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/nb/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/nb/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/nb/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/nb/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/nb/commands">Commands</a></li><li><a class="dropdown__link" href="/next/nb/formats">Formats</a></li><li><a class="dropdown__link" href="/next/nb/tools">Tools</a></li><li><a class="dropdown__link" href="/next/nb/models">AI Models</a></li><li><a class="dropdown__link" href="/next/nb/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/nb/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/nb/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/nb/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/nb/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/nb/react/introduction">neokapi-i18n</a></li></ul></div><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/next/nb/framework/architecture">Framework</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/context/c-09-content-memory">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/context/c-09-content-memory">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Norsk (bokmål)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/context/c-09-content-memory" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/context/c-09-content-memory" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/context/c-09-content-memory" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Þšéüđö Éñĝļîšĥ</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Bytt mellom mørk og lys utseende (nå system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Rull tilbake til toppen" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Dokumenter sidefelt" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/architecture"><span class="linkLabel_lcsp">Architecture</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/concepts"><span class="linkLabel_lcsp">Concepts</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-model"><span class="linkLabel_lcsp">Content Model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/inline-formatting"><span class="linkLabel_lcsp">Inline Formatting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/vocabularies"><span class="linkLabel_lcsp">Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/formats"><span class="linkLabel_lcsp">Formats</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/tools"><span class="linkLabel_lcsp">Tools</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/flows"><span class="linkLabel_lcsp">Flows</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/pipeline"><span class="linkLabel_lcsp">Pipeline</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/terminology"><span class="linkLabel_lcsp">Terminology</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-preparation"><span class="linkLabel_lcsp">Content preparation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/segmentation"><span class="linkLabel_lcsp">Segmentation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/translation"><span class="linkLabel_lcsp">Translation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/prompts"><span class="linkLabel_lcsp">Prompts</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/redaction"><span class="linkLabel_lcsp">Redaction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/tool-authoring"><span class="linkLabel_lcsp">Tool Authoring with Parameter Schemas</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/flow-authoring"><span class="linkLabel_lcsp">YAML Flow Authoring</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/script-step"><span class="linkLabel_lcsp">JavaScript Script Step</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/formats"><span class="linkLabel_lcsp">Implementing a Format</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/tools"><span class="linkLabel_lcsp">Implementing a Tool</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/plugins"><span class="linkLabel_lcsp">Plugin System</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/testing"><span class="linkLabel_lcsp">Testing Strategy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/graph"><span class="linkLabel_lcsp">Graph Store Library</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/vocabularies"><span class="linkLabel_lcsp">Authoring Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/interfaces"><span class="linkLabel_lcsp">Interface Reference</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/next/nb/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/index"><span class="linkLabel_lcsp">Architecture Decisions Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/contribute/architecture/foundations/f-01-framework-and-modules"><span class="categoryLinkLabel_rIFd">F: Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/contribute/architecture/engine/e-01-processing-engine"><span class="categoryLinkLabel_rIFd">E: Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/next/nb/contribute/architecture/context/c-01-project-model"><span class="categoryLinkLabel_rIFd">C: Context</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-01-project-model"><span class="linkLabel_lcsp">C-01: The project model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance"><span class="linkLabel_lcsp">C-02: Coordinates and governance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph"><span class="linkLabel_lcsp">C-03: The context store and graph</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions"><span class="linkLabel_lcsp">C-04: Block state and the decision record</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-05-freshness"><span class="linkLabel_lcsp">C-05: Freshness and the composite ref</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-06-retrieval"><span class="linkLabel_lcsp">C-06: Context retrieval</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-07-voice-profiles"><span class="linkLabel_lcsp">C-07: Voice profiles</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-08-terms"><span class="linkLabel_lcsp">C-08: Terms</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/nb/contribute/architecture/context/c-09-content-memory"><span class="linkLabel_lcsp">C-09: Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-10-redaction"><span class="linkLabel_lcsp">C-10: Redaction and clearance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-11-context-operations"><span class="linkLabel_lcsp">C-11: Context operations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/context/c-12-places"><span class="linkLabel_lcsp">C-12: Places</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/contribute/architecture/surfaces/s-01-kapi-cli"><span class="categoryLinkLabel_rIFd">S: Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/contribute/architecture/multilingual/m-01-bilingual-interop"><span class="categoryLinkLabel_rIFd">M: Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/contribute/architecture/assurance/a-01-testing-and-documentation"><span class="categoryLinkLabel_rIFd">A: Assurance</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/next/nb/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Søkvei"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Hjemmeside" class="breadcrumbs__link" href="/next/nb/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Architecture Decisions</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">C: Context</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">C-09: Content memory</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">På denne siden</button></div><div class="theme-doc-markdown markdown"><header><h1>C-09: Content memory</h1></header>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direkte lenke til Summary" title="Direkte lenke til Summary" translate="no">​</a></h2>
-<p>The content memory is the framework&#x27;s reuse store, in the <code>memory/</code> package. It
-stores multilingual entries as per-locale <code>[]model.Run</code> sequences, preserving
-inline markup and entity metadata, and uses a tiered
-matching pipeline to maximize reuse. In-memory and SQLite backends ship; a wider
-backend can be supplied behind the same interface.</p>
-<p>The content memory is the project&#x27;s <strong>recycle</strong> corpus: a pool of source→target
-pairs reused to pre-fill and leverage future work. Unit state has its own
-carrier: whether a person established a particular target is in the
-unit-state record (<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>). Adding a pair to
-the memory (a <code>memory</code> operation through <code>kapi apply</code>) is recycle leverage; it does not
-promote a unit to <em>reviewed</em>.</p>
-<p>The corpus also holds each block&#x27;s <strong>version chain</strong>: the answers approved for
-that block over time, each carrying the governing context it was approved under.
-A prior answer is offered to a producer as reference only under the governance
-it was approved under, and the producer-facing contract for both questions is
-one interface, <code>core/memory.Provider</code>.</p>
+<p>The content memory is the framework&#x27;s reuse store, in the <code>memory/</code> package. An
+entry holds one translation as peer per-locale <code>[]model.Run</code> sequences, so
+inline codes and entity metadata survive storage and matching. Each entry
+records the point its answer was approved at, the block it answers, and the
+governing context it was approved under.</p>
+<p>A run reuses an approved answer automatically in two cases: the source matches
+an entry exactly, or the source differs from an entry by a cosmetic edit only.
+A substantive change goes to the AI, which receives the block&#x27;s own prior
+version (the previous source and its approved target) as reference when the
+governance in force has not changed. Fuzzy similarity search remains, for a
+person who asks.</p>
+<p>Every producer reads the memory through one interface,
+<code>core/memory.Provider</code>. Adding a pair to the memory is reuse; it does not mark
+a unit reviewed, which is the decision record&#x27;s job
+(<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>).</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
-<p>Reuse of content produced before is a core multilingual primitive. A
-conventional store keeps flat source/target string pairs and matches on string
-similarity alone, which loses information that matters:</p>
+<p>A conventional store keeps flat source and target strings and ranks matches by
+string similarity. Three things are lost that way:</p>
 <ul>
-<li class=""><strong>Inline codes</strong> are stripped before matching. A match is found but the codes
-do not transfer, and someone reinserts them by hand.</li>
-<li class=""><strong>Named entities</strong> are treated as literal text. <em>John works at Acme</em> and <em>Alice
-works at Globex</em> score low despite being structurally identical; the only
-differences are substitutable values.</li>
-<li class=""><strong>Pipeline context</strong> (entity annotations, term matches, check results)
-produced earlier in the flow is discarded.</li>
+<li class=""><strong>Inline codes</strong> are stripped before matching. The match is found and the
+codes have to be put back by hand.</li>
+<li class=""><strong>Named entities</strong> count as literal text. <em>John works at Acme</em> and <em>Alice
+works at Globex</em> score low although they differ only in substitutable values.</li>
+<li class=""><strong>Meaning</strong> is not measured by a score. Adding &quot;not&quot; to a long sentence
+scores 95 and inverts it. Adding a full stop to a two-word button label
+scores 91 and changes nothing. A fill floor between them fills the dangerous
+edit and refuses the harmless one.</li>
 </ul>
-<p>A content-aware memory preserves run sequences end to end, derives several
-matching keys from one entry, and returns matches with adaptation information so
-the caller receives pre-adapted targets.</p>
-<p>Similarity is also the wrong tool for one common case. A block whose source is
-edited writes a new entry beside the one that came before, keyed by the new
-text, and a similarity score shows nothing about whether the two are successive
-translations of the same block or unrelated strings that happen to share a project.
-Continuity for that block comes from its own history, not from a near-match.</p>
+<p>The third point decides how automatic runs reuse. A near match asks a reader to
+diff the stored source against the new one to find what moved, which is harder
+than reading a clean draft. And for a block whose source was edited, the
+relevant history is that block&#x27;s own previous translation, which a similarity
+search over the whole corpus does not identify.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="content-aware-multilingual-storage">Content-aware, multilingual storage<a href="#content-aware-multilingual-storage" class="hash-link" aria-label="Direkte lenke til Content-aware, multilingual storage" title="Direkte lenke til Content-aware, multilingual storage" translate="no">​</a></h3>
-<p>An entry stores per-locale <code>[]model.Run</code> sequences, the same inline-content
-representation used throughout the pipeline
-(<a class="" href="/next/nb/contribute/architecture/foundations/f-02-content-model">F-02</a>). An entry is <strong>multilingual</strong>:
-each language is a peer variant in a map, with no authoritative source at the
-persistence layer; the lookup direction is supplied at the call site.</p>
-<div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> Entry </span><span class="token keyword" style="color:#00009f">struct</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ID          </span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ProjectID   </span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Variants    </span><span class="token keyword" style="color:#00009f">map</span><span class="token punctuation" style="color:#393A34">[</span><span class="token plain">model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Run </span><span class="token comment" style="color:#999988;font-style:italic">// peer language variants</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    HintSrcLang model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID                 </span><span class="token comment" style="color:#999988;font-style:italic">// the locale the author treated as canonical</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Entities    </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">EntityMapping</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Properties  </span><span class="token keyword" style="color:#00009f">map</span><span class="token punctuation" style="color:#393A34">[</span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">]</span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Origins     </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">Origin</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Note        </span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Point       </span><span class="token builtin">string</span><span class="token plain">                         </span><span class="token comment" style="color:#999988;font-style:italic">// where this answer was approved</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Unit        </span><span class="token builtin">string</span><span class="token plain">                         </span><span class="token comment" style="color:#999988;font-style:italic">// the block this answer was approved for</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    CreatedAt   time</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Time</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    UpdatedAt   time</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Time</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>HintSrcLang</code> records which locale the author treated as canonical, and is used
-for display and entity direction only. An entity mapping records a typed entity
-across every variant with its per-locale value and position. <code>Point</code> records
-where the answer was approved (see <a href="#where-an-answer-was-approved" class="">Where an answer was
-approved</a>) and <code>Unit</code> which block it was approved
-for (see <a href="#version-chains-and-governed-reuse" class="">Version chains and governed reuse</a>).
-The in-memory store takes ownership of an entry when you write it. Each read
-returns an independent copy of the entry and its metadata. The store, review
-editor and recycling jobs use <code>model.CloneRuns</code> to copy nested inline content.
-You can edit a returned variant without changing the stored text or its lookup
-keys.</p>
-<p>Each <code>Origin</code> carries a <code>ContextFingerprint</code>, the governing context that applies
-when that answer was produced, so an answer absorbed into the corpus keeps the
-statement about what governed it; it is empty for an import, a seed, or a
-producer that ran ungoverned.</p>
-<p>One translation is one entry, and each path that learns it adds an origin.
-The record absorber learns a pair from a committed target file and creates
-the entry (<code>record:&lt;hash&gt;</code>). A merge or a delivery that writes the same
-source and target afterwards adds a <code>merge</code> origin to the entry that holds
-the pair rather than minting a <code>merge:&lt;batch&gt;:&lt;hash&gt;</code> entry beside it. A
-merge mints its own entry only for a pair the store does not hold. A store
-written before this rule may hold both entries for one pair; the lookup
-returns them as one result, and resetting the store removes the second.</p>
-<p>The store normalizes the locale beside the text. Every variant key, entity
-value key and lookup locale is held in canonical BCP-47 form
-(<code>locale.Normalize</code>, the lenient form of the canonicalization every locale
-crosses at a recipe boundary), on the same write and the same statement that
-normalize the text. An entry written under <code>nb_NO</code> and a lookup asking for
-<code>nb-NO</code> match one row, and <code>Entry.Variant</code> covers either spelling. The
-entry id <code>kapi apply</code> mints for a correction, <code>apply:&lt;source&gt;:&lt;target&gt;:&lt;hash&gt;</code>,
-embeds both locales in that form, so one pair has one entry whichever way a
-change entry spelled it. A store written before the locale was normalized may
-hold rows under another spelling; <code>kapi status</code> and <code>kapi up</code> report them and
-name the rebuild, because no lookup will find them again.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="content-aware-multilingual-entries">Content-aware, multilingual entries<a href="#content-aware-multilingual-entries" class="hash-link" aria-label="Direkte lenke til Content-aware, multilingual entries" title="Direkte lenke til Content-aware, multilingual entries" translate="no">​</a></h3>
+<p>An entry stores each language as a peer variant in a map of <code>[]model.Run</code>
+sequences (<a class="" href="/next/nb/contribute/architecture/foundations/f-02-content-model">F-02</a>), with no authoritative
+source at the persistence layer: the caller supplies the lookup direction.
+Beside the variants an entry carries entity mappings, origins, a <code>Point</code> (where
+the answer was approved), a <code>Unit</code> (the block it was approved for), and on each
+origin a <code>ContextFingerprint</code> (the governing context in force when the answer
+was produced; <a class="" href="/next/nb/contribute/architecture/context/c-05-freshness">C-05</a>). One translation is one entry, and
+each path that learns it adds an origin rather than a second entry. Locales are
+held in canonical BCP-47 form, so <code>nb_NO</code> and <code>nb-NO</code> find the same row.</p>
+<p>The field list, the copy semantics and the entry-id schemes are in the
+<a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#the-entry">matching note</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="derived-matching-keys">Derived matching keys<a href="#derived-matching-keys" class="hash-link" aria-label="Direkte lenke til Derived matching keys" title="Direkte lenke til Derived matching keys" translate="no">​</a></h3>
-<p>Each variant is indexed under three keys, derived from its run sequence and
-computed at write time:</p>
+<p>Each variant is indexed under keys derived from its runs at write time:</p>
 <ul>
-<li class=""><strong>plain</strong>: the flattened runs, with inline-code runs contributing their text
-equivalents. This is what matches against plain-text memories imported from
-other tools, and against unanalyzed content.</li>
-<li class=""><strong>structural</strong>: inline-code runs rendered as numbered placeholders, which
-preserves position awareness.</li>
-<li class=""><strong>generalized</strong>: entity runs rendered as typed placeholders. Maximum reuse:
-entities become interchangeable.</li>
+<li class=""><strong>plain</strong>: the flattened text, inline codes contributing their text
+equivalents. It matches memories imported from tools that keep plain text.</li>
+<li class=""><strong>structural</strong>: inline codes rendered as numbered placeholders, so the
+position of each code counts.</li>
+<li class=""><strong>generalized</strong>: entity runs rendered as typed placeholders. <em>John works at
+Acme</em> and <em>Alice works at Globex</em> both become <code>{PERSON} works at {ORGANIZATION}</code>, an exact match.</li>
+<li class=""><strong>cosmetic</strong>: the words alone, as the edit classifier (<code>core/edit</code>) compares
+them (<code>edit.WordsKey</code>). Punctuation, case and spacing drop out; a
+placeholder-shaped string such as <code>{name}</code>, <code>%s</code> or <code>&lt;b&gt;</code> stays as a token of
+its own, so a variable that appears, vanishes or changes is a change of
+words.</li>
 </ul>
-<p><em>John works at Acme</em> and <em>Alice works at Globex</em> both generalize to
-<code>{PERSON} works at {ORGANIZATION}</code>, an exact match at the generalized tier.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-tiered-pipeline">The tiered pipeline<a href="#the-tiered-pipeline" class="hash-link" aria-label="Direkte lenke til The tiered pipeline" title="Direkte lenke til The tiered pipeline" translate="no">​</a></h3>
-<p><code>memory.TieredLookup</code> tries strategies in order of reuse potential:</p>
+<p>Every key passes through Unicode NFC normalization first, so a composed and a
+decomposed spelling of one word produce one key.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="automatic-reuse-exact-or-cosmetic-then-the-prior-version">Automatic reuse: exact or cosmetic, then the prior version<a href="#automatic-reuse-exact-or-cosmetic-then-the-prior-version" class="hash-link" aria-label="Direkte lenke til Automatic reuse: exact or cosmetic, then the prior version" title="Direkte lenke til Automatic reuse: exact or cosmetic, then the prior version" translate="no">​</a></h3>
+<p>An automatic run (the recycle step of a convergence, and the estimate that
+predicts it) offers each pending block the first of these that applies:</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:420px;max-width:511.79999999999995px"><svg viewBox="0 0 511.79999999999995 294" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tests in order: exact match gives fill the target, then cosmetic edit gives fill the target, then prior version gives reference to the AI, else fresh draft"><defs><marker id="kdx-rl-d" markerWidth="8" markerHeight="8" refX="3" refY="5.5" orient="auto"><path d="M0,0 L6,0 L3,6 Z" class="kdx-arrow"></path></marker><marker id="kdx-rl-r" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><g><rect x="12" y="10" width="222.4" height="44" rx="9" class="kdx-box"></rect><text x="123.2" y="29" text-anchor="middle" font-size="12" class="kdx-label">exact match</text><text x="123.2" y="43" text-anchor="middle" font-size="9" class="kdx-sub">plain, structural or generalized key</text></g><line x1="234.4" y1="32" x2="302.4" y2="32" class="kdx-channel" marker-end="url(#kdx-rl-r)"></line><text x="269.4" y="27" text-anchor="middle" font-size="9" class="kdx-note">yes</text><g><rect x="304.4" y="10" width="195.4" height="44" rx="9" class="kdx-box kdx-box--translate"></rect><text x="402.09999999999997" y="29" text-anchor="middle" font-size="12" class="kdx-label">fill the target</text><text x="402.09999999999997" y="43" text-anchor="middle" font-size="9" class="kdx-sub">adapted to the block&#x27;s entities</text></g><line x1="123.2" y1="54" x2="123.2" y2="86" class="kdx-channel" marker-end="url(#kdx-rl-d)"></line><text x="131.2" y="74" font-size="9" class="kdx-note">no</text></g><g><g><rect x="12" y="88" width="222.4" height="44" rx="9" class="kdx-box"></rect><text x="123.2" y="107" text-anchor="middle" font-size="12" class="kdx-label">cosmetic edit</text><text x="123.2" y="121" text-anchor="middle" font-size="9" class="kdx-sub">same words as an approved source</text></g><line x1="234.4" y1="110" x2="302.4" y2="110" class="kdx-channel" marker-end="url(#kdx-rl-r)"></line><text x="269.4" y="105" text-anchor="middle" font-size="9" class="kdx-note">yes</text><g><rect x="304.4" y="88" width="195.4" height="44" rx="9" class="kdx-box kdx-box--translate"></rect><text x="402.09999999999997" y="114" text-anchor="middle" font-size="12" class="kdx-label">fill the target</text></g><line x1="123.2" y1="132" x2="123.2" y2="164" class="kdx-channel" marker-end="url(#kdx-rl-d)"></line><text x="131.2" y="152" font-size="9" class="kdx-note">no</text></g><g><g><rect x="12" y="166" width="222.4" height="44" rx="9" class="kdx-box"></rect><text x="123.2" y="185" text-anchor="middle" font-size="12" class="kdx-label">prior version</text><text x="123.2" y="199" text-anchor="middle" font-size="9" class="kdx-sub">same block, governance unchanged</text></g><line x1="234.4" y1="188" x2="302.4" y2="188" class="kdx-channel" marker-end="url(#kdx-rl-r)"></line><text x="269.4" y="183" text-anchor="middle" font-size="9" class="kdx-note">yes</text><g><rect x="304.4" y="166" width="195.4" height="44" rx="9" class="kdx-box kdx-box--translate"></rect><text x="402.09999999999997" y="185" text-anchor="middle" font-size="12" class="kdx-label">reference to the AI</text><text x="402.09999999999997" y="199" text-anchor="middle" font-size="9" class="kdx-sub">prior source + approved target</text></g><line x1="123.2" y1="210" x2="123.2" y2="242" class="kdx-channel" marker-end="url(#kdx-rl-d)"></line><text x="131.2" y="230" font-size="9" class="kdx-note">no</text></g><g><rect x="12" y="244" width="222.4" height="44" rx="9" class="kdx-box kdx-box--io"></rect><text x="123.2" y="263" text-anchor="middle" font-size="12" class="kdx-label">fresh draft</text><text x="123.2" y="277" text-anchor="middle" font-size="9" class="kdx-sub">the AI, no reference</text></g></svg></div></div><p class="kdx-caption">Each pending block takes the first rung it passes. Only the first two write a target.</p></div>
 <ol>
-<li class="">generalized exact: entities differ, structure identical</li>
-<li class="">structural exact: inline codes match exactly</li>
-<li class="">plain exact: full score <strong>only</strong> when the inline-code structure also matches;
-a text-only match across <em>differing</em> structure is capped at near-exact, the
-industry tag-mismatch penalty. A 100% match means text <em>and</em> structure.</li>
-<li class="">generalized fuzzy → 5. structural fuzzy → 6. plain fuzzy: Levenshtein on the
-corresponding keys, with a boost for entries from the same project.</li>
+<li class=""><strong>Exact.</strong> The block&#x27;s source matches an entry under the plain, structural or
+generalized key. A plain match counts as full only when the inline-code
+structure matches as well; text equal across different codes is capped
+below full, the usual tag-mismatch penalty. A generalized match carries
+entity adaptations, so the filled target holds the block&#x27;s own values.</li>
+<li class=""><strong>Cosmetic.</strong> The block&#x27;s source and the entry&#x27;s source have the same words
+under the cosmetic key. The approved target is filled as it stands.</li>
+<li class=""><strong>Prior version.</strong> Anything else is a substantive change, and no stored
+target is filled. The translate step asks for the block&#x27;s prior version
+(below) and, when the governance is unchanged, sends it to the model beside
+the block as reference, so the model produces the edit rather than a fresh
+translation that differs wherever the last one was settled.</li>
 </ol>
-<p>Two cross-cutting rules apply to the exact tiers:</p>
-<ul>
-<li class=""><strong>Nearest approval wins.</strong> When several entries match at full score but
-disagree on the target text, the one approved nearest the caller&#x27;s point
-applies there, and the others are ranked below it. See <a href="#where-an-answer-was-approved" class="">Where an answer was approved</a>.</li>
-<li class=""><strong>Ambiguity demotion.</strong> A caller that names no point cannot prefer one
-approval over another, so none of them is <em>the</em> translation: all are demoted
-to near-exact and flagged ambiguous. Full-score policies (a strict lookup, a
-100-threshold leverage step, extract pre-fill) therefore get nothing rather
-than a coin flip, and the choice surfaces for review. Identical targets at full
-score are not ambiguous, because the pick does not matter.</li>
-<li class=""><strong>Deterministic ordering.</strong> Results sort by score, then match-type priority,
-then entry id, so equal candidates never inherit incidental storage order.
-Without it, re-importing a memory can silently flip which of two exact matches
-wins.</li>
-</ul>
-<p>The first match at or above the configured threshold wins, so a generalized exact
-match is preferred over a plain fuzzy one.</p>
-<p><strong>The fill policy sits above the matcher.</strong> The <code>recycle</code> tool looks up at its
-<code>fuzzy_threshold</code> (default 70) and fills a target at or above its
-<code>fill_target_threshold</code> (default 95); a match between the two floors is recorded
-as an alternative-translation candidate and read by nothing. The fill floor
-catches the cosmetic edits an author actually makes (a trailing period, an added
-comma, a capitalised word), which score between 96 and 98 at realistic sentence
-length. The lookup floor below it is inert. A recipe configured for exact-only fill
-sets <code>fill_target_threshold: 100</code>, which is what the dogfood recipe does. A
-sub-exact fill is a pricing mechanism from a time when a person edited rather
-than wrote, and it is retiring in favour of the version chain below: a
-near-match makes a reader diff the source against a stored target to find what
-moved, which is harder than reading a clean draft.</p>
-<p>One data-hygiene corollary: entries must keep inline markup as code runs, not as
-literal text. An entry whose target embeds another format&#x27;s markup tokens behind
-a plain-text source defeats the structural tier and can leak those tokens into
-any surface that shares the text. <code>kapi memory import</code> warns when variants
-disagree on their markup-token sets.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="entity-adaptation">Entity adaptation<a href="#entity-adaptation" class="hash-link" aria-label="Direkte lenke til Entity adaptation" title="Direkte lenke til Entity adaptation" translate="no">​</a></h3>
-<p>When a generalized match is found, the result carries adaptation information that
-substitutes entity values from the current source into the stored target. The
-stored entities pair with the block&#x27;s type by type, in the order they sit in the
-stored source and in the block (a segment&#x27;s lookup pairs with that segment&#x27;s
-entities). An entity is adapted only where the stored target holds it exactly:
-as its placeholder run, or as the one occurrence of its value that stands as a
-whole word. A target that holds the value twice, or only inside a longer word,
-keeps it, and the match carries no adaptation for it. The <code>recycle</code> tool applies
-these automatically, so the result is a pre-adapted target with the correct
-values already in place.</p>
+<p>Three guards apply to every fill. A target whose inline codes do not balance
+against the source is recorded as a candidate and not written. A target whose
+placeholder-shaped text differs from the source&#x27;s is refused. A target that
+breaks a term rule governing the block is left for the drafter
+(<a class="" href="/next/nb/contribute/architecture/context/c-08-terms">C-08</a>). A filled target is stamped with the context governing
+its collection now, so a recycled target falls stale when that governance moves,
+like a freshly translated one (<a class="" href="/next/nb/contribute/architecture/context/c-05-freshness">C-05</a>).</p>
+<p>There is no fuzzy search in an automatic loop. Similarity ranking answers
+<em>what in the corpus looks like this</em>, and an automatic fill needs <em>has this
+text, in these words, been approved before</em>. The exact and cosmetic keys answer
+that by indexed lookup, a batch of pending blocks at a time.</p>
+<div class="theme-admonition theme-admonition-note admonition_E_FW alert alert--secondary"><div class="admonitionHeading_EBvb"><span class="admonitionIcon_nRq0"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Decided, not yet built</div><div class="admonitionContent_JN0D"><p>Local kapi&#x27;s <code>recycle</code> still finds cosmetic candidates through the fuzzy lookup,
+fills sub-exact matches on its text and segment paths by score, and checks
+placeholder parity only on the hosted venue. Tracked in #4057.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="where-an-answer-was-approved">Where an answer was approved<a href="#where-an-answer-was-approved" class="hash-link" aria-label="Direkte lenke til Where an answer was approved" title="Direkte lenke til Where an answer was approved" translate="no">​</a></h3>
-<p>A project answers one source string more than once, and the answers do not have
-to agree. Two collections reviewed apart (a CLI&#x27;s help catalog and an engine&#x27;s
-metadata catalog) can each carry a reviewed Norwegian wording for the same
-English sentence, and both are correct where they were approved. The corpus
-absorbs both, so it has to be able to hand back the right one.</p>
-<p><strong>A decision is qualified by where it was made.</strong> Each entry the record teaches
-the corpus carries the <strong>context point</strong> its answer was approved at, the
-coordinate <a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a> resolves, rendered as the
-containment ladder:</p>
-<div class="language-text codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-text codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token plain">profile → channel → collection</span><br></div></code></pre></div></div>
-<p><strong>Nearest is a prefix comparison down that ladder.</strong> Two points are 0 apart when
-they name the same collection, 1 apart when they share a channel, 2 apart when
-they share only a product, and maximally apart when they share nothing.
-Containment is what makes the comparison meaningful: two files in one collection
-ship on one channel by construction, so a match at a fine rung that disagreed at
-a coarse one would not describe anything. An entry bound to no location (a seed,
-an import, an ad-hoc addition) sits at the project&#x27;s default point, which is
-maximally far from every answer that names a product. That is the right reading
-rather than a missing value: such an entry was never approved anywhere in
-particular.</p>
-<p>The collection is the most specific scope available during a fill. A project
-flow resolves governance once before reading content, then shares the configured
-tool chain across every file in a binding group
-(<a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a>, <em>One run, one resolution per
-collection</em>). A <code>recycle</code> lookup therefore uses its group&#x27;s context point.</p>
-<p><strong>A genuine tie is broken by the answer&#x27;s own text, smallest byte sequence
-first.</strong> Two approvals at one point, or two points equally far from the asker,
-are a disagreement the ladder cannot separate, and the fallback must not be
-anything that moves when the rest of the corpus moves. A winner decided by how
-often each spelling happens to appear flips when an unrelated string is added or
-removed, so a rebuild stops reproducing the wording it started from. The
-answer&#x27;s own text is arbitrary in meaning and exact in behaviour: a function of
-the two answers alone. A tie is also <strong>reported</strong>, because two approvals at one
-point is a question about the project&#x27;s governance that the corpus cannot
-answer.</p>
-<p>Every contested source is named where the absorption is reported (the source,
-each answer, and the point that approved it), because both candidates are real
-translations a reader approved. No gate can distinguish them on quality, and a
-count alone gives a person nothing to inspect.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="version-chains-and-governed-reuse">Version chains and governed reuse<a href="#version-chains-and-governed-reuse" class="hash-link" aria-label="Direkte lenke til Version chains and governed reuse" title="Direkte lenke til Version chains and governed reuse" translate="no">​</a></h3>
-<p>The corpus accumulates versions. A block whose source is rewritten writes a new
-entry beside the one that came before, because the key is the text and the text
-changed. <code>Entry.Unit</code> records that the two are successive translations of one block:
-the framework&#x27;s own durable block identity (<code>model.Block.Key</code>), matched by
-reconciliation rather than named, so it survives an edit that rewrites the
-source and a reorder that moves it. It is the same key a decision is filed
-under. A version chain is therefore a query rather than a new store:
-<code>memory.VersionReader.Versions</code> returns a block&#x27;s prior answers, newest first,
-narrowed to one point or across every point the block has sat at.</p>
-<p>A chain is not a matcher. A lookup answers <em>what has been approved for something
-like this, near here</em> and ranks candidates. A chain answers <em>what did this block
-contain before</em>, and the result has no score. Ranking it would invite a caller
-to treat a prior version as a match, which is what fuzzy matching gets wrong.</p>
-<p>A prior answer is only reusable under the rules it was approved under, and the
-gate is inside the lookup rather than in front of it.
-<code>memory/leverage.PriorVersionFor</code> returns the last answer approved for a block,
-and the source it was approved for, only when that answer&#x27;s
-<code>ContextFingerprint</code> equals the current fingerprint; an empty fingerprint on
-either side is refusal rather than agreement. A gate a caller applies is a gate a
-caller forgets, and the failure is silent: a translation steered by wording
-approved under superseded rules, stamped with today&#x27;s fingerprint and looking
-fresh. The pair is returned, source and target, because either half alone is
-worse than neither: a target with no source is an anchor with no explanation,
-and a source with no target teaches wording that must not be reused.</p>
-<p>The record absorber (<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>) writes both
-fields as it learns a committed target: the block&#x27;s identity, and the governing
-context the answer stands under. The context is read from the target&#x27;s own
-stamp where the format keeps one, and otherwise from the decision record for
-the unit and locale, which is where a JSON catalog&#x27;s or a <code>.properties</code> file&#x27;s
-translations have it recorded: the context the decider approved the unit under,
-or the producer&#x27;s stamp the loop recorded when it wrote the target. The <code>.kmb</code>
-bundle carries <code>point</code>, <code>unit</code> and each origin&#x27;s <code>contextFp</code>, so a seed
-exported and re-imported keeps its chain and its governance. Compiling a bundle
-into the store also writes each entry&#x27;s fingerprint onto the record row for the
-unit it answers, where the row holds none and is about that translation, so the
-absorber that runs after the compile finds it there. Nothing backfills a unit
-onto entries approved before chains existed; those entries answer lookups as
-before and belong to no chain, and an answer produced under no governing
-context, or before anything recorded one, carries no fingerprint.</p>
-<p><strong>One interface for producers.</strong> <code>core/memory.Provider</code> is everything a producer
-may ask a content memory, in two methods with struct requests: <code>Lookup</code> (what is
-approved for this content, at this point, above this score, verbatim or
-adapted) and <code>PriorVersion</code> (what this block said before, under this
-governance). A provider that cannot answer returns false rather than omitting
-the method, so a caller cannot tell a store that keeps no chains from a block
-that has no history, and should not behave differently on them.
-<code>memory/leverage</code> is the one adapter from the <code>memory</code> package to that contract,
-and <code>core/memory.NullProvider</code> answers nothing for a run with no corpus. A host
-grants a corpus through one config key, <code>core/memory.ConfigKey</code>, to every tool
-whose schema declares it: <code>recycle</code> <em>requires</em> a memory, and <code>translate</code>
-<em>accepts</em> one (<code>schema.Accepts</code>) and still builds in a project with no store.</p>
-<p>The <code>translate</code> tool offers a block&#x27;s prior answer to the model as reference,
-gated as above, under <code>reuse: prior</code> (the default); <code>reuse: none</code> sends no
-reference, which suits a run that re-translates everything after a voice
-change the old wording should not anchor, or that skips the cost of the lookup. The reference is per block and is sent beside the block in a batch,
-never in the shared preamble, so one block&#x27;s history is not offered to another.
-It is part of the prompt&#x27;s context digest, so a translation cached under one
-prior version is not served after the chain moves.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-lookup-interface">The lookup interface<a href="#the-lookup-interface" class="hash-link" aria-label="Direkte lenke til The lookup interface" title="Direkte lenke til The lookup interface" translate="no">​</a></h3>
-<div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> ContentMemory </span><span class="token keyword" style="color:#00009f">interface</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Add</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> entry Entry</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Lookup</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> source </span><span class="token operator" style="color:#393A34">*</span><span class="token plain">model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Block</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> sourceLocale</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> targetLocale model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        opts LookupOptions</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">Match</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">LookupSegment</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> source </span><span class="token operator" style="color:#393A34">*</span><span class="token plain">model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Block</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> segmentIdx </span><span class="token builtin">int</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        sourceLocale</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> targetLocale model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> opts LookupOptions</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">Match</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">LookupText</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> source </span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> sourceLocale</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> targetLocale model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        opts LookupOptions</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">Match</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Delete</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> id </span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Count</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx context</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">Context</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token builtin">int</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Close</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>Lookup</code> takes a <code>*model.Block</code> rather than a string. The block carries the
-entity annotations needed to compute the generalized key and the inline-code runs
-needed for the structural key, so no separate pre-processing step is required. By
-default it keys on the block&#x27;s whole content, the verbatim case when no
-segmentation overlay is present. <code>LookupSegment</code> keys on a single segment span
-for the sentence-level leverage path
-(<a class="" href="/next/nb/contribute/architecture/multilingual/m-01-bilingual-interop">M-01</a>). <code>LookupText</code> is the
-flattened form, for entries a block form cannot reach; a producer uses it after
-the block form finds nothing. A store that keeps version chains also implements
-<code>VersionReader</code>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-memory-is-state-not-source">The memory is state, not source<a href="#the-memory-is-state-not-source" class="hash-link" aria-label="Direkte lenke til The memory is state, not source" title="Direkte lenke til The memory is state, not source" translate="no">​</a></h3>
-<p>The content memory is <strong>accumulated machine memory</strong> (every translated segment
-becomes leverage for the next), not authored, reviewed content. So unlike the
-terms source (<a class="" href="/next/nb/contribute/architecture/context/c-08-terms">C-08</a>), which is <em>source</em>, the memory is <strong>state,
-kept out of version control</strong>:</p>
+<p>A project can answer one source string more than once, and both answers can be
+right where they were approved: a CLI help catalog and an engine catalog
+reviewed apart may each hold a reviewed wording for one English sentence.</p>
+<p>Each entry learned from the record carries the <strong>context point</strong> its answer was
+approved at, the coordinate <a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a>
+resolves, rendered as a containment ladder of three rungs: the product
+profile, the channel and the collection. When
+several entries match in full but disagree on the target, the one nearest the
+caller&#x27;s point wins, and nearness is a prefix comparison down that ladder. An
+entry bound to no point (a seed, an import) sits at the project default,
+farthest from every point that names a profile. A source answered the same way
+everywhere stays one entry with no point.</p>
+<p>Two rules keep the outcome reproducible:</p>
 <ul>
-<li class="">its home is a store outside the working tree: locally the memory tables inside
-the project&#x27;s context store
-(<a class="" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph">C-03</a>); in CI whatever
-the job restores; and a shared backend where a team needs one authoritative,
-accumulating store. One continuum, larger backend. The <code>memory/schema</code> package
-carries the table definitions in a second SQL dialect beside SQLite&#x27;s, so such
-a backend builds the same tables from the same declaration.</li>
-<li class="">it is <strong>additive</strong>: each pass imports pairs from the translations it reads. A store with
-project history can supply more matches than a fresh store.</li>
-<li class="">because it is additive it needs <strong>no locking</strong>: it tolerates last-write-wins
-and per-branch cache keys.</li>
+<li class=""><strong>A tie is broken by the answer&#x27;s own text</strong>, smallest byte sequence first,
+and reported. A tie-breaker that depended on the rest of the corpus, such as
+frequency, would flip when an unrelated string changed.</li>
+<li class=""><strong>A caller that names no point gets no full match</strong> when entries disagree:
+all of them are demoted below full and flagged ambiguous, so a full-score
+policy fills nothing rather than picking at random. Identical targets are not
+ambiguous.</li>
 </ul>
-<p>The store is in the user&#x27;s workspace, one per project
-(<a class="" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph">C-03</a>), so a CI runner starts with an empty
-one. A job whose leverage matters reads the project&#x27;s bundles in with
-<code>kapi store import</code> first, and the translation <em>output</em> is what the job
-commits.</p>
-<p>A project accumulates <strong>many</strong> memory bundles, not one (one per content surface
-under <code>.kapi/memory/*.memory.json</code>), so the suffix, not the location, identifies
-a bundle. That is why the memory has no single conventional filename where the
-terms bundle has one: it would force a project with a bundle per surface to
-nominate one of them arbitrarily. An import reads every bundle in the
-directory, the recipe names none, and there is nothing sensible to guess.</p>
+<p>Results sort by score, then key priority, then entry id, so equal candidates
+never inherit storage order. A project flow resolves governance once per
+binding group, so a recycle lookup asks from its group&#x27;s point
+(<a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="version-chains-and-governed-reuse">Version chains and the prior version<a href="#version-chains-and-governed-reuse" class="hash-link" aria-label="Direkte lenke til Version chains and the prior version" title="Direkte lenke til Version chains and the prior version" translate="no">​</a></h3>
+<p>A block whose source is rewritten writes a new entry beside the old one,
+because the key is the text. <code>Entry.Unit</code> records that the two are successive
+answers for one block. Its value is the block&#x27;s history key,
+<code>model.Block.ChainKey</code>, which survives an edit that rewrites the source and a
+reorder that moves it. A version chain is therefore a query rather than a store:
+<code>memory.VersionReader.Versions</code> returns a block&#x27;s prior answers, newest first,
+at one point or across every point the block has sat at.</p>
+<p>A chain is not a matcher. A lookup ranks candidates; a chain answers <em>what did
+this block say before</em> and carries no score.</p>
+<p><code>memory/leverage.PriorVersionFor</code> returns the last answer approved for a block,
+with the source it was approved for, only when that answer&#x27;s
+<code>ContextFingerprint</code> equals the current one. An empty fingerprint on either side
+is a refusal. The gate is inside the lookup, because a gate each caller applies
+is one a caller forgets, and the failure is silent: wording approved under
+superseded rules steering a translation that looks fresh. The source and target
+travel as a pair, because a target with no source cannot be read as an edit.</p>
+<p>The translate tool offers the prior version under <code>reuse: prior</code>, its default;
+<code>reuse: none</code> sends none, which suits a run that re-translates after a voice
+change. The reference is per block, sent beside the block in a batch and never
+in the shared preamble, and it is part of the prompt&#x27;s context digest, so a
+cached translation is not served after the chain moves.</p>
+<p>The record absorber (<a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04</a>) writes <code>Unit</code>
+and the fingerprint as it learns a committed target, reading the fingerprint
+from the target&#x27;s own stamp or from the decision record. A server approval that
+promotes an answer into the memory writes the same two fields. The <code>.kmb</code> bundle
+carries <code>point</code>, <code>unit</code> and each origin&#x27;s fingerprint, so a seed round-trips its
+chain. Entries approved before chains existed belong to no chain.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-interface-for-producers">One interface for producers<a href="#one-interface-for-producers" class="hash-link" aria-label="Direkte lenke til One interface for producers" title="Direkte lenke til One interface for producers" translate="no">​</a></h3>
+<p><code>core/memory.Provider</code> is everything a producer may ask a content memory, in two
+methods: <code>Lookup</code> (what is approved for this content, at this point, verbatim or
+adapted, with the edit kind against the entry&#x27;s source) and <code>PriorVersion</code> (what
+this block said before, under this governance). A provider that cannot answer
+returns false rather than omitting the method. <code>memory/leverage.Provider</code> is the
+one adapter from the <code>memory</code> package to that contract, and
+<code>core/memory.NullProvider</code> answers nothing for a run with no corpus. A host
+grants a corpus through one config key, <code>core/memory.ConfigKey</code>, to every tool
+whose schema declares it: <code>recycle</code> requires a memory, and <code>translate</code> accepts
+one and still runs without.</p>
+<p>Below the provider, <code>memory.ContentMemory</code> takes a <code>*model.Block</code> rather than a
+string, because the block carries the entity annotations and inline codes the
+generalized and structural keys need. <code>LookupSegment</code> keys on one segment of a
+segmentation overlay (<a class="" href="/next/nb/contribute/architecture/multilingual/m-01-bilingual-interop">M-01</a>), and
+<code>LookupText</code> on flattened text for entries a block form cannot reach. The
+interface is in the
+<a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#the-lookup-interface">matching note</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="fuzzy-search-is-for-a-person">Fuzzy search is for a person<a href="#fuzzy-search-is-for-a-person" class="hash-link" aria-label="Direkte lenke til Fuzzy search is for a person" title="Direkte lenke til Fuzzy search is for a person" translate="no">​</a></h3>
+<p>Similarity search remains for a person who asks: <code>kapi memory lookup</code> and
+<code>kapi memory search</code>, and the memory panels of the interfaces. It scores
+candidates by Levenshtein distance over the derived keys, with candidates
+retrieved through a trigram index rather than a table scan, and returns them
+ranked for the person to read. A separate full-text index with relevance
+ranking backs keyword search. Retrieval and scoring are in the
+<a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#fuzzy-candidate-retrieval">matching note</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="entity-adaptation">Entity adaptation<a href="#entity-adaptation" class="hash-link" aria-label="Direkte lenke til Entity adaptation" title="Direkte lenke til Entity adaptation" translate="no">​</a></h3>
+<p>A generalized match carries adaptations that substitute the block&#x27;s entity
+values into the stored target, paired type by type in source order. An entity is
+adapted only where the stored target holds it unambiguously: as its placeholder
+run, or as the one whole-word occurrence of its value. The recycle step applies
+the adaptations, so the filled target holds the block&#x27;s own values.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-memory-is-state-not-source">The memory is state, not source<a href="#the-memory-is-state-not-source" class="hash-link" aria-label="Direkte lenke til The memory is state, not source" title="Direkte lenke til The memory is state, not source" translate="no">​</a></h3>
+<p>The content memory is accumulated machine memory, not authored content. Unlike
+the terms store (<a class="" href="/next/nb/contribute/architecture/context/c-08-terms">C-08</a>), whose decisions are kept as source, the
+memory is <strong>state</strong> and stays out of version control:</p>
+<ul>
+<li class="">Its home is the memory tables of the project&#x27;s store in the user&#x27;s workspace
+(<a class="" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph">C-03</a>). A CI runner starts empty and reads
+the project&#x27;s bundles in with <code>kapi store import</code> when reuse matters. A shared
+backend serves a team that needs one accumulating store; the <code>memory/schema</code>
+package declares the tables once, in a second SQL dialect beside SQLite&#x27;s.</li>
+<li class="">It is <strong>additive</strong>: each pass imports pairs from the translations it reads,
+so it needs no locking and tolerates last-write-wins.</li>
+<li class="">A project holds many memory bundles, one per content surface, under
+<code>.kapi/memory/*.memory.json</code>. The suffix identifies a bundle, and an import
+reads every bundle in the directory.</li>
+</ul>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="absorbing-the-committed-translations">Absorbing the committed translations<a href="#absorbing-the-committed-translations" class="hash-link" aria-label="Direkte lenke til Absorbing the committed translations" title="Direkte lenke til Absorbing the committed translations" translate="no">​</a></h3>
-<p>A run imports source/target pairs from the working tree, using content digests
-to skip writes for unchanged inputs. Each collection&#x27;s
-per-locale target document is paired with its source through the collection&#x27;s own
-binding (the same reader and format config on both sides) and absorbed as
-source→target pairs.</p>
-<p>This also imports wording available only in committed target files. The report
-lists pairs seen, documents read, pairs
-learned, pairs reconciled, pairs contested, pairs refused.</p>
-<p>The digest determines what is applied again: only an artifact whose bytes changed,
-which is what lets a pulled decision or an approval stand rather than being
-overwritten by an unchanged file. A run stamps the targets it writes itself, so
-a convergence never reads its own output back as if a person had written it.</p>
-<p>A bundle read by <code>kapi store import</code> lands in the same tables through the same
-importer (<a class="" href="/next/nb/contribute/architecture/context/c-11-context-operations">C-11</a>), so a project seeded from bundles
-and one grown from its own translations hold the same shape of entry.</p>
-<p>Two rules validate absorbed entries. A pair whose target does not carry its
-source&#x27;s inline codes is refused rather than stored, the same predicate
-<code>recycle</code> fills by. And where the record answers one source string more than one
-way, each answer keeps an entry of its own under the point that approved it, so
-the fill resolves between them by asking from where it is (see <a href="#where-an-answer-was-approved" class="">Where an answer
-was approved</a>). A source answered the same way
-wherever it appears stays one entry bound to no point: an answer every point
-agrees on is not a decision about a place, and giving it one would put a copy of
-it in the store per collection that carries the string.</p>
-<p>Because the absorber&#x27;s entries are reproducible from the committed translations
-by construction (that is what this stage does), an entry written under an older
-identity is <strong>re-learned rather than migrated</strong>: the pass drops the stamps
-that would let it skip a document, reads the record again, and afterwards
-forgets the entries it had minted that the current identity does not mint.
-Entries imported from other sources are preserved.</p>
-<p>The forgetting comes after the pass rather than before it, and that ordering is
-what keeps an entry&#x27;s own history intact. An entry the pass re-asserts with the
-same identity and the same wording is left exactly as it is, down to the three
-instants it records about itself: when this store first held it, when it last
-changed, and when each origin was added. Those instants are stored in a snapshot and
-in a bundle, so a clean clone that reads one and then re-learns the same pairs
-from its own target documents keeps the donor&#x27;s, and two snapshots of an
-unchanged project are byte-identical whatever the current time.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="fuzzy-candidate-retrieval">Fuzzy candidate retrieval<a href="#fuzzy-candidate-retrieval" class="hash-link" aria-label="Direkte lenke til Fuzzy candidate retrieval" title="Direkte lenke til Fuzzy candidate retrieval" translate="no">​</a></h3>
-<p>Fuzzy matching uses trigram candidate retrieval to avoid full table scans, then
-scores the candidate set with rune-level Levenshtein in Go.</p>
-<p>The SQLite backend indexes the plain, structural and generalized keys in an FTS5
-virtual table with a trigram tokenizer. Because these are not external-content
-FTS tables, no SQL triggers are wired: the index is kept in sync explicitly on
-each upsert and delete, with set-based rebuild functions for bulk imports. Where
-the trigram tokenizer is unavailable at runtime, matching falls back to
-length-based pre-filtering. A separate full-text table with relevance ranking
-backs the ranked search the CLI and the desktop app use.</p>
-<p>The trigram query is constructed differently for multi-word Latin text (an OR of
-quoted substrings) and for single-word or CJK text, where overlapping character
-windows are sampled at even intervals.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="unicode-normalization">Unicode normalization<a href="#unicode-normalization" class="hash-link" aria-label="Direkte lenke til Unicode normalization" title="Direkte lenke til Unicode normalization" translate="no">​</a></h3>
-<p>Every matching key passes through Unicode NFC normalization before whitespace
-normalization. This handles the real edge cases: Arabic tashkeel as separate
-characters versus combined, Hangul jamo versus composed syllables, and accented
-Latin composed two ways.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="tmx-interchange">TMX interchange<a href="#tmx-interchange" class="hash-link" aria-label="Direkte lenke til TMX interchange" title="Direkte lenke til TMX interchange" translate="no">​</a></h3>
-<p>The memory imports and exports TMX for interchange with external tooling, mapping
-the inline elements onto run kinds: <code>&lt;ph&gt;</code> to a placeholder run, <code>&lt;bpt&gt;</code>/<code>&lt;ept&gt;</code>
-to the open and close halves of a paired code. Entity metadata is stored as
-properties on the translation unit. Legacy plain-text imports produce entries
-whose variants are a single text run with no entity mappings, and participate in
-plain matching only.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="pipeline-integration">Pipeline integration<a href="#pipeline-integration" class="hash-link" aria-label="Direkte lenke til Pipeline integration" title="Direkte lenke til Pipeline integration" translate="no">​</a></h3>
-<p>The <code>recycle</code> tool is a translate-class tool
-(<a class="" href="/next/nb/contribute/architecture/engine/e-03-tool-system">E-03</a>): it reads each block&#x27;s source, queries the
-memory at the run&#x27;s point, and where a match clears the fill threshold writes the
-target. It records the outcome on the block&#x27;s properties (the match score and
-match type), which downstream tools read as context, so a translate step can
-skip what the memory already filled at a high score. A filled target is stamped
-with the context governing the collection now, so a recycled target falls stale
-when that governance moves exactly as a freshly translated one does.</p>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:846px"><svg viewBox="0 0 846 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: Source then entity-extract then recycle then translate then qa then Sink"><defs><marker id="kdx-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="10" width="78" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="53" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Source</text><text x="53" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">binding</text><line x1="92" y1="39" x2="130" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line><text x="113" y="32" text-anchor="middle" font-size="7.5" class="kdx-chan">chan</text></g><g><rect x="134" y="10" width="127" height="58" rx="9" class="kdx-box kdx-box--annotate"></rect><text x="197.5" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">entity-extract</text><text x="197.5" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--annotate">model/NER</text><line x1="261" y1="39" x2="299" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line><text x="282" y="32" text-anchor="middle" font-size="7.5" class="kdx-chan">chan</text></g><g><rect x="303" y="10" width="78" height="58" rx="9" class="kdx-box kdx-box--translate"></rect><text x="342" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">recycle</text><text x="342" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">memory</text><line x1="381" y1="39" x2="419" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line><text x="402" y="32" text-anchor="middle" font-size="7.5" class="kdx-chan">chan</text></g><g><rect x="423" y="10" width="91" height="58" rx="9" class="kdx-box kdx-box--translate"></rect><text x="468.5" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">translate</text><text x="468.5" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">provider</text><line x1="514" y1="39" x2="552" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line><text x="535" y="32" text-anchor="middle" font-size="7.5" class="kdx-chan">chan</text></g><g><rect x="556" y="10" width="78" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="595" y="43" text-anchor="middle" font-size="12.5" class="kdx-label">qa</text><line x1="634" y1="39" x2="672" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line><text x="655" y="32" text-anchor="middle" font-size="7.5" class="kdx-chan">chan</text></g><g><rect x="676" y="10" width="156" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="754" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Sink</text><text x="754" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">binding · optional</text></g></svg></div></div><p class="kdx-caption">recycle uses entity annotations for a generalized-tier match.</p></div>
-<p>After translation, blocks are written back with their full run representation and
-entity mappings, so the memory accumulates richer data over time.</p>
+<p>A run imports source and target pairs from the working tree. Each collection&#x27;s
+per-locale target is paired with its source through the collection&#x27;s own binding
+and absorbed as pairs. Content digests skip unchanged inputs, which is also what
+keeps a pulled decision or an approval from being overwritten by an unchanged
+file. A run stamps the targets it writes, so it never reads its own output back
+as a person&#x27;s work.</p>
+<p>A pair whose target lacks its source&#x27;s inline codes is refused. A source the
+record answers in more than one way keeps one entry per answer, under the point
+that approved it, and each contested source is named in the report with its
+answers and their points. Because the absorber&#x27;s entries are reproducible from
+the committed translations, an entry minted under an older identity is
+re-learned rather than migrated, and an entry the pass re-asserts unchanged
+keeps its recorded instants. The procedure is in the
+<a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#absorbing-the-committed-translations">matching note</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="interchange">Interchange<a href="#interchange" class="hash-link" aria-label="Direkte lenke til Interchange" title="Direkte lenke til Interchange" translate="no">​</a></h3>
+<p>The memory imports and exports TMX, mapping <code>&lt;ph&gt;</code> to a placeholder run and
+<code>&lt;bpt&gt;</code>/<code>&lt;ept&gt;</code> to the halves of a paired code. A plain-text import produces
+single-run variants that match on the plain key only. Entries must keep inline
+markup as code runs; <code>kapi memory import</code> warns when variants disagree on their
+markup-token sets.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direkte lenke til Consequences" title="Direkte lenke til Consequences" translate="no">​</a></h2>
 <ul>
-<li class="">The memory stores rich content (run sequences with inline-code runs and entity
-metadata), not flat strings.</li>
-<li class="">One source string can have a different reviewed translation per collection, and a
-fill that passes its location gets the local one. A rebuild therefore reproduces
-the wording it started from instead of moving with the corpus.</li>
-<li class="">A block&#x27;s previous translation is sent to the model as reference, and only under the
-governance it was approved under.</li>
-<li class="">Every producer writes to the corpus through one contract, so a second tool
-cannot write to it by a side channel the first one did not use.</li>
-<li class="">Generalized matching turns entity variation from a fuzzy penalty into an exact
-match at the top tier.</li>
-<li class="">Inline codes survive storage and matching, reducing manual tag reinsertion.</li>
-<li class="">Matching on blocks rather than strings makes the memory a streaming pipeline
-stage that composes with other tools.</li>
-<li class="">Trigram candidate retrieval keeps fuzzy lookup fast at scale.</li>
-<li class="">The pure-Go SQLite driver preserves cross-compilation and the single-binary
-distribution goal.</li>
+<li class="">Automatic reuse writes a target only when the words are the same as an
+approved source&#x27;s, so no fill carries the translation of a changed meaning.</li>
+<li class="">A substantive edit reaches the AI with the block&#x27;s own approved history, and
+only under the governance it was approved under.</li>
+<li class="">Fuzzy search costs nothing in an automatic loop; it runs when a person asks.</li>
+<li class="">One source string can carry a different reviewed answer per collection, and a
+rebuild reproduces the wording it started from.</li>
+<li class="">Inline codes and entities survive storage, and generalized matching turns
+entity variation into an exact match.</li>
+<li class="">Every producer uses one contract, so no tool reaches the corpus by a side
+channel.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="see-also">See also<a href="#see-also" class="hash-link" aria-label="Direkte lenke til See also" title="Direkte lenke til See also" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02: Coordinates and governance</a>: the
-context space an approval point names, and the resolver that answers it.</li>
+point an approval names.</li>
 <li class=""><a class="" href="/next/nb/contribute/architecture/context/c-04-block-state-and-decisions">C-04: Block state and the decision record</a>:
-the state carrier this store is not, and the absorber that teaches it.</li>
-<li class=""><a class="" href="/next/nb/contribute/architecture/context/c-05-freshness">C-05: Freshness and the composite ref</a>: the context
-fingerprint a prior answer is gated on.</li>
-<li class=""><a class="" href="/next/nb/contribute/architecture/context/c-08-terms">C-08: Terms</a>: shared matching infrastructure and the
+the state this store is not, and the absorber that teaches it.</li>
+<li class=""><a class="" href="/next/nb/contribute/architecture/context/c-05-freshness">C-05: Freshness</a>: the fingerprint a prior version is gated
+on.</li>
+<li class=""><a class="" href="/next/nb/contribute/architecture/context/c-08-terms">C-08: Terms</a>: term rules a fill is held to, and the
 source-versus-state contrast.</li>
-<li class=""><a class="" href="/next/nb/contribute/architecture/foundations/f-02-content-model">F-02: Content Model</a>: run
-sequences, inline-code runs, entity annotations.</li>
-<li class=""><a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm">Memory matching algorithm</a>:
-trigram construction, the schema, the TMX element mapping.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-09-content-memory.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-08-terms"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-08: Terms</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-10-redaction"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-10: Redaction and clearance</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#content-aware-multilingual-storage" class="table-of-contents__link toc-highlight">Content-aware, multilingual storage</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#the-tiered-pipeline" class="table-of-contents__link toc-highlight">The tiered pipeline</a></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity adaptation</a></li><li><a href="#where-an-answer-was-approved" class="table-of-contents__link toc-highlight">Where an answer was approved</a></li><li><a href="#version-chains-and-governed-reuse" class="table-of-contents__link toc-highlight">Version chains and governed reuse</a></li><li><a href="#the-lookup-interface" class="table-of-contents__link toc-highlight">The lookup interface</a></li><li><a href="#the-memory-is-state-not-source" class="table-of-contents__link toc-highlight">The memory is state, not source</a></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#fuzzy-candidate-retrieval" class="table-of-contents__link toc-highlight">Fuzzy candidate retrieval</a></li><li><a href="#unicode-normalization" class="table-of-contents__link toc-highlight">Unicode normalization</a></li><li><a href="#tmx-interchange" class="table-of-contents__link toc-highlight">TMX interchange</a></li><li><a href="#pipeline-integration" class="table-of-contents__link toc-highlight">Pipeline integration</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-06 13:18 UTC · 7351b5d</div></div></div></footer></div>
+<li class=""><a class="" href="/next/nb/contribute/architecture/foundations/f-02-content-model">F-02: Content model</a>: runs, inline codes
+and entity annotations.</li>
+<li class=""><a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm">Content memory matching</a>:
+the entry, the keys, the tiers, retrieval, absorption and TMX mapping.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-09-content-memory.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-08-terms"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-08: Terms</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-10-redaction"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-10: Redaction and clearance</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#content-aware-multilingual-entries" class="table-of-contents__link toc-highlight">Content-aware, multilingual entries</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#automatic-reuse-exact-or-cosmetic-then-the-prior-version" class="table-of-contents__link toc-highlight">Automatic reuse: exact or cosmetic, then the prior version</a></li><li><a href="#where-an-answer-was-approved" class="table-of-contents__link toc-highlight">Where an answer was approved</a></li><li><a href="#version-chains-and-governed-reuse" class="table-of-contents__link toc-highlight">Version chains and the prior version</a></li><li><a href="#one-interface-for-producers" class="table-of-contents__link toc-highlight">One interface for producers</a></li><li><a href="#fuzzy-search-is-for-a-person" class="table-of-contents__link toc-highlight">Fuzzy search is for a person</a></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity adaptation</a></li><li><a href="#the-memory-is-state-not-source" class="table-of-contents__link toc-highlight">The memory is state, not source</a></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#interchange" class="table-of-contents__link toc-highlight">Interchange</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-06 14:49 UTC · b4ad3f7</div></div></div></footer></div>
 </body>
 </html>
