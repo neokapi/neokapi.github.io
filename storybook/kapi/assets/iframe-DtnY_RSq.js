@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-foN2ka2_.js";e();
