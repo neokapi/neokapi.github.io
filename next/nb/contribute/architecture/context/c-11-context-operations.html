@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">C-11: Context operations | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/context/c-11-context-operations"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="C-11: Context operations | neokapi"><meta data-rh="true" name="description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance it was made against. Checks report suggestions and never fail on one; a person keeping one writes the rule into the store that reads it."><meta data-rh="true" property="og:description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance it was made against. Checks report suggestions and never fail on one; a person keeping one writes the rule into the store that reads it."><meta data-rh="true" name="keywords" content="context operations,suggestion,note,review,keep,drop,withdraw,contested,reset,widen,narrow,attest,evidence,policy,actor,operation log,lifetime window,as-of fold,context atlas,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-11-context-operations"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-11-context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-11-context-operations" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/c-11-context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-11-context-operations" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"C-11: Context operations","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/c-11-context-operations"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9d87287c.css">
-<script src="/next/nb/assets/js/runtime~main.b9d0d14a.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.c2d3ea99.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.caa5594d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.08adb51e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -287,6 +287,38 @@ are not yet folded from its projects&#x27; logs takes effect as it stands or not
 at all, so only a person who holds the store&#x27;s permission makes one there. A
 settings write its author may not make is a suggestion as well; a pinned
 collection, which governs nothing, belongs to the members who pin.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="system-writes">System writes<a href="#system-writes" class="hash-link" aria-label="Direkte lenke til System writes" title="Direkte lenke til System writes" translate="no">​</a></h3>
+<p>The venue writes on its own account only a closed set of operations, each
+with its provenance (<code>platstore.SystemOpKind</code>):</p>
+<ul>
+<li class="">a verdict (<code>workspace.OpGateVerdict</code>), which names the operations it
+judged;</li>
+<li class="">a project&#x27;s first operation (<code>workspace.OpCreateProject</code>), which opens its
+log;</li>
+<li class="">a settling (<code>context.establish</code>), which Settle records over the operations
+the log holds and which carries their content address
+(<code>contextop.FollowsFromLog</code>).</li>
+</ul>
+<p>Verdicts and judgements are written by admission itself, and the first
+operation by the store that creates the project. A settling is appended
+through admission as the system principal (<code>principal.SystemOf</code>), which holds
+no permission: admission admits the batch only when every operation is a
+settling that follows from the log, byte for byte, and records a judgement for
+it like any governed operation. Each of these carries the server&#x27;s mark
+(<code>platstore.ServerPusher</code>), and a store refuses that mark on any object outside
+the server&#x27;s segments and judgements and on a segment holding any other
+kind. A reader counts an operation as a system write only under the mark, in
+the server&#x27;s segment, and of a system kind (<code>admission.SystemWrite</code>). Any
+other operation under the mark takes no effect and suggests nothing, and
+every governed operation, the settling included, takes effect only through
+its judgement. No push may write under the server&#x27;s writer name, and a store
+refuses a context object that names nobody.</p>
+<p>A claim token acts as the claim principal (<code>principal.ClaimOf</code>). It names no
+member, writes only to the project it claims, and holds what bringing that
+project&#x27;s content needs (<code>principal.ClaimPermissions</code>): nothing that governs
+terms, voice profiles, content memory, the project&#x27;s settings or its
+governance. What it would govern stands as a suggestion until a member
+decides it.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="effect-reach">Effect reach<a href="#effect-reach" class="hash-link" aria-label="Direkte lenke til Effect reach" title="Direkte lenke til Effect reach" translate="no">​</a></h3>
 <p>An operation of a project-reach kind lands in its project. A terms write lands
 in its project and in every project that holds a concept it touches: a put, a
@@ -363,31 +395,19 @@ opens the log with a segment of its own, under the server&#x27;s mark, holding o
 <code>workspace.OpCreateProject</code> operation, in the transaction that creates the
 project. A project created
 before then gets its key and that segment once, when the venue starts, and its
-workspace&#x27;s rows are then seeded into the logs (below). Running the pass again
+workspace&#x27;s rows are then brought to the logs (below). Running the pass again
 writes nothing. While a workspace still has a project with no log, its store
 writes the rows directly and records each write in the logs it can reach.</p>
-<p>Rows written before every write was recorded can hold what no log accounts
-for. Before the venue first replaces the rows from the fold, it records these
-in its own segment, as the rows hold them (<code>termslog</code> seeding):</p>
-<ul>
-<li class="">A concept no log mentions is put in each project it applies in.</li>
-<li class="">A concept the rows hold for the whole workspace, with no widening or
-narrowing in any log, is widened.</li>
-<li class="">A relation no log mentions is put where both of its concepts stand.</li>
-<li class="">A concept only a log holds is deleted when its terms match exactly one
-concept no log mentions. The venue&#x27;s id stands, since bindings and decisions
-name it.</li>
-</ul>
-<p>A seeded operation carries only what a row holds. A log&#x27;s version of a
-concept can be another project&#x27;s, or a write the gate refused, and the
-venue&#x27;s own segment would make it stand where its author could not. So when a
-concept&#x27;s row and folded version differ, and seeding would widen the concept
-or put it in another project, the concept is a conflict.</p>
-<p>Seeding again records nothing. A row it cannot account for, such as two
-concepts a checkout&#x27;s copy matches equally, keeps the workspace writing its
-rows directly. The venue logs the reason, and the rebuild route answers 409
-with it. The rows writer refuses to delete a row no log recorded
-(<code>ErrUnrecorded</code>), for terms and voice alike.</p>
+<p>The rows are what the admitted, judged operations of the logs fold to, and
+nothing more. A row no admitted operation accounts for, such as one written
+before every write was recorded or while a project of the workspace had no
+log, is dropped when the rows are brought to the logs, for terms and voice
+alike. The venue records nothing on its own account to keep it; a person
+brings it back with a write that admission judges, such as a manager&#x27;s push.
+At start the venue rebuilds the rows of each workspace whose logs hold an
+object under the server&#x27;s writer name that no reader admits
+(<code>UntrustedServerWorkspaces</code>): one stored with no mark before the server
+marked its own, or an operation under the mark outside the system writes.</p>
 <p>Each operation passes the one policy function once, when the venue accepts
 it, under its recorded actor and its principal&#x27;s permission where the write lands:
 the project for a term, every project a concept applies in for a put of a
@@ -404,12 +424,9 @@ the governing context, the decision context, impact and navigation. The gate
 reads the recorded judgements and verdicts and resolves no permission, so a
 role changed later changes nothing an earlier write did. It fails closed: a
 governed operation no judgement names is a suggestion, and one whose change
-cannot be read is refused. The server&#x27;s own operations need no judgement:
-they sit in its segment and carry the server&#x27;s mark, which only server code
-sets (<code>platstore.ServerPusher</code>). The segment&#x27;s name alone marks nothing. No
-push may write a segment under the server&#x27;s writer name, a store refuses a
-context object that names nobody, and a claim token&#x27;s push is stamped with
-the claim, so a governed operation in it is a suggestion. At start the venue
+cannot be read is refused. The server&#x27;s mark admits only the system writes
+(<a href="#system-writes" class="">above</a>), and a claim token&#x27;s push is stamped with the
+claim, so a governed operation in it is a suggestion. At start the venue
 judges, once, every
 operation accepted before judgements were recorded
 (<code>termslog.BackfillJudgements</code>).</p>
@@ -428,8 +445,8 @@ own segment, and a workspace merges one only from a remote that reports itself
 <code>Governed</code>. A checkout that shares its context any other way never receives
 one.</p>
 <p>An operation is attributed to the member who pushed the copy the venue
-accepted first, and one with no member takes effect only from a segment the
-venue wrote itself. Versions of a concept in two projects are ordered by when
+accepted first, and a governed operation with no member behind it takes
+effect only through a judgement admission recorded for it. Versions of a concept in two projects are ordered by when
 the venue accepted them, never by the ids a client chose. Pushing needs a
 permission that writes to the project; a member who can only view it pushes
 nothing. The gate judges a write by the principal that made it, so an
@@ -458,10 +475,9 @@ across the workspace. A write is checked against the rows, recorded
 <code>voicelog.Log</code> writes the rows and their versions. A profile&#x27;s row is the
 newest version, in accepted order, that the gate admitted; a write by someone
 who may not manage voice in every bound project stands as a suggestion. A
-profile the rows hold that no log records, whether kept from before profile
-ids were slugs or written while a project of the workspace was unbound, is
-seeded into each bound project&#x27;s log as the venue&#x27;s own write before the rows
-are first replaced.</p>
+profile the rows hold that no admitted operation records, whether kept from
+before profile ids were slugs or written while a project of the workspace was
+unbound, is dropped when the rows are brought to the logs.</p>
 <p>Project settings (<code>settings.write</code>) have no store at the venue: it folds them
 from the log (<code>projector.SettingsAsOf</code>). Pinned collections are settings, and
 every one is shared with the project&#x27;s team; there is no private collection to
@@ -488,6 +504,6 @@ established rules and notes.</li>
 the digest that reads these operations.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/context/context-operations">Context operations</a>: the
 record, settling, scope rules, ids and surfaces in detail.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-11-context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-10-redaction"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-10: Redaction and clearance</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-12-places"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-12: Places</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">An operation is the unit</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Suggestions report; kept rules fail checks</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Suggestions settle by evidence</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Disagreements are contested until a person chooses</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Review is where a person decides</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Keeping writes through the existing appliers</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Reading a checkout&#39;s context files is an operation too</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Scope is set by evidence, and widened deliberately</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Coverage reads the project&#39;s typed axes</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">A rule holds for a window of time</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">The log can be read as of an instant</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">The atlas reads the whole context at once</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">One policy function</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">One registry of kinds</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Admission</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Effect reach</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">A reset goes back to an earlier point</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Operation ids</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Surfaces</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 16:45 UTC · 6cf4b43</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-11-context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-10-redaction"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-10: Redaction and clearance</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-12-places"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-12: Places</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">An operation is the unit</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Suggestions report; kept rules fail checks</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Suggestions settle by evidence</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Disagreements are contested until a person chooses</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Review is where a person decides</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Keeping writes through the existing appliers</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Reading a checkout&#39;s context files is an operation too</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Scope is set by evidence, and widened deliberately</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Coverage reads the project&#39;s typed axes</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">A rule holds for a window of time</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">The log can be read as of an instant</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">The atlas reads the whole context at once</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">One policy function</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">One registry of kinds</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Admission</a></li><li><a href="#system-writes" class="table-of-contents__link toc-highlight">System writes</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Effect reach</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">A reset goes back to an earlier point</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Operation ids</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Surfaces</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 20:03 UTC · 69f9f8a</div></div></div></footer></div>
 </body>
 </html>
