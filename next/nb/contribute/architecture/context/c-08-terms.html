@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">C-08: Terms | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/context/c-08-terms"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="C-08: Terms | neokapi"><meta data-rh="true" name="description" content="Architecture decision: terminology is concept-oriented (a Concept groups terms across locales with status, forms and validity), the project&#x27;s terms store is authoritative and bundles carry it, one pass locates every declared term in a text, and one gate merges the store&#x27;s rules with the recipe&#x27;s."><meta data-rh="true" property="og:description" content="Architecture decision: terminology is concept-oriented (a Concept groups terms across locales with status, forms and validity), the project&#x27;s terms store is authoritative and bundles carry it, one pass locates every declared term in a text, and one gate merges the store&#x27;s rules with the recipe&#x27;s."><meta data-rh="true" name="keywords" content="terms,terminology,Concept,TBX,terms store,concept-oriented,validity,term rules,do-not-translate,span facts,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-08-terms"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-08-terms" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-08-terms" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/c-08-terms" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-08-terms" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"C-08: Terms","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/c-08-terms"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9d87287c.css">
-<script src="/next/nb/assets/js/runtime~main.eee0dcee.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.3862ac33.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.0b6edb72.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.045baf28.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,7 +15,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direkte lenke til Summary" title="Direkte lenke til Summary" translate="no">​</a></h2>
 <p>Terminology is <strong>concept-oriented</strong>: a <code>Concept</code> groups terms across locales,
 each term with a status, declared surface forms, grammatical metadata and an
-optional validity window. The <code>Terminology</code> interface (<code>terms/</code>) has in-memory
+optional validity window. The <code>Terminology</code> interface has in-memory
 and SQLite backends, a tiered lookup, typed relations between concepts, and TBX
 import and export.</p>
 <p>The project&#x27;s terms store is authoritative. A <code>.terms.json</code> bundle carries it
@@ -37,11 +37,11 @@ entries, do-not-translate markers and model-proposed candidates.</p>
 storage is SQLite; TBX handles import and export.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-concept-model">The concept model<a href="#the-concept-model" class="hash-link" aria-label="Direkte lenke til The concept model" title="Direkte lenke til The concept model" translate="no">​</a></h3>
-<p>A <code>Term</code> holds its text, locale, status (proposed, approved, preferred,
+<p>A term holds its text, locale, status (proposed, approved, preferred,
 admitted, deprecated, forbidden), part of speech, gender, note, a competitor
-flag, an optional validity, and <code>Forms</code>. A <code>Concept</code> holds an id, domain,
-definition, its terms across locales, and two markings: <code>DoNotTranslate</code> and
-<code>Advisory</code>.</p>
+flag, an optional validity, and its forms. A <code>Concept</code> holds an id, domain,
+definition, its terms across locales, and two markings: do-not-translate and
+advisory.</p>
 <ul>
 <li class=""><strong>Forms</strong> are the other surface shapes a term takes in its own language: the
 Norwegian plural <em>varsler</em> for <em>varsel</em>. A form is a spelling and carries no
@@ -102,7 +102,7 @@ result: <strong>exact</strong> (the term or a declared form, optionally case sen
 <strong>normalized</strong> (NFC, case-folded, whitespace-normalized) and <strong>fuzzy</strong>
 (Levenshtein over code points). Concept, domain, status and validity filters
 apply before a tier is chosen, and a project view supplies the eligible concept
-ids. <code>Search</code>, which backs the terms browser, uses a ranked full-text index.</p>
+ids. Search, which backs the terms browser, uses a ranked full-text index.</p>
 <p>Scanning a passage (<em>which declared terms does this text use</em>) goes through
 <code>check.TermMatcher</code>, the single definition of what it means for a text to use a
 term. The word-rule check, the do-not-translate check and the occurrence index
@@ -130,28 +130,27 @@ for each side, and how a character reference in HTML is read, are in the
 decided for the project. A caller holds rules of its own: a tool&#x27;s
 <code>term_rules:</code>, a bound starter pack&#x27;s terms, and the rules established across
 the workspace. Two separate queries could give two answers about one word.</p>
-<p><code>terms.Locate</code> queries both at once. It matches the caller&#x27;s rule sets through
-<code>profile.MatchTermRulesInRuns</code> and the store through <code>LookupAll</code>, and returns
-<strong>occurrences</strong>: the matched text, the declaration that applies, the concept it
-denotes, and a <code>model.Anchor</code> into the block&#x27;s runs. Store matches are deduped
+<p><code>terms.Locate</code> queries both at once. It matches the caller&#x27;s rule sets and the
+store&#x27;s concepts, and returns <strong>occurrences</strong>: the matched text, the
+declaration that applies, the concept it denotes, and an anchor into the
+block&#x27;s runs. Store matches are deduped
 across candidate languages, because a term recorded in both <code>en-GB</code> and <code>en</code> is
 one decision.</p>
 <p>An occurrence is a <strong>use</strong>, not a verdict. The pass reports every declared term
 it finds, preferred ones included; the consuming gate decides which uses are
 violations. The word-rule gate objects to a competitor&#x27;s name, a forbidden term
-and a retired one, and presents them through <code>HitsToFindings</code>, the mapping every
-check surface shares, under the <code>terms</code> analyzer (rule <code>terms.vocabulary</code>). A
+and a retired one, and presents them through the mapping every check surface
+shares, under the <code>terms</code> analyzer (rule <code>terms.vocabulary</code>). A
 finding whose rule the store did not declare names its source in
-<code>metadata.from</code>. A rule set marked <code>Suggested</code> (candidates nobody has kept;
+<code>metadata.from</code>. A rule set marked as suggested (candidates nobody has kept;
 <a class="" href="/next/nb/contribute/architecture/context/c-11-context-operations">C-11</a>) reports every hit and fails none.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-terms-gate">The terms gate<a href="#the-terms-gate" class="hash-link" aria-label="Direkte lenke til The terms gate" title="Direkte lenke til The terms gate" translate="no">​</a></h3>
 <p>A translation is held to two sources of term rules. The first is the terms bound
 where its source sits: the project&#x27;s store, or the <code>termstore:</code> of the profile
-governing the point, read as rules for the language (<code>ResolveTermRulesFor</code>). The
-second is the <code>term_rules:</code> the recipe declares, on flow steps and in tool
-presets (<code>KapiProject.DeclaredTermRules</code>). <code>gateTermRules</code> merges the two, a
-recipe rule replacing the stored rule for the same term
-(<code>profile.WithDeclaredTermRules</code>), and the step that drafts receives the
+governing the point, read as rules for the language. The second is the
+<code>term_rules:</code> the recipe declares, on flow steps and in tool presets. The gate
+merges the two, a recipe rule replacing the stored rule for the same term, and
+the step that drafts receives the
 recipe&#x27;s list, so the gate holds the draft to the rules the model was told.</p>
 <p>Every surface that checks terminology uses the merged set: the ship gate, the
 loop checks behind <code>kapi status</code> and <code>kapi up</code>, <code>kapi check</code> with a target, and
@@ -180,7 +179,7 @@ content it governs stale.</p>
 <p>A located term is a <strong>span fact</strong>: an overlay on the block&#x27;s runs
 (<a class="" href="/next/nb/contribute/architecture/foundations/f-02-content-model">F-02</a>), stand-off from the text and
 carried to the target by alignment. So is a named entity, and so is a
-<code>NoTranslate</code> mark on a run. Terms never take a point. Governance resolves at
+no-translate mark on a run. Terms never take a point. Governance resolves at
 the block&#x27;s point
 (<a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance#three-levels-point-span-facts-governance">C-02</a>),
 and its rules may
@@ -197,15 +196,15 @@ declares it for one span, wherever its words come from.</p>
 implemented. Tracked in #4055.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="annotations">Annotations<a href="#annotations" class="hash-link" aria-label="Direkte lenke til Annotations" title="Direkte lenke til Annotations" translate="no">​</a></h3>
 <p>Three annotation types carry terms on a block, each as an overlay span whose
-range is a <code>model.Anchor</code>, so an interface highlights without re-detecting
+range is a run anchor, so an interface highlights without re-detecting
 boundaries. <code>terms.Locate</code> converts a lookup&#x27;s character range to an anchor once,
 so two callers cannot convert it differently.</p>
 <ul>
-<li class=""><strong><code>TermAnnotation</code></strong>: a matched term with its concept id, target options,
-status, score and match type.</li>
-<li class=""><strong><code>TermCandidateAnnotation</code></strong>: a proposed term not yet in the store, for a
-reviewer to accept, reject or defer.</li>
-<li class=""><strong><code>EntityAnnotation</code></strong>: a named entity, with an optional do-not-translate flag.
+<li class=""><strong><code>term</code></strong>: a matched term with its concept id, target options, status, score
+and match type.</li>
+<li class=""><strong><code>term-candidate</code></strong>: a proposed term not yet in the store, for a reviewer to
+accept, reject or defer.</li>
+<li class=""><strong><code>entity</code></strong>: a named entity, with an optional do-not-translate flag.
 Entities feed content-memory generalization (<a class="" href="/next/nb/contribute/architecture/context/c-09-content-memory">C-09</a>),
 redaction (<a class="" href="/next/nb/contribute/architecture/context/c-10-redaction">C-10</a>), formatting hints and term-candidate
 discovery.</li>
@@ -224,8 +223,8 @@ is the same temporal model a governing profile&#x27;s window and the context gra
 edges use (<a class="" href="/next/nb/contribute/architecture/context/c-02-coordinates-and-governance">C-02</a>,
 <a class="" href="/next/nb/contribute/architecture/context/c-03-context-store-and-graph">C-03</a>), so <em>what applied then</em> reads the same
 everywhere.</p>
-<p><code>ValidateTransition</code> accepts any transition between known statuses, and
-<code>IsGovernedTransition</code> flags the consequential ones. The framework classifies
+<p>Status validation accepts any transition between known statuses and flags the
+consequential ones. The framework classifies
 transitions and leaves the review workflow to a layer above.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="pipeline-tools">Pipeline tools<a href="#pipeline-tools" class="hash-link" aria-label="Direkte lenke til Pipeline tools" title="Direkte lenke til Pipeline tools" translate="no">​</a></h3>
 <p>The terminology tools are ordinary pipeline stages
@@ -268,6 +267,6 @@ voice files that carry terms.</li>
 annotations.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/context/terminology-data-model">Terminology data model</a>:
 the structs, matching, the gate, the tools and the commands.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-08-terms.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-07-voice-profiles"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-07: Voice profiles</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-09-content-memory"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-09: Content memory</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-concept-model" class="table-of-contents__link toc-highlight">The concept model</a></li><li><a href="#the-terms-store-is-the-truth-a-bundle-is-how-it-travels" class="table-of-contents__link toc-highlight">Authoritative storage and bundle exchange</a></li><li><a href="#terms-decided-on-a-server" class="table-of-contents__link toc-highlight">Terms decided on a server</a></li><li><a href="#tiered-lookup-and-the-one-matcher" class="table-of-contents__link toc-highlight">Tiered lookup and the one matcher</a></li><li><a href="#locating-declared-terms-one-pass-two-sources" class="table-of-contents__link toc-highlight">Locating declared terms: one pass, two sources</a></li><li><a href="#the-terms-gate" class="table-of-contents__link toc-highlight">The terms gate</a></li><li><a href="#terms-in-generation" class="table-of-contents__link toc-highlight">Terms in generation</a></li><li><a href="#span-facts-terms-entities-and-roles" class="table-of-contents__link toc-highlight">Span facts: terms, entities and roles</a></li><li><a href="#annotations" class="table-of-contents__link toc-highlight">Annotations</a></li><li><a href="#relations-validity-and-status" class="table-of-contents__link toc-highlight">Relations, validity and status</a></li><li><a href="#pipeline-tools" class="table-of-contents__link toc-highlight">Pipeline tools</a></li><li><a href="#the-command-surface" class="table-of-contents__link toc-highlight">The command surface</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 07:07 UTC · 9703398</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-08-terms.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/c-07-voice-profiles"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">C-07: Voice profiles</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/c-09-content-memory"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">C-09: Content memory</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-concept-model" class="table-of-contents__link toc-highlight">The concept model</a></li><li><a href="#the-terms-store-is-the-truth-a-bundle-is-how-it-travels" class="table-of-contents__link toc-highlight">Authoritative storage and bundle exchange</a></li><li><a href="#terms-decided-on-a-server" class="table-of-contents__link toc-highlight">Terms decided on a server</a></li><li><a href="#tiered-lookup-and-the-one-matcher" class="table-of-contents__link toc-highlight">Tiered lookup and the one matcher</a></li><li><a href="#locating-declared-terms-one-pass-two-sources" class="table-of-contents__link toc-highlight">Locating declared terms: one pass, two sources</a></li><li><a href="#the-terms-gate" class="table-of-contents__link toc-highlight">The terms gate</a></li><li><a href="#terms-in-generation" class="table-of-contents__link toc-highlight">Terms in generation</a></li><li><a href="#span-facts-terms-entities-and-roles" class="table-of-contents__link toc-highlight">Span facts: terms, entities and roles</a></li><li><a href="#annotations" class="table-of-contents__link toc-highlight">Annotations</a></li><li><a href="#relations-validity-and-status" class="table-of-contents__link toc-highlight">Relations, validity and status</a></li><li><a href="#pipeline-tools" class="table-of-contents__link toc-highlight">Pipeline tools</a></li><li><a href="#the-command-surface" class="table-of-contents__link toc-highlight">The command surface</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 08:19 UTC · a5bf39d</div></div></div></footer></div>
 </body>
 </html>

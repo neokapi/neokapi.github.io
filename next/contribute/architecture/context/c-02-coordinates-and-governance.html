@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">C-02: Coordinates and governance | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/context/c-02-coordinates-and-governance"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="C-02: Coordinates and governance | neokapi"><meta data-rh="true" name="description" content="Architecture decision: content sits at a point in the context space. Two structural axes, the product and the channel, are derived from the recipe; declared axes such as brand and mode are stated once and inherited. A point resolves through layers from the project defaults down to the block. Governance (voice, terms, surface and constraints) binds at points, and one resolver returns what applies at a point, at an instant, for every caller. Facts about spans of words are overlays, not points."><meta data-rh="true" property="og:description" content="Architecture decision: content sits at a point in the context space. Two structural axes, the product and the channel, are derived from the recipe; declared axes such as brand and mode are stated once and inherited. A point resolves through layers from the project defaults down to the block. Governance (voice, terms, surface and constraints) binds at points, and one resolver returns what applies at a point, at an instant, for every caller. Facts about spans of words are overlays, not points."><meta data-rh="true" name="keywords" content="coordinates,context space,governance,points,profiles,channels,brand,mode,axes,geo,range,validity,constraints,surface profile,span facts,voice profile,neokapi,architecture decision"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/context/c-02-coordinates-and-governance"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-02-coordinates-and-governance" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/c-02-coordinates-and-governance" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/c-02-coordinates-and-governance" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/c-02-coordinates-and-governance" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"C-02: Coordinates and governance","item":"https://neokapi.github.io/next/contribute/architecture/context/c-02-coordinates-and-governance"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9d87287c.css">
-<script src="/next/assets/js/runtime~main.2a36cf36.js" defer="defer"></script>
-<script src="/next/assets/js/main.921cf852.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.b6ba7813.js" defer="defer"></script>
+<script src="/next/assets/js/main.d8909812.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -25,8 +25,8 @@ axis as a closed list, an ordered list, a range or a geo axis of places.</p>
 item today and down to the <strong>block</strong> by decision. A block may sit at several
 points.</p>
 <p><strong>Governance</strong> binds at points: a voice profile, terms, a surface profile, and
-constraints on the slot the text fills. One function, <code>KapiProject.ResolveGovernanceFor</code>, returns
-what applies at a point, at an instant, and every caller goes through it: a
+constraints on the slot the text fills. One function, <code>ResolveGovernanceFor</code>,
+returns what applies at a point, at an instant, and every caller goes through it: a
 run, a check, a push and the by-location retrieval answer. A binding outside its
 validity window is skipped as if undeclared, and the transition is reported.</p>
 <p>Facts about spans of words inside a block (a quotation in another language, a
@@ -53,11 +53,10 @@ forms. A collection that binds no channel sits at the project&#x27;s default poi
 <p>Profile names and channels are slugs: machine identifiers, never translated,
 compared byte for byte. Either may carry a concept reference for display, and
 resolution never reads it, so editing a term never moves governance.</p>
-<p>The framework names the two structural axes <code>product</code> and <code>channel</code>
-(<code>project.ProductAxis</code>, <code>project.ChannelAxis</code>). They are derived from
-<code>channel:</code> and never written under <code>coordinates:</code> or <code>axes:</code>;
-<code>project.DeclarableAxis</code> rejects them wherever a coordinate is edited, so a
-recipe cannot contradict its own point.</p>
+<p>The framework names the two structural axes <code>product</code> and <code>channel</code>. They are
+derived from <code>channel:</code> and never written under <code>coordinates:</code> or <code>axes:</code>;
+every coordinate edit rejects them, so a recipe cannot contradict its own
+point.</p>
 <p>A profile that binds no <code>voice:</code> is answered by the voice profile the store
 holds under the profile&#x27;s own name, before <code>defaults.voice</code>. Only governance is
 scoped to a profile. Content memory and the decision record stay project-wide,
@@ -68,30 +67,29 @@ it is governed from.</p>
 context entry&#x27;s hash folds it in sorted order, and the graph writes each axis
 as a property.</p>
 <div class="language-yaml codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-yaml codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">defaults</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">coordinates</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">brand</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> northsea</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">mode</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> reference</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">collections</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">name</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> northsea</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">tutorials</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">channel</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> northsea/docs</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">coordinates</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">mode</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> tutorial                 </span><span class="token comment" style="color:#999988;font-style:italic"># moves on one axis; inherits the brand</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">content</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">path</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;tutorials/first-steps/**/*.md&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token key atrule" style="color:#00a4db">coordinates</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          </span><span class="token key atrule" style="color:#00a4db">audience</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> new</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">customers    </span><span class="token comment" style="color:#999988;font-style:italic"># one item refines the collection&#x27;s point</span><br></div></code></pre></div></div>
-<p>Two declared axes are spelled by the framework. <code>project.BrandAxis</code> (<code>brand</code>)
-is coarser than product: a workspace has brands, a brand has products, a
+<p>Two declared axes are spelled by the framework. <code>brand</code> is coarser than product: a workspace has brands, a brand has products, a
 product ships channels. Brand is a coordinate: content sits at a brand as it
 sits at a product, and the voice profile, terms and gates that apply there are
-bound at the point. <code>project.ModeAxis</code> (<code>mode</code>) carries the kind of document in
+bound at the point. <code>mode</code> carries the kind of document in
 the Diátaxis sense, with <code>tutorial</code>, <code>how-to</code>, <code>reference</code> and <code>explanation</code> as
 conventional values. Style depends on mode: hedging is wrong in a tutorial and
 right in an explanation.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="declared-axes-can-be-typed">Declared axes can be typed<a href="#declared-axes-can-be-typed" class="hash-link" aria-label="Direct link to Declared axes can be typed" title="Direct link to Declared axes can be typed" translate="no">​</a></h3>
 <p>An untyped axis is an open category: any slug is legal, and values match by
-equality. The top-level <code>axes:</code> block types the axes that need more, and
-<code>core/axis</code> holds the comparison every caller uses (<code>axis.Space</code>, built by
-<code>KapiProject.AxisSpace()</code>):</p>
-<table><thead><tr><th>Kind</th><th>Values</th><th><code>Contains(outer, inner)</code></th></tr></thead><tbody><tr><td><code>category</code> (default)</td><td>any slug; <code>values:</code> closes the axis</td><td>equality</td></tr><tr><td><code>ordered</code></td><td>the declared <code>values:</code>, in order</td><td>equality</td></tr><tr><td><code>geo</code></td><td>place ids from the project&#x27;s gazetteer (<a class="" href="/next/contribute/architecture/context/c-12-places">C-12</a>)</td><td>the inner place sits within the outer one</td></tr><tr><td><code>range</code></td><td>an interval: <code>13-17</code>, <code>65-</code>, or one number</td><td>interval inclusion</td></tr></tbody></table>
+equality. The top-level <code>axes:</code> block types the axes that need more, and the
+framework builds from it one axis space that every caller compares values
+through:</p>
+<table><thead><tr><th>Kind</th><th>Values</th><th>An outer value contains an inner one by</th></tr></thead><tbody><tr><td><code>category</code> (default)</td><td>any slug; <code>values:</code> closes the axis</td><td>equality</td></tr><tr><td><code>ordered</code></td><td>the declared <code>values:</code>, in order</td><td>equality</td></tr><tr><td><code>geo</code></td><td>place ids from the project&#x27;s gazetteer (<a class="" href="/next/contribute/architecture/context/c-12-places">C-12</a>)</td><td>the inner place sits within the outer one</td></tr><tr><td><code>range</code></td><td>an interval: <code>13-17</code>, <code>65-</code>, or one number</td><td>interval inclusion</td></tr></tbody></table>
 <p>A rule&#x27;s scope is matched against a point by containment, from the scope to the
-point (<code>contextop.Scope.CoversIn</code>, <code>terms.AtPointIn</code>): a rule scoped to
-<code>market: nordics</code> applies at <code>market: no</code>. A point&#x27;s own coordinates are single
-values. <code>axis.Space.Overlaps</code> reports whether two values can overlap at all.
+point: a rule scoped to <code>market: nordics</code> applies at <code>market: no</code>. A point&#x27;s
+own coordinates are single values. The axis space also reports whether two
+values can overlap at all.
 An axis absent from <code>axes:</code> stays an open category, so recipes without the
 block load unchanged.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="resolution-layers-down-to-the-block">Resolution layers, down to the block<a href="#resolution-layers-down-to-the-block" class="hash-link" aria-label="Direct link to Resolution layers, down to the block" title="Direct link to Resolution layers, down to the block" translate="no">​</a></h3>
 <div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:1714px"><svg viewBox="0 0 1714 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Axis ladder: 1 project defaults then 2 governance axes then 3 collection then 4 content item then 5 block"><defs><marker id="kdx-arrow-lad" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><line x1="332" y1="149" x2="352" y2="121" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="14" y="126" width="318" height="46" rx="9" class="kdx-box"></rect><rect x="24" y="139" width="34" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="41" y="152.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">1</text><text x="68" y="146" font-size="12" class="kdx-label">project defaults</text><text x="68" y="160" font-size="9.5" class="kdx-note">defaults.coordinates, defaults.voice</text></g><g><line x1="674" y1="121" x2="694" y2="93" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="356" y="98" width="318" height="46" rx="9" class="kdx-box"></rect><rect x="366" y="111" width="34" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="383" y="124.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">2</text><text x="410" y="118" font-size="12" class="kdx-label">governance axes</text><text x="410" y="132" font-size="9.5" class="kdx-note">product and channel from channel:</text></g><g><line x1="1016" y1="93" x2="1036" y2="65" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="698" y="70" width="318" height="46" rx="9" class="kdx-box"></rect><rect x="708" y="83" width="34" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="725" y="96.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">3</text><text x="752" y="90" font-size="12" class="kdx-label">collection</text><text x="752" y="104" font-size="9.5" class="kdx-note">its channel: and coordinates:</text></g><g><line x1="1358" y1="65" x2="1378" y2="37" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="1040" y="42" width="318" height="46" rx="9" class="kdx-box"></rect><rect x="1050" y="55" width="34" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="1067" y="68.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">4</text><text x="1094" y="62" font-size="12" class="kdx-label">content item</text><text x="1094" y="76" font-size="9.5" class="kdx-note">its channel:, coordinates:, comments</text></g><g><rect x="1382" y="14" width="318" height="46" rx="9" class="kdx-box"></rect><rect x="1392" y="27" width="34" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="1409" y="40.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">5</text><text x="1436" y="34" font-size="12" class="kdx-label">block</text><text x="1436" y="48" font-size="9.5" class="kdx-note">format signals, selectors, render location</text></g></svg></div></div><p class="kdx-caption">The layers a point resolves through, coarsest first. Per axis the finest layer that sets a value wins.</p></div>
-<p><code>KapiProject.CoordinatesAt(pt, rc)</code> computes a point&#x27;s coordinates by overlaying
-the layers with <code>project.MergeCoordinates</code>: the project&#x27;s defaults, the axes
+<p>A point&#x27;s coordinates are computed by overlaying the layers: the project&#x27;s
+defaults, the axes
 derived from the governance resolved at the point, the collection that contains
 it, and the content item whose path matches it. Per axis, the most specific
 layer wins. An empty value leaves the broader value in place, because a blank
@@ -144,8 +142,7 @@ with <code>termstore:</code>, filtered to the concepts in scope at the point
 added.</li>
 <li class=""><strong>A surface profile</strong>: the rendering environment the text is written for,
 with guidance per slot kind (<a class="" href="/next/contribute/architecture/context/c-13-surface-profiles">C-13</a>).</li>
-<li class=""><strong>Constraints</strong> on the slot the text fills (<code>core/constraint.Constraint</code>):
-the allowance per target language, the slot kind, and the slot&#x27;s hard
+<li class=""><strong>Constraints</strong> on the slot the text fills: the allowance per target language, the slot kind, and the slot&#x27;s hard
 limits. They are distinct from a voice profile&#x27;s <code>constraints:</code> list, which
 holds statements about wording inside the voice
 (<a class="" href="/next/contribute/architecture/context/c-07-voice-profiles">C-07</a>).</li>
@@ -163,8 +160,8 @@ over it reports, and fails only when a person marks the slot <code>fails: true</
 without <code>advisory: true</code>, the strength rule of a tone rule
 (<a class="" href="/next/contribute/architecture/context/c-07-voice-profiles">C-07</a>).</li>
 <li class=""><strong>Hard limits</strong> come from the slot, and a text over one fails. The format
-carries them (<code>constraint.FromBlock</code>: <code>DisplayHint.MaxLength</code>, and
-<code>maxwidth</code> with a character <code>size-unit</code>). For a format that cannot carry a
+carries them: a block&#x27;s display maximum length, and <code>maxwidth</code> with a
+character <code>size-unit</code>. For a format that cannot carry a
 limit, a content item may state an exact <code>max_chars</code> or <code>max_lines</code>. A limit
 in pixels, points or bytes is not measured. The strictest hard limit wins.</li>
 </ul>
@@ -176,25 +173,23 @@ profile&#x27;s <code>surface:</code> or <code>constraints:</code>, and a limit o
 collection fail to load with where the value lives now.</p>
 <p>The slot kind selects the guidance. It is the kind a content item selects as a
 hint (<code>constraints: {kind: button}</code>), else the kind a format records
-(<code>DisplayHint.ContentType</code>), else a kind the block&#x27;s key names among the kinds
-the surface declares (<code>button.save</code>). The host attaches the store&#x27;s surface
-profiles and allowance to the recipe (<code>KapiProject.UseContextAssets</code>) before it
-resolves; resolution layers the allowance, the channel&#x27;s surface and modality
-and the content item&#x27;s slot (<code>Constraint.Over</code>), and the block&#x27;s facts join at
-the block (<code>constraint.Resolve</code>). A point for a file&#x27;s comments carries none,
-because a comment fills no slot. The result is
-<code>ResolvedGovernance.Constraints</code>, with the keys it came from.
-<code>constraint.Strictest</code> combines the constraints of a block at several points.</p>
+in its display hint, else a kind the block&#x27;s key names among the kinds the
+surface declares (<code>button.save</code>). The host attaches the store&#x27;s surface
+profiles and allowance to the recipe before it resolves; resolution layers the
+allowance, the channel&#x27;s surface and modality and the content item&#x27;s slot, and
+the block&#x27;s facts join at the block. A point for a file&#x27;s comments carries
+none, because a comment fills no slot. The resolved governance carries the
+constraint with the keys it came from, and a block at several points takes the
+strictest combination.</p>
 <p>The result is used where the voice and the terms are:</p>
 <ul>
 <li class=""><code>kapi check</code> holds the source and each translation to the hard limits, which
-fail, and to the guidance, which reports (<code>check.LengthLimits</code>).
+fail, and to the guidance, which reports.
 <code>--max-chars</code> overrides the hard character limit for every block.</li>
 <li class="">The translate prompt carries the surface, the slot kind, the hard limits as
 a rule and the guidance as a target, resolved for the target language: a
 section on the single path and a <code>limit</code> on each segment of a batch.</li>
-<li class="">The review model carries the limits and the guidance with the unit&#x27;s counts
-(<code>review.Length</code>).</li>
+<li class="">The review model carries the limits and the guidance with the unit&#x27;s counts.</li>
 <li class="">The point&#x27;s constraint, resolved for the locale, folds into the governing
 fingerprint (<a class="" href="/next/contribute/architecture/context/c-05-freshness">C-05</a>), the surface profile&#x27;s guidance
 table and the language&#x27;s allowance included, so a changed guidance, limit or
@@ -207,14 +202,13 @@ per slot kind and the allowance at a point.</li>
 the recipe governance a push carries, so a channel&#x27;s surface and a content
 item&#x27;s kind and hard limits apply in its check, its translate prompt and its
 review context. The surface profiles and the allowance reach it in the
-project&#x27;s operation log, as the voice profiles do, and
-<code>projector.SurfacesAsOf</code> folds them for a venue that holds the log and no
-store. A server that attaches none resolves a surface as a coordinate with no
+project&#x27;s operation log, as the voice profiles do, and the op-log projector
+folds them for a venue that holds the log and no store. A server that attaches none resolves a surface as a coordinate with no
 guidance and no allowance.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-resolver">One resolver<a href="#one-resolver" class="hash-link" aria-label="Direct link to One resolver" title="Direct link to One resolver" translate="no">​</a></h3>
 <p><code>GovernancePoint</code> names the point and the instant: a profile named directly, a
 collection, or a project-relative path, with flags for a file&#x27;s comments and
-for a file no installed reader parses, and the instant <code>At</code>.
+for a file no installed reader parses, and the instant.
 <code>ResolveGovernanceFor</code> walks the declared bindings <strong>from the finest to the
 coarsest</strong>:</p>
 <ol>
@@ -225,10 +219,10 @@ coarsest</strong>:</p>
 </ol>
 <p>A path is matched against items in recipe order, and the first item that claims
 it governs, which is the same walk that assigns a file to its collection. A
-named <code>Profile</code> outranks both location forms and does not fall through: a name
+named profile outranks both location forms and does not fall through: a name
 the recipe does not declare is an error, because a caller that asked about one
 product is not served by the project default.</p>
-<p>The result (<code>ResolvedGovernance</code>) is ready to apply: the channel, the voice
+<p>The result, a <code>ResolvedGovernance</code>, is ready to apply: the channel, the voice
 binding, the terms store, the profile&#x27;s name, the recipe key the voice came
 from (so an unloadable profile names the line to fix), the validity window and
 any fallback. The struct listings and the comment-claim rules are in
@@ -236,20 +230,20 @@ any fallback. The struct listings and the comment-claim rules are in
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="governance-expires">Governance expires<a href="#governance-expires" class="hash-link" aria-label="Direct link to Governance expires" title="Direct link to Governance expires" translate="no">​</a></h3>
 <p>A profile bounds its governance with <code>valid_from</code> and <code>valid_to</code>, a bare date
 or an RFC3339 instant. The window is the half-open model terms and graph edges
-use (<code>graph.Validity</code>): from inclusive, to exclusive, a bare date read as
+use: from inclusive, to exclusive, a bare date read as
 midnight UTC.</p>
-<p>At resolution, a binding outside its window at <code>pt.At</code> is skipped exactly as if
+<p>At resolution, a binding outside its window at the point&#x27;s instant is skipped exactly as if
 the recipe did not declare it, and the walk continues. The result carries a
 <code>GovernanceFallback</code> naming the profile that stopped applying, the boundary
 that excluded the instant, and what applies instead. <code>kapi run</code>, <code>kapi check</code>
 and the by-location answer report it, because a governance change nobody is
 told about reads as a bug.</p>
-<p>There are two views of one recipe. <strong>As declared</strong> (<code>ResolveGovernance</code>, a zero
-<code>At</code>) carries windows without applying them, for surfaces that report the
-recipe. <strong>As of</strong> (<code>ResolveGovernanceAt</code>, or a non-zero <code>At</code>) applies them, and
-every run uses it with one instant fixed for the whole run.</p>
+<p>There are two views of one recipe. <strong>As declared</strong> (no instant) carries windows
+without applying them, for surfaces that report the recipe. <strong>As of</strong> (an
+instant given) applies them, and every run uses it with one instant fixed for
+the whole run.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-resolved-point-is-what-travels">The resolved point is what is sent<a href="#the-resolved-point-is-what-travels" class="hash-link" aria-label="Direct link to The resolved point is what is sent" title="Direct link to The resolved point is what is sent" translate="no">​</a></h3>
-<p><code>ResolvedGovernance.Ref()</code> renders the resolution as the point it names, so a
+<p>The resolution renders as the point it names, so a
 push or a graph write carries what governed rather than what the recipe
 declared. A resolution that fell through to the default point carries no
 structural coordinates; the declared axes are still sent as the merged point.</p>
@@ -264,14 +258,13 @@ does not apply to a tutorial until a person widens it.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="validation-at-load">Validation at load<a href="#validation-at-load" class="hash-link" aria-label="Direct link to Validation at load" title="Direct link to Validation at load" translate="no">​</a></h3>
 <p>Every collection and item is resolved when the recipe loads, so a project that
 loaded cleanly has no channel reference left to fail. The <code>places:</code> and <code>axes:</code>
-blocks and every coordinate value are checked in the same pass
-(<code>place.New</code>, <code>axis.Space.Check</code>, <code>axis.Space.Validate</code>). Each error names the
+blocks and every coordinate value are checked in the same pass. Each error names the
 recipe key and the fix: the qualified channel forms, the declared profiles, the
 legal values of a closed axis, the nearest place id. The full list is in
 <a class="" href="/next/contribute/implementation/context/kapi-project-file#validation-rules">kapi.yaml project file</a>.</p>
 <p>A <code>recipe</code> operation in a <code>kapi apply</code> change set edits the coordinate surface
-(<code>defaults.coordinates.&lt;axis&gt;</code> and <code>collections.&lt;name&gt;.channel</code>) through
-<code>project.SetField</code>, with the same refusals. A collection is addressed by name,
+(<code>defaults.coordinates.&lt;axis&gt;</code> and <code>collections.&lt;name&gt;.channel</code>) through the
+recipe&#x27;s single-field setter, with the same refusals. A collection is addressed by name,
 because an index moves when an unrelated entry is added above it.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="runs-and-checks">Runs and checks<a href="#runs-and-checks" class="hash-link" aria-label="Direct link to Runs and checks" title="Direct link to Runs and checks" translate="no">​</a></h3>
 <p>A run builds its tool chain before reading content, so it resolves governance
@@ -312,6 +305,6 @@ what a binding carries.</li>
 span facts as overlays.</li>
 <li class=""><a class="" href="/next/contribute/implementation/context/kapi-project-file">kapi.yaml project file</a>:
 the schema, struct listings and validation rules.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-02-coordinates-and-governance.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/c-01-project-model"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">C-01: The project model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/c-03-context-store-and-graph"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">C-03: The context store and graph</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-structural-axes" class="table-of-contents__link toc-highlight">The structural axes</a></li><li><a href="#declared-axes" class="table-of-contents__link toc-highlight">Declared axes</a></li><li><a href="#declared-axes-can-be-typed" class="table-of-contents__link toc-highlight">Declared axes can be typed</a></li><li><a href="#resolution-layers-down-to-the-block" class="table-of-contents__link toc-highlight">Resolution layers, down to the block</a></li><li><a href="#three-levels-point-span-facts-governance" class="table-of-contents__link toc-highlight">Three levels: point, span facts, governance</a></li><li><a href="#what-governance-binds" class="table-of-contents__link toc-highlight">What governance binds</a></li><li><a href="#one-resolver" class="table-of-contents__link toc-highlight">One resolver</a></li><li><a href="#governance-expires" class="table-of-contents__link toc-highlight">Governance expires</a></li><li><a href="#the-resolved-point-is-what-travels" class="table-of-contents__link toc-highlight">The resolved point is what is sent</a></li><li><a href="#validation-at-load" class="table-of-contents__link toc-highlight">Validation at load</a></li><li><a href="#runs-and-checks" class="table-of-contents__link toc-highlight">Runs and checks</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 07:04 UTC · 9703398</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/c-02-coordinates-and-governance.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/c-01-project-model"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">C-01: The project model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/c-03-context-store-and-graph"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">C-03: The context store and graph</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-structural-axes" class="table-of-contents__link toc-highlight">The structural axes</a></li><li><a href="#declared-axes" class="table-of-contents__link toc-highlight">Declared axes</a></li><li><a href="#declared-axes-can-be-typed" class="table-of-contents__link toc-highlight">Declared axes can be typed</a></li><li><a href="#resolution-layers-down-to-the-block" class="table-of-contents__link toc-highlight">Resolution layers, down to the block</a></li><li><a href="#three-levels-point-span-facts-governance" class="table-of-contents__link toc-highlight">Three levels: point, span facts, governance</a></li><li><a href="#what-governance-binds" class="table-of-contents__link toc-highlight">What governance binds</a></li><li><a href="#one-resolver" class="table-of-contents__link toc-highlight">One resolver</a></li><li><a href="#governance-expires" class="table-of-contents__link toc-highlight">Governance expires</a></li><li><a href="#the-resolved-point-is-what-travels" class="table-of-contents__link toc-highlight">The resolved point is what is sent</a></li><li><a href="#validation-at-load" class="table-of-contents__link toc-highlight">Validation at load</a></li><li><a href="#runs-and-checks" class="table-of-contents__link toc-highlight">Runs and checks</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-08 08:16 UTC · a5bf39d</div></div></div></footer></div>
 </body>
 </html>
