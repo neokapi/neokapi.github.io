@@ -1,0 +1,17 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t}from"./iframe-B6OOSGLx.js";import{n,r}from"./preview-6pR_rZD5.js";import{t as i}from"./jsx-runtime-CGQs7z0l.js";import{r as a,t as o}from"./runtime-plRwq_zN.js";import{t as s}from"./button-DXPk1ny3.js";import{n as c,t as l}from"./CtrlShell-Bxycn3sq.js";var u,d,f,p,m;function h(){return(h=e((()=>{a(),t(),n(),c(),u=i(),d={title:`Ctrl/CtrlShell`,component:l,parameters:{layout:`fullscreen`},decorators:[r]},f={args:{children:(0,u.jsxs)(`div`,{className:`mx-auto w-full max-w-4xl space-y-4`,children:[(0,u.jsx)(`h2`,{className:`text-lg font-semibold`,children:o(`4pF3RikxZOn`,`Dashboard`)}),(0,u.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:o(`2r45HxObdtz`,`Page content renders inside the shell, beside the collapsible admin sidebar.`)})]})}},p={args:{headerSlot:(0,u.jsx)(s,{size:`sm`,children:o(`852ra1hZofY`,`New workspace`)}),children:(0,u.jsx)(`div`,{className:`mx-auto w-full max-w-4xl`,children:(0,u.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:o(`1kjIQb4RMMF`,`Content area with a header action slot.`)})})}},m=[`Default`,`WithHeaderAction`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: <div className="mx-auto w-full max-w-4xl space-y-4">
+        <h2 className="text-lg font-semibold">Dashboard</h2>
+        <p className="text-sm text-muted-foreground">
+          Page content renders inside the shell, beside the collapsible admin sidebar.
+        </p>
+      </div>
+  }
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: {
+    headerSlot: <Button size="sm">New workspace</Button>,
+    children: <div className="mx-auto w-full max-w-4xl">
+        <p className="text-sm text-muted-foreground">Content area with a header action slot.</p>
+      </div>
+  }
+}`,...p.parameters?.docs?.source}}}})))()}h();export{f as Default,p as WithHeaderAction,m as __namedExportsOrder,d as default};
