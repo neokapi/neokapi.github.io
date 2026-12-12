@@ -1,8 +1,0 @@
-import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{Gt as t,Kt as n}from"./iframe-Bg7HZFaQ.js";import{a as r,o as i}from"./fixtures-DEsRSFsz.js";var a,o,s,c;function l(){return(l=e((()=>{n(),i(),{fn:a}=__STORYBOOK_MODULE_TEST__,o={title:`Streams/StreamEditDialog`,component:t,tags:[`autodocs`]},s={args:{stream:r,onSubmit:a(),onClose:a(),open:!0}},c=[`Default`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
-  args: {
-    stream: featureStream,
-    onSubmit: fn(),
-    onClose: fn(),
-    open: true
-  }
-}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Default,c as __namedExportsOrder,o as default};
