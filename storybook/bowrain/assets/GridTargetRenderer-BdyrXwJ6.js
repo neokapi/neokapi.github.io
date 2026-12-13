@@ -1,0 +1,16 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./react-CmFeEs_D.js";import{t as n}from"./jsx-runtime-CGQs7z0l.js";import{t as r}from"./utils-Cnzn-72d.js";import{t as i}from"./src-DaA__F_Z.js";import{_ as a,u as o}from"./tagSemantics-g8aoqIkm.js";import{n as s,r as c,t as l}from"./runtime-plRwq_zN.js";import{n as u,t as d}from"./triangle-exclamation-point-BbyPPz1y.js";import{E as f,I as p,M as m,O as h,S as g,j as _,k as v,t as y}from"./src-BmzmsL5V.js";import{n as b,t as x}from"./FormattedSourceDisplay-BJiAYLTg.js";function S({block:e,locale:t,testId:n}){let i=(0,w.useMemo)(()=>m(e,t),[e,t]),o=(0,w.useMemo)(()=>v(i),[i]);if(o){let e=h(o),r=Object.keys(e),i=e.other?`other`:r[0];return(0,T.jsx)(a,{locale:t,className:`text-foreground`,"data-testid":n,"data-plural-preview":`true`,children:s(`5FHliGCqauJ`,`{=m0} {=m1} plural · {shown} {/=m1}`,{"=m0":(0,T.jsx)(x,{runs:e[i]??[],locale:t}),"=m1":(0,T.jsxs)(`span`,{className:`ml-2 inline-flex items-center rounded bg-muted px-1.5 py-0.5 text-xs uppercase tracking-wide text-muted-foreground`,title:`Plural target: showing "${i}" of ${r.length} form(s)`,children:[`plural · `,i]})},{shown:i})})}if(f(e)&&i.length>0)return(0,T.jsxs)(a,{locale:t,className:`text-foreground`,"data-testid":n,children:[(0,T.jsx)(x,{runs:i,locale:t}),(0,T.jsx)(C,{sourceRuns:_(e),targetRuns:i})]});let c=p(e,t);return(0,T.jsx)(a,{locale:t,className:r(c?`text-foreground`:`text-muted-foreground italic`),"data-testid":n,children:c||(e.translatable?l(`hEMvuYfUEqP`,`Click to translate...`):``)})}function C({sourceRuns:e,targetRuns:t}){let n=(0,w.useMemo)(()=>o(g(e),g(t)),[e,t]);if(n.valid&&n.warnings.length===0)return null;let i=[...n.errors,...n.warnings].map(e=>e.message).join(`
+`);return(0,T.jsx)(`span`,{title:i,"data-testid":`tag-warning`,className:r(`ml-1 cursor-help inline-flex`,n.errors.length>0?`text-destructive`:`text-warning-ink`),children:(0,T.jsx)(d,{className:`w-3.5 h-3.5`})})}var w,T;function E(){return(E=e((()=>{c(),i(),w=t(),y(),b(),u(),T=n(),S.__docgenInfo={description:`Collapsed-cell renderer for a target. Handles three shapes uniformly
+so the grid and the review surfaces render targets identically:
+
+  1. Plural target (one plural run, or ICU text spelling one)
+     → \`other\` form (or first present) rendered through
+       FormattedSourceDisplay with its codes as chips, plus a
+       "plural" badge so the row signals there are more forms behind the
+       click-to-edit.
+  2. Single target on a block with inline codes
+     → chip rendering, with a warning when its codes differ from the
+       source's.
+  3. Plain target → text.
+
+Extracted from TranslationEditor so the shared TableView (and any future
+row-based surface) renders targets identically.`,methods:[],displayName:`CollapsedTargetCell`,props:{block:{required:!0,tsType:{name:`EditorBlock`},description:``},locale:{required:!0,tsType:{name:`string`},description:``},testId:{required:!0,tsType:{name:`string`},description:``}}},C.__docgenInfo={description:`Warning icon when a target's inline codes differ from the source's.`,methods:[],displayName:`RowTagWarning`,props:{sourceRuns:{required:!0,tsType:{name:`unknown`},description:``},targetRuns:{required:!0,tsType:{name:`unknown`},description:``}}}})))()}export{E as n,S as t};
