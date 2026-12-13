@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{t}from"./src-BvlVVeJN.js";import{a as n,i as r}from"./codedText-BLcQ6e1w.js";function i(e){return n(r(e??[]))}function a(e){return i(e).spans}function o(){return(o=e((()=>{t()})))()}export{o as n,a as t};
