@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BfSTDCm3.js";e();
