@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{du as t,fu as n}from"./iframe-BOsKRsOt.js";var r,i;function a(){return(a=e((()=>{n(),r={name:`circle`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}]]},r.node,i=t(r)})))()}export{a as n,i as t};
