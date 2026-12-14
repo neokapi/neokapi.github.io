@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-CSTRtmg7.js";e();
