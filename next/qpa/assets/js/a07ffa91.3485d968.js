@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkneokapi_docs=globalThis.webpackChunkneokapi_docs||[]).push([[44346],{30831(a){a.exports=JSON.parse('{"labId":"kbf-anatomy"}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkneokapi_docs=globalThis.webpackChunkneokapi_docs||[]).push([[66787],{37760(s){s.exports=JSON.parse('{"labId":"mart-tools"}')}}]);
