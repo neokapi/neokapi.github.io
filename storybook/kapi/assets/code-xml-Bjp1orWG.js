@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{du as t,fu as n}from"./iframe-ByZk6BUp.js";var r,i;function a(){return(a=e((()=>{n(),r={name:`code-xml`,size:24,node:[[`path`,{d:`m18 16 4-4-4-4`,key:`1inbqp`}],[`path`,{d:`m6 8-4 4 4 4`,key:`15zrgr`}],[`path`,{d:`m14.5 4-5 16`,key:`e7oirm`}]],aliases:[`code-2`]},r.node,i=t(r)})))()}export{a as n,i as t};
