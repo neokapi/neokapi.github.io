@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Redaction and clearance | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/context/redaction"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Redaction and clearance | neokapi"><meta data-rh="true" name="description" content="Architecture decision: redaction replaces sensitive spans with protected placeholders before content leaves the machine, keeping the original in a local vault; the policy resolves per file and is read at every point content can leave."><meta data-rh="true" property="og:description" content="Architecture decision: redaction replaces sensitive spans with protected placeholders before content leaves the machine, keeping the original in a local vault; the policy resolves per file and is read at every point content can leave."><meta data-rh="true" name="keywords" content="redaction,sensitive content,placeholders,unredact,vault,privacy,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/context/redaction"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/redaction" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/redaction" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Redaction and clearance","item":"https://neokapi.github.io/next/contribute/architecture/context/redaction"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.43442599.js" defer="defer"></script>
-<script src="/next/assets/js/main.1f9ea9fd.js" defer="defer"></script>
+<title data-rh="true">Redaction and clearance | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/context/redaction"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Redaction and clearance | neokapi"><meta data-rh="true" name="description" content="Architecture decision: redaction replaces sensitive spans with protected placeholders before content leaves the machine, and keeps the original in a local vault. The policy resolves per file, and every point where content can leave the machine reads it."><meta data-rh="true" property="og:description" content="Architecture decision: redaction replaces sensitive spans with protected placeholders before content leaves the machine, and keeps the original in a local vault. The policy resolves per file, and every point where content can leave the machine reads it."><meta data-rh="true" name="keywords" content="redaction,sensitive content,placeholders,unredact,vault,privacy,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/context/redaction"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/redaction" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/redaction" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/redaction" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Redaction and clearance","item":"https://neokapi.github.io/next/contribute/architecture/context/redaction"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
+<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
+<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,244 +15,254 @@
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
 <p>Redaction replaces sensitive spans (people, unreleased product names, internal
 roles, secrets) with protected placeholders before content goes to a model or
-an external tool, and restores the originals afterwards. The defining property
-is <strong>locality</strong>: the original value stays on the machine. Detection runs
-offline by default. The replacement carries only a coarse category. The
-original-to-placeholder mapping lives in a local vault, which is never
-serialized into content handed to a tool, a prompt or an exchange file.</p>
-<p>The capability is framework-native, a peer of pseudo-translation and
-search-and-replace. It ships as two pipeline
-tools (<code>redact</code> and <code>unredact</code>), a built-in <code>secure-translate</code> flow, and
-integration with extract, merge, ingest and every model request.</p>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:420px;max-width:870.8px"><svg viewBox="0 0 870.8 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Redaction: sensitive spans are blacked out with a marker (categories shown where known) before translation, then restored locally"><defs><filter id="kdx-marker-1vliqib" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="2" seed="2" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><g><path class="kdx-channel" d="M 306.5 52 L 306.5 96"></path><path class="kdx-arrow" d="M 302.5 94 L 310.5 94 L 306.5 102 Z"></path><text class="kdx-chan" x="318.5" y="81" font-size="12.5">redact</text></g><g><path class="kdx-channel" d="M 306.5 142 L 306.5 186"></path><path class="kdx-arrow" d="M 302.5 184 L 310.5 184 L 306.5 192 Z"></path><text class="kdx-chan" x="318.5" y="171" font-size="12.5">translate, then unredact</text></g><rect class="kdx-box" x="16" y="12" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="37" font-size="15">Email Sarah Chen the Project Halcyon launch date.</text><rect class="kdx-box kdx-box--check" x="16" y="102" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="127" font-size="15" textLength="54" lengthAdjust="spacingAndGlyphs">Email </text><g transform="rotate(1.50 131 122)"><rect class="kdx-redact-chip" x="89" y="110" width="84" height="22" rx="3" filter="url(#kdx-marker-1vliqib)"></rect><text class="kdx-redact-label" x="131" y="126" text-anchor="middle" font-size="12.5">Person</text></g><text class="kdx-mono" x="176" y="127" font-size="15" textLength="45" lengthAdjust="spacingAndGlyphs"> the </text><g transform="rotate(0.50 288.5 122)"><rect class="kdx-blackout" x="224" y="111" width="129" height="20" rx="2" filter="url(#kdx-marker-1vliqib)"></rect></g><text class="kdx-mono" x="356" y="127" font-size="15" textLength="117" lengthAdjust="spacingAndGlyphs"> launch date.</text><text class="kdx-note" x="613" y="126" font-size="12.5">what leaves: placeholders, no originals</text><rect class="kdx-box kdx-box--translate" x="16" y="192" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="217" font-size="15">Envoyez à Sarah Chen la date de lancement de Project Halcyon.</text><text class="kdx-note" x="613" y="216" font-size="12.5">originals restored from the local vault</text></svg></div></div><p class="kdx-caption">A redacted span leaves as a placeholder and returns to its original from the vault.</p></div>
+an external tool. It restores the originals afterwards. The main property is
+<strong>locality</strong>: the original value stays on the machine. Detection runs offline
+by default. The replacement contains only a coarse category. The mapping from
+original to placeholder is stored in a local vault. The vault is never
+serialized into content passed to a tool, a prompt or an exchange file.</p>
+<p>Redaction is part of the framework, like pseudo-translation and
+search-and-replace. It consists of two pipeline tools (<code>redact</code> and
+<code>unredact</code>), a built-in <code>secure-translate</code> flow, and integration with
+extract, merge, ingest and every model request.</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:420px;max-width:870.8px"><svg viewBox="0 0 870.8 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Redaction: sensitive spans are blacked out with a marker (categories shown where known) before translation, then restored locally"><defs><filter id="kdx-marker-1vliqib" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.035" numOctaves="2" seed="2" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><g><path class="kdx-channel" d="M 306.5 52 L 306.5 96"></path><path class="kdx-arrow" d="M 302.5 94 L 310.5 94 L 306.5 102 Z"></path><text class="kdx-chan" x="318.5" y="81" font-size="12.5">redact</text></g><g><path class="kdx-channel" d="M 306.5 142 L 306.5 186"></path><path class="kdx-arrow" d="M 302.5 184 L 310.5 184 L 306.5 192 Z"></path><text class="kdx-chan" x="318.5" y="171" font-size="12.5">translate, then unredact</text></g><rect class="kdx-box" x="16" y="12" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="37" font-size="15">Email Sarah Chen the Project Halcyon launch date.</text><rect class="kdx-box kdx-box--check" x="16" y="102" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="127" font-size="15" textLength="54" lengthAdjust="spacingAndGlyphs">Email </text><g transform="rotate(1.50 131 122)"><rect class="kdx-redact-chip" x="89" y="110" width="84" height="22" rx="3" filter="url(#kdx-marker-1vliqib)"></rect><text class="kdx-redact-label" x="131" y="126" text-anchor="middle" font-size="12.5">Person</text></g><text class="kdx-mono" x="176" y="127" font-size="15" textLength="45" lengthAdjust="spacingAndGlyphs"> the </text><g transform="rotate(0.50 288.5 122)"><rect class="kdx-blackout" x="224" y="111" width="129" height="20" rx="2" filter="url(#kdx-marker-1vliqib)"></rect></g><text class="kdx-mono" x="356" y="127" font-size="15" textLength="117" lengthAdjust="spacingAndGlyphs"> launch date.</text><text class="kdx-note" x="613" y="126" font-size="12.5">sent out: placeholders only</text><rect class="kdx-box kdx-box--translate" x="16" y="192" width="581" height="40" rx="8"></rect><text class="kdx-mono" x="32" y="217" font-size="15">Envoyez à Sarah Chen la date de lancement de Project Halcyon.</text><text class="kdx-note" x="613" y="216" font-size="12.5">originals restored from the local vault</text></svg></div></div><p class="kdx-caption">A redacted span is sent as a placeholder. The original is restored from the vault.</p></div>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
-<p>Content is translated with cloud models and external tools, and some source
-must not be disclosed to either: pre-announcement product names, named
-individuals, confidential roles. The requirement has two sides. The sensitive
-text must be absent from anything that leaves the machine, and the finished
-translation must read naturally with the originals back in place.</p>
-<p>A find-and-replace meets one side at most. Storing the mapping with the
-document leaks it, and keeping no mapping loses the ability to restore. The
-content model already has the right primitive, the placeholder run, whose
-semantics name redaction as a use case, and the streaming pipeline preserves
+<p>Content is translated with cloud models and external tools. Some source text
+must not be sent to either, such as pre-announcement product names, named
+individuals and confidential roles. There are two requirements. The
+sensitive text must be absent from anything that leaves the machine. The
+finished translation must read naturally with the originals back in place.</p>
+<p>A find-and-replace meets at most one of these. Storing the mapping with the
+document leaks it. Keeping no mapping makes restoration impossible. The
+content model already has a suitable primitive, the placeholder run. Its
+semantics list redaction as a use case, and the streaming pipeline preserves
 inline codes across translation.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-placeholder-model">The placeholder model<a href="#the-placeholder-model" class="hash-link" aria-label="Direct link to The placeholder model" title="Direct link to The placeholder model" translate="no">​</a></h3>
 <p>A redacted span becomes a placeholder run with a type of the form
-<code>redaction:&lt;category&gt;</code>, mirroring the <code>entity:</code> prefix of the semantic
-vocabulary (<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). The run carries a
-stable id (the token), a visible stand-in (default template
-<code>[REDACTED:{category}]</code>), and constraints marking it non-deletable and
-non-cloneable. Categories are free-form strings, with a recommended set in the
-defaults.</p>
-<p><strong>The run holds the original text in no field.</strong> Any serialized artifact can
-therefore be scanned for the secret, and a clean scan is the audit.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-locality-guarantee">The locality guarantee<a href="#the-locality-guarantee" class="hash-link" aria-label="Direct link to The locality guarantee" title="Direct link to The locality guarantee" translate="no">​</a></h3>
-<p>The original is stored only in a <strong>vault</strong>. Each backing serves one lifetime:</p>
+<code>redaction:&lt;category&gt;</code>, which follows the <code>entity:</code> prefix of the semantic
+vocabulary (<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). The run has
+a stable id (the token), a visible stand-in (default template
+<code>[REDACTED:{category}]</code>), and constraints that mark it non-deletable and
+non-cloneable. Categories are free-form strings. The defaults contain a
+recommended set.</p>
+<p><strong>No field of the run contains the original text.</strong> Any serialized artifact
+can therefore be scanned for the secret. A scan that finds nothing is the
+audit.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-locality-guarantee">Locality<a href="#the-locality-guarantee" class="hash-link" aria-label="Direct link to Locality" title="Direct link to Locality" translate="no">​</a></h3>
+<p>The original is stored only in a <strong>vault</strong>. Each backing is used for one
+lifetime:</p>
 <table><thead><tr><th>Backing</th><th>Where</th><th>For</th></tr></thead><tbody><tr><td>A secret annotation on the block</td><td>process memory</td><td>single-run flows and single-tool runs</td></tr><tr><td>A batch sidecar</td><td><code>vault/batches/&lt;batch-id&gt;.json</code> in the checkout&#x27;s state directory</td><td>the extract, external tool, merge round trip, including a project&#x27;s redacted <code>.kpz</code></td></tr><tr><td>A package sidecar</td><td><code>&lt;package&gt;.kpz.vault</code>, beside the package</td><td>a redacted <code>.kpz</code> extracted from files outside a project</td></tr><tr><td>The project vault</td><td><code>vault/redaction.json</code> in the checkout&#x27;s state directory</td><td>continuous ingest and the operation log, which have no batch id</td></tr></tbody></table>
-<p>The secret annotation sits under a key no format writer serializes, and
-<code>unredact</code> deletes it after restoring, so it cannot reach an output file. File
-vaults are written owner-only and key each original by document, block ID and
-token, because block IDs and tokens repeat across files. A vault written by an
-older or newer kapi than the reader accepts is refused rather than rewritten,
-since it holds the only copy of the originals. File format and version window:
+<p>The secret annotation is stored under a key that no format writer
+serializes. <code>unredact</code> deletes it after restoring, so it cannot reach an
+output file. File vaults are written owner-only. They key each original by
+document, block ID and token, because block IDs and tokens repeat across
+files. If a vault was written by a kapi version outside the range the reader
+accepts, the reader rejects it and does not rewrite it, because it contains
+the only copy of the originals. File format and version window:
 <a class="" href="/next/contribute/implementation/context/redaction#vault-files">Vault files</a>.</p>
-<p><code>vault/</code> sits beside <code>work/</code> in the checkout&#x27;s state directory
-(<a class="" href="/next/contribute/architecture/context/project-model">the project model</a>). The two differ in kind. Losing <code>work/</code> costs
-CPU, so deleting it is always safe. The vault is the only place originals are
-kept, so losing it means redacted content cannot be restored, and kapi never
-deletes it. The directory is created owner-only and kept out of version
-control before anything is withheld into it.</p>
-<p>For model calls the guarantee is structural. A block with inline codes is
-rendered through the placeholder protocol, which presents each placeholder as
-an opaque token, so the model receives neither the original nor the visible
-label. The response is matched back to the source run by id, and the
-placeholder survives the round trip
+<p><code>vault/</code> is beside <code>work/</code> in the checkout&#x27;s state directory
+(<a class="" href="/next/contribute/architecture/context/project-model">the project model</a>). The two are different. If <code>work/</code> is
+lost, kapi recomputes it with CPU time, so deleting it is always safe. The
+vault is the only place where originals are kept. If it is lost, redacted
+content cannot be restored. kapi never deletes it. kapi creates the directory
+owner-only and excludes it from version control before it writes anything to
+it.</p>
+<p>For model calls the guarantee comes from the structure. A block with inline
+codes is rendered through the placeholder protocol, which shows each
+placeholder as an opaque token. The model therefore receives neither the
+original nor the visible label. The response is matched back to the source
+run by id, and the placeholder is kept through the round trip
 (<a class="" href="/next/contribute/architecture/multilingual/prompts-and-batching">Prompts and batching</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="redacted-packages">Redacted packages<a href="#redacted-packages" class="hash-link" aria-label="Direct link to Redacted packages" title="Direct link to Redacted packages" translate="no">​</a></h3>
-<p>A <code>.kpz</code> carries each source file as a skeleton holding the text of every
-block, and a skeleton has no placeholder form. A package written under a
-policy therefore carries a redacted copy of each source file, in which every
+<p>A <code>.kpz</code> stores each source file as a skeleton that contains the text of
+every block. A skeleton has no placeholder form. A package written under a
+policy therefore contains a redacted copy of each source file, in which every
 placeholder is written as its visible token. The skeleton, the optional raw
-source and the content-memory lookups all read that copy, and memory matches
-or terms concepts that contain a withheld value are left out of the package.
-Extract re-scans the redacted bytes with the same detector and rejects a file
-in which a value survives (in markup, in a field the reader does not extract,
-or across an inline code).</p>
-<p>The manifest records the vault&#x27;s ID, and the vault stays outside the package:
-among the project&#x27;s batch vaults, or beside the package for an extract from
-loose files. <code>kapi merge</code> refuses a redacted package whose vault is absent or
-carries another ID, restores by visible token within each block, and stops on a
-translation that still holds a placeholder after the restore. A tool run over
-a package reads and writes tokens and never reads the vault. Detail:
+source and the content-memory lookups all read that copy. Memory matches and
+terms concepts that contain a withheld value are left out of the package.
+Extract scans the redacted bytes again with the same detector. It rejects a
+file in which a value remains: in markup, in a field the reader does not
+extract, or across an inline code.</p>
+<p>The manifest records the vault&#x27;s ID. The vault is kept outside the package:
+with the project&#x27;s batch vaults, or beside the package for an extract from
+loose files. <code>kapi merge</code> rejects a redacted package whose vault is missing or
+has a different ID. It restores by visible token within each block. It stops
+on a translation that still contains a placeholder after the restore. A tool
+run over a package reads and writes tokens and never reads the vault. Detail:
 <a class="" href="/next/contribute/implementation/context/redaction#redacted-packages">Redacted packages</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="detection">Detection<a href="#detection" class="hash-link" aria-label="Direct link to Detection" title="Direct link to Detection" translate="no">​</a></h3>
-<p>Detection produces spans (byte offsets plus a category) that the redaction
-pass consumes. Two backends:</p>
+<p>Detection produces spans (byte offsets plus a category). The redaction pass
+uses them. There are two backends:</p>
 <ul>
 <li class=""><strong>Rules</strong> (default, offline): literal terms and regular expressions from a
-dedicated rules file. Deterministic, and the only backend that keeps the
-locality guarantee without qualification.</li>
-<li class=""><strong>Entities</strong> (opt-in): <code>redact</code> reads the entity annotations an upstream
-<code>entity-extract</code> step left on the block and redacts the configured
-categories. A local model keeps everything on the machine. A cloud model
-trades that for coverage during detection only. Naming a category in
-<code>redact</code>&#x27;s entity-type list enables entity detection. Dates, times,
-currencies and measurements are outside the defaults, because they usually
-need locale formatting rather than hiding.</li>
+dedicated rules file. This backend is deterministic. It is the only backend
+that keeps the locality guarantee without exceptions.</li>
+<li class=""><strong>Entities</strong> (opt-in): <code>redact</code> reads the entity annotations that an
+upstream <code>entity-extract</code> step added to the block, and redacts the
+configured categories. A local model keeps everything on the machine. A
+cloud model gives better coverage, but sends the source during detection.
+Listing a category in <code>redact</code>&#x27;s entity-type list enables entity
+detection. Dates, times, currencies and measurements are not in the
+defaults, because they usually need locale formatting and do not need to be
+hidden.</li>
 </ul>
 <p>Entity detection needs no condition language in the tool schema. The
-credential requirement is declared statically on <code>entity-extract</code>, and adding
-that tool to a flow is composition. The input requirement is a config-derived
-IO contract: when <code>redact</code>&#x27;s config enables entities, a contract resolver makes
-its <code>entity</code> port required, so a flow with no upstream producer fails
-data-flow validation instead of passing content through unredacted
+credential requirement is declared statically on <code>entity-extract</code>. Adding
+that tool to a flow is ordinary composition. The input requirement is an IO
+contract derived from config. When <code>redact</code>&#x27;s config enables entities, a
+contract resolver makes its <code>entity</code> port required. A flow with no upstream
+producer then fails data-flow validation. It does not pass content through
+unredacted
 (<a class="" href="/next/contribute/architecture/engine/tool-system">the tool system</a>).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="redaction-is-a-structured-edit">Redaction is a structured edit<a href="#redaction-is-a-structured-edit" class="hash-link" aria-label="Direct link to Redaction is a structured edit" title="Direct link to Redaction is a structured edit" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="redaction-is-a-structured-edit">Redaction as a structured edit<a href="#redaction-is-a-structured-edit" class="hash-link" aria-label="Direct link to Redaction as a structured edit" title="Direct link to Redaction as a structured edit" translate="no">​</a></h3>
 <p><code>redact</code> is a <strong>transformer</strong> (<a class="" href="/next/contribute/architecture/engine/tool-system">the tool system</a>). It
-produces an edit plan (span-to-replacement edits plus the originals to vault),
-and the framework applier rewrites the source. Because the plan is a known
-span map, the applier rebases surviving run-anchored overlays onto the
-redacted runs in one pass: a term annotation follows the rewrite, and a span
-overlapping a redacted span, including the consumed entity spans, is dropped.
-The applier vaults originals as it replaces, so the rewrite and the secret
-capture are atomic.</p>
+produces an edit plan: span-to-replacement edits plus the originals to store
+in the vault. The framework applier rewrites the source. The plan is a known
+span map, so the applier moves the remaining run-anchored overlays onto the
+redacted runs in one pass. A term annotation moves with the rewrite. A span
+that overlaps a redacted span is dropped, including the entity spans that
+<code>redact</code> used. The applier stores originals in the vault as it replaces them,
+so the rewrite and the vault write are atomic.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="restoration">Restoration<a href="#restoration" class="hash-link" aria-label="Direct link to Restoration" title="Direct link to Restoration" translate="no">​</a></h3>
-<p><code>unredact</code> and <code>kapi merge</code> restore by two paths, because formats differ in
-whether they keep inline structure on write:</p>
+<p><code>unredact</code> and <code>kapi merge</code> restore in two ways, because some formats keep
+inline structure on write and some do not:</p>
 <ul>
-<li class=""><strong>By placeholder id</strong>, for structure-preserving carriers: in-process
-pipelines, XLIFF, and machine-translation engines that receive the
-placeholder as a markup element.</li>
-<li class=""><strong>By visible token text</strong>, for carriers that flatten the placeholder to its
-string. The visible token is unique within a block, so the match is
-unambiguous.</li>
+<li class=""><strong>By placeholder id</strong>, for formats and channels that keep the structure:
+in-process pipelines, XLIFF, and machine-translation engines that receive
+the placeholder as a markup element.</li>
+<li class=""><strong>By visible token text</strong>, for formats and channels that flatten the
+placeholder to its string. The visible token is unique within a block, so
+the match is unambiguous.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-policy-and-its-readers">The policy and its readers<a href="#the-policy-and-its-readers" class="hash-link" aria-label="Direct link to The policy and its readers" title="Direct link to The policy and its readers" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-policy-and-its-readers">Policy and readers<a href="#the-policy-and-its-readers" class="hash-link" aria-label="Direct link to Policy and readers" title="Direct link to Policy and readers" translate="no">​</a></h3>
 <p>The recipe declares redaction under <code>defaults.redaction</code>, on a collection and
-on a content item. Each declaration points at a separate rules file, so the
-sensitive term list stays out of the committed recipe:</p>
+on a content item. Each declaration refers to a separate rules file, so the
+sensitive term list is kept out of the committed recipe:</p>
 <div class="language-yaml codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-yaml codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">defaults</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">redaction</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">enabled</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean important" style="color:#36acaa">true</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">rules</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> redaction.yaml         </span><span class="token comment" style="color:#999988;font-style:italic"># keep it out of version control</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">detectors</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token plain">rules</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">            </span><span class="token comment" style="color:#999988;font-style:italic"># opt in: entities</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">placeholder</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;[REDACTED:{category}]&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">collections</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">name</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> legal</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">redaction</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">                    </span><span class="token comment" style="color:#999988;font-style:italic"># replaces defaults.redaction for these files</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">enabled</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean important" style="color:#36acaa">true</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token key atrule" style="color:#00a4db">rules</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> legal</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">redaction.yaml</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">content</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token key atrule" style="color:#00a4db">path</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;legal/*.md&quot;</span><br></div></code></pre></div></div>
-<p>A file&#x27;s policy is the most specific declaration covering it: the claiming
-item, else its collection, else the defaults.
-The winning declaration replaces the others whole, with no merge of rules,
-detectors or placeholders, and <code>enabled: false</code> takes a scope out of redaction.
-Content in no file (an MCP call&#x27;s text) falls under the defaults. The policy is
-a per-file setting today and does not yet resolve through the context point
+<p>A file&#x27;s policy is the most specific declaration that covers it: the
+content item that matches the file, or else its collection, or else the
+defaults. The selected declaration replaces the others completely. Rules,
+detectors and placeholders are not merged. <code>enabled: false</code> turns redaction
+off for a scope. Content that is not in a file (the text of an MCP call) uses
+the defaults. The policy is a per-file setting. It does not resolve through
+the context point
 (<a class="" href="/next/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>).</p>
-<p>A policy with one reader fails open everywhere else, so the policy is read at
-every point content can leave, and each reader applies the policy of the file
-it holds:</p>
+<p>If only one component read the policy, content would leave unredacted through
+every other path. Every point where content can leave the machine therefore
+reads the policy. Each reader applies the policy of the file it is
+processing:</p>
 <ol>
 <li class=""><strong>Extract.</strong> <code>kapi extract</code> redacts each source before memory pre-fill and
-writes the batch sidecar. Merge restores the incoming source always and the
-target unless told otherwise.</li>
-<li class=""><strong>Ingest.</strong> The push to a venue redacts each file as it is read in and
-vaults into the project vault.</li>
-<li class=""><strong>The flow placement gate.</strong> A project that declares redaction rejects any
-flow that sends source to a remote destination without a <code>redact</code> step
-ahead of it, and any flow that sends source out after <code>unredact</code> without
-redacting again. The gate refuses
-rather than inserting a step, because a silent rewrite would change what the
-user&#x27;s flow means. A <code>redact</code> step with no rules of its own redacts each
-file under that file&#x27;s policy.</li>
+writes the batch sidecar. Merge always restores the incoming source. It
+restores the target unless configured otherwise.</li>
+<li class=""><strong>Ingest.</strong> The push to a venue redacts each file as it reads it, and
+stores the originals in the project vault.</li>
+<li class=""><strong>The flow placement gate.</strong> In a project that declares redaction, the
+gate rejects two kinds of flow: a flow that sends source to a remote
+destination without a <code>redact</code> step before it, and a flow that sends
+source out after <code>unredact</code> without redacting again. The gate rejects the
+flow and does not insert a step, because a silent rewrite would change
+the meaning of the user&#x27;s flow. A <code>redact</code> step with no rules of its own
+redacts each file under that file&#x27;s policy.</li>
 <li class=""><strong>Single-tool runs.</strong> <code>kapi exec &lt;tool&gt;</code> and the MCP tools that run one
-registry tool compose no user flow, so the run places <code>redact</code> ahead of a
-tool whose contract carries an API call or a process execution
-(<code>external-command</code>), and <code>unredact</code> after it. A tool with no declared
-contract is refused under a policy. <code>external-command</code> fails a block whose
-program altered a placeholder token.</li>
-<li class=""><strong>The deeper look.</strong> Each chunk sent to a model holds blocks under one
-policy and is redacted under it first.</li>
-<li class=""><strong>The operation log.</strong> The record of an applied edit travels to every
-context backend the project shares its context through
-(<a class="" href="/next/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>),
-so the recorder redacts it under the document&#x27;s policy and vaults into the
-project vault. A record whose policy cannot be settled keeps revisions and
-hashes only.</li>
+registry tool do not use a user flow. The run therefore places <code>redact</code>
+before any tool whose contract includes an API call or a process
+execution (<code>external-command</code>), and <code>unredact</code> after it. Under a policy,
+kapi rejects a tool with no declared contract. <code>external-command</code> fails a
+block whose program changed a placeholder token.</li>
+<li class=""><strong>The deeper look.</strong> Each chunk sent to a model contains blocks under one
+policy, and is redacted under that policy first.</li>
+<li class=""><strong>The operation log.</strong> The record of an applied edit is sent to every
+context backend that the project shares its context through
+(<a class="" href="/next/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>).
+The recorder therefore redacts it under the document&#x27;s policy and stores
+the originals in the project vault. If the policy for a record cannot be
+determined, the record keeps only revisions and hashes.</li>
 </ol>
-<p>The desktop review&#x27;s AI actions, <code>kapi voice check --ai</code> and <code>kapi terms expand</code> also run under the policy of the content they send. Per-reader detail:
+<p>The desktop review&#x27;s AI actions, <code>kapi voice check --ai</code> and
+<code>kapi terms expand</code> also apply the policy of the content they send.
+Per-reader detail:
 <a class="" href="/next/contribute/implementation/context/redaction#readers">Readers</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="everything-a-request-carries">Everything a request carries<a href="#everything-a-request-carries" class="hash-link" aria-label="Direct link to Everything a request carries" title="Direct link to Everything a request carries" translate="no">​</a></h3>
-<p>A model request carries more than the block: neighbouring blocks, the block&#x27;s
-key, its prior version from the content memory
-(<a class="" href="/next/contribute/architecture/context/content-memory">Content memory</a>), rejected drafts and reviewers&#x27; notes, term
-rules (<a class="" href="/next/contribute/architecture/context/terms">Terms</a>), the voice guide
-(<a class="" href="/next/contribute/architecture/context/voice-profiles">Voice profiles</a>), instructions and presets. The policy covers
-all of it.</p>
-<p>The redact step leaves its policy on each block&#x27;s secret annotation. A tool&#x27;s
-view of the block binds the redaction egress to the call&#x27;s context, and every
-AI tool wraps its provider in a redacting wrapper, which redacts every text
-part and request field before the provider sends it. The wrapper matches the
-policy&#x27;s rules and, by literal text, every original the request&#x27;s blocks
-already withhold, so a value an entity step found is also redacted where it
-appears beside the block. A withheld value is drawn as the token the request
-already shows for it, and a value met only beside the block takes a fresh
-token kept in the block&#x27;s entry, so <code>unredact</code> can restore it. A prompt that
-carries text alone draws each placeholder as its visible token. The prompt
-recorder sits inside the wrapper, so <code>--explain-prompts</code> shows the request as
-sent.</p>
-<p>Two paths stay outside the wrapper: media payloads, which rules cannot match,
-and machine-translation plugin engines, which receive the redacted block with
-placeholder elements through their own provider. The full table of request
-strings, token sharing and exclusions:
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="everything-a-request-carries">Request contents<a href="#everything-a-request-carries" class="hash-link" aria-label="Direct link to Request contents" title="Direct link to Request contents" translate="no">​</a></h3>
+<p>A model request contains more than the block. It also contains neighbouring
+blocks, the block&#x27;s key, its prior version from the content memory
+(<a class="" href="/next/contribute/architecture/context/content-memory">Content memory</a>), rejected drafts and reviewers&#x27; notes,
+term rules (<a class="" href="/next/contribute/architecture/context/terms">Terms</a>), the voice guide
+(<a class="" href="/next/contribute/architecture/context/voice-profiles">Voice profiles</a>), instructions and presets. The policy
+applies to all of it.</p>
+<p>The redact step stores its policy on each block&#x27;s secret annotation. A tool&#x27;s
+view of the block binds the redaction egress to the call&#x27;s context. Every AI
+tool wraps its provider in a redacting wrapper. The wrapper redacts every text
+part and request field before the provider sends it. It matches the policy&#x27;s
+rules. It also matches, by literal text, every original that the request&#x27;s
+blocks have already withheld. A value that an entity step found is therefore
+also redacted where it appears outside the block. A withheld value is shown as
+the token that the request already uses for it. A value found only outside
+the block gets a new token, stored in the block&#x27;s entry, so <code>unredact</code> can
+restore it. A text-only prompt shows each placeholder as its visible token.
+The prompt recorder runs inside the wrapper, so <code>--explain-prompts</code> shows the
+request as sent.</p>
+<p>Two paths are outside the wrapper. Media payloads are outside it because rules
+cannot match them. Machine-translation plugin engines are outside it because
+they receive the redacted block with placeholder elements through their own
+provider. The full table of request strings, token sharing and exclusions:
 <a class="" href="/next/contribute/implementation/context/redaction#redacting-a-model-request">Redacting a model request</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="cli-surface">CLI surface<a href="#cli-surface" class="hash-link" aria-label="Direct link to CLI surface" title="Direct link to CLI surface" translate="no">​</a></h3>
 <p><code>kapi run secure-translate</code> runs <code>reader → redact → translate → unredact → writer</code> in process. <code>kapi run redact-pii</code> runs <code>entity-extract</code> then <code>redact</code>.
-<code>kapi extract --redact</code> (or <code>--redact-rules &lt;path&gt;</code>) emits a redacted
+<code>kapi extract --redact</code> (or <code>--redact-rules &lt;path&gt;</code>) writes a redacted
 bilingual file, and <code>kapi merge</code> restores from its sidecar. Flags:
 <a class="" href="/next/contribute/implementation/context/redaction#cli-surface">CLI surface</a>. The
 user guide is <a class="" href="/next/framework/redaction">Redaction</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="open-direction-clearance-as-a-destination-ladder">Open direction: clearance as a destination ladder<a href="#open-direction-clearance-as-a-destination-ladder" class="hash-link" aria-label="Direct link to Open direction: clearance as a destination ladder" title="Direct link to Open direction: clearance as a destination ladder" translate="no">​</a></h3>
-<p>Redaction is binary at each reader: a span is withheld or it is not. The
-direction it points at is <strong>clearance</strong>, governance at a point over a ladder of
-destinations, where the working tree holds originals and each further
-destination needs explicit clearance. No clearance level exists in the tree
-yet. The exclusion the vault encodes is expressed by its placement and by this
-decision, and no policy can state it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="open-direction-clearance-as-a-destination-ladder">Open direction: clearance levels<a href="#open-direction-clearance-as-a-destination-ladder" class="hash-link" aria-label="Direct link to Open direction: clearance levels" title="Direct link to Open direction: clearance levels" translate="no">​</a></h3>
+<p>Redaction is binary at each reader: a span is either withheld or sent. A
+possible extension is <strong>clearance</strong>: governance at a point over an ordered
+list of destinations. The working tree would contain originals, and each
+further destination would need explicit clearance. No clearance level exists
+in the code. The vault&#x27;s exclusion from sharing is defined by where the vault
+is stored and by this decision. No policy setting can express it.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="rationale">Rationale<a href="#rationale" class="hash-link" aria-label="Direct link to Rationale" title="Direct link to Rationale" translate="no">​</a></h2>
-<p><strong>Placeholder runs over text substitution.</strong> Inline codes are already
-protected from translation, survive the streaming pipeline and round-trip
-through bilingual formats. A model and an external tool treat a redaction as
-they treat any other protected token.</p>
-<p><strong>The original kept off the run.</strong> The guarantee becomes auditable: any
-serialized artifact can be scanned for the secret.</p>
-<p><strong>Two restore paths.</strong> Id-based restore is exact but needs inline structure to
-survive. Plain-text carriers drop it, so a text match on a per-block-unique
-token covers them.</p>
-<p><strong>Rules by default, models opt-in.</strong> Rule-based detection is deterministic and
-offline and cannot itself leak. Model detection with a cloud model discloses
-source during detection, so it stays opt-in.</p>
+<p><strong>Placeholder runs instead of text substitution.</strong> Inline codes are already
+protected from translation. They pass through the streaming pipeline and
+round-trip through bilingual formats. A model and an external tool handle a
+redaction like any other protected token.</p>
+<p><strong>The original stored outside the run.</strong> This makes the guarantee auditable:
+any serialized artifact can be scanned for the secret.</p>
+<p><strong>Two restore paths.</strong> Restore by id is exact, but it needs the inline
+structure to be kept. Plain-text formats drop that structure. For them, a
+text match on a token that is unique per block works.</p>
+<p><strong>Rules by default, models opt-in.</strong> Rule-based detection is deterministic
+and offline, and it cannot leak anything itself. Model detection with a cloud
+model sends source during detection, so it is opt-in.</p>
 <p><strong>A separate rules file.</strong> The term list is itself sensitive. A separate file
-can stay untracked while the recipe records that redaction is enabled.</p>
+can stay untracked, and the recipe still records that redaction is enabled.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
 <ul>
-<li class="">No serialized artifact, prompt or exchange file holds a withheld original;
-the vault on the machine that withheld it is the only copy.</li>
-<li class="">Every egress point reads the same per-file policy, so adding a new path that
-sends content out means adding a reader, and the placement gate and the
-provider wrapper refuse paths that skip it.</li>
-<li class="">A vault cannot be regenerated. Deleting <code>work/</code> is free; deleting <code>vault/</code>
-makes withheld content unrecoverable.</li>
-<li class="">Entity detection improves coverage at the cost of a credentialed upstream
-step and, with a cloud model, disclosure during detection.</li>
+<li class="">No serialized artifact, prompt or exchange file contains a withheld
+original. The only copy is in the vault on the machine that withheld it.</li>
+<li class="">Every egress point reads the same per-file policy. A new path that sends
+content out needs a new reader. The placement gate and the provider wrapper
+reject paths that skip it.</li>
+<li class="">A vault cannot be regenerated. Deleting <code>work/</code> costs nothing. Deleting
+<code>vault/</code> makes withheld content unrecoverable.</li>
+<li class="">Entity detection improves coverage. It requires an upstream step with
+credentials, and with a cloud model it sends source during detection.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="see-also">See also<a href="#see-also" class="hash-link" aria-label="Direct link to See also" title="Direct link to See also" translate="no">​</a></h2>
 <ul>
-<li class=""><a class="" href="/next/contribute/architecture/context/project-model">The project model</a>: where the vault sits and
+<li class=""><a class="" href="/next/contribute/architecture/context/project-model">The project model</a>: where the vault is stored and
 what deleting <code>work/</code> costs.</li>
 <li class=""><a class="" href="/next/contribute/architecture/engine/processing-engine">Processing Engine</a>: the
-in-process vault riding the block through the stream.</li>
+in-process vault that moves with the block through the stream.</li>
 <li class=""><a class="" href="/next/contribute/architecture/engine/tool-system">Tool System</a>: transformers, IO
 contracts and the placement pass.</li>
 <li class=""><a class="" href="/next/contribute/architecture/foundations/content-model">Content Model</a>: placeholder
 runs and the semantic vocabulary.</li>
 <li class=""><a class="" href="/next/contribute/architecture/multilingual/bilingual-interop">Bilingual Format Interop</a>:
-the extract and merge round trip redaction slots into.</li>
+the extract and merge round trip that redaction is part of.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/context/redaction">Redaction</a>: vault format, packages, per-reader detail, request redaction.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/redaction.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/content-memory"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Content memory</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/context-operations"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Context operations</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-placeholder-model" class="table-of-contents__link toc-highlight">The placeholder model</a></li><li><a href="#the-locality-guarantee" class="table-of-contents__link toc-highlight">The locality guarantee</a></li><li><a href="#redacted-packages" class="table-of-contents__link toc-highlight">Redacted packages</a></li><li><a href="#detection" class="table-of-contents__link toc-highlight">Detection</a></li><li><a href="#redaction-is-a-structured-edit" class="table-of-contents__link toc-highlight">Redaction is a structured edit</a></li><li><a href="#restoration" class="table-of-contents__link toc-highlight">Restoration</a></li><li><a href="#the-policy-and-its-readers" class="table-of-contents__link toc-highlight">The policy and its readers</a></li><li><a href="#everything-a-request-carries" class="table-of-contents__link toc-highlight">Everything a request carries</a></li><li><a href="#cli-surface" class="table-of-contents__link toc-highlight">CLI surface</a></li><li><a href="#open-direction-clearance-as-a-destination-ladder" class="table-of-contents__link toc-highlight">Open direction: clearance as a destination ladder</a></li></ul></li><li><a href="#rationale" class="table-of-contents__link toc-highlight">Rationale</a></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 17:42 UTC · 08726c2</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/redaction.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/content-memory"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Content memory</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/context-operations"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Context operations</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-placeholder-model" class="table-of-contents__link toc-highlight">The placeholder model</a></li><li><a href="#the-locality-guarantee" class="table-of-contents__link toc-highlight">Locality</a></li><li><a href="#redacted-packages" class="table-of-contents__link toc-highlight">Redacted packages</a></li><li><a href="#detection" class="table-of-contents__link toc-highlight">Detection</a></li><li><a href="#redaction-is-a-structured-edit" class="table-of-contents__link toc-highlight">Redaction as a structured edit</a></li><li><a href="#restoration" class="table-of-contents__link toc-highlight">Restoration</a></li><li><a href="#the-policy-and-its-readers" class="table-of-contents__link toc-highlight">Policy and readers</a></li><li><a href="#everything-a-request-carries" class="table-of-contents__link toc-highlight">Request contents</a></li><li><a href="#cli-surface" class="table-of-contents__link toc-highlight">CLI surface</a></li><li><a href="#open-direction-clearance-as-a-destination-ladder" class="table-of-contents__link toc-highlight">Open direction: clearance levels</a></li></ul></li><li><a href="#rationale" class="table-of-contents__link toc-highlight">Rationale</a></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
 </body>
 </html>

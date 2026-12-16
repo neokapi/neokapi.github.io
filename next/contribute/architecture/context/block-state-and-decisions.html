@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Block state and the decision record | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Block state and the decision record | neokapi"><meta data-rh="true" name="description" content="Architecture decision: a project&#x27;s authored block state (approvals, rejections, review holds, notes) is an append-only, content-addressed decision ledger in core/state, a projection of the workspace&#x27;s operation log. A decision is bound to the pairing it was made about, the revisions of the translation and of its source, so staleness is derived on every read; the .kapi/state/ shards carry one checkout&#x27;s view as text."><meta data-rh="true" property="og:description" content="Architecture decision: a project&#x27;s authored block state (approvals, rejections, review holds, notes) is an append-only, content-addressed decision ledger in core/state, a projection of the workspace&#x27;s operation log. A decision is bound to the pairing it was made about, the revisions of the translation and of its source, so staleness is derived on every read; the .kapi/state/ shards carry one checkout&#x27;s view as text."><meta data-rh="true" name="keywords" content="project state,decision ledger,core/state,review,approval,convergence,append-only,content-addressed,revision,basis,staleness,decision context,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/block-state-and-decisions" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Block state and the decision record","item":"https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.43442599.js" defer="defer"></script>
-<script src="/next/assets/js/main.1f9ea9fd.js" defer="defer"></script>
+<title data-rh="true">Block state and the decision record | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Block state and the decision record | neokapi"><meta data-rh="true" name="description" content="Architecture decision: a project&#x27;s authored block state (approvals, rejections, review holds, notes) is stored in an append-only, content-addressed decision ledger in core/state, a projection of the workspace&#x27;s operation log. Each decision is bound to its pairing: the revisions of the translation and of its source. Staleness is derived on every read. The .kapi/state/ shards store one checkout&#x27;s view as text."><meta data-rh="true" property="og:description" content="Architecture decision: a project&#x27;s authored block state (approvals, rejections, review holds, notes) is stored in an append-only, content-addressed decision ledger in core/state, a projection of the workspace&#x27;s operation log. Each decision is bound to its pairing: the revisions of the translation and of its source. Staleness is derived on every read. The .kapi/state/ shards store one checkout&#x27;s view as text."><meta data-rh="true" name="keywords" content="project state,decision ledger,core/state,review,approval,convergence,append-only,content-addressed,revision,basis,staleness,decision context,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/block-state-and-decisions" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/block-state-and-decisions" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Block state and the decision record","item":"https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
+<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
+<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,231 +15,250 @@
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
 <p>A kapi project has three kinds of information. The <strong>recipe</strong> is
 configuration and the <strong>files</strong> are the deliverable. Between them is the
-project&#x27;s <strong>work</strong>, which is itself two kinds of thing:</p>
+project&#x27;s <strong>work</strong>, which has two parts:</p>
 <ul>
-<li class=""><strong>Derived state</strong>: parsed content, coverage, the rungs of the ladder that
-content alone determines. Deleting it and running again reproduces it.</li>
-<li class=""><strong>Authored block state</strong>: a person approving a translation, rejecting it,
-holding a block for review, assigning it, or writing a note about it. Nothing
-derives it, so it is kept.</li>
+<li class=""><strong>Derived state</strong>: parsed content, coverage, and the ladder rungs that
+follow from content alone. If you delete it and run again, kapi reproduces
+it.</li>
+<li class=""><strong>Authored block state</strong>: a person approves a translation, rejects it,
+holds a block for review, assigns it, or writes a note about it. No process
+can derive this, so kapi stores it.</li>
 </ul>
-<p>The framework keeps authored block state in a <strong>decision ledger</strong>: append-only,
-content-addressed, in the project&#x27;s context store
-(<a class="" href="/next/contribute/architecture/context/context-store-and-graph">the context store and graph</a>), and a projection of the workspace&#x27;s
-operation log. A decision is bound to the <strong>pairing</strong> it was made about, the
-translation and the source it renders, so a decision stops applying the moment
-either half changes, and applies again if the pairing returns. The shards under
-<code>.kapi/state/</code> carry one checkout&#x27;s view of the ledger as reviewable text.</p>
-<p>The end-user view of the ladders, the gates and the review queue is
+<p>The framework stores authored block state in a <strong>decision ledger</strong>. The ledger
+is append-only and content-addressed. It sits in the project&#x27;s context store
+(<a class="" href="/next/contribute/architecture/context/context-store-and-graph">the context store and graph</a>) and is a
+projection of the workspace&#x27;s operation log. A decision is bound to the
+<strong>pairing</strong> it was made about: the translation and the source it renders. A
+decision stops applying as soon as either half changes. It applies again if
+the pairing returns. The shards under <code>.kapi/state/</code> store one checkout&#x27;s view
+of the ledger as reviewable text.</p>
+<p>The end-user view of the ladders, the gates and the review queue is in
 <a class="" href="/next/kapi/convergence">Convergence</a> and <a class="" href="/next/kapi/project-store">the project store</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
 <p>Convergence grades every <code>(block, locale)</code> on a target ladder and every block
 on a source ladder:</p>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:949px"><svg viewBox="0 0 949 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Axis ladder: derived draft then derived translated then authored established"><defs><marker id="kdx-arrow-lad" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><line x1="305" y1="93" x2="325" y2="65" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="14" y="70" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="24" y="83" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="60.5" y="96.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">derived</text><text x="107" y="90" font-size="12" class="kdx-label">draft</text><text x="107" y="104" font-size="9.5" class="kdx-note">a target exists, or a stale one</text></g><g><line x1="620" y1="65" x2="640" y2="37" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="329" y="42" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="339" y="55" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="375.5" y="68.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">derived</text><text x="422" y="62" font-size="12" class="kdx-label">translated</text><text x="422" y="76" font-size="9.5" class="kdx-note">a target renders this source</text></g><g><rect x="644" y="14" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="654" y="27" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="690.5" y="40.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">authored</text><text x="737" y="34" font-size="12" class="kdx-label">established</text><text x="737" y="48" font-size="9.5" class="kdx-note">a person approved this pairing</text></g></svg></div></div><p class="kdx-caption">The target ladder. The lower rungs follow from content; the top rung is a decision. User surfaces show established as approved.</p></div>
-<p>The lower rungs follow from content: an absent target is below the ladder, a
-present target is at least <em>translated</em>, and present source is <em>written</em>.
-Whether a person reviewed <em>this exact translation</em> and let it stand is
-something someone did, and it has to be stored. There is one such rung. Its
-stored value is <code>established</code>; user surfaces show it as <strong>approved</strong>, because
-<em>established</em> is also the status of a kept rule
-(<a class="" href="/next/contribute/architecture/context/context-operations">Context operations</a>).</p>
-<p>The source ladder gates the loop the way the target ladder gates shipping:
-source below <code>defaults.translate_after</code> (<em>written</em> by default) is held rather
-than translated (<a class="" href="/next/kapi/convergence#source-first">Convergence, source first</a>).</p>
-<p>The content memory (<a class="" href="/next/contribute/architecture/context/content-memory">Content memory</a>) is content-keyed leverage:
-<em>have we ever translated this string?</em> Block state answers <em>does a person stand
-behind this block&#x27;s translation?</em> The two have different keys and lifecycles,
-so the content memory never carries a review outcome. An approved pair may
-also land in the content memory as leverage.</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:949px"><svg viewBox="0 0 949 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Axis ladder: derived draft then derived translated then authored established"><defs><marker id="kdx-arrow-lad" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><line x1="305" y1="93" x2="325" y2="65" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="14" y="70" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="24" y="83" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="60.5" y="96.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">derived</text><text x="107" y="90" font-size="12" class="kdx-label">draft</text><text x="107" y="104" font-size="9.5" class="kdx-note">a target exists, or a stale one</text></g><g><line x1="620" y1="65" x2="640" y2="37" class="kdx-channel" marker-end="url(#kdx-arrow-lad)"></line><rect x="329" y="42" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="339" y="55" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="375.5" y="68.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">derived</text><text x="422" y="62" font-size="12" class="kdx-label">translated</text><text x="422" y="76" font-size="9.5" class="kdx-note">a target renders this source</text></g><g><rect x="644" y="14" width="291" height="46" rx="9" class="kdx-box"></rect><rect x="654" y="27" width="73" height="20" rx="6" class="kdx-box kdx-box--io"></rect><text x="690.5" y="40.5" text-anchor="middle" font-size="11" class="kdx-sub kdx-sub--io">authored</text><text x="737" y="34" font-size="12" class="kdx-label">established</text><text x="737" y="48" font-size="9.5" class="kdx-note">a person approved this pairing</text></g></svg></div></div><p class="kdx-caption">The target ladder. The lower rungs follow from content. The top rung is a decision. User surfaces show established as approved.</p></div>
+<p>The lower rungs follow from content. An absent target is below the ladder. A
+present target is at least <em>translated</em>. Present source is <em>written</em>. A person
+reviewing <em>this exact translation</em> and accepting it is an action, and kapi has
+to store it. One rung records this. Its stored value is <code>established</code>. User
+surfaces show it as <strong>approved</strong>, because <em>established</em> is also the status of
+a kept rule (<a class="" href="/next/contribute/architecture/context/context-operations">Context operations</a>).</p>
+<p>The source ladder gates the loop in the same way that the target ladder gates
+shipping. Source below <code>defaults.translate_after</code> (<em>written</em> by default) is
+held and not translated
+(<a class="" href="/next/kapi/convergence#source-first">Convergence, source first</a>).</p>
+<p>The content memory (<a class="" href="/next/contribute/architecture/context/content-memory">Content memory</a>) is keyed by content.
+It records whether a string has been translated before. Block state records
+whether a person has approved this block&#x27;s translation. The two have different
+keys and lifecycles, so the content memory never stores a review outcome. An
+approved pair may also be added to the content memory for reuse.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="three-kinds-of-state-three-homes">Three kinds of state, three homes<a href="#three-kinds-of-state-three-homes" class="hash-link" aria-label="Direct link to Three kinds of state, three homes" title="Direct link to Three kinds of state, three homes" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="three-kinds-of-state-three-homes">State kinds and storage locations<a href="#three-kinds-of-state-three-homes" class="hash-link" aria-label="Direct link to State kinds and storage locations" title="Direct link to State kinds and storage locations" translate="no">​</a></h3>
 <table><thead><tr><th>Kind</th><th>Examples</th><th>Home</th><th>Authoritative</th></tr></thead><tbody><tr><td>Derived</td><td>parsed blocks, coverage, rungs content determines, a producer&#x27;s overlays</td><td>the checkout&#x27;s <code>work/</code></td><td>no: rebuilt</td></tr><tr><td>Authored block state</td><td>approvals, rejections, review holds, assignees, notes</td><td>the decision ledger in the context store</td><td>yes</td></tr><tr><td>A held-back locale&#x27;s drafts</td><td>translations whose files a gate withholds</td><td>the workspace home in the context store (<a class="" href="/next/contribute/architecture/context/context-store-and-graph#the-workspace-home">the context store and graph</a>)</td><td>yes, until a delivery writes the files</td></tr></tbody></table>
-<p>A decision is durable in the ledger the moment it is recorded, and every
-checkout of the project reads it there. A decision on a held-back draft binds
-to the revision the workspace home holds, as one on a delivered translation
-binds to the revision its file holds.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-ledger-holds-decisions-addressed-by-content">The ledger holds decisions, addressed by content<a href="#the-ledger-holds-decisions-addressed-by-content" class="hash-link" aria-label="Direct link to The ledger holds decisions, addressed by content" title="Direct link to The ledger holds decisions, addressed by content" translate="no">​</a></h3>
+<p>A decision is durable in the ledger as soon as it is recorded. Every checkout
+of the project reads it from there. A decision on a held-back draft is bound
+to the revision stored in the workspace home. A decision on a delivered
+translation is bound to the revision stored in its file.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-ledger-holds-decisions-addressed-by-content">Ledger entries and content addressing<a href="#the-ledger-holds-decisions-addressed-by-content" class="hash-link" aria-label="Direct link to Ledger entries and content addressing" title="Direct link to Ledger entries and content addressing" translate="no">​</a></h3>
 <p>Each entry is a decision record with its actor, origin and moment. An entry
-records a decision when it carries a review state, a rung above translated, a
-review hold, an assignee, a note, or an agent&#x27;s pre-review; the store refuses
-any other. What a producer made, and from which
-source, is in the block history (<a class="" href="/next/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>).
-A decision says that a person stands behind a pairing; the block history says
-how the text in it came to be.</p>
+counts as a decision when it contains a review state, a rung above translated,
+a review hold, an assignee, a note, or an agent&#x27;s pre-review. The store
+rejects any other entry. The block history records what a producer made and
+from which source
+(<a class="" href="/next/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>).
+A decision records that a person accepts a pairing. The block history records
+how the text in it was produced.</p>
 <p>An entry&#x27;s address is the SHA-256 of the record, the actor and the withdrawal
-flag. Two parties that reach the same decision about the same pairing write
-the same entry, so reading the shards in, pulling a venue&#x27;s ledger twice or
-replaying a feed leaves the ledger as it was. Updates and withdrawals are new
-entries.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-ledger-is-a-projection-of-the-operation-log">The ledger is a projection of the operation log<a href="#the-ledger-is-a-projection-of-the-operation-log" class="hash-link" aria-label="Direct link to The ledger is a projection of the operation log" title="Direct link to The ledger is a projection of the operation log" translate="no">​</a></h3>
-<p>In a workspace, every ledger write is a <code>decision.record</code> operation before it is
-a row (<a class="" href="/next/contribute/architecture/context/context-store-and-graph#the-stores-are-projections-of-the-log">the context store and graph</a>).
-The ledger&#x27;s <code>WorkStore</code> records through a journal the host binds to the op-log
-projector, and the operation&#x27;s address carries the entry&#x27;s own,
+flag. Two parties that make the same decision about the same pairing write the
+same entry. Reading the shards in, pulling a venue&#x27;s ledger twice, or
+replaying a feed therefore leaves the ledger unchanged. Updates and
+withdrawals are new entries.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-ledger-is-a-projection-of-the-operation-log">Ledger as a projection of the operation log<a href="#the-ledger-is-a-projection-of-the-operation-log" class="hash-link" aria-label="Direct link to Ledger as a projection of the operation log" title="Direct link to Ledger as a projection of the operation log" translate="no">​</a></h3>
+<p>In a workspace, every ledger write is first a <code>decision.record</code> operation and
+then a row
+(<a class="" href="/next/contribute/architecture/context/context-store-and-graph#the-stores-are-projections-of-the-log">the context store and graph</a>).
+The ledger&#x27;s <code>WorkStore</code> writes through a journal that the host binds to the
+op-log projector. The operation&#x27;s address includes the entry&#x27;s own address,
 so one decision recorded on two machines whose logs merge is one operation.
-<code>kapi store rebuild</code> rebuilds the ledger with the other stores, and a second
+<code>kapi store rebuild</code> rebuilds the ledger with the other stores. A second
 machine receives the decisions by merging the log. Each checkout&#x27;s view of the
-ledger is a reading of that checkout&#x27;s files and stays out of the log.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="document-keys-are-recorded-in-the-log">Document keys are recorded in the log<a href="#document-keys-are-recorded-in-the-log" class="hash-link" aria-label="Direct link to Document keys are recorded in the log" title="Direct link to Document keys are recorded in the log" translate="no">​</a></h3>
+ledger is read from that checkout&#x27;s files and stays out of the log.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="document-keys-are-recorded-in-the-log">Document keys in the log<a href="#document-keys-are-recorded-in-the-log" class="hash-link" aria-label="Direct link to Document keys in the log" title="Direct link to Document keys in the log" translate="no">​</a></h3>
 <p>A decision is filed under its document&#x27;s key, so every checkout must give a
-document the same key. Each document a checkout resolves is a <code>document.adopt</code>
-operation: the key, the path it was read at, and the content it held there. A
-checkout reading a document for the first time takes the key the project
-already uses, matched by path or by content, before it mints one. A file that
-moves keeps its decisions, and a fresh checkout names a renamed document
-correctly before its first extraction. The matching rules are in
+document the same key. Each document that a checkout resolves is recorded as a
+<code>document.adopt</code> operation. The operation contains the key, the path the
+document was read at, and its content at that path. When a checkout reads a
+document for the first time, it reuses the key the project already has for
+it, matched by path or by content. It creates a new key only when no match
+exists. A file that moves keeps its decisions. A fresh checkout assigns the
+correct key to a renamed document before its first extraction. The matching
+rules are in
 <a class="" href="/next/contribute/implementation/context/decision-ledger#adopting-document-keys">Note: Decision ledger</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed">Block state is block-keyed and bound to its pairing<a href="#unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed" class="hash-link" aria-label="Direct link to Block state is block-keyed and bound to its pairing" title="Direct link to Block state is block-keyed and bound to its pairing" translate="no">​</a></h3>
-<p>State is keyed by the <strong>block</strong>: <code>(document, block identity, variant)</code>, where
-the variant is an edition key, the locale plus any further
-qualification. The document is part of the key because a block id is unique
-inside its document and nowhere wider: prose readers name blocks by position,
-so every page of a collection has an <code>h</code> and a <code>p</code>. The document is its durable
-key, and the path serves only where the project holds no key.</p>
-<p>A decision is about a <strong>pairing</strong>, this rendering of this source, so each record
-carries both halves, computed by one definition every party uses:</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed">Block keys and pairing binding<a href="#unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed" class="hash-link" aria-label="Direct link to Block keys and pairing binding" title="Direct link to Block keys and pairing binding" translate="no">​</a></h3>
+<p>State is keyed by the <strong>block</strong>: <code>(document, block identity, variant)</code>. The
+variant is an edition key: the locale plus any further qualification. The
+document is part of the key because a block id is unique only inside its
+document. Prose readers assign block ids by position, so every page of a
+collection has an <code>h</code> and a <code>p</code>. The document key is durable. The path is used
+only when the project has no key for the document.</p>
+<p>A decision is about a <strong>pairing</strong>: this rendering of this source. Each record
+therefore stores both halves. One definition, shared by every party, computes
+them:</p>
 <ul>
-<li class=""><code>revision</code>: the revision of the translation it blesses, which covers inline
+<li class=""><code>revision</code>: the revision of the approved translation, which covers inline
 codes and their attributes;</li>
-<li class=""><code>basis</code>: the revision of the source wording it blessed that translation for;</li>
-<li class=""><code>targetHash</code> and <code>contentHash</code>: the content hashes of the two halves, which
-an entry recorded before revisions carries alone.</li>
+<li class=""><code>basis</code>: the revision of the source wording that the translation was
+approved for;</li>
+<li class=""><code>targetHash</code> and <code>contentHash</code>: the content hashes of the two halves. An
+entry recorded before revisions existed has only these.</li>
 </ul>
-<p>A lookup returns the decision for the source and translation a checkout holds. Different translations of a block have separate entries, and
-checkouts with identical source and translation share one decision whatever
-their branch. Each checkout keeps a derived view of its current pairings; a
-branch switch rebuilds the view and leaves the ledger as it is.</p>
-<p>A record is <strong>stale</strong> when either half differs from what the project holds.
-Staleness is <strong>derived on every read and never stored</strong>: a decision is history,
-and what a source edit changes is whether the record still describes the
+<p>A lookup returns the decision for the source and translation in a checkout.
+Different translations of a block have separate entries. Checkouts with
+identical source and translation share one decision, on any branch. Each
+checkout keeps a derived view of its current pairings. A branch switch
+rebuilds the view and leaves the ledger unchanged.</p>
+<p>A record is <strong>stale</strong> when either half differs from the project&#x27;s current
+content. Staleness is <strong>derived on every read and never stored</strong>. A decision
+is history. A source edit changes only whether the record still matches the
 project. Coverage, the review queue, the ship gate and the convergence plan
-demote on read, so a restored source converges back onto the decision on record
-with no re-review. A stale block tallies at <code>draft</code> and withholds its scope
-from shipping whether or not a ship gate applies.</p>
-<p>A record with no basis carries no information about its source, so it is
-<strong>unknown</strong> rather than stale: it keeps its rung, and <code>kapi status</code> counts it.
-The grading rules, the source revisions accepted under each reader&#x27;s key and
-the three ship states are in
+demote a stale record when they read it. A restored source therefore matches
+the recorded decision again, with no new review. A stale block counts as
+<code>draft</code> and keeps its scope from shipping, whether or not a ship gate applies.</p>
+<p>A record with no basis has no information about its source. It is therefore
+<strong>unknown</strong> and not stale. It keeps its rung, and <code>kapi status</code> counts it. The
+grading rules, the source revisions accepted under each reader&#x27;s key and the
+three ship states are in
 <a class="" href="/next/contribute/implementation/context/decision-ledger#the-two-halves-of-the-pairing">Note: Decision ledger</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="stale-and-rejected-blocks-are-work">Stale and rejected blocks are work<a href="#stale-and-rejected-blocks-are-work" class="hash-link" aria-label="Direct link to Stale and rejected blocks are work" title="Direct link to Stale and rejected blocks are work" translate="no">​</a></h3>
-<p>A stale block is pending work on any scope: the fan-out treats it as it treats
-a missing translation, and <code>kapi up --plan</code> prices it. A loop can draft but
-never decide, so the re-draft leaves the block in the review worklist and its
-scope withheld until a person reviews the new pairing. Each venue records what
-it last drafted against (locally the content memory absorbs the re-draft; a
-server keeps a draft mark beside the decision), so a decided block is re-drafted
-once per source change and the run converges.</p>
-<p><strong>A rejection is work whatever the basis shows.</strong> A reviewer who turns down a
-translation of the current source moves neither half of the pairing, so the
-verdict is read beside the basis: a rejected block is owed one draft since the
-rejection. A pass that reproduces the refused wording leaves the block held
-rather than delivered.</p>
-<p><strong>Only an approval re-stamps the basis.</strong> Approving binds the source the
-reviewer saw and the governing fingerprint in force, so the block reads current
-on both axes. A rejection or a withdrawal preserves the basis the last approval
-or the producing run recorded.</p>
-<p>The counts are published by what each block waits on: stale awaiting a draft,
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="stale-and-rejected-blocks-are-work">Stale and rejected blocks as work<a href="#stale-and-rejected-blocks-are-work" class="hash-link" aria-label="Direct link to Stale and rejected blocks as work" title="Direct link to Stale and rejected blocks as work" translate="no">​</a></h3>
+<p>A stale block is pending work on any scope. The fan-out handles it like a
+missing translation, and <code>kapi up --plan</code> includes it in the cost estimate. A
+loop can draft but cannot decide. After a re-draft, the block stays in the
+review worklist and its scope stays withheld until a person reviews the new
+pairing. Each venue records what it last drafted against. Locally, the
+content memory absorbs the re-draft. A server stores a draft mark beside the
+decision. A decided block is therefore re-drafted once per source change, and
+the run converges.</p>
+<p><strong>A rejection is work regardless of the basis.</strong> A reviewer who rejects a
+translation of the current source changes neither half of the pairing. kapi
+therefore reads the verdict beside the basis: a rejected block needs one draft
+after the rejection. If a pass reproduces the rejected wording, the block
+stays held and is not delivered.</p>
+<p><strong>Only an approval updates the basis.</strong> An approval records the source the
+reviewer saw and the governing fingerprint in force, so the block is current
+on both axes. A rejection or a withdrawal keeps the basis that the last
+approval or the producing run recorded.</p>
+<p>The counts are grouped by what each block waits for: stale awaiting a draft,
 stale awaiting review, and rejected awaiting a draft. The counters, the plan&#x27;s
-pricing and the record absorber&#x27;s rule for a pairing the record contradicts are
-in <a class="" href="/next/contribute/implementation/context/decision-ledger#stale-and-rejected-blocks-as-work">Note: Decision ledger</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="what-governed-the-decision">What governed the decision<a href="#what-governed-the-decision" class="hash-link" aria-label="Direct link to What governed the decision" title="Direct link to What governed the decision" translate="no">​</a></h3>
-<p>A record also carries <code>governingFingerprint</code>: the fingerprint of the voice
-guidance, the term rules, the surface guidance and the slot limits
-(<a class="" href="/next/contribute/architecture/context/coordinates-and-governance#what-governance-binds">Coordinates and governance</a>) that apply
-at the block&#x27;s governance point for its locale (<a class="" href="/next/contribute/architecture/context/freshness">Freshness and the composite ref</a>).
-Every translation producer stamps the same value on a target&#x27;s origin, computed
-by one function (<code>GovernanceContext</code>), so a decision and a
-produced target are compared against one definition of the context.</p>
-<p>A decision resolves the context where the decider is deciding and records it
-beside the verdict; the same verdict on the same pairing under a moved context
-is a new decision. The fingerprint is independent of the block&#x27;s <code>contextHash</code>,
-which identifies <em>which block</em> this is. Most delivered formats hold strings and
-nothing else, so the record is the durable carrier of what governed a
-translation.</p>
+pricing and the record absorber&#x27;s rule for a pairing that conflicts with the
+record are in
+<a class="" href="/next/contribute/implementation/context/decision-ledger#stale-and-rejected-blocks-as-work">Note: Decision ledger</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="what-governed-the-decision">Governing fingerprint<a href="#what-governed-the-decision" class="hash-link" aria-label="Direct link to Governing fingerprint" title="Direct link to Governing fingerprint" translate="no">​</a></h3>
+<p>A record also stores <code>governingFingerprint</code>. This is the fingerprint of the
+voice guidance, the term rules, the surface guidance and the slot limits
+(<a class="" href="/next/contribute/architecture/context/coordinates-and-governance#what-governance-binds">Coordinates and governance</a>)
+that apply at the block&#x27;s governance point for its locale
+(<a class="" href="/next/contribute/architecture/context/freshness">Freshness and the composite ref</a>). Every translation producer
+stamps the same value on a target&#x27;s origin. One function (<code>GovernanceContext</code>)
+computes it, so decisions and produced targets are compared against one
+definition of the context.</p>
+<p>When a person records a decision, kapi resolves the context at that location
+and stores it beside the verdict. The same verdict on the same pairing under a
+changed context is a new decision. The fingerprint is independent of the
+block&#x27;s <code>contextHash</code>, which identifies <em>which block</em> this is. Most delivered
+formats contain only strings, so the record is the durable store of the
+governance that applied to a translation.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="decision-context">Decision context<a href="#decision-context" class="hash-link" aria-label="Direct link to Decision context" title="Direct link to Decision context" translate="no">​</a></h3>
-<p>Every decision has an instant, and every change to the context before it is an
-operation in the log. The <strong>decision context</strong> of a record is the context that
-applied at the decision&#x27;s block and locale at that instant, reconstructed by
-folding the operation log up to the decision as the projector folds it, beside
-what applies now. It answers <em>what did the reviewer see</em> and <em>what has changed
-since</em>, and the fingerprint the record carries checks the reconstruction. It is
-one of the navigation questions of <a class="" href="/next/contribute/architecture/context/retrieval#navigating-the-graph">Context retrieval</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="who-decides">Who decides<a href="#who-decides" class="hash-link" aria-label="Direct link to Who decides" title="Direct link to Who decides" translate="no">​</a></h3>
+<p>Every decision has an instant, and every earlier change to the context is an
+operation in the log. The <strong>decision context</strong> of a record is the context
+that applied at the decision&#x27;s block and locale at that instant. kapi
+reconstructs it by folding the operation log up to the decision, in the same
+way as the projector, and shows it beside the current context. It shows what
+the reviewer saw and what has changed since. The fingerprint in the record
+verifies the reconstruction. It is one of the navigation queries of
+<a class="" href="/next/contribute/architecture/context/retrieval#navigating-the-graph">Context retrieval</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="who-decides">Decision actors<a href="#who-decides" class="hash-link" aria-label="Direct link to Decision actors" title="Direct link to Decision actors" translate="no">​</a></h3>
 <p>Every decision is a <code>decide</code> operation sent to the change service
-(<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>), from the CLI, the desktop, MCP
-or a venue. An agent never records one: the service refuses a <code>decide</code> other
-than <code>prereview</code> from an agent as <code>not_permitted</code>. An agent&#x27;s pre-review is an
-advisory score and findings, bound to the translation
-it judged so an edit invalidates it, and it never moves a block on the ladder.</p>
-<p>Every write passes through one function, the ledger&#x27;s <code>Policy</code>, which receives the
-pairing, the actor, the origin and what applies there. The default records
-everything, so a single-person project&#x27;s decisions are the person&#x27;s. An actor
-class with narrower rights is a change in that one function, which is why actor
-and origin ride on every entry.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-venue-is-authoritative-for-what-it-accepts">A venue is authoritative for what it accepts<a href="#a-venue-is-authoritative-for-what-it-accepts" class="hash-link" aria-label="Direct link to A venue is authoritative for what it accepts" title="Direct link to A venue is authoritative for what it accepts" translate="no">​</a></h3>
-<p>A connected venue enforces its own review policy. A push sends the record
-whole; the venue keeps what it accepts and reports what it refused, and the
-project records the venue&#x27;s answer with the venue as the entry&#x27;s origin. Both
-ends then compute the same record, so the decisions component of the freshness
-ref (<a class="" href="/next/contribute/architecture/context/freshness">Freshness and the composite ref</a>) agrees again and the next push has nothing to
-send. A venue identifies a pairing by revision alone. The details are in
+(<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>) from the CLI, the
+desktop, MCP or a venue. An agent never records a decision. The service
+rejects any <code>decide</code> from an agent other than <code>prereview</code>, with
+<code>not_permitted</code>. An agent&#x27;s pre-review is an advisory score with findings. It
+is bound to the translation it evaluated, so an edit invalidates it. It never
+moves a block on the ladder.</p>
+<p>Every write goes through one function, the ledger&#x27;s <code>Policy</code>. The function
+receives the pairing, the actor, the origin and the context that applies
+there. The default records everything, so in a single-person project every
+decision belongs to that person. Restricting an actor class is a change to
+that one function. For this reason, every entry stores the actor and the
+origin.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-venue-is-authoritative-for-what-it-accepts">Venue authority<a href="#a-venue-is-authoritative-for-what-it-accepts" class="hash-link" aria-label="Direct link to Venue authority" title="Direct link to Venue authority" translate="no">​</a></h3>
+<p>A connected venue enforces its own review policy. A push sends the whole
+record. The venue keeps the entries it accepts and reports the ones it
+rejects. The project records the venue&#x27;s response, with the venue as the
+entry&#x27;s origin. Both ends then compute the same record, so the decisions
+component of the freshness ref (<a class="" href="/next/contribute/architecture/context/freshness">Freshness and the composite ref</a>)
+matches again, and the next push has nothing to send. A venue identifies a
+pairing by revision only. The details are in
 <a class="" href="/next/contribute/implementation/context/decision-ledger#a-venue-answers-a-pushed-record">Note: Decision ledger</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-shards-are-a-view-the-log-is-the-record">The shards are a view; the log is the record<a href="#the-shards-are-a-view-the-log-is-the-record" class="hash-link" aria-label="Direct link to The shards are a view; the log is the record" title="Direct link to The shards are a view; the log is the record" translate="no">​</a></h3>
-<p>A recorded decision is durable at once, with no publish step. The shards
-under <code>.kapi/state/</code> hold one line per block, one shard per document, so an
-approval is a one-line diff and unrelated documents never conflict. They carry
-one checkout&#x27;s view, written back when an import, a pull or a content-memory
-bundle records decisions into it. <code>kapi store import</code> reads them into the
-ledger. <code>kapi store export</code> writes the log, so it carries every decision
-whichever checkout recorded it. Getting the record out of kapi&#x27;s layout is
-exchange (<code>kapi merge</code>, XLIFF <code>state</code>, the <code>.kpz</code> bilingual profile).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="why-a-project-keeps-its-own-record-whatever-else-exists">Why a project keeps its own record<a href="#why-a-project-keeps-its-own-record-whatever-else-exists" class="hash-link" aria-label="Direct link to Why a project keeps its own record" title="Direct link to Why a project keeps its own record" translate="no">​</a></h3>
-<p>A hosted layer can coordinate review around the record: concurrent reviewers,
-assignment, queues. The project&#x27;s own record keeps properties a live service
-cannot:</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-shards-are-a-view-the-log-is-the-record">Shards and the log<a href="#the-shards-are-a-view-the-log-is-the-record" class="hash-link" aria-label="Direct link to Shards and the log" title="Direct link to Shards and the log" translate="no">​</a></h3>
+<p>A recorded decision is durable immediately, with no publish step. The shards
+under <code>.kapi/state/</code> contain one line per block and one shard per document.
+An approval is therefore a one-line diff, and unrelated documents never
+conflict. The shards store one checkout&#x27;s view. kapi writes them when an
+import, a pull or a content-memory bundle records decisions into that view.
+<code>kapi store import</code> reads them into the ledger. <code>kapi store export</code> writes the
+log, so its output contains every decision from every checkout. Exchange
+formats (<code>kapi merge</code>, XLIFF <code>state</code>, the <code>.kpz</code> bilingual profile) move the
+record out of kapi&#x27;s layout.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="why-a-project-keeps-its-own-record-whatever-else-exists">Reasons for a project-local record<a href="#why-a-project-keeps-its-own-record-whatever-else-exists" class="hash-link" aria-label="Direct link to Reasons for a project-local record" title="Direct link to Reasons for a project-local record" translate="no">​</a></h3>
+<p>A hosted layer can coordinate review around the record, with concurrent
+reviewers, assignment and queues. The project&#x27;s own record has properties
+that a live service cannot provide:</p>
 <ul>
 <li class=""><strong>kapi runs on its own.</strong> A plain kapi project converges with no service.</li>
-<li class=""><strong>The record belongs to the change that caused it.</strong> Source drift happens in
-a pull request, and the state change belongs in that diff, where a reviewer
-sees that an edit invalidated twelve approvals.</li>
-<li class=""><strong>A checkout at a past commit converges identically</strong>, with state versioned
-beside the source.</li>
-<li class=""><strong>Redaction holds.</strong> Content withheld from a destination
-(<a class="" href="/next/contribute/architecture/context/redaction">Redaction and clearance</a>) never round-trips through it for block state.</li>
+<li class=""><strong>The state change is part of the change that caused it.</strong> Source drift
+happens in a pull request, and the state change belongs in that diff. There,
+a reviewer sees that an edit invalidated twelve approvals.</li>
+<li class=""><strong>A checkout at a past commit converges identically</strong>, because state is
+versioned beside the source.</li>
+<li class=""><strong>Redaction stays intact.</strong> Content withheld from a destination
+(<a class="" href="/next/contribute/architecture/context/redaction">Redaction and clearance</a>) never passes through that
+destination for block state.</li>
 </ul>
 <p>The ledger, a checkout&#x27;s view and the convergence model (the ladder types and
-rung helpers) are framework packages, so every surface agrees on the rungs. The orchestration that reads files stays with its IO.</p>
+rung helpers) are framework packages, so every surface computes the same
+rungs. The orchestration that reads files stays with its IO code.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>A decision cannot silently outlive the text it approved.</strong> Block-keying
-plus the pairing is what makes it so, and the graph&#x27;s <code>blesses</code> edge carries
-the same pairing, so <em>which decision covers this block, at which basis</em> is a
-lookup and a traversal.</li>
+<li class=""><strong>A decision cannot silently apply to changed text.</strong> Block keys and pairing
+binding ensure this. The graph&#x27;s <code>blesses</code> edge stores the same pairing, so
+finding the decision that covers a block, and its basis, is a lookup and a
+traversal.</li>
 <li class=""><strong>Edits and decisions are two records</strong>: the block history and the ledger.</li>
 <li class=""><strong>Worktrees and clones share decisions</strong> through the context store and the
 log.</li>
-<li class=""><strong>Approvals flow through one verb</strong>: a <code>decide</code> operation, bound to the
-revision the person read. The desktop and the CLI share the path.</li>
-<li class=""><strong>Coverage derives from the ledger plus the target files</strong>, never from
+<li class=""><strong>Approvals use one operation</strong>: a <code>decide</code> operation, bound to the revision
+the person read. The desktop and the CLI use the same path.</li>
+<li class=""><strong>Coverage is derived from the ledger plus the target files</strong>, never from
 content-memory properties.</li>
-<li class=""><strong>Exchange and packages carry state</strong>, so a hand-off keeps it.</li>
-<li class=""><strong>Storage locations are independent of governance bindings.</strong> The shards&#x27;
-location is fixed by the project layout and the ledger&#x27;s database by the
-workspace.</li>
+<li class=""><strong>Exchange formats and packages include state</strong>, so a hand-off keeps it.</li>
+<li class=""><strong>Storage locations are independent of governance bindings.</strong> The project
+layout fixes the shards&#x27; location. The workspace fixes the ledger&#x27;s
+database.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="see-also">See also<a href="#see-also" class="hash-link" aria-label="Direct link to See also" title="Direct link to See also" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/architecture/context/context-store-and-graph">The context store and graph</a>: the
-store the ledger sits in, and the <code>blesses</code> edge.</li>
+store that contains the ledger, and the <code>blesses</code> edge.</li>
 <li class=""><a class="" href="/next/contribute/architecture/context/freshness">Freshness and the composite ref</a>: the governing
 basis and the staleness gate.</li>
 <li class=""><a class="" href="/next/contribute/architecture/context/content-memory">Content memory</a>: the recycle corpus.</li>
 <li class=""><a class="" href="/next/contribute/architecture/multilingual/bilingual-interop">Bilingual Format Interop</a>:
-the exchange that carries state across a hand-off.</li>
+the exchange that moves state across a hand-off.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/context/decision-ledger">Decision ledger</a>: addressing, adoption, grading, counts and the venue protocol.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/block-state-and-decisions.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/context-store-and-graph"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The context store and graph</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#three-kinds-of-state-three-homes" class="table-of-contents__link toc-highlight">Three kinds of state, three homes</a></li><li><a href="#the-ledger-holds-decisions-addressed-by-content" class="table-of-contents__link toc-highlight">The ledger holds decisions, addressed by content</a></li><li><a href="#the-ledger-is-a-projection-of-the-operation-log" class="table-of-contents__link toc-highlight">The ledger is a projection of the operation log</a></li><li><a href="#document-keys-are-recorded-in-the-log" class="table-of-contents__link toc-highlight">Document keys are recorded in the log</a></li><li><a href="#unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed" class="table-of-contents__link toc-highlight">Block state is block-keyed and bound to its pairing</a></li><li><a href="#stale-and-rejected-blocks-are-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks are work</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">What governed the decision</a></li><li><a href="#decision-context" class="table-of-contents__link toc-highlight">Decision context</a></li><li><a href="#who-decides" class="table-of-contents__link toc-highlight">Who decides</a></li><li><a href="#a-venue-is-authoritative-for-what-it-accepts" class="table-of-contents__link toc-highlight">A venue is authoritative for what it accepts</a></li><li><a href="#the-shards-are-a-view-the-log-is-the-record" class="table-of-contents__link toc-highlight">The shards are a view; the log is the record</a></li><li><a href="#why-a-project-keeps-its-own-record-whatever-else-exists" class="table-of-contents__link toc-highlight">Why a project keeps its own record</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 17:42 UTC · 08726c2</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/block-state-and-decisions.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/context-store-and-graph"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The context store and graph</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#three-kinds-of-state-three-homes" class="table-of-contents__link toc-highlight">State kinds and storage locations</a></li><li><a href="#the-ledger-holds-decisions-addressed-by-content" class="table-of-contents__link toc-highlight">Ledger entries and content addressing</a></li><li><a href="#the-ledger-is-a-projection-of-the-operation-log" class="table-of-contents__link toc-highlight">Ledger as a projection of the operation log</a></li><li><a href="#document-keys-are-recorded-in-the-log" class="table-of-contents__link toc-highlight">Document keys in the log</a></li><li><a href="#unit-state-is-unit-keyed-and-bound-to-the-pairing-it-blessed" class="table-of-contents__link toc-highlight">Block keys and pairing binding</a></li><li><a href="#stale-and-rejected-blocks-are-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing fingerprint</a></li><li><a href="#decision-context" class="table-of-contents__link toc-highlight">Decision context</a></li><li><a href="#who-decides" class="table-of-contents__link toc-highlight">Decision actors</a></li><li><a href="#a-venue-is-authoritative-for-what-it-accepts" class="table-of-contents__link toc-highlight">Venue authority</a></li><li><a href="#the-shards-are-a-view-the-log-is-the-record" class="table-of-contents__link toc-highlight">Shards and the log</a></li><li><a href="#why-a-project-keeps-its-own-record-whatever-else-exists" class="table-of-contents__link toc-highlight">Reasons for a project-local record</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
 </body>
 </html>

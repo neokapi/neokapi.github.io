@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Content delivery | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/server/content-delivery"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Content delivery | neokapi"><meta data-rh="true" name="description" content="Architecture decision: a server can publish a stream&#x27;s translations as an immutable, content-addressed bundle on a static host. A build reads it with kapi pull --bundle, verifies every digest, stays inside the bundle, writes through the pull gate, and falls back to the last known translations and then to source."><meta data-rh="true" property="og:description" content="Architecture decision: a server can publish a stream&#x27;s translations as an immutable, content-addressed bundle on a static host. A build reads it with kapi pull --bundle, verifies every digest, stays inside the bundle, writes through the pull gate, and falls back to the last known translations and then to source."><meta data-rh="true" name="keywords" content="content delivery,bundle,manifest,pointer,latest.json,record set,digest,delivery bar,provenance,revocation,kapi pull --bundle,CDN,server venue,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/server/content-delivery" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Server","item":"https://neokapi.github.io/next/contribute/architecture/server"},{"@type":"ListItem","position":3,"name":"Content delivery","item":"https://neokapi.github.io/next/contribute/architecture/server/content-delivery"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.43442599.js" defer="defer"></script>
-<script src="/next/assets/js/main.1f9ea9fd.js" defer="defer"></script>
+<title data-rh="true">Content delivery | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/server/content-delivery"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Content delivery | neokapi"><meta data-rh="true" name="description" content="Architecture decision: a server can publish a stream&#x27;s translations as an immutable, content-addressed bundle on a static host. A build reads the bundle with kapi pull --bundle. It verifies every digest, reads only files inside the bundle, and writes through the pull gate. If the bundle is unavailable, it uses the last known translations and then the source."><meta data-rh="true" property="og:description" content="Architecture decision: a server can publish a stream&#x27;s translations as an immutable, content-addressed bundle on a static host. A build reads the bundle with kapi pull --bundle. It verifies every digest, reads only files inside the bundle, and writes through the pull gate. If the bundle is unavailable, it uses the last known translations and then the source."><meta data-rh="true" name="keywords" content="content delivery,bundle,manifest,pointer,latest.json,record set,digest,delivery bar,provenance,revocation,kapi pull --bundle,CDN,server venue,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/server/content-delivery" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/server/content-delivery" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/content-delivery" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Server","item":"https://neokapi.github.io/next/contribute/architecture/server"},{"@type":"ListItem","position":3,"name":"Content delivery","item":"https://neokapi.github.io/next/contribute/architecture/server/content-delivery"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
+<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
+<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -19,107 +19,116 @@ manifest, all on a static host. A build reads the bundle with
 <code>kapi pull --bundle</code> and needs no server and no credentials. It writes each
 translation into its own target files through the same pull gate a live pull
 uses, so a translation made from another source falls back to the source.</p>
-<p>A bundle holds translations, never rendered files, and names no person.</p>
+<p>A bundle contains translations only. It contains no rendered files and no
+personal names.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
-<p>A build that pulls from the server at build time ties the build to the server:
-its availability, its rate limits, and a credential in every CI job, including
-the CI of a public repository that builds translated output. Most builds only
-read. They need the translations a stream has published, and they need them to
-fail safe: a missing or broken publication must leave the build with its last
-translations, or with its source.</p>
-<p>A static host answers reads cheaply and caches them. What it cannot do is decide
-which translations may ship or check that a file was not tampered with. The
-bundle format moves both into the data: the server decides what a bundle admits
-when it publishes, and the reader verifies every byte against its name.</p>
+<p>A build that pulls from the server at build time depends on the server. It
+depends on the server&#x27;s availability and rate limits. Every CI job also needs a
+credential, including the CI of a public repository that builds translated
+output. Most builds only read. They need the translations a stream has
+published. They also need a safe failure mode: if a publication is missing or
+broken, the build keeps its last translations, or uses its source.</p>
+<p>A static host serves reads cheaply and caches them. A static host cannot select
+which translations may ship, and it cannot detect a tampered file. The bundle
+format moves both jobs into the data. The server selects the translations a
+bundle contains when it publishes. The reader verifies every byte against the
+digest in its name.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:1237px"><svg viewBox="0 0 1237 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: stream converges then publish then static host then kapi pull --bundle then pull gate then target files"><defs><marker id="kdx-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="10" width="141" height="58" rx="9" class="kdx-box kdx-box--translate"></rect><text x="84.5" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">stream converges</text><text x="84.5" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">server</text><line x1="155" y1="39" x2="193" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="197" y="10" width="228" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="311" y="33" text-anchor="middle" font-size="12.5" class="kdx-label">publish</text><text x="311" y="47" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">objects · manifest · pointer</text><text x="311" y="59" text-anchor="middle" font-size="8" class="kdx-chan">delivery bars applied</text><line x1="425" y1="39" x2="463" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="467" y="10" width="192" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="563" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">static host</text><text x="563" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">content/&lt;ws&gt;/&lt;project&gt;/</text><line x1="659" y1="39" x2="697" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="701" y="10" width="156" height="58" rx="9" class="kdx-box"></rect><text x="779" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">kapi pull --bundle</text><text x="779" y="52" text-anchor="middle" font-size="9" class="kdx-sub">verify digests</text><line x1="857" y1="39" x2="895" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="899" y="10" width="170" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="984" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">pull gate</text><text x="984" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">against local source</text><line x1="1069" y1="39" x2="1107" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="1111" y="10" width="112" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="1167" y="43" text-anchor="middle" font-size="12.5" class="kdx-label">target files</text></g></svg></div></div><p class="kdx-caption">A publication moves from the server to a static host. A build reads it, verifies it and writes it through the pull gate.</p></div>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-layout">The layout<a href="#the-layout" class="hash-link" aria-label="Direct link to The layout" title="Direct link to The layout" translate="no">​</a></h3>
-<p>A project&#x27;s publications sit under its own prefix on the host,
-<code>content/&lt;workspace id&gt;/&lt;project id&gt;/</code>. Ids are used because a slug can be
-renamed and an id cannot.</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:1237px"><svg viewBox="0 0 1237 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: stream converges then publish then static host then kapi pull --bundle then pull gate then target files"><defs><marker id="kdx-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="10" width="141" height="58" rx="9" class="kdx-box kdx-box--translate"></rect><text x="84.5" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">stream converges</text><text x="84.5" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">server</text><line x1="155" y1="39" x2="193" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="197" y="10" width="228" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="311" y="33" text-anchor="middle" font-size="12.5" class="kdx-label">publish</text><text x="311" y="47" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">objects · manifest · pointer</text><text x="311" y="59" text-anchor="middle" font-size="8" class="kdx-chan">delivery bars applied</text><line x1="425" y1="39" x2="463" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="467" y="10" width="192" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="563" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">static host</text><text x="563" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">content/&lt;ws&gt;/&lt;project&gt;/</text><line x1="659" y1="39" x2="697" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="701" y="10" width="156" height="58" rx="9" class="kdx-box"></rect><text x="779" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">kapi pull --bundle</text><text x="779" y="52" text-anchor="middle" font-size="9" class="kdx-sub">verify digests</text><line x1="857" y1="39" x2="895" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="899" y="10" width="170" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="984" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">pull gate</text><text x="984" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">against local source</text><line x1="1069" y1="39" x2="1107" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow)"></line></g><g><rect x="1111" y="10" width="112" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="1167" y="43" text-anchor="middle" font-size="12.5" class="kdx-label">target files</text></g></svg></div></div><p class="kdx-caption">The server publishes to a static host. A build reads the publication, verifies it and writes it through the pull gate.</p></div>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-layout">Layout<a href="#the-layout" class="hash-link" aria-label="Direct link to Layout" title="Direct link to Layout" translate="no">​</a></h3>
+<p>A project&#x27;s publications are stored under the project&#x27;s own prefix on the
+host, <code>content/&lt;workspace id&gt;/&lt;project id&gt;/</code>. The path uses ids because a slug
+can be renamed and an id cannot.</p>
 <table><thead><tr><th>Path</th><th>What it is</th><th>Changes</th></tr></thead><tbody><tr><td><code>objects/&lt;h0:2&gt;/&lt;h2:4&gt;/&lt;sha256&gt;</code></td><td>one record set, gzipped JSON lines</td><td>never</td></tr><tr><td><code>manifests/&lt;sha256&gt;.json</code></td><td>a manifest</td><td>never</td></tr><tr><td><code>streams/&lt;stream&gt;/latest.json</code></td><td>the stream&#x27;s pointer</td><td>on every publication</td></tr><tr><td><code>streams/&lt;stream&gt;/tags/&lt;tag&gt;.json</code></td><td>a pointer written once</td><td>never</td></tr></tbody></table>
 <p>Every name that ends in a digest is the SHA-256 of the bytes stored under it.
-A manifest holds nothing that changes when the content does not: no time and no
-run. Publishing the same translations twice gives the same manifest. The
-<strong>pointer</strong> is the only part that moves. It names the manifest by digest and
-carries the time, the run, the stream&#x27;s content position and the digest of the
-manifest it named before.</p>
-<p>A <strong>record</strong> is one translation of one block: the item, the block&#x27;s name and
-durable key, the source the translation was made from (as runs and as text),
-the translation, and its <strong>provenance</strong>: origin (<code>ai</code>, <code>memory</code>, <code>human</code> or
-<code>unknown</code>), engine, review state, the review decision when there is one and
-whether its basis is the current source, and the outcome of the server&#x27;s
-checks.</p>
+A manifest contains only values that change with the content. It contains no
+time and no run. Publishing the same translations twice gives the same
+manifest. The <strong>pointer</strong> is the only part that changes. It refers to the
+manifest by digest. It also records the time, the run, the stream&#x27;s content
+position and the digest of the previous manifest.</p>
+<p>A <strong>record</strong> is one translation of one block. It contains:</p>
+<ul>
+<li class="">the item, and the block&#x27;s name and durable key;</li>
+<li class="">the source the translation was made from, as runs and as text;</li>
+<li class="">the translation;</li>
+<li class="">its <strong>provenance</strong>: origin (<code>ai</code>, <code>memory</code>, <code>human</code> or <code>unknown</code>), engine,
+review state, the review decision if there is one, whether that decision&#x27;s
+basis is the current source, and the results of the server&#x27;s checks.</li>
+</ul>
 <p>The field-level format is in
 <a class="" href="/next/contribute/implementation/server/delivery-bundle">The delivery bundle format</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="delivery-bars">What a publication admits<a href="#delivery-bars" class="hash-link" aria-label="Direct link to What a publication admits" title="Direct link to What a publication admits" translate="no">​</a></h3>
-<p>Each language is published under a <strong>delivery bar</strong>: the origins it admits,
-the lowest review state it admits, and whether a failing check holds a
-translation back. The manifest records, per language, the bar, how many
-records it admitted, and how many translations it held back and why. A build
-can read exactly what standard a publication met.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="when-a-server-publishes">When a server publishes<a href="#when-a-server-publishes" class="hash-link" aria-label="Direct link to When a server publishes" title="Direct link to When a server publishes" translate="no">​</a></h3>
-<p>A server publishes main when its translations change and it has gone quiet,
-and any stream when a member asks. Since a bundle is public, a project is
-publishable only when it exists, is not archived, is public, and has opted into
-delivery. The workspace&#x27;s visibility is not a condition.</p>
-<p>When a project stops being publishable (it is opted out, made private,
-archived or deleted, or its workspace is deleted) the server
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="delivery-bars">Delivery bars<a href="#delivery-bars" class="hash-link" aria-label="Direct link to Delivery bars" title="Direct link to Delivery bars" translate="no">​</a></h3>
+<p>The server publishes each language under a <strong>delivery bar</strong>. A bar sets the
+allowed origins, the lowest allowed review state, and whether a failing check
+excludes a translation. For each language, the manifest records the bar, the
+number of records included, and the number of translations excluded with the
+reasons. A build can read from the manifest exactly which standard a
+publication met.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="when-a-server-publishes">Publishing and revocation<a href="#when-a-server-publishes" class="hash-link" aria-label="Direct link to Publishing and revocation" title="Direct link to Publishing and revocation" translate="no">​</a></h3>
+<p>The server publishes main after its translations change and activity has
+stopped. It publishes any other stream when a member requests it. A bundle is
+public, so a project is publishable only when it exists, is not archived, is
+public, and has opted into delivery. The workspace&#x27;s visibility has no effect.</p>
+<p>A project stops being publishable when it is opted out, made private,
+archived or deleted, or when its workspace is deleted. The server then
 <strong>revokes</strong> its publications. It removes the pointers first, so a build finds
-no bundle while the rest goes, then the manifests and the record sets, and
-invalidates any cache in front of the host. A revocation that arrives after the
-project became publishable again removes nothing.</p>
+no bundle while the server deletes the rest. Next it removes the manifests and
+the record sets. Last, it invalidates any cache in front of the host. If the
+project became publishable again before the revocation runs, the revocation
+removes nothing.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="no-identities">No identities<a href="#no-identities" class="hash-link" aria-label="Direct link to No identities" title="Direct link to No identities" translate="no">​</a></h3>
-<p>A bundle is public. It names no person: a decision carries its state and
-whether it is current, a bar carries whether it is the default, and who decided
-or who set the bar stays on the server.</p>
+<p>A bundle is public, so it contains no personal names. A decision record
+contains its state and whether it is current. A bar records whether it is the
+default. The identity of the person who made a decision or set a bar stays on
+the server.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reading-a-bundle">Reading a bundle<a href="#reading-a-bundle" class="hash-link" aria-label="Direct link to Reading a bundle" title="Direct link to Reading a bundle" translate="no">​</a></h3>
-<p><code>kapi pull --bundle &lt;ref&gt;</code> reads a publication in place of the server. The ref
-is the URL or path of a pointer or a manifest, or the project&#x27;s delivery root,
-which names the latest pointer of the checkout&#x27;s stream. The reader:</p>
+<p><code>kapi pull --bundle &lt;ref&gt;</code> reads a publication instead of the server. The ref
+is the URL or path of a pointer or a manifest. It can also be the project&#x27;s
+delivery root, which resolves to the latest pointer of the checkout&#x27;s stream.
+The reader:</p>
 <ul>
 <li class="">accepts <code>https</code>, <code>http</code> to this machine, and local files;</li>
-<li class=""><strong>verifies</strong> a manifest against the digest it was named by (its file name,
+<li class=""><strong>verifies</strong> a manifest against the digest that refers to it (its file name,
 or the pointer&#x27;s field), and every record set against its digest in the
 manifest;</li>
-<li class=""><strong>follows no redirect</strong>, since a redirect leads to a URL the digest checks
-never saw;</li>
-<li class=""><strong>stays inside the publication</strong>: a pointer or manifest can name only its own
-bundle&#x27;s documents, on the same host, under the same prefix, with no dot
-segments;</li>
-<li class="">refuses a publication of another project than the recipe names;</li>
-<li class="">needs no credentials and reads nothing from the server.</li>
+<li class=""><strong>follows no redirect</strong>, because the digest checks do not cover the redirect
+target;</li>
+<li class=""><strong>reads only inside the publication</strong>: a pointer or manifest can refer only
+to documents in its own bundle, on the same host, under the same prefix, with
+no dot segments;</li>
+<li class="">rejects a publication for a project other than the one in the recipe;</li>
+<li class="">uses no credentials and reads nothing from the server.</li>
 </ul>
-<p>A pull from a bundle reports the <code>bundle</code> level and neither reads nor moves the
+<p>A pull from a bundle reports the <code>bundle</code> level. It does not read or change the
 checkout&#x27;s position in the stream (<a class="" href="/next/contribute/architecture/server/push-and-pull#pull-levels">Push, pull and the sync tree</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="falling-back">Falling back<a href="#falling-back" class="hash-link" aria-label="Direct link to Falling back" title="Direct link to Falling back" translate="no">​</a></h3>
-<p>A host that does not answer, answers with a server error, or holds no
-publication yet (404, or 403 from a private bucket behind a CDN) is
-<strong>unreachable</strong>, and the pull falls back as a live pull does: to the last
-translations a pull from this bundle recorded, and then to source. A
-publication that is present and wrong (a digest that does not match, a
-redirect, a path outside the bundle) is an error.</p>
+<p>The pull treats a host as <strong>unreachable</strong> when the host does not respond,
+returns a server error, or has no publication yet (404, or 403 from a private
+bucket behind a CDN). The pull then falls back the same way a live pull does.
+It uses the last translations a pull from this bundle recorded, and then the
+source. A publication that exists but is invalid is an error. Examples are a
+digest that does not match, a redirect, or a path outside the bundle.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
 <ul>
 <li class="">A public repository can build its translated output with no credential and
 no dependency on the server&#x27;s availability.</li>
-<li class="">A tampered or truncated object cannot reach a target file: every byte is
-checked against its name before the gate sees it.</li>
-<li class="">Caching is safe by construction: everything except a pointer is immutable,
-and a pointer is small and short-lived in caches.</li>
-<li class="">What a build ships is auditable from the manifest alone: the bar per language
-and the provenance of every record.</li>
+<li class="">A tampered or truncated object cannot reach a target file. The reader checks
+every byte against its digest before the gate receives it.</li>
+<li class="">Caching is safe. Every file except a pointer is immutable, and a pointer is
+small and has a short cache lifetime.</li>
+<li class="">The manifest alone is enough to audit what a build ships. It records the bar
+for each language and the provenance of every record.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="related">Related<a href="#related" class="hash-link" aria-label="Direct link to Related" title="Direct link to Related" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/architecture/server/push-and-pull#the-pull-gate">Push, pull and the sync tree</a></li>
 <li class=""><a class="" href="/next/contribute/architecture/server/streams-and-previews">Streams and previews</a></li>
 <li class=""><a class="" href="/next/contribute/architecture/multilingual/content-packages">Content packages</a>: moving
-a project between machines, which a bundle does not do.</li>
+a project between machines. A bundle is not used for this.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/server/delivery-bundle">The delivery bundle format</a>: paths, the pointer, manifest and record fields, cache headers and the reader rules.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/content-delivery.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/server-convergence"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Convergence on the server</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/index"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Implementation Notes Overview</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-layout" class="table-of-contents__link toc-highlight">The layout</a></li><li><a href="#delivery-bars" class="table-of-contents__link toc-highlight">What a publication admits</a></li><li><a href="#when-a-server-publishes" class="table-of-contents__link toc-highlight">When a server publishes</a></li><li><a href="#no-identities" class="table-of-contents__link toc-highlight">No identities</a></li><li><a href="#reading-a-bundle" class="table-of-contents__link toc-highlight">Reading a bundle</a></li><li><a href="#falling-back" class="table-of-contents__link toc-highlight">Falling back</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 17:42 UTC · 08726c2</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/content-delivery.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/server-convergence"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Convergence on the server</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/index"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Implementation Notes Overview</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#the-layout" class="table-of-contents__link toc-highlight">Layout</a></li><li><a href="#delivery-bars" class="table-of-contents__link toc-highlight">Delivery bars</a></li><li><a href="#when-a-server-publishes" class="table-of-contents__link toc-highlight">Publishing and revocation</a></li><li><a href="#no-identities" class="table-of-contents__link toc-highlight">No identities</a></li><li><a href="#reading-a-bundle" class="table-of-contents__link toc-highlight">Reading a bundle</a></li><li><a href="#falling-back" class="table-of-contents__link toc-highlight">Falling back</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
 </body>
 </html>
