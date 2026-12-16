@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">The format system | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/engine/format-system"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The format system | neokapi"><meta data-rh="true" name="description" content="Formats are pluggable reader/writer pairs that convert between on-disk files and the Part stream, with one skeleton store for byte-exact write-back and a three-way reader output policy that surfaces non-translatable context as content."><meta data-rh="true" property="og:description" content="Formats are pluggable reader/writer pairs that convert between on-disk files and the Part stream, with one skeleton store for byte-exact write-back and a three-way reader output policy that surfaces non-translatable context as content."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,format system,DataFormatReader,DataFormatWriter,skeleton,streaming,detection,content fidelity,non-translatable content"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/format-system" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Engine","item":"https://neokapi.github.io/next/contribute/architecture/engine"},{"@type":"ListItem","position":3,"name":"The format system","item":"https://neokapi.github.io/next/contribute/architecture/engine/format-system"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
-<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
+<title data-rh="true">The format system | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/engine/format-system"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The format system | neokapi"><meta data-rh="true" name="description" content="Formats are pluggable reader/writer pairs that convert between files on disk and the Part stream. One skeleton store gives byte-exact write-back, and a three-way reader output policy exposes non-translatable context as content."><meta data-rh="true" property="og:description" content="Formats are pluggable reader/writer pairs that convert between files on disk and the Part stream. One skeleton store gives byte-exact write-back, and a three-way reader output policy exposes non-translatable context as content."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,format system,DataFormatReader,DataFormatWriter,skeleton,streaming,detection,content fidelity,non-translatable content"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/format-system" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/engine/format-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/format-system" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Engine","item":"https://neokapi.github.io/next/contribute/architecture/engine"},{"@type":"ListItem","position":3,"name":"The format system","item":"https://neokapi.github.io/next/contribute/architecture/engine/format-system"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
+<script src="/next/assets/js/runtime~main.a2e6fdc4.js" defer="defer"></script>
+<script src="/next/assets/js/main.895f995e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,54 +15,54 @@
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
 <p>Formats are pluggable readers and writers that convert between on-disk
 representations and the Part stream. The framework ships a broad set of built-in
-formats under <code>core/formats/</code>, each implementing <code>DataFormatReader</code> and
-<code>DataFormatWriter</code> on top of shared <code>BaseFormatReader</code> / <code>BaseFormatWriter</code>
-embeds. A single <code>FormatRegistry</code> exposes a factory-based lookup that serves
-built-in and plugin formats uniformly. Detection cascades through extension,
-priority, and content sniffing. Byte-exact write-back rides one skeleton store
-that every reader and writer pair wires the same way, and a reader classifies
-its input <strong>three</strong> ways: translatable content, pure structure, and
-non-translatable-but-meaningful context that the reader <em>surfaces</em> to tools.</p>
+formats under <code>core/formats/</code>. Each implements <code>DataFormatReader</code> and
+<code>DataFormatWriter</code> on top of the shared <code>BaseFormatReader</code> / <code>BaseFormatWriter</code>
+embeds. A single <code>FormatRegistry</code> provides a factory-based lookup that treats
+built-in and plugin formats the same way. Detection tries the extension, then
+priority, then content sniffing. Byte-exact write-back uses one skeleton store,
+and every reader and writer pair connects to it in the same way. A reader sorts
+its input into <strong>three</strong> kinds: translatable content, pure structure, and
+non-translatable but meaningful context, which the reader <em>surfaces</em> to tools.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
 <p>The framework must read a large variety of file formats and write them back with
-byte-exact fidelity: every newline, every entity reference, every attribute
-quote style. Formats vary widely in structure: linear text (plain text,
+byte-exact fidelity. Every newline, entity reference and attribute quote style
+must stay the same. Formats vary widely in structure: linear text (plain text,
 Markdown), tree-structured markup (HTML, XML, OpenXML), line-oriented key-value
 (Java properties, Apple strings), grid-based (CSV, spreadsheets), and
 exchange-specific (XLIFF, TMX, Gettext).</p>
-<p>Formats also frequently contain embedded content in another format (HTML inside
-JSON, Markdown inside CSV), and the reader/writer contract must accommodate that
-recursion without special cases.</p>
-<p>A second consumer complicates the picture. The translation path needs only the
-prose a human would translate. Model ingestion needs <em>all</em> textual context:
-code listings, captions, alt-text, formulas, do-not-translate strings,
-config-excluded values, and comments. A two-way classification, where a fragment
-becomes either a translatable Block or opaque skeleton bytes, makes everything
-the first consumer skips invisible to the second.</p>
+<p>Formats also often contain embedded content in another format (HTML inside
+JSON, Markdown inside CSV). The reader/writer contract must support that nesting
+without special cases.</p>
+<p>A second consumer adds a requirement. The translation path needs only the prose
+a human would translate. Model ingestion needs <em>all</em> textual context: code
+listings, captions, alt-text, formulas, do-not-translate strings,
+config-excluded values, and comments. With a two-way classification, each
+fragment becomes either a translatable Block or opaque skeleton bytes. Everything
+the first consumer skips would then be invisible to the second.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reader-and-writer-interfaces">Reader and writer interfaces<a href="#reader-and-writer-interfaces" class="hash-link" aria-label="Direct link to Reader and writer interfaces" title="Direct link to Reader and writer interfaces" translate="no">​</a></h3>
 <p>These interfaces implement the <code>file</code> <em>source</em> and <em>sink</em> binding in
 <a class="" href="/next/contribute/architecture/engine/flows-and-io-binding">Flows and I/O binding</a>. Other bindings (the project store, a
 <code>.kpz</code> workspace, interchange import/export) feed and drain the same <code>Part</code>
-stream without a reader or writer, so a flow is agnostic to where its content
-enters and leaves.</p>
-<p>Each interface is a composition of narrow facets, so a consumer that only needs
-to identify a format, or only to apply configuration, can depend on that facet
+stream without a reader or writer. A flow therefore works the same wherever its
+content comes from and goes to.</p>
+<p>Each interface is composed of narrow facets. A consumer that only needs to
+identify a format, or only needs to apply configuration, can depend on that facet
 alone:</p>
 <div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> DataFormatReader </span><span class="token keyword" style="color:#00009f">interface</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    FormatDescriptor </span><span class="token comment" style="color:#999988;font-style:italic">// Name, DisplayName, Signature</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Configurable     </span><span class="token comment" style="color:#999988;font-style:italic">// Config, SetConfig</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    PartReader       </span><span class="token comment" style="color:#999988;font-style:italic">// Open, Read, Close</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> DataFormatWriter </span><span class="token keyword" style="color:#00009f">interface</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">Name</span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">string</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    OutputSink </span><span class="token comment" style="color:#999988;font-style:italic">// SetOutput(path), SetOutputWriter(io.Writer)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">SetLocale</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">locale model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token function" style="color:#d73a49">SetEncoding</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">encoding </span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    PartWriter </span><span class="token comment" style="color:#999988;font-style:italic">// Write, Close</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
 <p>The reader lifecycle is <code>Open → Read → Close</code>. <code>Open</code> attaches the reader to a
 <code>model.RawDocument</code> (raw bytes or a streaming reader, plus metadata such as
 source locale and file path). <code>Read</code> returns a channel of
-<code>model.PartResult{Part, Error}</code>: the reader produces Parts until the document is
-exhausted or an error occurs, then closes the channel. <code>Close</code> releases held
-resources.</p>
+<code>model.PartResult{Part, Error}</code>. The reader produces Parts until the document
+ends or an error occurs, and then closes the channel. <code>Close</code> releases the
+resources the reader opened.</p>
 <p>The writer lifecycle is <code>SetOutput → Write → Close</code>. <code>Write</code> consumes a channel
-of <code>*model.Part</code> until the channel closes, producing output on the writer&#x27;s
+of <code>*model.Part</code> until the channel closes, and writes output to the writer&#x27;s
 destination.</p>
-<p>Every read and write runs inside a span on the framework&#x27;s observation seam
+<p>Every read and write runs inside a span on the framework&#x27;s observation hook
 (<code>format.read</code>, <code>format.write</code>;
-<a class="" href="/next/contribute/architecture/engine/processing-engine#observation-seam">the processing engine</a>), which is a no-op unless a
-host registers a tracer.</p>
+<a class="" href="/next/contribute/architecture/engine/processing-engine#observation-seam">the processing engine</a>). The span does
+nothing unless a host registers a tracer.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="baseformatreader-and-baseformatwriter">BaseFormatReader and BaseFormatWriter<a href="#baseformatreader-and-baseformatwriter" class="hash-link" aria-label="Direct link to BaseFormatReader and BaseFormatWriter" title="Direct link to BaseFormatReader and BaseFormatWriter" translate="no">​</a></h3>
 <p><code>BaseFormatReader</code> and <code>BaseFormatWriter</code> provide shared behaviour that concrete
 formats embed:</p>
@@ -72,30 +72,32 @@ document layer)</li>
 <li class="">Locale metadata propagation and source/target locale accessors</li>
 <li class="">Consistent error handling and channel lifecycle</li>
 </ul>
-<p>A concrete format implements the format-specific parsing and serialization and
-delegates lifecycle to the base embed.</p>
-<p>A document&#x27;s <strong>charset</strong> is settled once, at the ingestion seam. Every caller
-that reads a document opens it through <code>format.OpenDocument</code>, which decodes
-the bytes to UTF-8 before the reader receives them: a byte-order mark wins, then
-the declared encoding (<code>--encoding</code>, the recipe&#x27;s <code>defaults.encoding</code>), and
-with neither the bytes pass through as UTF-8. The reader records the settled
-encoding on the root <code>Layer</code>, and a reader with a charset heuristic of its own
-(the XML prolog, the PO header) applies it only to a document the seam left
-unsettled. On the way out <code>BaseFormatWriter.SetEncoding</code> installs the matching
-encoder, so a writer serialises UTF-8 and the base encodes the whole stream in
-the run&#x27;s charset. A format whose bytes are not text declares <code>Binary</code> on its
-signature and its writer, and the seam hands it the bytes as they are. The
-contributor guide&#x27;s <a class="" href="/next/contribute/formats#document-encoding">document encoding</a>
-section states the rule for a format author.</p>
-<p><code>BaseFormatWriter</code> also owns the shared <strong>byte-level output options</strong>
+<p>A concrete format implements the format-specific parsing and serialization. It
+leaves the lifecycle to the base embed.</p>
+<p>A document&#x27;s <strong>charset</strong> is determined once, when the document is opened. Every
+caller that reads a document opens it through <code>format.OpenDocument</code>.
+<code>format.OpenDocument</code> decodes the bytes to UTF-8 before the reader receives
+them. A byte-order mark takes priority. Next comes the declared encoding
+(<code>--encoding</code>, the recipe&#x27;s <code>defaults.encoding</code>). With neither, the bytes pass
+through as UTF-8. The reader records the resulting encoding on the root <code>Layer</code>.
+Some readers have their own charset heuristic (the XML prolog, the PO header).
+Such a reader applies it only when <code>format.OpenDocument</code> did not determine the
+encoding. On output, <code>BaseFormatWriter.SetEncoding</code> installs the matching
+encoder. A writer serialises UTF-8, and the base encodes the whole stream in the
+run&#x27;s charset. A format whose bytes are not text declares <code>Binary</code> on its
+signature and its writer, and <code>format.OpenDocument</code> passes it the bytes
+unchanged. The contributor guide&#x27;s
+<a class="" href="/next/contribute/formats#document-encoding">document encoding</a> section gives the rule
+for a format author.</p>
+<p><code>BaseFormatWriter</code> also implements the shared <strong>byte-level output options</strong>
 (<code>format.OutputOptions</code>): <code>output.bom</code> (<code>add|remove|keep</code>), <code>output.newline</code>
 (<code>lf|crlf|keep</code>), and <code>output.encoding</code> (any charset in <code>core/encoding</code>; an
-explicit value wins over the run&#x27;s encoding). Readers already normalize BOM and
-newlines at parse time, so these exist only to control <em>output</em> style; they
-are writer configuration rather than a pipeline stage. They are set under the
-reserved <code>output</code> key of the ordinary per-format config
-(<code>defaults.formats[&lt;id&gt;].config</code> in a <code>kapi.yaml</code> recipe), and every writer that
-embeds the base inherits the behaviour with no per-format code
+explicit value overrides the run&#x27;s encoding). Readers already normalize BOM and
+newlines at parse time, so these options control only <em>output</em> style. They are
+writer configuration and not a pipeline stage. You set them under the reserved
+<code>output</code> key of the ordinary per-format config
+(<code>defaults.formats[&lt;id&gt;].config</code> in a <code>kapi.yaml</code> recipe). Every writer that
+embeds the base gets the behaviour with no per-format code
 (<a class="" href="/next/contribute/implementation/engine/format-registry#the-output-chain">the output chain</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="built-in-formats">Built-in formats<a href="#built-in-formats" class="hash-link" aria-label="Direct link to Built-in formats" title="Direct link to Built-in formats" translate="no">​</a></h3>
 <p>The built-in formats under <code>core/formats/</code> span several families:</p>
@@ -109,497 +111,517 @@ strings, Apple strings, …).</li>
 <li class=""><strong>Office and publishing</strong>: OpenXML (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>), ODF, EPUB, and
 related packaged formats.</li>
 <li class=""><strong>Subtitle and media</strong>: SRT, VTT, plus audio, video and image readers. PDF
-and source code arrive as plugin formats (<code>kapi-pdfium</code>, <code>kapi-sourcecode</code>;
+and source code are plugin formats (<code>kapi-pdfium</code>, <code>kapi-sourcecode</code>;
 <a class="" href="/next/contribute/architecture/engine/plugin-system">the plugin system</a>, <a class="" href="/next/contribute/architecture/engine/document-structure-tiers">Document structure tiers</a>),
 with their config definitions under <code>core/formats/</code> so each format has one
 schema wherever its reader runs.</li>
 </ul>
-<p>The full, authoritative list of registered formats (with extensions, MIME types,
-and per-format options) is the generated <a class="" href="/next/formats">Format Reference</a>. It is
-derived from the live registry, so it never drifts from the code.</p>
-<p>Each built-in format is a package under <code>core/formats/&lt;name&gt;/</code>, and the host
+<p>The generated <a class="" href="/next/formats">Format Reference</a> is the full, authoritative list of
+registered formats, with extensions, MIME types, and per-format options. It is
+generated from the live registry, so it always matches the code.</p>
+<p>Each built-in format is a package under <code>core/formats/&lt;name&gt;/</code>. The host
 registers every built-in factory when it builds its registry
 (<a class="" href="/next/contribute/implementation/engine/format-registry#package-layout">package layout</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="formatregistry">FormatRegistry<a href="#formatregistry" class="hash-link" aria-label="Direct link to FormatRegistry" title="Direct link to FormatRegistry" translate="no">​</a></h3>
-<p>A single <code>*registry.FormatRegistry</code> exposes factory lookup. Names are the
-<code>FormatID</code> string type; registration takes a factory plus static metadata, so no
+<p>A single <code>*registry.FormatRegistry</code> provides factory lookup. Names have the
+<code>FormatID</code> string type. Registration takes a factory plus static metadata, so no
 reader instance is built at startup (<a class="" href="/next/contribute/implementation/engine/format-registry#the-registry-api">the registry API</a>).</p>
-<p>Two tiers of registration make built-in and plugin formats indistinguishable to
-callers:</p>
+<p>There are two tiers of registration. Callers cannot tell built-in and plugin
+formats apart:</p>
 <ol>
-<li class=""><strong>Built-ins</strong>: registered by <code>formats.RegisterAll</code> when the host starts.</li>
-<li class=""><strong>Plugin formats</strong>: registered by <code>pluginhost.RegisterModeCFormats</code> from the
-<code>formats</code> capability each plugin&#x27;s <code>manifest.json</code> declares, read from disk
-during discovery without launching a subprocess. The manifest seeds the
-format&#x27;s metadata (name, extensions, MIME types, the <code>generative</code> and
-<code>interchange</code> capabilities, and the attributes and code types its writer
-writes); the reader and writer factories dial the
-plugin&#x27;s Mode-C daemon on demand (<a class="" href="/next/contribute/architecture/engine/plugin-system">the plugin system</a>). A plugin
-format with the same name as a built-in overrides it, because installing a
-plugin for a format is an explicit signal to prefer it; two plugins claiming
-one name keep the first registered.</li>
+<li class=""><strong>Built-ins</strong>: <code>formats.RegisterAll</code> registers them when the host starts.</li>
+<li class=""><strong>Plugin formats</strong>: <code>pluginhost.RegisterModeCFormats</code> registers them from the
+<code>formats</code> capability in each plugin&#x27;s <code>manifest.json</code>. It reads the manifest
+from disk during discovery and does not launch a subprocess. The manifest
+provides the format&#x27;s metadata: name, extensions, MIME types, the
+<code>generative</code> and <code>interchange</code> capabilities, and the attributes and code
+types its writer writes. The reader and writer factories connect to the
+plugin&#x27;s Mode-C daemon on demand (<a class="" href="/next/contribute/architecture/engine/plugin-system">the plugin system</a>). A
+plugin format with the same name as a built-in overrides it, because
+installing a plugin for a format is an explicit signal to prefer it. If two
+plugins register the same name, the first one registered is kept.</li>
 </ol>
 <p>A format reference in user-facing configuration uses the syntax
 <code>name[@engine][@version][:preset]</code>, e.g. <code>okf_html@1.46.0:wellFormed</code> or
-<code>html@okapi-bridge</code>. A token after <code>@</code> that starts with a digit is a version;
-any other names the engine whose format for the same extensions the reference
-means (<code>FormatRegistry.EngineFormat</code>). The registry resolves the reference to
-the appropriate factory.</p>
+<code>html@okapi-bridge</code>. A token after <code>@</code> that starts with a digit is a version.
+Any other token is an engine: the reference then means that engine&#x27;s format for
+the same extensions (<code>FormatRegistry.EngineFormat</code>). The registry resolves the
+reference to the appropriate factory.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="format-detection">Format detection<a href="#format-detection" class="hash-link" aria-label="Direct link to Format detection" title="Direct link to Format detection" translate="no">​</a></h3>
-<p><code>Detect(path, DetectOptions)</code> resolves the format for a path, and
-<code>Resolve(path, DetectOptions)</code> is the same call with the decision reported
-(the format, its engine, the rule that chose the engine, and every claimant).
-Every surface that detects a format for a named file goes through it: the tool
-and flow runners, the toolbox, project content resolution, merge and the
-desktop. A file resolves to the same format from each, and <code>kapi formats explain</code> prints the decision for one.</p>
+<p><code>Detect(path, DetectOptions)</code> resolves the format for a path.
+<code>Resolve(path, DetectOptions)</code> is the same call, and it also reports the
+result: the format, its engine, the rule that selected the engine, and every
+format that matched. Every surface that detects a format for a given file uses
+it: the tool and flow runners, the toolbox, project content resolution, merge
+and the desktop. A file therefore resolves to the same format on each surface.
+<code>kapi formats explain</code> prints the result for one file.</p>
 <p>Resolution ranks engines before formats. An engine is a format provider: the
-built-in formats (<code>native</code>) or one plugin. For an extension several engines
-claim, the engine order selects the provider, first to last: a per-format pin
+built-in formats (<code>native</code>) or one plugin. When several engines register the same
+extension, the engine order selects the provider, from first to last: a per-format pin
 (<code>DetectOptions.FormatEngines</code>, from a recipe&#x27;s
 <code>defaults.formats.&lt;name&gt;.engine</code>), the host&#x27;s override (<code>SetEngineOverride</code>,
 from <code>--engine</code>), the detection&#x27;s preference (<code>DetectOptions.Engine</code>, from
 <code>defaults.engine</code>), the host&#x27;s default (<code>SetDefaultEngine</code>, from the config&#x27;s
 <code>formats.engine</code>), the built-in formats, the ranked plugins
 (<code>DetectOptions.EngineOrder</code>, from <code>plugins.&lt;name&gt;.format_priority</code>), then
-every other source in name order. The first engine with a claimant wins. A
-priority never moves a format across engines. Within the chosen engine, the
-file head selects the format when several of its formats claim the extension (<code>.xliff</code>
-can be XLIFF 1.x or 2.x; <code>.xml</code> is claimed by several formats). Otherwise the
-formats&#x27; priorities select it. <code>DetectOptions</code> also carries
-<code>ExtensionOnly</code> for the deterministic pick without reading the file,
+every other source in name order. The first engine with a matching format wins.
+A priority never moves a format to a different engine. Within the chosen engine,
+when several of its formats match the extension, the file head selects the
+format (<code>.xliff</code> can be XLIFF 1.x or 2.x, and several formats match <code>.xml</code>).
+Otherwise the formats&#x27; priorities select it. <code>DetectOptions</code> also has
+<code>ExtensionOnly</code> for a deterministic choice without reading the file,
 <code>AllowedSources</code> for the project&#x27;s source restriction, <code>PriorityOverrides</code> for
-per-call priorities and <code>Writer</code> to resolve the format that writes a path.
-Only the head of the file is read; any read error falls back to the extension
-pick. <code>WriterFormatFor</code> resolves the writer for an output path within the
-reader&#x27;s engine first, so a format named with <code>--format</code> pins the reader and
-the writer to one engine.</p>
-<p>Each format registers a <code>FormatSignature</code> declaring the MIME types, extensions,
-magic bytes, and optional sniff function it claims, so the cascade is data-driven
-rather than hardcoded. <code>FormatSignature.Binary</code> marks a format whose reader
-consumes binary content, so detection does not decline it for binary input the
-way it declines a text format matched only by extension.</p>
-<p>kapi&#x27;s own on-disk conventions use <strong>compound suffixes</strong> (<code>.kbf.json</code>,
-<code>.memory.json</code>, <code>.terms.json</code>, <code>.overlays.json</code>, <code>.overlays.jsonl</code>) so the
-marker survives while the file still reads as the JSON it is. <code>path/filepath.Ext</code>
-reports <code>.json</code> for all of them, so extension-driven code goes through
-<code>format.Ext</code> / <code>TrimExt</code> / <code>Stem</code> instead, which return the most specific
-registered suffix.</p>
+per-call priorities, and <code>Writer</code> to resolve the format that writes a path.
+Only the head of the file is read. On any read error, detection falls back to
+the extension match. <code>WriterFormatFor</code> first looks for the writer for an output
+path within the reader&#x27;s engine. A format set with <code>--format</code> therefore fixes
+the reader and the writer to one engine.</p>
+<p>Each format registers a <code>FormatSignature</code> that declares the MIME types,
+extensions, magic bytes, and optional sniff function it matches. The cascade is
+therefore driven by data and not hardcoded. <code>FormatSignature.Binary</code> marks a
+format whose reader consumes binary content. Detection then accepts binary
+input for it. For a text format matched only by extension, detection rejects
+binary input.</p>
+<p>kapi&#x27;s own on-disk files use <strong>compound suffixes</strong> (<code>.kbf.json</code>,
+<code>.memory.json</code>, <code>.terms.json</code>, <code>.overlays.json</code>, <code>.overlays.jsonl</code>). The marker
+is kept, and the file is still valid JSON. <code>path/filepath.Ext</code> reports <code>.json</code>
+for all of them, so code that depends on the extension uses <code>format.Ext</code> /
+<code>TrimExt</code> / <code>Stem</code> instead. These return the most specific registered suffix.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-skeleton-store">The skeleton store<a href="#the-skeleton-store" class="hash-link" aria-label="Direct link to The skeleton store" title="Direct link to The skeleton store" translate="no">​</a></h3>
-<p>Non-translatable content is preserved for write-back by one mechanism:
-<code>format.SkeletonStore</code>, an append-only sequence of typed entries the reader
-emits during extraction and the writer replays during reconstruction. The
-pipeline never reads it; tools receive only blocks. A reader that produces one
-implements <code>SkeletonStoreEmitter</code>, a writer that consumes one
-<code>SkeletonStoreConsumer</code>, and nearly every built-in format does both. A skeleton
-is the typed scaffolding of one format, so <code>format.WireSkeleton</code> connects a
-reader to a writer only when they are the same format (see &quot;Skeletons are typed
-per format&quot; below).</p>
-<p>The store has several backings behind one API: a temp file, memory, a store
-that keeps nothing for a pass that reads a document and writes none, a
-concurrent channel for streaming pairs, and a persisted file that outlives the
-process, which is how a <code>.kpz</code> workspace carries a skeleton between <code>extract</code>
+<p>One mechanism preserves non-translatable content for write-back:
+<code>format.SkeletonStore</code>. It is an append-only sequence of typed entries. The
+reader emits the entries during extraction, and the writer replays them during
+reconstruction. The pipeline never reads the store. Tools receive only blocks. A
+reader that produces a store implements <code>SkeletonStoreEmitter</code>. A writer that
+consumes one implements <code>SkeletonStoreConsumer</code>. Nearly every built-in format
+does both. A skeleton is the typed scaffolding of one format, so
+<code>format.WireSkeleton</code> connects a reader to a writer only when both are the same
+format (see &quot;Skeletons are typed per format&quot; below).</p>
+<p>The store has several backings behind one API: a temp file; memory; a store that
+keeps nothing, for a pass that reads a document and writes none; a concurrent
+channel for streaming pairs; and a persisted file that outlives the process. A
+<code>.kpz</code> workspace uses the persisted file to keep a skeleton between <code>extract</code>
 and <code>merge</code> (<a class="" href="/next/contribute/implementation/engine/skeleton-store#api">the backings</a>).
-<code>format.NewWiredSkeleton(reader, writer)</code> is the one seam every runner uses to
-give a same-format round trip its store. It returns no store for a pair with no
-skeleton path, and it returns an error when a store is needed and cannot be
-created; that error is never swallowed, because silently reconstructing from the
-content model would drop structure the reader could not model while the command
-still reported success.</p>
-<p>Two entry types make an untouched document round-trip byte for byte even where
-extraction normalized its text. A reader that collapses whitespace on the way in
-writes the source bytes beside the reference (<code>SkeletonOriginal</code>); the writer
-replays those bytes while the block is unedited and renders the block only once
-it has changed. <code>SkeletonTrimmed</code> does the same for the bytes a reader trimmed
-after a block. Extraction still yields clean text, and a no-op round trip is the
-identity.</p>
-<p>A writer given no store falls back in a fixed order: re-parse the original
-document (<code>OriginalContentSetter</code> / <code>SourcePathSetter</code>) and patch translations
-into it, or, failing that, build the document from the blocks alone. The
-fallbacks trade fidelity for availability and exist for the cross-format and
-no-source cases; a same-format run always has the store. See
+Every runner uses <code>format.NewWiredSkeleton(reader, writer)</code> to give a
+same-format round trip its store. It returns no store for a pair with no
+skeleton path. It returns an error when a store is needed and cannot be created.
+That error is never ignored. Rebuilding from the content model instead would
+silently drop structure the reader could not model, while the command still
+reported success.</p>
+<p>Two entry types let an untouched document round-trip byte for byte, even where
+extraction normalized its text. A reader that collapses whitespace on input
+writes the source bytes beside the reference (<code>SkeletonOriginal</code>). The writer
+replays those bytes while the block is unedited, and renders the block only
+after it has changed. <code>SkeletonTrimmed</code> does the same for the bytes a reader
+trimmed after a block. Extraction still produces clean text, and a round trip
+with no changes returns the original bytes.</p>
+<p>A writer with no store falls back in a fixed order. First it re-parses the
+original document (<code>OriginalContentSetter</code> / <code>SourcePathSetter</code>) and patches
+translations into it. If that is not possible, it builds the document from the
+blocks alone. The fallbacks give lower fidelity in exchange for working at all.
+They exist for the cross-format and no-source cases. A same-format run always
+has the store. See
 <a class="" href="/next/contribute/implementation/engine/skeleton-store">Skeleton store and streaming</a>
 for the entry format, the sub-skeleton and the streaming protocol.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="streaming-readers-and-bounded-memory-io">Streaming readers and bounded-memory I/O<a href="#streaming-readers-and-bounded-memory-io" class="hash-link" aria-label="Direct link to Streaming readers and bounded-memory I/O" title="Direct link to Streaming readers and bounded-memory I/O" translate="no">​</a></h3>
-<p>The read → process → write path streams end-to-end so peak memory tracks a
-bounded window, not the document size. Three edges cooperate:</p>
+<p>The read → process → write path streams from end to end. Peak memory therefore
+depends on a bounded window and not on the document size. Three parts of the
+path work together:</p>
 <ol>
-<li class=""><strong>Source edge.</strong> The file-run path (<code>core/flow.FileRunner</code>) hands the reader a
-<em>streaming</em>, byte-budgeted <code>io.ReadCloser</code> over the file (<code>core/safeio</code>
-enforced uniformly) instead of reading the whole file into a buffer up front.
-A line or record reader pulls bytes on demand and never holds the whole input;
-a whole-document reader still reads it once, in full.</li>
+<li class=""><strong>Source edge.</strong> The file-run path (<code>core/flow.FileRunner</code>) gives the reader a
+<em>streaming</em>, byte-budgeted <code>io.ReadCloser</code> over the file. <code>core/safeio</code>
+enforces the budget everywhere. The file is not read into a buffer up front.
+A line or record reader pulls bytes on demand and never keeps the whole input
+in memory. A whole-document reader still reads the input once, in full.</li>
 <li class=""><strong>Reader → executor.</strong> When the reader declares the <strong><code>format.StreamingReader</code></strong>
-capability, its <code>Read</code> channel is fed straight into the executor rather than
-being collected into a <code>[]*Part</code> slice between reader and tools, so the reader
-runs concurrently with the writer. This is gated on the capability because it
-overlaps the read and the write: only in-process, pure-Go readers may opt in,
-never a daemon-backed plugin, which keeps the read-fully-then-write order its
-one-stream-at-a-time contract requires.</li>
+capability, its <code>Read</code> channel goes straight into the executor. The Parts are
+not collected into a <code>[]*Part</code> slice between reader and tools, so the reader
+runs at the same time as the writer. Because this overlaps the read and the
+write, it requires the capability. Only in-process, pure-Go readers can
+declare it. A daemon-backed plugin never can, because its
+one-stream-at-a-time contract requires reading fully before writing.</li>
 <li class=""><strong>Skeleton.</strong> A byte-exact round-trip needs the skeleton. A reader and
 writer that both declare streaming (<strong><code>StreamingReader</code></strong> +
 <strong><code>format.StreamingWriter</code></strong>) share a <strong>concurrent, channel-backed skeleton
-store</strong>: the writer consumes entries as the reader appends them, instead of
-collecting every block before it replays the skeleton. <strong>Output is
+store</strong>. The writer consumes entries as the reader appends them. It does not
+wait for every block before it replays the skeleton. <strong>The output is
 byte-identical to the buffered skeleton path</strong>: the same entries in the same
 order, consumed interleaved instead of after a flush.</li>
 </ol>
 <p>A format streams when both its reader and its writer declare the markers. The
-record- and entry-oriented formats do, holding only the in-progress unit, and
-the generated <a class="" href="/next/formats">Format Reference</a> lists which. The file runner chooses
-once per run: a streaming reader with no pre-read source is fed concurrently,
-and a streaming writer then receives the channel-backed store; any other pair
-receives the temp-file store
+record- and entry-oriented formats do, and keep only the unit in progress in
+memory. The generated <a class="" href="/next/formats">Format Reference</a> lists which formats stream.
+The file runner chooses once per run. A streaming reader with no pre-read source
+is fed concurrently, and a streaming writer then receives the channel-backed
+store. Any other pair receives the temp-file store
 (<a class="" href="/next/contribute/implementation/engine/skeleton-store#streaming">the streaming protocol</a>).</p>
-<p>A format that must materialise its whole input to parse it (a packaged
-zip-backed format, a DOM-building markup reader) does not declare the
-capability, and a uniform fallback keeps its output byte-identical. The container
-path drives one archive entry through <code>FileRunner.RunStream</code> (bytes in, bytes
-out, no temp file); a streaming-capable inner format is not even buffered whole
+<p>A format that must load its whole input to parse it (a packaged zip-backed
+format, a DOM-building markup reader) does not declare the capability. A uniform
+fallback keeps its output byte-identical. The container path runs one archive
+entry through <code>FileRunner.RunStream</code> (bytes in, bytes out, no temp file). An
+inner format that can stream is not buffered whole at all
 (<a class="" href="/next/contribute/architecture/engine/flows-and-io-binding">Flows and I/O binding</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="writer-output-modes-generative-vs-skeleton-bound">Writer output modes: generative vs skeleton-bound<a href="#writer-output-modes-generative-vs-skeleton-bound" class="hash-link" aria-label="Direct link to Writer output modes: generative vs skeleton-bound" title="Direct link to Writer output modes: generative vs skeleton-bound" translate="no">​</a></h3>
-<p>A skeleton is <strong>format-specific</strong>: it is the non-translatable scaffolding of
-<em>one</em> file, captured by that format&#x27;s reader. So a writer&#x27;s ability to produce
-output depends on whether it can build a whole document from the content model
-alone, or only by injecting translated text back into a skeleton it was given.
-Two <strong>orthogonal</strong> capabilities capture this:</p>
+<p>A skeleton is <strong>format-specific</strong>. It is the non-translatable scaffolding of
+<em>one</em> file, captured by that format&#x27;s reader. Whether a writer can produce
+output therefore depends on one question. Can it build a whole document from
+the content model alone, or only by inserting translated text back into a
+skeleton it was given? Two <strong>independent</strong> capabilities describe this:</p>
 <ul>
 <li class=""><strong>Generative</strong>: the writer can serialize a complete, valid document from the
 content model (roles, runs, structure) with no skeleton.</li>
-<li class=""><strong>Skeleton-consuming</strong>: the writer uses a skeleton <em>when given one</em>, for
-byte-exact fidelity, via the <code>SkeletonStoreConsumer</code> interface. It declares that the
-writer will use a skeleton. It does not declare whether the writer needs one.</li>
+<li class=""><strong>Skeleton-consuming</strong>: the writer uses a skeleton <em>when it receives one</em>, for
+byte-exact fidelity, through the <code>SkeletonStoreConsumer</code> interface. This
+declares that the writer will use a skeleton. It does not declare whether the
+writer needs one.</li>
 </ul>
-<p>These compose into three writer classes:</p>
+<p>Together they give three writer classes:</p>
 <ul>
 <li class=""><strong>Generative document and data writers</strong> (<code>generative</code>, not interchange). HTML
-is the archetype: with the source file&#x27;s skeleton it round-trips losslessly,
-and <strong>without</strong> one it still writes a clean document, so it is also a target
-for content that arrived from a different format. Markdown, DocLang, AsciiDoc,
-plain text, and the data and catalog formats behave the same. <strong>These are the
+is the typical example. With the source file&#x27;s skeleton it round-trips without
+loss. <strong>Without</strong> one it still writes a clean document, so it can also be the
+target for content from a different format. Markdown, DocLang, AsciiDoc,
+plain text, and the data and catalog formats work the same way. <strong>These are the
 <code>convert</code> targets.</strong></li>
 <li class=""><strong>Bilingual interchange writers</strong> (<code>generative</code> <strong>and</strong> <code>interchange</code>). XLIFF,
-PO, TMX, MO, and KBF are generative <em>files</em>, but they belong to the
-extract → translate → merge loop, not to document conversion: <code>kapi extract</code>
-captures the source skeleton so <code>kapi merge</code> can round-trip translations back
-into the <em>original</em> format. A <code>convert</code>-produced interchange file carries no
-skeleton and cannot be merged back (a dead end), so interchange formats are
-<strong>excluded as <code>convert</code> targets</strong> and reached via <code>extract</code>/<code>merge</code>
+PO, TMX, MO, and KBF are generative <em>files</em>. They belong to the
+extract → translate → merge loop and not to document conversion. <code>kapi extract</code>
+captures the source skeleton so that <code>kapi merge</code> can round-trip translations
+back into the <em>original</em> format. An interchange file produced by <code>convert</code> has
+no skeleton and cannot be merged back. Interchange formats are therefore
+<strong>excluded as <code>convert</code> targets</strong>. You reach them through <code>extract</code>/<code>merge</code>
 (<a class="" href="/next/contribute/architecture/multilingual/bilingual-interop">Bilingual format interop</a>).</li>
 <li class=""><strong>Skeleton-bound writers</strong> (not generative). Packaged formats (OpenXML, ODF,
 EPUB, image) wrap content in a fixed package that cannot be regenerated from
-the model; they only ever write back into their <em>own</em> skeleton. Same-format and
-merge writers, never a cross-format target.</li>
+the model. They only write back into their <em>own</em> skeleton. They are
+same-format and merge writers, and never a cross-format target.</li>
 </ul>
-<p><strong>Cross-format conversion</strong> (<a class="" href="/next/contribute/architecture/surfaces/toolbox">Toolbox utilities</a>) reconstructs the
-target from the content model and never carries a foreign skeleton into the
-writer. A writer is a valid conversion <em>target</em> iff it is <strong>generative and not
-interchange</strong>. Both are <strong>declared writer capabilities</strong>: the writer states what
-it can write via <code>GenerativeWriter.Generative()</code> (the inverse of
-<code>BaseFormatWriter.RequiresSkeleton</code>) and <code>InterchangeWriter.IsInterchange()</code>. The
-registry records them on <code>FormatInfo.Generative</code> / <code>FormatInfo.Interchange</code>:
-probed once from the built-in writer at registration, and for plugin formats taken
-from the cached manifest&#x27;s <code>generative</code> / <code>interchange</code> capabilities, so
-conversion, the <a class="" href="/next/learn/conversion">Conversion lab</a>, and <code>kapi formats</code> read one
-authoritative source <strong>without loading any plugin</strong>. Neither is derived from
-<code>SkeletonStoreConsumer</code> (nearly every writer consumes a skeleton if offered, so
-that bit does not distinguish a target) nor probed empirically.</p>
-<p>Two derived flags sit beside them. <code>FormatInfo.RoundTrip</code>, probed from
-<code>SkeletonStoreConsumer</code>, means the writer reconstructs from a skeleton, so an edit
+<p><strong>Cross-format conversion</strong> (<a class="" href="/next/contribute/architecture/surfaces/toolbox">Toolbox utilities</a>) rebuilds
+the target from the content model and never passes a skeleton from another
+format to the writer. A writer is a valid conversion <em>target</em> if and only if it
+is <strong>generative and not interchange</strong>. Both are <strong>declared writer
+capabilities</strong>. The writer declares them through <code>GenerativeWriter.Generative()</code>
+(the inverse of <code>BaseFormatWriter.RequiresSkeleton</code>) and
+<code>InterchangeWriter.IsInterchange()</code>. The registry records them on
+<code>FormatInfo.Generative</code> / <code>FormatInfo.Interchange</code>. For built-in writers it
+probes them once at registration. For plugin formats it takes them from the
+cached manifest&#x27;s <code>generative</code> / <code>interchange</code> capabilities. Conversion, the
+<a class="" href="/next/learn/conversion">Conversion lab</a>, and <code>kapi formats</code> therefore read one
+authoritative source <strong>without loading any plugin</strong>. Neither value is derived
+from <code>SkeletonStoreConsumer</code>, because nearly every writer consumes a skeleton if
+it gets one, so that bit does not identify a target. Neither is probed by trial.</p>
+<p>There are also two derived flags. <code>FormatInfo.RoundTrip</code> is probed from
+<code>SkeletonStoreConsumer</code>. It means the writer rebuilds from a skeleton, so an edit
 changes only the edited text. <code>FormatInfo.Editable</code> (a reader and a writer, and
-not interchange) is the set a caller-supplied content edit can target.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="marks-a-writer-can-draw">Marks a writer can draw<a href="#marks-a-writer-can-draw" class="hash-link" aria-label="Direct link to Marks a writer can draw" title="Direct link to Marks a writer can draw" translate="no">​</a></h3>
-<p>A block&#x27;s runs carry what the source document structurally contained. What a
-governance pass concluded about that content rides stand-off on a
-<code>model.Anchor</code>: a located term, a voice finding, a style violation
-(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). Some formats have somewhere to
-put such a conclusion, and most do not: XLIFF has <code>&lt;mrk&gt;</code>, HTML has <code>&lt;span&gt;</code>,
-plain text has nothing at all.</p>
-<p>So drawing them is a <strong>declared writer capability</strong>, the fourth of the kind
-<code>Generative</code> and <code>Interchange</code> already are. <code>InlineAnnotationWriter</code> lists the
-annotation types the writer can draw, and the registry records them on
+not interchange) marks the formats that a caller-supplied content edit can
+target.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="marks-a-writer-can-draw">Inline annotation marks<a href="#marks-a-writer-can-draw" class="hash-link" aria-label="Direct link to Inline annotation marks" title="Direct link to Inline annotation marks" translate="no">​</a></h3>
+<p>A block&#x27;s runs contain the structure of the source document. The results of a
+governance pass are stored stand-off on a <code>model.Anchor</code>: a located term, a
+voice finding, a style violation
+(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). Some formats have a place
+to put such a result, and most do not. XLIFF has <code>&lt;mrk&gt;</code> and HTML has <code>&lt;span&gt;</code>.
+Plain text has no such place.</p>
+<p>Writing these marks is therefore a <strong>declared writer capability</strong>, of the same
+kind as <code>Generative</code> and <code>Interchange</code>. <code>InlineAnnotationWriter</code> lists the
+annotation types the writer can write. The registry records them on
 <code>FormatInfo.InlineAnnotations</code>, probed once from the built-in writer at
-registration; a plugin format declares none. <code>kapi formats</code> and the writer
+registration. A plugin format declares none. <code>kapi formats</code> and the writer
 selection therefore read one authoritative source without loading any plugin. A
-writer that implements nothing carries no marks.</p>
-<p>The declaration is a <strong>ceiling</strong>, and <code>defaults.annotations.write</code> in the recipe
-narrows it:</p>
+writer that implements no annotation types writes no marks.</p>
+<p>The declaration is an <strong>upper limit</strong>. <code>defaults.annotations.write</code> in the recipe
+can narrow it:</p>
 <div class="language-yaml codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-yaml codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">defaults</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">annotations</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">write</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token plain">term</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">      </span><span class="token comment" style="color:#999988;font-style:italic"># voice findings stay stand-off</span><br></div></code></pre></div></div>
-<p>Narrowing only, never widening, and two things follow from that direction. A
-format that gains the capability starts projecting without anyone editing a
-recipe, which is what keeps the recipe from being a list a project has to
-maintain against the format catalog. Naming a type a format cannot write
-has no effect and does not fail. One recipe describes many outputs, and a project
-that needs terms marked wherever possible should not have to
-list which of its formats support it.</p>
-<p>By default a document is written as a document. An annotation is stored
+<p>The recipe can only narrow the list, never widen it. This has two effects. When
+a format gains the capability, it starts writing the marks without any change to
+a recipe. A project therefore does not have to keep a list in its recipe in step
+with the format catalog. Listing a type that a format cannot write has no effect
+and does not fail. One recipe describes many outputs. A project that needs terms
+marked wherever possible does not have to list which of its formats support it.</p>
+<p>By default a document is written as a plain document. An annotation is stored
 beside the content in an <a class="" href="/next/reference/serialization/overlays">overlay
-sidecar</a> unless a writer both can draw it and
-was not told otherwise.</p>
-<p>XLIFF 2 is the first writer to declare the capability, and it draws a term as an
-<code>&lt;sm&gt;</code>/<code>&lt;em&gt;</code> pair rather than an <code>&lt;mrk&gt;</code>. Both are spec shapes and <code>&lt;mrk&gt;</code> reads
-better when a span nests cleanly inside one element, but only the pair can carry
-a span that does not, and a term running from before a <code>&lt;pc&gt;</code> to after it is
-exactly what an <code>Anchor</code> is built to express. Because the two markers are
-independent nodes, each is placed wherever its own boundary lands, including
-inside an element whose partner sits outside.</p>
-<p>A span a segmentation cannot carry, one straddling two <code>&lt;segment&gt;</code> elements,
-is recorded on the writer (<code>UnplacedTermMarks</code>) rather than half-drawn.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="edits-a-writer-can-write">Edits a writer can write<a href="#edits-a-writer-can-write" class="hash-link" aria-label="Direct link to Edits a writer can write" title="Direct link to Edits a writer can write" translate="no">​</a></h3>
-<p>A same-format writer replays its skeleton and writes the text of the blocks an
-edit changed. Some edits change more than text: the target of a link, or a new
-bold span over words that had none. The <a class="" href="/next/contribute/implementation/engine/change-applier">change
-contract</a> carries them as
-<code>set_attribute</code>, <code>mark</code> and a new code in a <code>runs</code> payload, and a format accepts
-each one only where its writer declares it. Four declared writer capabilities
-say what a writer can write beyond its skeleton, in <code>core/format/editcaps.go</code>
-and <code>core/format/structural.go</code>:</p>
+sidecar</a>, unless the writer can write it and
+the recipe does not exclude it.</p>
+<p>XLIFF 2 is the first writer to declare the capability. It writes a term as an
+<code>&lt;sm&gt;</code>/<code>&lt;em&gt;</code> pair instead of an <code>&lt;mrk&gt;</code>. Both forms are in the spec, and <code>&lt;mrk&gt;</code>
+reads better when a span nests cleanly inside one element. Only the pair can
+mark a span that does not nest cleanly. A term that runs from before a <code>&lt;pc&gt;</code> to
+after it is exactly the kind of span an <code>Anchor</code> is built to express. The two
+markers are independent nodes, so each is placed where its own boundary falls,
+even inside an element whose partner is outside it.</p>
+<p>A segmentation cannot contain a span that crosses two <code>&lt;segment&gt;</code> elements. The
+writer records such a span (<code>UnplacedTermMarks</code>) and does not write half of it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="edits-a-writer-can-write">Writer edit capabilities<a href="#edits-a-writer-can-write" class="hash-link" aria-label="Direct link to Writer edit capabilities" title="Direct link to Writer edit capabilities" translate="no">​</a></h3>
+<p>A same-format writer replays its skeleton and writes the text of the blocks that
+an edit changed. Some edits change more than text, such as the target of a link,
+or a new bold span over words that had none. The <a class="" href="/next/contribute/implementation/engine/change-applier">change
+contract</a> expresses them as
+<code>set_attribute</code>, <code>mark</code> and a new code in a <code>runs</code> payload. A format accepts each
+one only where its writer declares it. Four declared writer capabilities list
+what a writer can write beyond its skeleton. They are in
+<code>core/format/editcaps.go</code> and <code>core/format/structural.go</code>:</p>
 <table><thead><tr><th>Interface</th><th>Declares</th><th>Used by</th></tr></thead><tbody><tr><td><code>AttrWriter</code></td><td><code>WritableAttrs()</code>: per code type, the attributes whose value the writer writes</td><td><code>set_attribute</code></td></tr><tr><td><code>CodeSynthesizer</code></td><td><code>Synthesizes()</code>: the vocabulary types the writer writes as a new paired code</td><td><code>mark</code>, a new code in <code>runs</code></td></tr><tr><td><code>StructureEditor</code></td><td><code>Structural()</code>: <code>insert_block</code>, <code>delete_block</code>, with <code>EditStructure</code>, which writes them</td><td>the structural operations</td></tr><tr><td><code>NativeEditor</code></td><td><code>NativeOps()</code>: format-specific operations and their argument schemas</td><td><code>native</code></td></tr></tbody></table>
 <p>The registry records them on <code>FormatInfo.EditCapabilities</code>, which describes the
-format&#x27;s registered writer. A built-in writer&#x27;s declaration is probed once when
-it is registered, the way <code>Generative</code> and <code>InlineAnnotations</code> are. A plugin
-format declares <code>writable_attrs</code> and <code>synthesizes</code> in its manifest entry, read
-during discovery without launching the plugin, and the plugin host records them
-when it registers the plugin&#x27;s writer. A plugin that replaces a built-in
-format&#x27;s writer replaces its declaration with them, an empty one included.</p>
-<p>The change applier calls these declarations when it applies an operation, so
-the block holds the bytes it is written with and every write path, skeleton
-replay included, writes them; a plugin&#x27;s writer, which runs outside the process,
-spells the change when it writes. Each declaration rejects what it cannot write,
-with the reason in the rejection. The operations matrix proves every
-declaration, and a built-in writer that declares an attribute, a type, a
-structural or a native operation that no passing cell proves fails the build.
-<a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities">Edit capabilities of the built-in writers</a> lists what the HTML,
-Markdown and XML writers write and refuse, and how the matrix proves it.</p>
-<p><code>change.FormatOps</code> builds the change service&#x27;s description of a format from
-the operations its round trip carries and these declarations; an operation
-nothing declares is <code>null</code>, and refused as <code>unsupported</code>.</p>
-<p>A writer also declares what its format does not keep of a block&#x27;s content. A
-Markdown paragraph holds no white space at its ends, so a paragraph written
-with a space after its last word reads back without one. Such a writer
-implements <code>format.ContentKeeper</code> (<code>core/format/kept.go</code>): <code>KeptRuns</code> returns
-the part of a block&#x27;s runs the format keeps, and returns content the reader
-gave as it is. The file home answers with it for each edition a file of the
-format holds (<code>change.Place.Keeps</code>). A <code>set_content</code> or <code>replace_text</code> whose
-content, as the format keeps it, is the content the file holds is <code>unchanged</code>,
-and nothing is written. A writer that does not implement it declares that its
-format keeps content whole, and a write that leaves its file&#x27;s bytes as they
-were is refused as a dropped change
+format&#x27;s registered writer. A built-in writer&#x27;s declaration is probed once at
+registration, in the same way as <code>Generative</code> and <code>InlineAnnotations</code>. A plugin
+format declares <code>writable_attrs</code> and <code>synthesizes</code> in its manifest entry. The
+host reads these during discovery without launching the plugin, and records them
+when it registers the plugin&#x27;s writer. If a plugin replaces a built-in format&#x27;s
+writer, the plugin&#x27;s declaration replaces the built-in one, even when the
+plugin&#x27;s declaration is empty.</p>
+<p>The change applier calls these declarations when it applies an operation. The
+block therefore contains the exact bytes that will be written, and every write
+path, including skeleton replay, writes them. A plugin&#x27;s writer runs outside the
+process and formats the change itself when it writes. Each declaration rejects
+what it cannot write and gives the reason in the rejection. The operations
+matrix tests every declaration. If a built-in writer declares an attribute, a
+type, a structural operation or a native operation that no passing cell tests,
+the build fails.
+<a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities">Edit capabilities of the built-in writers</a>
+lists what the HTML, Markdown and XML writers write and reject, and how the
+matrix tests it.</p>
+<p><code>change.FormatOps</code> builds the change service&#x27;s description of a format from the
+operations its round trip supports and from these declarations. An operation
+that no declaration covers is <code>null</code>, and the service rejects it as
+<code>unsupported</code>.</p>
+<p>A writer also declares which parts of a block&#x27;s content its format drops. A
+Markdown paragraph has no white space at its ends. A paragraph written with a
+space after its last word therefore reads back without the space. Such a writer
+implements <code>format.ContentKeeper</code> (<code>core/format/kept.go</code>). <code>KeptRuns</code> returns
+the part of a block&#x27;s runs that the format keeps, and returns content from the
+reader unchanged. The file home uses it for each edition stored in a file of the
+format (<code>change.Place.Keeps</code>). If the content of a <code>set_content</code> or
+<code>replace_text</code>, as the format keeps it, equals the content in the file, the
+result is <code>unchanged</code> and nothing is written. A writer that does not implement
+<code>format.ContentKeeper</code> declares that its format keeps content whole. A write that
+leaves its file&#x27;s bytes unchanged is then rejected as a dropped change
 (<a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities#kept-content">the kept-content cells</a>).</p>
-<p><strong>Skeletons are typed per format.</strong> A <code>SkeletonStore</code> carries an <code>OriginFormat</code>
-stamp, and <code>format.WireSkeleton(store, reader, writer)</code> connects a reader&#x27;s
-skeleton emission to a writer <strong>only when they are the same format</strong>, so the
-rule that a skeleton from format A is foreign to format B&#x27;s writer is enforced
-centrally, not left to each call site. A cross-format conversion therefore never
-feeds a foreign skeleton into the target writer; that writer takes the generative
-content-model route every writer shares.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="blocks-a-writer-can-add-and-remove">Blocks a writer can add and remove<a href="#blocks-a-writer-can-add-and-remove" class="hash-link" aria-label="Direct link to Blocks a writer can add and remove" title="Direct link to Blocks a writer can add and remove" translate="no">​</a></h3>
-<p>A skeleton has a slot for every block the reader read and none for a block
-nobody read, so replaying it can change a block&#x27;s content and nothing more.
-Adding a block to a document, or removing one together with the markup around
-it, changes the document&#x27;s structure, and only the format defines what that
-markup is. In a key-value catalog it is small: a block&#x27;s shell is its key and
-the value beside it.</p>
+<p><strong>Skeletons are typed per format.</strong> A <code>SkeletonStore</code> has an <code>OriginFormat</code>
+stamp. <code>format.WireSkeleton(store, reader, writer)</code> connects a reader&#x27;s skeleton
+output to a writer <strong>only when they are the same format</strong>. A skeleton from
+format A is never valid for format B&#x27;s writer, and this rule is enforced in one
+central place instead of at each call site. A cross-format conversion therefore
+never passes a skeleton from another format to the target writer. That writer
+uses the generative content-model path that every writer shares.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="blocks-a-writer-can-add-and-remove">Adding and removing blocks<a href="#blocks-a-writer-can-add-and-remove" class="hash-link" aria-label="Direct link to Adding and removing blocks" title="Direct link to Adding and removing blocks" translate="no">​</a></h3>
+<p>A skeleton has a slot for every block the reader read, and no slot for any other
+block. Replaying a skeleton can therefore change a block&#x27;s content and nothing
+else. Adding a block to a document, or removing a block together with the markup
+around it, changes the document&#x27;s structure. Only the format defines what that
+markup is. In a key-value catalog it is small: a block&#x27;s shell is its key and the
+value beside it.</p>
 <p>A writer that can write such an edit declares it. <code>StructureEditor.Structural</code>
-lists the operations it writes, <code>insert_block</code> and <code>delete_block</code>, and
-<code>StructureEditor.EditStructure</code> makes them: given a whole document and the
-edits in order, it returns the document with a new key and value beside a
-named block (or last), or a block&#x27;s key and value removed with the separator
-that kept it from its neighbours, and every other byte as it was. It names a
-block by the key its reader gives it and finds a block it read by what the
-reader recorded on it. An edit it cannot make is a <code>StructureError</code> naming the
-edit and why: the key is held already, the block is not there, or the format
-has no way to write it there. <code>format.StructuralOps</code> reports what a writer
-declares and writes, and <code>ProbeEditCapabilities</code> records it among the writer&#x27;s
-edit capabilities (<code>EditCapabilities.Structural</code>), which the change service
-(<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>) describes a format and a document by, so
-describing a format and applying a change set agree; a plugin format declares
-none. A writer answers <code>Structural</code> for
-its own configuration: where a document&#x27;s configuration makes more than the key
-and its value part of a block&#x27;s shell, describing that document reports neither
-operation and applying one is refused.</p>
-<p>A new block goes where a reader would look for its key path, and the JSON,
-YAML and ARB writers declare both operations.
-<a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities#adding-and-removing-blocks">The note</a> describes where each places
-a new key, what it removes with a block, and what it refuses.</p>
+lists the operations it writes, <code>insert_block</code> and <code>delete_block</code>.
+<code>StructureEditor.EditStructure</code> performs them. It takes a whole document and the
+edits in order. It returns the document with a new key and value next to a
+given block (or at the end), or with a block&#x27;s key and value removed together
+with the separator between it and its neighbours. Every other byte stays the
+same. It identifies a block by the key its reader assigns, and finds a block it
+read by the data the reader recorded on it. An edit it cannot make returns a
+<code>StructureError</code> that identifies the edit and gives the reason: the key already
+exists, the block is missing, or the format cannot write it at that position.
+<code>format.StructuralOps</code> reports what a writer declares and writes.
+<code>ProbeEditCapabilities</code> records it among the writer&#x27;s edit capabilities
+(<code>EditCapabilities.Structural</code>). The change service
+(<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>) uses these to describe a format
+and a document, so the description of a format always matches how a change set
+is applied. A plugin format declares none. A writer computes <code>Structural</code> for its
+own configuration. If a document&#x27;s configuration makes more than the key and its
+value part of a block&#x27;s shell, the description of that document lists neither
+operation, and the service rejects both.</p>
+<p>A new block goes where a reader would look for its key path. The JSON, YAML and
+ARB writers declare both operations.
+<a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities#adding-and-removing-blocks">The note</a>
+describes where each writer places a new key, what it removes with a block, and
+what it rejects.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reader-output-policy-three-destinations">Reader output policy: three destinations<a href="#reader-output-policy-three-destinations" class="hash-link" aria-label="Direct link to Reader output policy: three destinations" title="Direct link to Reader output policy: three destinations" translate="no">​</a></h3>
-<p>The skeleton is not the only home for non-translatable content. A reader
-classifies each fragment three ways:</p>
+<p>The skeleton is not the only place for non-translatable content. A reader sorts
+each fragment into one of three kinds:</p>
 <table><thead><tr><th>Fragment</th><th>Destination</th></tr></thead><tbody><tr><td>Translatable prose</td><td><code>Block{Translatable: true}</code>; the pipeline processes it</td></tr><tr><td>Pure structure (delimiters, quoting, whitespace)</td><td>skeleton bytes</td></tr><tr><td>Non-translatable but meaningful context</td><td><strong>surfaced</strong>; see the two channels below</td></tr></tbody></table>
-<p>The third category (code, verbatim and literal text, captions, alt-text,
-formulas, do-not-translate strings, config-excluded values, comments) is
-surfaced rather than collapsed into the second. It becomes content an ingestion
-consumer can read, while staying outside the translation payload.</p>
-<p>This introduces no new content-model type. The <code>Translatable</code> flag, the
-<code>SemanticRole</code> taxonomy, <code>Data</code>, and notes are all the content model&#x27;s
-(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>); the skeleton and sub-skeleton
-mechanisms are this AD&#x27;s.</p>
+<p>The third kind (code, verbatim and literal text, captions, alt-text, formulas,
+do-not-translate strings, config-excluded values, comments) is surfaced, instead
+of being merged into the second. It becomes content that an ingestion consumer
+can read, and it stays outside the translation payload.</p>
+<p>This adds no new content-model type. The <code>Translatable</code> flag, the <code>SemanticRole</code>
+taxonomy, <code>Data</code>, and notes all belong to the content model
+(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). The skeleton and
+sub-skeleton mechanisms are defined in this AD.</p>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="two-surfacing-channels">Two surfacing channels<a href="#two-surfacing-channels" class="hash-link" aria-label="Direct link to Two surfacing channels" title="Direct link to Two surfacing channels" translate="no">​</a></h4>
-<p>What a fragment <em>is</em> determines which channel carries it. Renderable content,
-text that has a place in the rendered document, becomes a content block;
-out-of-band annotation, text <em>about</em> the document, becomes data or a note.</p>
-<table><thead><tr><th>Channel</th><th>Carrier</th><th>Used for</th><th>Round-trip</th></tr></thead><tbody><tr><td>Renderable contextual content</td><td><code>Block{Translatable:false}</code> + <code>SemanticRole</code> + skeleton ref</td><td>code blocks, literal text, captions, alt-text, formulas, do-not-translate strings, config-excluded values</td><td>verbatim bytes stay in the skeleton; the surfaced body rides a skeleton ref, so the writer replays the original exactly</td></tr><tr><td>Comment / metadata context</td><td><code>Data</code> part or a note annotation</td><td>developer and translator comments, review annotations, editorial notes</td><td>the comment bytes round-trip verbatim through the skeleton; the surfaced copy is informational only</td></tr></tbody></table>
-<p>A block from the first channel carries the role that names its kind (alt-text as
+<p>The kind of fragment determines its channel. Renderable content, meaning text
+that has a place in the rendered document, becomes a content block. Out-of-band
+annotation, meaning text <em>about</em> the document, becomes data or a note.</p>
+<table><thead><tr><th>Channel</th><th>Carrier</th><th>Used for</th><th>Round-trip</th></tr></thead><tbody><tr><td>Renderable contextual content</td><td><code>Block{Translatable:false}</code> + <code>SemanticRole</code> + skeleton ref</td><td>code blocks, literal text, captions, alt-text, formulas, do-not-translate strings, config-excluded values</td><td>verbatim bytes stay in the skeleton; the surfaced body uses a skeleton ref, so the writer replays the original exactly</td></tr><tr><td>Comment / metadata context</td><td><code>Data</code> part or a note annotation</td><td>developer and translator comments, review annotations, editorial notes</td><td>the comment bytes round-trip verbatim through the skeleton; the surfaced copy is informational only</td></tr></tbody></table>
+<p>A block from the first channel has a role for its kind (alt-text as
 <code>RoleCaption</code>, a code listing as <code>RoleCode</code>, an equation as <code>RoleFormula</code>, a
-non-translatable cell as <code>RoleTableCell</code>), and is flagged so translation skips it
-(<a class="" href="/next/contribute/architecture/engine/model-providers">Model and translation providers</a>). The second channel keeps comment context as
-<em>data</em>: a comment is not part of the rendered text, so promoting it
-to a content block would misrepresent the document&#x27;s structure; it stays a <code>Data</code>
-part or a note that ingestion can read and the editor can show.</p>
+non-translatable cell as <code>RoleTableCell</code>). It is flagged so that translation
+skips it (<a class="" href="/next/contribute/architecture/engine/model-providers">Model and translation providers</a>). The second
+channel keeps comment context as <em>data</em>. A comment is not part of the rendered
+text. Making it a content block would misrepresent the document&#x27;s structure. It
+stays a <code>Data</code> part or a note, which ingestion can read and the editor can
+show.</p>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="the-comment-layer">The comment layer<a href="#the-comment-layer" class="hash-link" aria-label="Direct link to The comment layer" title="Direct link to The comment layer" translate="no">​</a></h4>
-<p>A check reads comments as prose through a third path that leaves both channels
-as they are. The comment layer (<code>core/comment</code>) locates each comment with a
-half-open byte span and an inclusive line range, and builds a block from it for
-checking. Those blocks never enter a reader&#x27;s part stream, so round-trip and
-parity are unaffected.</p>
-<p>A <strong>comment provider</strong> locates the comments of one language or format. The Go
-provider and the providers of the formats whose readers parse a file (YAML, the
-XML family, HTML, Markdown, MDX, PO and properties) are built in, and a plugin
-supplies providers for the languages it reads, as the sourcecode plugin does
-over its grammars. A provider is not a format: nothing registers one in the
-format registry. A recipe declares a file&#x27;s comments on a content item:
-<code>comments: true</code> adds the comment blocks to the reader&#x27;s blocks for checking,
-and <code>comments: {only: true}</code> makes them the file&#x27;s whole content. One
-predicate, <code>ResolvedFile.CommentsOnly</code>, holds for such a file and for a file no
-reader covers, and every path that reads values passes over the file by it. A
-provider places a comment exactly or rejects the document, and every provider
-passes one conformance suite, <code>core/comment/commenttest</code>.</p>
-<p>A provider sets aside the directives its language&#x27;s toolchain reads, and a
-recipe declares the markers a project&#x27;s own tools read under
+<p>A check reads comments as prose through a third path, which leaves both
+channels unchanged. The comment layer (<code>core/comment</code>) locates each comment with
+a half-open byte span and an inclusive line range. It builds a block from each
+comment for checking. Those blocks never enter a reader&#x27;s part stream, so
+round-trip and parity are unaffected.</p>
+<p>A <strong>comment provider</strong> locates the comments of one language or format. Some
+providers are built in: the Go provider, and the providers for the formats whose
+readers parse a file (YAML, the XML family, HTML, Markdown, MDX, PO and
+properties). A plugin supplies providers for the languages it reads. The
+sourcecode plugin does this for its grammars. A provider is not a format and is
+not registered in the format registry. A recipe declares a file&#x27;s comments on a
+content item. <code>comments: true</code> adds the comment blocks to the reader&#x27;s blocks for
+checking. <code>comments: {only: true}</code> makes them the file&#x27;s whole content. One
+predicate, <code>ResolvedFile.CommentsOnly</code>, is true for such a file and for a file
+that no reader covers. Every path that reads values uses it to skip the file. A
+provider places a comment exactly or rejects the document. Every provider passes
+one conformance suite, <code>core/comment/commenttest</code>.</p>
+<p>A provider excludes the directives that its language&#x27;s toolchain reads. A recipe
+declares the markers that a project&#x27;s own tools read under
 <code>defaults.comments.directives</code>. A recipe can also place a file&#x27;s comments at a
-governance point of their own with <code>comments: {channel: ...}</code>
+separate governance point with <code>comments: {channel: ...}</code>
 (<a class="" href="/next/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>).</p>
-<p>A comment can be rewritten. <code>comment.Rewrite</code> holds the result to
-<code>comment.Contain</code> before anything is written: every byte outside the comment&#x27;s
-span is unchanged, the provider locates the same comments with the same
-subjects and placeholders, and the formatter the file&#x27;s project uses, where the
-language has one, agrees with the result. A rewrite that fails any of these is
-refused with a reason, and nothing is written. That formatter runs code the
-project controls, so it is an exec site under <a class="" href="/next/contribute/architecture/engine/execution-trust">Execution trust</a>,
-decided when an edit would run it. <code>kapi apply</code> runs a rewrite as a
-<code>set_content</code> on the comment&#x27;s block, guarded by the comment&#x27;s revision and
-fingerprint; MCP <code>apply_edits</code> rejects a comment as <code>unsupported</code>.</p>
+<p>A comment can be rewritten. Before anything is written, <code>comment.Rewrite</code>
+checks the result with <code>comment.Contain</code>. Every byte outside the comment&#x27;s span
+must be unchanged. The provider must locate the same comments with the same
+subjects and placeholders. If the language has a formatter that the file&#x27;s
+project uses, the formatter must accept the result. If any check fails, the
+rewrite is rejected with a reason and nothing is written. The formatter runs code
+that the project controls, so it is an exec site under
+<a class="" href="/next/contribute/architecture/engine/execution-trust">Execution trust</a>. Trust for it is checked when an edit would
+run it. <code>kapi apply</code> runs a rewrite as a <code>set_content</code> on the comment&#x27;s block,
+guarded by the comment&#x27;s revision and fingerprint. MCP <code>apply_edits</code> rejects a
+comment as <code>unsupported</code>.</p>
 <p><a class="" href="/next/contribute/implementation/engine/comment-layer">The comment layer</a> describes each provider, the directive split,
 the per-language rewrite rules, the formatter&#x27;s trust digest and the write
 canary.</p>
-<h4 class="anchor anchorTargetStickyNavbar_W3yo" id="default-on-via-an-inverted-opt-out">Default on, via an inverted opt-out<a href="#default-on-via-an-inverted-opt-out" class="hash-link" aria-label="Direct link to Default on, via an inverted opt-out" title="Direct link to Default on, via an inverted opt-out" translate="no">​</a></h4>
-<p>Surfacing is the <strong>default</strong>, controlled per format by a single boolean,
-<code>extract_non_translatable_content</code>, exposed as a schema property in the generated
-format reference and accepted in <code>ApplyMap</code> under that key. The implementation is
-an <strong>inverted private field</strong>, <code>disableNonTranslatableContent</code>, behind an
-<code>ExtractNonTranslatableContent</code> getter and setter
+<h4 class="anchor anchorTargetStickyNavbar_W3yo" id="default-on-via-an-inverted-opt-out">Default and opt-out<a href="#default-on-via-an-inverted-opt-out" class="hash-link" aria-label="Direct link to Default and opt-out" title="Direct link to Default and opt-out" translate="no">​</a></h4>
+<p>Surfacing is the <strong>default</strong>. A single boolean per format controls it:
+<code>extract_non_translatable_content</code>. It appears as a schema property in the
+generated format reference, and <code>ApplyMap</code> accepts it under that key. The
+implementation is an <strong>inverted private field</strong>, <code>disableNonTranslatableContent</code>,
+behind an <code>ExtractNonTranslatableContent</code> getter and setter
 (<a class="" href="/next/contribute/implementation/engine/content-fidelity#the-surfacing-toggle-an-inverted-private-field">the toggle</a>).</p>
-<p>The inversion means a freshly zero-valued config (a new format that has not yet
-learned about the flag, a caller that constructs a config without calling
-<code>Reset</code>) surfaces content automatically, because the <em>disable</em> bit must be set
-explicitly to turn it off. The safe-for-ingestion behaviour needs no
-configuration; opting out is explicit. The off switch exists for two callers:
-the parity harness, which pins the bridge-matching configuration, and
-validation-only or pure-passthrough flows that want nothing but skeleton.</p>
-<p>A format may also <strong>scope</strong> what counts as meaningful context. The design-tokens
-reader composes the generic JSON reader but calls
-<code>SetExtractNonTranslatableContent(false)</code> on that inner config: a token&#x27;s
+<p>Because of the inversion, a zero-valued config surfaces content automatically.
+Examples are a new format that does not handle the flag yet, or a caller that
+builds a config without calling <code>Reset</code>. The <em>disable</em> bit must be set
+explicitly to turn surfacing off. The behaviour that is safe for ingestion needs
+no configuration, and opting out is explicit. Two callers use the off switch:
+the parity harness, which fixes the configuration that matches the bridge, and
+validation-only or pure-passthrough flows that need only the skeleton.</p>
+<p>A format can also <strong>limit</strong> what counts as meaningful context. The design-tokens
+reader builds on the generic JSON reader, but calls
+<code>SetExtractNonTranslatableContent(false)</code> on that inner config. A token&#x27;s
 <code>$value</code>, <code>$type</code>, and <code>$extensions</code> are structured machine data (colours,
-dimensions, font names) rather than contextual prose, so design tokens surface only
-<code>$description</code> as translatable prose and let everything else pass through as
-non-translatable structure. The convention is uniform. Each reader determines which
-of its fragments are <em>context</em> and which are inert data.</p>
-<p>Which formats expose the flag, and exactly what each surfaces, is generated into
-the <a class="" href="/next/formats">Format Reference</a>;
-<a class="" href="/next/contribute/implementation/engine/content-fidelity">content-fidelity</a> is the
-recipe for adding surfacing to a format.</p>
-<h4 class="anchor anchorTargetStickyNavbar_W3yo" id="round-trip-translation-skip-and-parity-all-still-hold">Round-trip, translation-skip, and parity all still hold<a href="#round-trip-translation-skip-and-parity-all-still-hold" class="hash-link" aria-label="Direct link to Round-trip, translation-skip, and parity all still hold" title="Direct link to Round-trip, translation-skip, and parity all still hold" translate="no">​</a></h4>
-<p>Surfacing is additive over the existing guarantees.</p>
+dimensions, font names) and not contextual prose. Design tokens therefore
+surface only <code>$description</code> as translatable prose, and everything else passes
+through as non-translatable structure. The same convention applies to every
+format: each reader determines which of its fragments are <em>context</em> and which
+are inert data.</p>
+<p>The <a class="" href="/next/formats">Format Reference</a> is generated with the list of formats that
+expose the flag and what each one surfaces.
+<a class="" href="/next/contribute/implementation/engine/content-fidelity">content-fidelity</a> describes
+how to add surfacing to a format.</p>
+<h4 class="anchor anchorTargetStickyNavbar_W3yo" id="round-trip-translation-skip-and-parity-all-still-hold">Round-trip, translation-skip, and parity<a href="#round-trip-translation-skip-and-parity-all-still-hold" class="hash-link" aria-label="Direct link to Round-trip, translation-skip, and parity" title="Direct link to Round-trip, translation-skip, and parity" translate="no">​</a></h4>
+<p>Surfacing adds to the existing guarantees and keeps all of them.</p>
 <ul>
-<li class=""><strong>Byte-exact round-trip.</strong> The verbatim source bytes never leave the skeleton.
-A surfaced renderable block stands in for the rendered body via a skeleton ref,
-or a <strong>sub-skeleton</strong>: verbatim segments interleaved with refs to translatable
-spans inside an otherwise-opaque payload. A surfaced comment&#x27;s bytes are copied
-verbatim. An untranslated round-trip is byte-identical with the flag on and with it
-off. Translation of a surfaced <em>translatable</em> span splices in place; the
-surrounding structure is untouched.</li>
-<li class=""><strong>Translation-skip.</strong> A surfaced block carries <code>Translatable: false</code>, so the
-translation tools skip it by the same rule they always have
-(<a class="" href="/next/contribute/architecture/engine/model-providers">Model and translation providers</a>); the payload sent to a model is unchanged.</li>
-<li class=""><strong>Parity.</strong> The bridge has no notion of surfaced context, so a head-to-head with
-surfacing on would diverge by construction: the native stream would carry extra
-<code>Block</code>/<code>Data</code> parts the bridge never emits, and the canonical projection
-compares the <code>PartType</code> sequence and per-block <code>Translatable</code> flag. The parity
-contract is &quot;same semantic config → same results&quot; rather than &quot;same
-defaults&quot;: the parity runner duck-types <code>interface{ SetExtractNonTranslatableContent(bool) }</code>
-on the reader&#x27;s config and forces it <strong>false</strong> before reading, so the native
-stream matches the bridge. The roles and properties a surfaced block carries are
-additionally <strong>parity-safe carriers</strong> (the canonical projection excludes
-<code>SemanticRole</code>, <code>Properties</code>, <code>Annotations</code>, and the placeholder <code>Equiv</code>/<code>Disp</code>),
-but the flag rather than the projection is what keeps the surfaced <em>parts
-themselves</em> out of the head-to-head
+<li class=""><strong>Byte-exact round-trip.</strong> The verbatim source bytes always stay in the
+skeleton. A surfaced renderable block stands in for the rendered body through a
+skeleton ref, or through a <strong>sub-skeleton</strong>: verbatim segments interleaved with
+refs to translatable spans inside an otherwise opaque payload. A surfaced
+comment&#x27;s bytes are copied verbatim. An untranslated round-trip is
+byte-identical with the flag on and with it off. Translation of a surfaced
+<em>translatable</em> span is spliced in place, and the surrounding structure is not
+changed.</li>
+<li class=""><strong>Translation-skip.</strong> A surfaced block has <code>Translatable: false</code>, so the
+translation tools skip it by the same rule as before
+(<a class="" href="/next/contribute/architecture/engine/model-providers">Model and translation providers</a>). The payload sent to a
+model is unchanged.</li>
+<li class=""><strong>Parity.</strong> The bridge does not surface context. A head-to-head comparison with
+surfacing on would therefore always differ. The native stream would contain
+extra <code>Block</code>/<code>Data</code> parts that the bridge never emits, and the canonical
+projection compares the <code>PartType</code> sequence and the per-block <code>Translatable</code>
+flag. The parity contract is &quot;same semantic config → same results&quot;, and not
+&quot;same defaults&quot;. The parity runner checks the reader&#x27;s config for
+<code>interface{ SetExtractNonTranslatableContent(bool) }</code> and sets it to <strong>false</strong>
+before reading, so the native stream matches the bridge. The roles and
+properties on a surfaced block are also <strong>parity-safe carriers</strong>: the canonical
+projection excludes <code>SemanticRole</code>, <code>Properties</code>, <code>Annotations</code>, and the
+placeholder <code>Equiv</code>/<code>Disp</code>. However, it is the flag, and not the projection,
+that keeps the surfaced <em>parts themselves</em> out of the comparison
 (<a class="" href="/next/contribute/architecture/assurance/parity">Parity with the Okapi Framework</a>).</li>
 </ul>
-<p>The <code>SkeletonStore</code> also supports the <strong>sub-skeleton</strong> in its own right: verbatim
-segments of an otherwise-opaque payload interleaved with refs to translatable
-spans inside it. This is how translatable prose embedded in an opaque structure,
-the natural-language text inside a Word equation, is translated while the
-surrounding math is replayed byte-for-byte
+<p>The <code>SkeletonStore</code> also supports the <strong>sub-skeleton</strong> on its own: verbatim
+segments of an otherwise opaque payload, interleaved with refs to translatable
+spans inside it. This lets kapi translate prose embedded in an opaque structure,
+such as the natural-language text inside a Word equation, while it replays the
+surrounding math byte for byte
 (<a class="" href="/next/contribute/architecture/multilingual/math-and-equations">Math and equations</a>; see
 <a class="" href="/next/contribute/implementation/engine/skeleton-store">Skeleton Store</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reader-assigned-identity">Reader-assigned identity<a href="#reader-assigned-identity" class="hash-link" aria-label="Direct link to Reader-assigned identity" title="Direct link to Reader-assigned identity" translate="no">​</a></h3>
-<p>A reader mints each block&#x27;s <code>ID</code> from what the format offers (an XLIFF unit id,
-a key path, a positional name) and keeps it unique within the document through
-<code>model.IDBuilder</code>: the first block to claim an id keeps it, a repeat is
-separated with an ordinal (<code>id#2</code>), and the document&#x27;s own spelling is recorded
-under <code>PropDocumentID</code> so the writer can put it back. A container that delegates
-a member to another reader (an archive entry, an embedded HTML string, an ODF
-part) qualifies the member&#x27;s ids with the child layer&#x27;s id through
-<code>model.QualifyMemberID</code>, joined by <code>MemberIDSeparator</code> (<code>_</code>), so two members&#x27;
-<code>tu1</code> are two ids and the qualified id still satisfies an XLIFF <code>xs:NMTOKEN</code>.
-These ids are file-local; how they become durable identity across reads is
-<a class="" href="/next/contribute/architecture/foundations/identity">Identity</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="editions-a-reader-reads-and-a-writer-writes">Editions a reader reads and a writer writes<a href="#editions-a-reader-reads-and-a-writer-writes" class="hash-link" aria-label="Direct link to Editions a reader reads and a writer writes" title="Direct link to Editions a reader reads and a writer writes" translate="no">​</a></h3>
-<p>A block holds its content as peer editions
-(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). A reader files the edition it
-read under the zero edition key, the document&#x27;s own edition, whatever language
-<code>SourceLocale</code> names. A bilingual reader (XLIFF 1.2 and 2, PO, Qt TS, TMX,
-xcstrings, CSV, KBF) also files each translation it reads under that
-translation&#x27;s key and marks it with <code>Block.MarkNative</code>, so <code>NativeEditions()</code>
-lists the editions the file holds, the document&#x27;s own first.</p>
-<p>A writer writes the document&#x27;s own edition, and the translation filed under the
-locale its <code>SetLocale</code> names, which it reads through <code>TargetRuns</code> or
-<code>TargetEdition</code>. Readers and writers reach editions only through the accessors
+<p>A reader creates each block&#x27;s <code>ID</code> from what the format provides (an XLIFF unit
+id, a key path, a positional name). It keeps the id unique within the document
+through <code>model.IDBuilder</code>. The first block with an id keeps it. A repeat gets an
+ordinal suffix (<code>id#2</code>). The document&#x27;s own spelling is recorded under
+<code>PropDocumentID</code>, so the writer can restore it. A container that passes a member
+to another reader (an archive entry, an embedded HTML string, an ODF part)
+prefixes the member&#x27;s ids with the child layer&#x27;s id through
+<code>model.QualifyMemberID</code>, joined by <code>MemberIDSeparator</code> (<code>_</code>). Two members&#x27;
+<code>tu1</code> therefore become two different ids, and the qualified id is still a valid
+XLIFF <code>xs:NMTOKEN</code>. These ids are local to the file.
+<a class="" href="/next/contribute/architecture/foundations/identity">Identity</a> describes how they become durable identity
+across reads.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="editions-a-reader-reads-and-a-writer-writes">Editions in readers and writers<a href="#editions-a-reader-reads-and-a-writer-writes" class="hash-link" aria-label="Direct link to Editions in readers and writers" title="Direct link to Editions in readers and writers" translate="no">​</a></h3>
+<p>A block stores its content as peer editions
+(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). A reader stores the
+edition it read under the zero edition key. This is the document&#x27;s own edition,
+in whatever language <code>SourceLocale</code> sets. A bilingual reader (XLIFF 1.2 and 2,
+PO, Qt TS, TMX, xcstrings, CSV, KBF) also stores each translation it reads under
+that translation&#x27;s key, and marks it with <code>Block.MarkNative</code>. <code>NativeEditions()</code>
+then lists the editions stored in the file, with the document&#x27;s own edition
+first.</p>
+<p>A writer writes the document&#x27;s own edition, and the translation stored under the
+locale set by its <code>SetLocale</code>. It reads the translation through <code>TargetRuns</code> or
+<code>TargetEdition</code>. Readers and writers access editions only through the accessors
 in <code>core/model</code> (<code>SetSourceRuns</code>, <code>SetTargetRuns</code>, <code>SetTargetEdition</code>,
-<code>SourceRuns</code>, <code>TargetRuns</code>), and no format package indexes <code>Block.Editions</code>
+<code>SourceRuns</code>, <code>TargetRuns</code>). No format package indexes <code>Block.Editions</code>
 directly. The file home (<code>core/change/filehome</code>,
-<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>) chooses which edition a pass writes by
-setting the writer&#x27;s locale: empty for the document&#x27;s own edition, the
-edition&#x27;s language for a translation in a bilingual file.</p>
-<p>KBF, the content bundle, carries the editions themselves, each with its runs,
+<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>) selects which edition a pass
+writes by setting the writer&#x27;s locale. It sets an empty locale for the
+document&#x27;s own edition, and the edition&#x27;s language for a translation in a
+bilingual file.</p>
+<p>KBF, the content bundle, stores the editions themselves, each with its runs,
 status, origin, score and derivation
 (<a class="" href="/next/contribute/implementation/engine/format-registry#editions-in-kbf">the bundle&#x27;s editions</a>); the
 <a class="" href="/next/reference/serialization/content-bundle">content bundle reference</a> is the
 normative schema.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="deciding-translatability">Deciding translatability<a href="#deciding-translatability" class="hash-link" aria-label="Direct link to Deciding translatability" title="Direct link to Deciding translatability" translate="no">​</a></h3>
-<p>Which text belongs to the translator is decided once per family rather than per
-reader. The markup readers (<code>markdown</code>, <code>mdx</code>) classify elements with the W3C
-HTML5 translatability table in <code>core/translatability</code>, generated from the same
-source the React i18n transform uses, so an element nobody has classified is a
-container whose direct text is promoted rather than dropped: prose inside an
-unfamiliar component is translated and reported, never lost in silence. XML
-readers apply ITS 2.0 rules and local attributes through <code>core/its</code>. Text a
-reader classifies as code (a code span, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>) stays a run marked
-<code>NoTranslate</code> (<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>), which every
-translation path leaves untouched, and a span the model cannot take is skipped
-and reported rather than costing the page its translation.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="deciding-translatability">Translatability rules<a href="#deciding-translatability" class="hash-link" aria-label="Direct link to Translatability rules" title="Direct link to Translatability rules" translate="no">​</a></h3>
+<p>The rules for which text gets translated are set once per format family, not
+once per reader. The markup readers (<code>markdown</code>, <code>mdx</code>) classify elements with
+the W3C HTML5 translatability table in <code>core/translatability</code>. The table is
+generated from the same source that the React i18n transform uses. An element
+that has no classification is treated as a container whose direct text is
+kept. Prose inside an unfamiliar component is therefore translated and reported,
+and never silently lost. XML readers apply ITS 2.0 rules and local attributes
+through <code>core/its</code>. Text that a reader classifies as code (a code span, <code>&lt;kbd&gt;</code>,
+<code>&lt;samp&gt;</code>) stays a run marked <code>NoTranslate</code>
+(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>). Every translation path
+leaves such runs untouched. A span that the model cannot represent is skipped
+and reported, so the rest of the page is still translated.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="subfilters-and-nested-layers">Subfilters and nested layers<a href="#subfilters-and-nested-layers" class="hash-link" aria-label="Direct link to Subfilters and nested layers" title="Direct link to Subfilters and nested layers" translate="no">​</a></h3>
-<p>Format readers can emit child Layers when they encounter embedded content in a
-different format (HTML inside JSON, Markdown inside CSV). The child reader is
-resolved via a <code>SubfilterResolver</code> injected by the <code>FormatRegistry</code>. The
-mechanism is defined in <a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>; format
-readers implement <code>SubfilterAware</code> and declare patterns in their config.</p>
+<p>Format readers can emit child Layers when they find embedded content in a
+different format (HTML inside JSON, Markdown inside CSV). A <code>SubfilterResolver</code>,
+injected by the <code>FormatRegistry</code>, resolves the child reader. The mechanism is
+defined in <a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>. Format readers
+implement <code>SubfilterAware</code> and declare patterns in their config.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="implementing-a-new-format">Implementing a new format<a href="#implementing-a-new-format" class="hash-link" aria-label="Direct link to Implementing a new format" title="Direct link to Implementing a new format" translate="no">​</a></h3>
-<p>A new format is a package under <code>core/formats/&lt;name&gt;/</code> whose reader and writer
-embed <code>BaseFormatReader</code> and <code>BaseFormatWriter</code>, populate every field of each
+<p>A new format is a package under <code>core/formats/&lt;name&gt;/</code>. Its reader and writer
+embed <code>BaseFormatReader</code> and <code>BaseFormatWriter</code>, fill every field of each
 inline-code run, emit and consume the skeleton store, and register in
-<code>formats.RegisterAll</code>. Each optional capability it declares (subfilters,
-streaming, attribute and code writes, structural edits) comes with the matrix
-cells that prove it
+<code>formats.RegisterAll</code>. Each optional capability the format declares (subfilters,
+streaming, attribute and code writes, structural edits) needs matrix cells that
+test it
 (<a class="" href="/next/contribute/implementation/engine/implementing-formats#steps-at-a-glance">the steps</a>).</p>
 <p>See <a class="" href="/next/contribute/implementation/engine/implementing-formats">Implementing Formats</a> for a
 walkthrough, and
@@ -607,23 +629,23 @@ walkthrough, and
 for the store&#x27;s details.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
 <ul>
-<li class="">Format readers emit the same streaming Part protocol regardless of source
-format, so tools never need format-specific code.</li>
+<li class="">Format readers emit the same streaming Part protocol for every source format,
+so tools never need format-specific code.</li>
 <li class="">Format writers replay <code>Run.Data</code> verbatim
-(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>), so write-back fidelity is
-inherited from the content model.</li>
-<li class="">Built-in and plugin formats coexist in one registry; the pipeline treats them
-identically.</li>
+(<a class="" href="/next/contribute/architecture/foundations/content-model">the content model</a>), so write-back fidelity
+comes from the content model.</li>
+<li class="">Built-in and plugin formats share one registry, and the pipeline treats them
+the same way.</li>
 <li class="">The extension/priority/content cascade resolves most files without user
-configuration; ambiguous cases fall back to an explicit format flag.</li>
-<li class="">One skeleton store covers the full span of file formats from streaming text
-to zip-packaged markup, and the streaming markers give record-oriented formats
-bounded memory without changing anyone&#x27;s output bytes.</li>
-<li class="">New formats plug in by adding a directory and registering in <code>RegisterAll</code>;
-no changes to the engine are needed.</li>
+configuration. For ambiguous cases, you set the format with an explicit flag.</li>
+<li class="">One skeleton store covers every kind of file format, from streaming text to
+zip-packaged markup. The streaming markers give record-oriented formats bounded
+memory without changing any output bytes.</li>
+<li class="">You add a new format by adding a directory and registering it in
+<code>RegisterAll</code>. The engine needs no changes.</li>
 <li class="">The three-way reader output policy serves ingestion and translation from one
-parse, and the inverted opt-out means a format that has not thought about the
-question still surfaces context.</li>
+parse. Because of the inverted opt-out, a format that does not handle the flag
+still surfaces context.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="related">Related<a href="#related" class="hash-link" aria-label="Direct link to Related" title="Direct link to Related" translate="no">​</a></h2>
 <ul>
@@ -639,12 +661,12 @@ question still surfaces context.</li>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/engine/implementing-formats">Implementing Formats</a>: writing a reader and a writer, step by step</li>
-<li class=""><a class="" href="/next/contribute/implementation/engine/skeleton-store">Skeleton store and streaming</a>: the skeleton entry format, the wiring seam and the streaming protocol</li>
+<li class=""><a class="" href="/next/contribute/implementation/engine/skeleton-store">Skeleton store and streaming</a>: the skeleton entry format, the wiring function and the streaming protocol</li>
 <li class=""><a class="" href="/next/contribute/implementation/engine/format-registry">The format registry, output chain and KBF editions</a>: the registry API, package layout, output chain and KBF editions</li>
-<li class=""><a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities">Edit capabilities of the built-in writers</a>: what each built-in writer writes and refuses, and the operations matrix</li>
+<li class=""><a class="" href="/next/contribute/implementation/engine/writer-edit-capabilities">Edit capabilities of the built-in writers</a>: what each built-in writer writes and rejects, and the operations matrix</li>
 <li class=""><a class="" href="/next/contribute/implementation/engine/comment-layer">The comment layer (core/comment)</a>: the comment providers, directives and comment rewrites</li>
 <li class=""><a class="" href="/next/contribute/implementation/engine/content-fidelity">Content-Fidelity Surfacing</a>: surfacing non-translatable context in a format</li>
 <li class=""><a class="" href="/next/contribute/implementation/engine/docx-paragraph-replay">Docx paragraph replay</a>: replaying an unchanged WordprocessingML paragraph byte for byte</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/format-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/engine/processing-engine"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The processing engine</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/engine/tool-system"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">The tool system</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#reader-and-writer-interfaces" class="table-of-contents__link toc-highlight">Reader and writer interfaces</a></li><li><a href="#baseformatreader-and-baseformatwriter" class="table-of-contents__link toc-highlight">BaseFormatReader and BaseFormatWriter</a></li><li><a href="#built-in-formats" class="table-of-contents__link toc-highlight">Built-in formats</a></li><li><a href="#formatregistry" class="table-of-contents__link toc-highlight">FormatRegistry</a></li><li><a href="#format-detection" class="table-of-contents__link toc-highlight">Format detection</a></li><li><a href="#the-skeleton-store" class="table-of-contents__link toc-highlight">The skeleton store</a></li><li><a href="#streaming-readers-and-bounded-memory-io" class="table-of-contents__link toc-highlight">Streaming readers and bounded-memory I/O</a></li><li><a href="#writer-output-modes-generative-vs-skeleton-bound" class="table-of-contents__link toc-highlight">Writer output modes: generative vs skeleton-bound</a></li><li><a href="#marks-a-writer-can-draw" class="table-of-contents__link toc-highlight">Marks a writer can draw</a></li><li><a href="#edits-a-writer-can-write" class="table-of-contents__link toc-highlight">Edits a writer can write</a></li><li><a href="#blocks-a-writer-can-add-and-remove" class="table-of-contents__link toc-highlight">Blocks a writer can add and remove</a></li><li><a href="#reader-output-policy-three-destinations" class="table-of-contents__link toc-highlight">Reader output policy: three destinations</a></li><li><a href="#reader-assigned-identity" class="table-of-contents__link toc-highlight">Reader-assigned identity</a></li><li><a href="#editions-a-reader-reads-and-a-writer-writes" class="table-of-contents__link toc-highlight">Editions a reader reads and a writer writes</a></li><li><a href="#deciding-translatability" class="table-of-contents__link toc-highlight">Deciding translatability</a></li><li><a href="#subfilters-and-nested-layers" class="table-of-contents__link toc-highlight">Subfilters and nested layers</a></li><li><a href="#implementing-a-new-format" class="table-of-contents__link toc-highlight">Implementing a new format</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/format-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/engine/processing-engine"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The processing engine</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/engine/tool-system"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">The tool system</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#reader-and-writer-interfaces" class="table-of-contents__link toc-highlight">Reader and writer interfaces</a></li><li><a href="#baseformatreader-and-baseformatwriter" class="table-of-contents__link toc-highlight">BaseFormatReader and BaseFormatWriter</a></li><li><a href="#built-in-formats" class="table-of-contents__link toc-highlight">Built-in formats</a></li><li><a href="#formatregistry" class="table-of-contents__link toc-highlight">FormatRegistry</a></li><li><a href="#format-detection" class="table-of-contents__link toc-highlight">Format detection</a></li><li><a href="#the-skeleton-store" class="table-of-contents__link toc-highlight">The skeleton store</a></li><li><a href="#streaming-readers-and-bounded-memory-io" class="table-of-contents__link toc-highlight">Streaming readers and bounded-memory I/O</a></li><li><a href="#writer-output-modes-generative-vs-skeleton-bound" class="table-of-contents__link toc-highlight">Writer output modes: generative vs skeleton-bound</a></li><li><a href="#marks-a-writer-can-draw" class="table-of-contents__link toc-highlight">Inline annotation marks</a></li><li><a href="#edits-a-writer-can-write" class="table-of-contents__link toc-highlight">Writer edit capabilities</a></li><li><a href="#blocks-a-writer-can-add-and-remove" class="table-of-contents__link toc-highlight">Adding and removing blocks</a></li><li><a href="#reader-output-policy-three-destinations" class="table-of-contents__link toc-highlight">Reader output policy: three destinations</a></li><li><a href="#reader-assigned-identity" class="table-of-contents__link toc-highlight">Reader-assigned identity</a></li><li><a href="#editions-a-reader-reads-and-a-writer-writes" class="table-of-contents__link toc-highlight">Editions in readers and writers</a></li><li><a href="#deciding-translatability" class="table-of-contents__link toc-highlight">Translatability rules</a></li><li><a href="#subfilters-and-nested-layers" class="table-of-contents__link toc-highlight">Subfilters and nested layers</a></li><li><a href="#implementing-a-new-format" class="table-of-contents__link toc-highlight">Implementing a new format</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:37 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>

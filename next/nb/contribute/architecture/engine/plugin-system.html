@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">The plugin system | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The plugin system | neokapi"><meta data-rh="true" name="description" content="Plugins are manifest-driven, signed, out-of-process executables discovered by location and dispatched as subprocesses over gRPC, against a versioned protocol with a conformance suite an out-of-tree repository can run."><meta data-rh="true" property="og:description" content="Plugins are manifest-driven, signed, out-of-process executables discovered by location and dispatched as subprocesses over gRPC, against a versioned protocol with a conformance suite an out-of-tree repository can run."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,plugin system,manifest,gRPC,protocol,conformance,out-of-process,cosign,sigstore,daemon"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/nb/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Engine","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine"},{"@type":"ListItem","position":3,"name":"The plugin system","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9515cb82.css">
-<script src="/next/nb/assets/js/runtime~main.ffe49e9b.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.d7ea101b.js" defer="defer"></script>
+<title data-rh="true">The plugin system | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The plugin system | neokapi"><meta data-rh="true" name="description" content="Plugins are manifest-driven, signed, out-of-process executables. kapi discovers them by location and runs them as subprocesses over gRPC, against a versioned protocol with a conformance suite that an out-of-tree repository can run."><meta data-rh="true" property="og:description" content="Plugins are manifest-driven, signed, out-of-process executables. kapi discovers them by location and runs them as subprocesses over gRPC, against a versioned protocol with a conformance suite that an out-of-tree repository can run."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,plugin system,manifest,gRPC,protocol,conformance,out-of-process,cosign,sigstore,daemon"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/engine/plugin-system" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/nb/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Engine","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine"},{"@type":"ListItem","position":3,"name":"The plugin system","item":"https://neokapi.github.io/next/nb/contribute/architecture/engine/plugin-system"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9515cb82.css">
+<script src="/next/nb/assets/js/runtime~main.e4e7f652.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.5170b652.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -14,411 +14,427 @@
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/nb/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc8<!-- -->, the release in progress. <a href="/next/nb/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Gå til hovedinnhold"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Gå til hovedinnhold</a></div><nav aria-label="Hoved" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Vis/skjul navigasjonslinjen" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/nb/"><div class="navbar__logo"><img src="/next/nb/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/nb/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/nb/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/nb/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/nb/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/nb/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/nb/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/nb/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/nb/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/nb/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/nb/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/nb/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/nb/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/nb/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/nb/commands">Commands</a></li><li><a class="dropdown__link" href="/next/nb/formats">Formats</a></li><li><a class="dropdown__link" href="/next/nb/tools">Tools</a></li><li><a class="dropdown__link" href="/next/nb/models">AI Models</a></li><li><a class="dropdown__link" href="/next/nb/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/nb/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/nb/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/nb/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/nb/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/nb/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/nb/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/nb/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/nb/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/nb/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/nb/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/engine/plugin-system">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/engine/plugin-system">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Norsk (bokmål)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/engine/plugin-system" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/engine/plugin-system" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/engine/plugin-system" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/engine/plugin-system" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Bytt mellom mørk og lys utseende (nå system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Rull tilbake til toppen" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Dokumenter sidefelt" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/architecture"><span class="linkLabel_lcsp">Architecture</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/concepts"><span class="linkLabel_lcsp">Concepts</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-model"><span class="linkLabel_lcsp">Content Model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/inline-formatting"><span class="linkLabel_lcsp">Inline Formatting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/vocabularies"><span class="linkLabel_lcsp">Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/formats"><span class="linkLabel_lcsp">Formats</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/tools"><span class="linkLabel_lcsp">Tools</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/flows"><span class="linkLabel_lcsp">Flows</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/pipeline"><span class="linkLabel_lcsp">Pipeline</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/terminology"><span class="linkLabel_lcsp">Terminology</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/content-preparation"><span class="linkLabel_lcsp">Content preparation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/segmentation"><span class="linkLabel_lcsp">Segmentation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/translation"><span class="linkLabel_lcsp">Translation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/prompts"><span class="linkLabel_lcsp">Prompts</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/framework/redaction"><span class="linkLabel_lcsp">Redaction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/nb/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/tool-authoring"><span class="linkLabel_lcsp">Tool Authoring with Parameter Schemas</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/flow-authoring"><span class="linkLabel_lcsp">YAML Flow Authoring</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/script-step"><span class="linkLabel_lcsp">JavaScript Script Step</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/formats"><span class="linkLabel_lcsp">Implementing a Format</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/tools"><span class="linkLabel_lcsp">Implementing a Tool</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/plugins"><span class="linkLabel_lcsp">Plugin System</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/testing"><span class="linkLabel_lcsp">Testing Strategy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/graph"><span class="linkLabel_lcsp">Graph Store Library</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/vocabularies"><span class="linkLabel_lcsp">Authoring Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/interfaces"><span class="linkLabel_lcsp">Interface Reference</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" href="/next/nb/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/index"><span class="linkLabel_lcsp">Architecture Decisions Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/foundations"><span class="categoryLinkLabel_rIFd">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/nb/contribute/architecture/engine"><span class="categoryLinkLabel_rIFd">Engine</span></a><button aria-label="Collapse sidebar category &#x27;Engine&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/processing-engine"><span class="linkLabel_lcsp">The processing engine</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/format-system"><span class="linkLabel_lcsp">The format system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/tool-system"><span class="linkLabel_lcsp">The tool system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/flows-and-io-binding"><span class="linkLabel_lcsp">Flows and I/O binding</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/nb/contribute/architecture/engine/plugin-system"><span class="linkLabel_lcsp">The plugin system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/execution-trust"><span class="linkLabel_lcsp">Execution trust</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/model-providers"><span class="linkLabel_lcsp">Model and translation providers</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/document-structure-tiers"><span class="linkLabel_lcsp">Document structure tiers</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/nb/contribute/architecture/engine/the-change-contract"><span class="linkLabel_lcsp">The change contract</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/context"><span class="categoryLinkLabel_rIFd">Context</span></a><button aria-label="Expand sidebar category &#x27;Context&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/surfaces"><span class="categoryLinkLabel_rIFd">Surfaces</span></a><button aria-label="Expand sidebar category &#x27;Surfaces&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/multilingual"><span class="categoryLinkLabel_rIFd">Multilingual</span></a><button aria-label="Expand sidebar category &#x27;Multilingual&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/assurance"><span class="categoryLinkLabel_rIFd">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/nb/contribute/architecture/server"><span class="categoryLinkLabel_rIFd">Server</span></a><button aria-label="Expand sidebar category &#x27;Server&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" href="/next/nb/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Søkvei"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Hjemmeside" class="breadcrumbs__link" href="/next/nb/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/nb/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/nb/contribute/architecture/engine"><span>Engine</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">The plugin system</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">På denne siden</button></div><div class="theme-doc-markdown markdown"><header><h1>The plugin system</h1></header>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direkte lenke til Summary" title="Direkte lenke til Summary" translate="no">​</a></h2>
 <p>Plugins are manifest-driven, signed, out-of-process executables. Every plugin
-ships a <code>manifest.json</code> declaring everything it provides: commands, MCP tools,
-format readers and writers, segmenters, comment languages, source connectors, recipe
-schema extensions, config namespaces, command contributions, and whether it
-answers the standard self-check. kapi reads all
-manifests at startup and builds dispatch tables from them; there is no name
-fall-through. Plugins are discovered structurally by location
-(<code>$KAPI_PLUGINS_DIR</code> &gt; <code>$XDG_DATA_HOME/kapi/plugins/</code> &gt; system roots); <code>$PATH</code>
-is never consulted. Each capability picks its transport:</p>
+ships a <code>manifest.json</code> that declares everything it provides: commands, MCP
+tools, format readers and writers, segmenters, comment languages, source
+connectors, recipe schema extensions, config namespaces, command contributions,
+and whether it supports the standard self-check. kapi reads all manifests at
+startup and builds dispatch tables from them. There is no name fall-through.
+kapi discovers plugins by their location
+(<code>$KAPI_PLUGINS_DIR</code> &gt; <code>$XDG_DATA_HOME/kapi/plugins/</code> &gt; system roots) and never
+reads <code>$PATH</code>. Each capability uses its own transport:</p>
 <ul>
 <li class=""><strong>Mode A</strong>: one-shot subprocess (commands)</li>
 <li class=""><strong>Mode B</strong>: long-lived stdio subprocess (MCP tools)</li>
 <li class=""><strong>Mode C</strong>: long-lived daemon over a Unix socket + gRPC (formats,
 segmenters, comment languages, source connectors)</li>
 </ul>
-<p>The manifest schema also has a <code>tools</code> list for flow tools. kapi validates it
-and the conformance suite counts it, and the host registers no flow tool from
-it: a plugin adds content processing through a format, a segmenter or a comment
-language. A flow tool a plugin served would write content through the change
-contract (<a class="" href="/next/nb/contribute/architecture/engine/the-change-contract">the change contract</a>), with the host turning the
-blocks it returns into operations.</p>
-<p>Plugin tarballs are cosign-signed via Sigstore keyless OIDC; <code>kapi plugin install</code> verifies SHA-256 plus the Sigstore JSON bundle against a
-registry-pinned certificate identity before unpacking. First-party and
-third-party plugins all use the same model. The default <code>kapi</code> binary is
-Apache-2.0 and contains no plugin&#x27;s code: a plugin is a separate executable,
-reached through its manifest and run as a subprocess, so no plugin&#x27;s licence or
-dependency set is linked into the binary.</p>
-<p>The contract is <strong>versioned</strong> and <strong>independently verifiable</strong>: the protocol is
-specified in <a class="" href="/next/nb/contribute/implementation/engine/plugin-protocol-v1">Plugin protocol v1</a>, and
-<code>core/plugin/conformance</code> is that specification in executable form: a consumable
-Go package a plugin repository imports from a released kapi to self-report
+<p>The manifest schema also has a <code>tools</code> list for flow tools. kapi validates the
+list and the conformance suite counts it, but the host registers no flow tool
+from it. A plugin adds content processing through a format, a segmenter or a
+comment language. If a plugin served a flow tool, that tool would write content
+through the change contract (<a class="" href="/next/nb/contribute/architecture/engine/the-change-contract">the change contract</a>),
+and the host would turn the blocks it returns into operations.</p>
+<p>Plugin tarballs are signed with cosign through Sigstore keyless OIDC. Before
+unpacking, <code>kapi plugin install</code> verifies the SHA-256 and the Sigstore JSON
+bundle against a certificate identity pinned in the registry. First-party and
+third-party plugins use the same model. The default <code>kapi</code> binary is Apache-2.0
+and contains no plugin code. A plugin is a separate executable. kapi finds it
+through its manifest and runs it as a subprocess, so no plugin&#x27;s licence or
+dependencies are linked into the binary.</p>
+<p>The contract is <strong>versioned</strong> and <strong>independently verifiable</strong>. The protocol is
+specified in <a class="" href="/next/nb/contribute/implementation/engine/plugin-protocol-v1">Plugin protocol v1</a>.
+<code>core/plugin/conformance</code> is that specification as executable code: a Go
+package that a plugin repository imports from a released kapi to report its own
 conformance in its own CI.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
-<p>Plugins let third-party formats, tools, connectors, and providers evolve
-independently of the framework. Key requirements:</p>
+<p>Plugins let third-party formats, tools, connectors and providers change
+independently of the framework. The main requirements are:</p>
 <ul>
-<li class=""><strong>License clarity.</strong> kapi is Apache-2.0. Bundling a plugin under a more
-restrictive licence would force the combined binary distribution onto those
-terms. The plugin model must let vendors ship their own binaries on their own
-licence terms without re-licensing kapi.</li>
-<li class=""><strong>Discoverability and consent.</strong> A teammate&#x27;s recipe declaring <code>requires: { myplugin: &quot;^1.0&quot; }</code> should produce a clear, one-step path to install rather than a
-cryptic &quot;extension group not registered&quot; error.</li>
-<li class=""><strong>Security.</strong> Plugins run with full user privileges; signature verification
-raises the bar against tampering and supply-chain attacks. This is
-supply-chain signing (cosign / Sigstore), distinct from OS code signing and
-notarization; see
-<a href="#plugin-signing-vs-os-notarization" class="">Plugin signing vs. OS notarization</a>.</li>
+<li class=""><strong>License clarity.</strong> kapi is Apache-2.0. If kapi bundled a plugin under a
+more restrictive licence, the combined binary would have to be distributed
+under those terms. The plugin model must let vendors ship their own binaries
+under their own licence terms, without re-licensing kapi.</li>
+<li class=""><strong>Discoverability and consent.</strong> When a teammate&#x27;s recipe declares
+<code>requires: { myplugin: &quot;^1.0&quot; }</code>, kapi should offer a clear, one-step way to
+install the plugin, instead of a cryptic &quot;extension group not registered&quot;
+error.</li>
+<li class=""><strong>Security.</strong> Plugins run with full user privileges. Signature verification
+makes tampering and supply-chain attacks harder. This is supply-chain signing
+(cosign / Sigstore), which is separate from OS code signing and notarization.
+See <a href="#plugin-signing-vs-os-notarization" class="">Plugin signing vs. OS notarization</a>.</li>
 <li class=""><strong>Performance for format-heavy workloads.</strong> A format plugin may process large
-binary documents at high throughput while paying a runtime startup cost of
-hundreds of milliseconds (a JVM, a Python interpreter, a model load). The model
-must support long-lived daemons with multiplexed concurrent requests, so that
-cost is paid once per kapi session rather than once per document.</li>
-<li class=""><strong>Polyglot from day one.</strong> kapi publishes a language-neutral, versioned
-protocol spec; plugin authors implement against it in any language. A minimal
-Go reference plugin ships in <code>examples/plugins/hello/</code>.</li>
-<li class=""><strong>Verifiable from outside the repository.</strong> A plugin is not obliged to live
-here to be trusted. The contract must be checkable by a plugin repository that
-depends only on a <em>released</em> kapi; otherwise &quot;does this plugin still work?&quot; is
-answerable only by tests inside this repository, which re-couples every plugin
-to this repository&#x27;s release cycle.</li>
+binary documents at high throughput, while its runtime takes hundreds of
+milliseconds to start (a JVM, a Python interpreter, a model load). The model
+must support long-lived daemons that serve many concurrent requests. Then the
+startup cost is paid once per kapi session, and not once per document.</li>
+<li class=""><strong>Any language from the start.</strong> kapi publishes a language-neutral, versioned
+protocol spec, and plugin authors implement it in any language. A minimal Go
+reference plugin ships in <code>examples/plugins/hello/</code>.</li>
+<li class=""><strong>Verifiable outside the repository.</strong> A plugin does not have to live in this
+repository to be trusted. A plugin repository that depends only on a
+<em>released</em> kapi must be able to check the contract. Otherwise only tests in
+this repository could show whether a plugin still works, and every plugin
+would again depend on this repository&#x27;s release cycle.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="manifest">Manifest<a href="#manifest" class="hash-link" aria-label="Direkte lenke til Manifest" title="Direkte lenke til Manifest" translate="no">​</a></h3>
-<p>Every plugin&#x27;s directory contains a <code>manifest.json</code> declaring its identity
-(<code>plugin</code>, <code>version</code>, <code>binary</code>, <code>license</code>, <code>author</code>, <code>homepage</code>,
+<p>Every plugin&#x27;s directory contains a <code>manifest.json</code>. It declares the plugin&#x27;s
+identity (<code>plugin</code>, <code>version</code>, <code>binary</code>, <code>license</code>, <code>author</code>, <code>homepage</code>,
 <code>min_kapi_version</code>, <code>group</code>, <code>models</code>) and the capabilities it provides:</p>
 <div class="language-json codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-json codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;manifest_version&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;1&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;plugin&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;myplugin&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;version&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;1.4.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;binary&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;kapi-myplugin&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;license&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;Apache-2.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;min_kapi_version&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;1.0.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;capabilities&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;commands&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;command_contributions&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;mcp_tools&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;formats&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;tools&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;segmenters&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;comments&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;source_connectors&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;schema_extensions&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;config_namespaces&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;selfcheck&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">true</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;daemon&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;idle_timeout_seconds&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">300</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;handshake&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;type&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;stdio-handshake&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;fields&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token string" style="color:#e3116c">&quot;socket&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;version&quot;</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>manifest_version</code>, <code>plugin</code>, <code>version</code>, and <code>binary</code> are the required fields;
-the <code>daemon</code> block is present only for plugins that declare any formats,
-segmenters, comment languages, or source connectors (Mode C). <code>manifest.SupportedVersions</code> names the
-manifest-document revisions a kapi binary accepts. The full schema is embedded at
-<code>core/plugin/manifest/schema.json</code>; canonical Go types are in
-<code>core/plugin/manifest/manifest.go</code>. The wire contract (every manifest rule, all
-three transports, the Mode-C gRPC surface, and the conformance suite) is
-specified in <a class="" href="/next/nb/contribute/implementation/engine/plugin-protocol-v1">Plugin protocol v1</a>.</p>
+<p>The required fields are <code>manifest_version</code>, <code>plugin</code>, <code>version</code> and <code>binary</code>.
+The <code>daemon</code> block is present only for plugins that declare formats,
+segmenters, comment languages or source connectors (Mode C).
+<code>manifest.SupportedVersions</code> lists the manifest-document revisions that a kapi
+binary accepts. The full schema is embedded at
+<code>core/plugin/manifest/schema.json</code>, and the canonical Go types are in
+<code>core/plugin/manifest/manifest.go</code>. The wire contract is specified in
+<a class="" href="/next/nb/contribute/implementation/engine/plugin-protocol-v1">Plugin protocol v1</a>: every
+manifest rule, all three transports, the Mode-C gRPC surface and the
+conformance suite.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="discovery">Discovery<a href="#discovery" class="hash-link" aria-label="Direkte lenke til Discovery" title="Direkte lenke til Discovery" translate="no">​</a></h3>
 <p>kapi scans this fixed list of locations in precedence order:</p>
 <table><thead><tr><th>Order</th><th>Location</th><th>Purpose</th></tr></thead><tbody><tr><td>1 (highest)</td><td><code>$KAPI_PLUGINS_DIR</code> (<code>:</code>-separated; <code>;</code> on Windows)</td><td>Dev / CI / sandbox</td></tr><tr><td>2</td><td><code>$XDG_DATA_HOME/kapi/plugins/</code> (default <code>~/.local/share/kapi/plugins/</code>)</td><td><code>kapi plugin install</code> target</td></tr><tr><td>3</td><td><code>/opt/homebrew/share/kapi/plugins/</code> (macOS, Homebrew)</td><td>OS package manager</td></tr><tr><td>3</td><td><code>/usr/local/share/kapi/plugins/</code> (macOS and Linux)</td><td>OS package manager</td></tr><tr><td>3</td><td><code>/usr/share/kapi/plugins/</code> (Linux distributions)</td><td>OS package manager</td></tr></tbody></table>
-<p>Within each location, every direct entry that resolves to a directory containing
-a <code>manifest.json</code> is a plugin. Symlinks are followed: a package manager installs
-the plugin inside its own package prefix and links it into the shared root: a
-Homebrew formula stages <code>share/kapi/plugins/&lt;plugin&gt;</code> in its keg, and <code>brew link</code>
-publishes it at <code>/opt/homebrew/share/kapi/plugins/&lt;plugin&gt;</code>, so a name-only or
-link-skipping scan would find nothing there. First match wins on plugin name.
-A capability that two or more different plugins declare is an error: kapi names
-the providers and dispatches that capability to none of them, however many
-declare it.
-<code>KAPI_PLUGINS_DIR_ONLY</code> restricts discovery to the first root, which is how an
-in-repo kapi stays isolated from the developer&#x27;s installed plugins.
-<code>kapi plugin install</code> then writes into that root, and fails when it is empty.</p>
-<p><strong>Precedence against built-ins.</strong> A plugin format registered under the <em>same
-name</em> as a built-in one (kapi-pdfium&#x27;s <code>pdf</code> over the core PDF reader)
-replaces the built-in&#x27;s reader and writer: a plugin that ships a format under
-the framework&#x27;s own name is one written to replace it. A plugin format under
-its own name that claims an <em>extension</em> a built-in also claims (<code>okf_json</code>
-beside <code>json</code>) does not: detection is native-first, and the plugin&#x27;s format
-serves the extension only where no built-in claims it or where the user
-prefers the plugin&#x27;s engine with <code>--engine</code>, a recipe&#x27;s <code>defaults.engine</code> or
-<code>defaults.formats.&lt;name&gt;.engine</code>, or the config&#x27;s <code>formats.engine</code> (see
-<a class="" href="/next/nb/contribute/architecture/engine/format-system#format-detection">the format system</a>). <code>SetFormatSource</code> gives a
-plugin&#x27;s formats <code>format.DefaultPluginPriority</code>, which sits below
-<code>format.DefaultBuiltInPriority</code> so a detector ranking by priority alone (MIME
-type) agrees with the engine order. Plugin-versus-plugin collisions on a name
-keep the first registration.</p>
-<p>kapi caches the parsed manifests and their compiled validators, and skips
+<p>In each location, every direct entry that resolves to a directory with a
+<code>manifest.json</code> is a plugin. kapi follows symlinks. A package manager installs
+the plugin inside its own package prefix and links it into the shared root. For
+example, a Homebrew formula stages <code>share/kapi/plugins/&lt;plugin&gt;</code> in its keg,
+and <code>brew link</code> publishes it at <code>/opt/homebrew/share/kapi/plugins/&lt;plugin&gt;</code>. A
+scan that only read names, or skipped links, would find nothing there. The
+first match for a plugin name wins. If two or more different plugins declare
+the same capability, kapi reports an error, lists the providers, and
+dispatches that capability to none of them, however many declare it.
+<code>KAPI_PLUGINS_DIR_ONLY</code> limits discovery to the first root. This keeps an
+in-repo kapi isolated from the developer&#x27;s installed plugins.
+<code>kapi plugin install</code> then writes into that root, and fails when the root is
+empty.</p>
+<p><strong>Precedence over built-ins.</strong> A plugin format registered under the <em>same
+name</em> as a built-in format replaces the built-in&#x27;s reader and writer. An
+example is kapi-pdfium&#x27;s <code>pdf</code> over the core PDF reader. A plugin that ships a
+format under the framework&#x27;s own name is written to replace it. A plugin format
+with its own name that claims an <em>extension</em> a built-in also claims (<code>okf_json</code>
+beside <code>json</code>) does not replace the built-in. Detection checks native formats
+first. The plugin&#x27;s format handles the extension only where no built-in claims
+it, or where the user selects the plugin&#x27;s engine with <code>--engine</code>, a recipe&#x27;s
+<code>defaults.engine</code> or <code>defaults.formats.&lt;name&gt;.engine</code>, or the config&#x27;s
+<code>formats.engine</code> (see <a class="" href="/next/nb/contribute/architecture/engine/format-system#format-detection">the format system</a>).
+<code>SetFormatSource</code> gives a plugin&#x27;s formats <code>format.DefaultPluginPriority</code>,
+which is below <code>format.DefaultBuiltInPriority</code>. So a detector that ranks by
+priority alone (MIME type) agrees with the engine order. When two plugins use
+the same name, kapi keeps the first registration.</p>
+<p>kapi caches the parsed manifests and their compiled validators. It skips
 manifest parsing when no discovery root changed
 (<a class="" href="/next/nb/contribute/implementation/engine/plugin-host#the-dispatch-cache">the dispatch cache</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="three-transport-modes">Three transport modes<a href="#three-transport-modes" class="hash-link" aria-label="Direkte lenke til Three transport modes" title="Direkte lenke til Three transport modes" translate="no">​</a></h3>
-<p>A plugin declares one or more capability sections in its manifest. kapi picks the
-right transport per capability type.</p>
+<p>A plugin declares one or more capability sections in its manifest. kapi selects
+the transport for each capability type.</p>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="mode-a-one-shot-subprocess">Mode A: one-shot subprocess<a href="#mode-a-one-shot-subprocess" class="hash-link" aria-label="Direkte lenke til Mode A: one-shot subprocess" title="Direkte lenke til Mode A: one-shot subprocess" translate="no">​</a></h4>
-<p>Used for <code>commands</code>. kapi forks and execs the plugin once per invocation:</p>
+<p>Used for <code>commands</code>. kapi forks and executes the plugin once per invocation:</p>
 <div class="language-text codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-text codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;binary&gt; command &lt;name&gt; [extra args/flags]</span><br></div></code></pre></div></div>
-<p>stdin, stdout, and stderr are inherited; the env block carries
-<code>KAPI_PLUGIN_DIR</code>, <code>KAPI_PLUGIN_NAME</code>, and <code>KAPI_PLUGIN_VERSION</code>, and inherits
-kapi&#x27;s environment <strong>except</strong> the provider API-key variables: installing a
-plugin is not a decision to hand it the user&#x27;s model credentials. The exit code
-is propagated. The plugin keeps no state across calls.</p>
+<p>The plugin inherits stdin, stdout and stderr. The environment includes
+<code>KAPI_PLUGIN_DIR</code>, <code>KAPI_PLUGIN_NAME</code> and <code>KAPI_PLUGIN_VERSION</code>. It inherits
+kapi&#x27;s environment <strong>except</strong> the provider API-key variables, because
+installing a plugin does not give it the user&#x27;s model credentials. kapi passes
+the exit code through. The plugin keeps no state between calls.</p>
 <p>Command attachment follows the <strong>no-shadowing rule</strong>: installing a plugin never
-changes what an existing kapi verb means. Plugins extend kapi the way <code>gh</code>
-extends <code>git</code>. Concretely:</p>
+changes the meaning of an existing kapi verb. Plugins extend kapi the way <code>gh</code>
+extends <code>git</code>. In detail:</p>
 <ul>
 <li class="">Every plugin command also attaches under a per-plugin group command,
-<code>kapi &lt;group&gt; &lt;verb&gt;</code>, where <code>group</code> is the manifest&#x27;s plugin-level <code>group</code>
-field, falling back to the plugin name.</li>
-<li class="">A plugin command whose name collides with a built-in attaches under the group
-<strong>only</strong>; the built-in keeps the top-level verb. This is the supported layout
-for verbs whose plugin semantics differ from the core meaning.</li>
-<li class="">A command marked <code>&quot;hidden&quot;: true</code> is dispatch <strong>plumbing</strong> consumed by a
-built-in rather than typed by users. Hidden commands stay routable but are
-omitted from <code>--help</code> and completion.</li>
-<li class="">A plugin that needs to participate in a core verb uses a <code>command_contribution</code>
-or hidden plumbing the built-in dispatches, never a same-name command.</li>
+<code>kapi &lt;group&gt; &lt;verb&gt;</code>. <code>group</code> is the plugin-level <code>group</code> field in the
+manifest, and defaults to the plugin name.</li>
+<li class="">A plugin command whose name matches a built-in attaches under the group
+<strong>only</strong>, and the built-in keeps the top-level verb. Use this layout for verbs
+whose plugin meaning differs from the core meaning.</li>
+<li class="">A command marked <code>&quot;hidden&quot;: true</code> is dispatch <strong>plumbing</strong> that a built-in
+calls. Users do not type it. Hidden commands can still be routed, but kapi
+leaves them out of <code>--help</code> and completion.</li>
+<li class="">A plugin that needs to take part in a core verb uses a
+<code>command_contribution</code>, or hidden plumbing that the built-in dispatches. It
+never uses a command with the same name.</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="mode-b-session-subprocess">Mode B: session subprocess<a href="#mode-b-session-subprocess" class="hash-link" aria-label="Direkte lenke til Mode B: session subprocess" title="Direkte lenke til Mode B: session subprocess" translate="no">​</a></h4>
-<p>Used for <code>mcp_tools</code>. kapi spawns one plugin process per <code>kapi mcp</code> session and
+<p>Used for <code>mcp_tools</code>. kapi starts one plugin process per <code>kapi mcp</code> session and
 proxies tool calls over MCP-over-stdio:</p>
 <div class="language-text codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-text codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;binary&gt; mcp-server</span><br></div></code></pre></div></div>
 <h4 class="anchor anchorTargetStickyNavbar_W3yo" id="mode-c-daemon-over-a-unix-socket">Mode C: daemon over a Unix socket<a href="#mode-c-daemon-over-a-unix-socket" class="hash-link" aria-label="Direkte lenke til Mode C: daemon over a Unix socket" title="Direkte lenke til Mode C: daemon over a Unix socket" translate="no">​</a></h4>
-<p>Used for <code>formats</code>, <code>segmenters</code>, <code>comments</code>, and <code>source_connectors</code>. kapi spawns a
-long-lived plugin process; the plugin binds a Unix-domain socket, prints one JSON
-line on stdout (the canonical handshake), then serves gRPC on the socket:</p>
+<p>Used for <code>formats</code>, <code>segmenters</code>, <code>comments</code> and <code>source_connectors</code>. kapi
+starts a long-lived plugin process. The plugin binds a Unix-domain socket,
+prints one JSON line on stdout (the canonical handshake), and then serves gRPC
+on the socket:</p>
 <div class="language-text codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-text codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;binary&gt; daemon</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">   ↓</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">{&quot;socket&quot;:&quot;/tmp/kapi-daemon-myplugin-12345.sock&quot;,&quot;version&quot;:&quot;1.4.0&quot;}</span><br></div></code></pre></div></div>
-<p>kapi opens a gRPC client to that socket and dispatches concurrent requests. The
-daemon stays alive until kapi exits or hits its idle timeout (per-manifest), and
-the number of concurrent daemons is capped
-(<a class="" href="/next/nb/contribute/implementation/engine/plugin-host#the-daemon-pool">the daemon pool</a>). The transport is a Unix-domain
-socket and is POSIX-only today. Each plugin supplies its own socket server.</p>
-<p>The source-connector routes (<code>push</code>, <code>pull</code>, <code>status</code>, <code>ls</code>) read their
-arguments in kapi before a daemon is acquired. <code>--help</code> prints the route&#x27;s help,
-and a flag or a path the route does not take fails the command, so neither
-starts a daemon. kapi&#x27;s persistent flags parse there and go no further. The
-project resolves as it does for every kapi command: <code>-p</code>, then
-<code>KAPI_NO_PROJECT</code>, <code>KAPI_PROJECT</code> and the upward walk from the working
-directory. The daemon receives the project&#x27;s absolute root in <code>ProjectRef</code>, and
-with <code>KAPI_NO_PROJECT</code> set and no <code>-p</code> the route does not run.</p>
+<p>kapi opens a gRPC client to that socket and sends concurrent requests. The
+daemon runs until kapi exits or the daemon reaches its idle timeout (set per
+manifest). The number of concurrent daemons is capped
+(<a class="" href="/next/nb/contribute/implementation/engine/plugin-host#the-daemon-pool">the daemon pool</a>).
+The transport is a Unix-domain socket and works only on POSIX systems at
+present. Each plugin provides its own socket server.</p>
+<p>The source-connector routes (<code>push</code>, <code>pull</code>, <code>status</code>, <code>ls</code>) parse their
+arguments in kapi before kapi gets a daemon. <code>--help</code> prints the route&#x27;s help.
+A flag or a path that the route does not accept fails the command. In neither
+case does a daemon start. kapi&#x27;s persistent flags are parsed there and are not
+passed on. The project resolves the same way as for every kapi command: <code>-p</code>,
+then <code>KAPI_NO_PROJECT</code>, <code>KAPI_PROJECT</code> and the upward walk from the working
+directory. The daemon receives the project&#x27;s absolute root in <code>ProjectRef</code>.
+With <code>KAPI_NO_PROJECT</code> set and no <code>-p</code>, the route does not run.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="lifecycle-commands">Lifecycle commands<a href="#lifecycle-commands" class="hash-link" aria-label="Direkte lenke til Lifecycle commands" title="Direkte lenke til Lifecycle commands" translate="no">​</a></h3>
 <div class="language-text codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-text codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin list                              # show installed plugins</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin install &lt;name&gt;                    # download + verify + register</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin install &lt;name&gt;@&lt;version&gt;          # pin a specific version</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin install &lt;name&gt; --channel beta     # pick a channel; persists for updates</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin update &lt;name&gt;                     # upgrade to latest matching constraint</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin update-index                      # explicit registry-index refresh</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin remove &lt;name&gt;                     # uninstall</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin prune                             # drop superseded installs</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin info &lt;name&gt;                       # show manifest details</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin search &lt;query&gt;                    # list registry candidates</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin verify &lt;name&gt;                     # re-check sha256 + signature</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin doctor                            # diagnose discovery and dispatch</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin registry add|list|remove          # manage registry indexes</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">kapi plugin rebuild-cache                     # force regenerate the dispatch cache</span><br></div></code></pre></div></div>
-<p>The generated <a class="" href="/next/nb/reference/commands/plugin">command reference</a> carries each
+<p>The generated <a class="" href="/next/nb/reference/commands/plugin">command reference</a> lists each
 command&#x27;s flags.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="recipe-requires-syntax">Recipe <code>requires:</code> syntax<a href="#recipe-requires-syntax" class="hash-link" aria-label="Direkte lenke til recipe-requires-syntax" title="Direkte lenke til recipe-requires-syntax" translate="no">​</a></h3>
-<p>A <code>kapi.yaml</code> recipe declares plugin dependencies as a map of plugin name to
+<p>A <code>kapi.yaml</code> recipe declares plugin dependencies as a map from plugin name to
 semver constraint:</p>
 <div class="language-yaml codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-yaml codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">version</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> v1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">name</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> my</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">app</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token key atrule" style="color:#00a4db">requires</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">myplugin</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;^1.0&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">okapi-bridge</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;&gt;=1.47.0&quot;</span><br></div></code></pre></div></div>
-<p>Validation fails if any named plugin is not registered. On a TTY, kapi prompts to
-install the missing plugin and retries the command; in CI it prints an actionable
-error pointing at <code>kapi plugin install</code>. The bare-list form
-(<code>requires: [myplugin]</code>) is rejected with an actionable hint.</p>
+<p>Validation fails if a listed plugin is not registered. On a TTY, kapi prompts
+to install the missing plugin and runs the command again. In CI it prints an
+error that points to <code>kapi plugin install</code>. kapi rejects the bare-list form
+(<code>requires: [myplugin]</code>) with a hint on how to fix it.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-venue-extension">The venue extension<a href="#the-venue-extension" class="hash-link" aria-label="Direkte lenke til The venue extension" title="Direkte lenke til The venue extension" translate="no">​</a></h3>
-<p>A <code>schema_extensions</code> entry may set <code>&quot;venue&quot;: true</code>. That marks the key as the
-recipe&#x27;s binding to a remote convergence venue (a server that holds the content
-memory, runs the loop on organization keys, and carries a review queue), and it
-is how kapi finds the binding without knowing the key&#x27;s name. The framework reads
-exactly two fields out of the block, <code>url:</code> and <code>converge:</code>, to decide where
-<code>kapi up</code> runs; everything else under it is the plugin&#x27;s own schema. At most one
-key across all installed plugins should claim the flag.</p>
+<p>A <code>schema_extensions</code> entry can set <code>&quot;venue&quot;: true</code>. This marks the key as the
+recipe&#x27;s binding to a remote convergence venue: a server that stores the
+content memory, runs the loop on organization keys, and has a review queue.
+kapi uses the flag to find the binding without knowing the key&#x27;s name. The
+framework reads exactly two fields from the block, <code>url:</code> and <code>converge:</code>, to
+decide where <code>kapi up</code> runs. Everything else under the key belongs to the
+plugin&#x27;s own schema. At most one key across all installed plugins should set
+the flag.</p>
 <div class="language-json codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-json codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token property" style="color:#36acaa">&quot;name&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;myvenue&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;scope&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;project&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;group&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;myvenue&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;venue&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">true</span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>kapi</code> links no platform, so an unregistered key of the same name, in a binary
-without the plugin, reports no venue. What the server behind the binding owes
-kapi is described in <a class="" href="/next/nb/contribute/architecture/server/the-server-venue">the server venue</a>.</p>
+<p><code>kapi</code> links no platform. So in a binary without the plugin, an unregistered
+key with the same name reports no venue. The requirements on the server behind
+the binding are described in <a class="" href="/next/nb/contribute/architecture/server/the-server-venue">the server venue</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="missing-plugin-verbs">Missing-plugin verbs<a href="#missing-plugin-verbs" class="hash-link" aria-label="Direkte lenke til Missing-plugin verbs" title="Direkte lenke til Missing-plugin verbs" translate="no">​</a></h3>
-<p>A recipe need not spell out <code>requires:</code> to imply a plugin. Declaring a top-level
-key that a plugin&#x27;s <code>schema_extensions</code> own is itself the declaration, and the
-key survives untouched in the recipe when the plugin that would decode it is
-absent.</p>
-<p>That leaves one gap the manifest model cannot close on its own: a verb the plugin
-provides is not in the command tree when the plugin is not installed, so cobra
-rejects it as an unknown command and names neither the cause nor the fix. kapi
-closes it with the same treatment <code>requires:</code> gets. When the typed verb belongs
-to a plugin, no installed plugin routes it, and the recipe declares that plugin&#x27;s
-key, kapi explains the situation and offers the install: prompting on a
-terminal, installing under <code>--yes</code>, then running the verb the user typed. In CI,
-behind a pipe, or under <code>--quiet</code> it prints both install routes (<code>kapi plugin install &lt;name&gt;</code> and the Homebrew formula) and exits <code>ExitUsage</code>. A mistyped verb
-that no plugin claims keeps cobra&#x27;s error and its suggestions.</p>
-<p>Deciding this needs one thing kapi cannot read from a manifest it does not have:
-which verbs the plugin provides. A compiled-in <code>host.PluginHint</code> table carries
-them: the plugin name, the recipe key it owns, its non-colliding top-level
-verbs, and its Homebrew formula. It is consulted <strong>only</strong> to compose this
-message, never for dispatch, which stays manifest-driven; and a drift test in the
-plugin&#x27;s own module pins each entry to that plugin&#x27;s real manifest, so adding or
-removing a verb fails the build until the table follows.</p>
+<p>A recipe does not need a <code>requires:</code> entry to depend on a plugin. A top-level
+key that a plugin&#x27;s <code>schema_extensions</code> own also declares the dependency. When
+the plugin that decodes the key is absent, the key stays in the recipe
+unchanged.</p>
+<p>The manifest model alone leaves one gap. When the plugin is not installed, its
+verbs are not in the command tree, so cobra rejects them as unknown commands.
+The error gives neither the cause nor the fix. kapi handles this the same way
+as <code>requires:</code>. When the typed verb belongs to a plugin, no installed plugin
+routes it, and the recipe declares that plugin&#x27;s key, kapi explains the
+situation and offers to install the plugin. It prompts on a terminal, installs
+under <code>--yes</code>, and then runs the verb the user typed. In CI, behind a pipe, or
+under <code>--quiet</code>, it prints both install routes (<code>kapi plugin install &lt;name&gt;</code>
+and the Homebrew formula) and exits <code>ExitUsage</code>. A mistyped verb that no plugin
+claims keeps cobra&#x27;s error and its suggestions.</p>
+<p>To do this, kapi needs one piece of data that is in the missing manifest: the
+verbs the plugin provides. A compiled-in <code>host.PluginHint</code> table stores them:
+the plugin name, the recipe key it owns, its non-colliding top-level verbs, and
+its Homebrew formula. kapi reads this table <strong>only</strong> to build this message, and
+never for dispatch, which stays manifest-driven. A drift test in the plugin&#x27;s
+own module checks each entry against that plugin&#x27;s real manifest. So adding or
+removing a verb fails the build until the table is updated.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="missing-plugin-formats">Missing-plugin formats<a href="#missing-plugin-formats" class="hash-link" aria-label="Direkte lenke til Missing-plugin formats" title="Direkte lenke til Missing-plugin formats" translate="no">​</a></h3>
-<p>A collection can name a format that a plugin supplies. The same recipe therefore
-reads on a machine with the plugin installed and fails to read on one without it.
-Every command that works over the project&#x27;s declared content has to handle
-that: <code>kapi status</code> and its review queue, a bare <code>kapi check</code>, <code>kapi check --ship</code>, a check scoped to a diff, <code>kapi up</code> and its plan, <code>kapi merge</code>, and the
-Checks, Review and convergence views in Kapi Desktop. Each may find that one
-collection out of twenty cannot be opened.</p>
-<p>They report that collection as unread and check or measure the rest. Aborting
-would make an entire project unreportable because of one optional dependency,
-and the collections that do read are almost always the ones the command was
-asked about.</p>
-<p>The skip is reported, never silent. Coverage computed over content that was
-never opened looks identical to coverage over content that was read and found
-complete, so the unread files and their formats are returned from the run:</p>
+<p>A collection can use a format that a plugin supplies. So the same recipe reads
+on a machine with the plugin installed and fails to read on a machine without
+it. Every command that works over the project&#x27;s declared content must handle
+this: <code>kapi status</code> and its review queue, a bare <code>kapi check</code>,
+<code>kapi check --ship</code>, a check scoped to a diff, <code>kapi up</code> and its plan,
+<code>kapi merge</code>, and the Checks, Review and convergence views in Kapi Desktop. Any
+of them may find that one collection out of twenty cannot be opened.</p>
+<p>These commands report that collection as unread, and check or measure the rest.
+If they stopped instead, one optional dependency would make a whole project
+impossible to report on. Also, the collections that do read are almost always
+the ones the user asked about.</p>
+<p>kapi always reports the skip. Coverage computed over content that was never
+opened looks the same as coverage over content that was read and found
+complete. So the run returns the unread files and their formats:</p>
 <ul>
 <li class=""><code>kapi status</code> lists the formats under <code>source.unreadable</code> in its JSON output.</li>
 <li class="">The check commands add a <code>format.no_reader</code> warning for each file to the
 <code>warnings</code> array of their JSON output, with the file in <code>source</code>. A check
 scoped to a diff also lists the file in its scope with the status
-<code>no_reader</code>. The Checks panel carries the same warnings in its result and
+<code>no_reader</code>. The Checks panel includes the same warnings in its result and
 shows them beside the verdict.</li>
-<li class="">Each command prints a warning on stderr naming the format, the files and the
-plugin to install. <code>kapi up</code> and <code>kapi up --plan</code> carry the same warnings in
-their result, and a run emits an event on the convergence stream for each
-format it set aside, as the source settle does for a format it could not
-read.</li>
+<li class="">Each command prints a warning on stderr with the format, the files and the
+plugin to install. <code>kapi up</code> and <code>kapi up --plan</code> include the same warnings
+in their result. A run emits an event on the convergence stream for each
+format it skipped, as the source settle does for a format it could not read.</li>
 </ul>
-<p>An unread file never counts as checked or converged. A check that reads some of
-the declared content is decided by that content, and a run converges the
-collections it can read. A check, or a <code>--ship</code> gate, whose content was all
-unread did not run, with the cause <code>content_not_checked</code>. A <code>kapi up</code> run whose
-content was all unread fails and reports that nothing was converged. Zero coverage is
-never reported as a pass.</p>
-<p>Only a missing reader survives. <code>registry.ErrUnknownFormat</code> is a sentinel, so
-callers match it with <code>errors.Is</code> rather than on message text. An unknown format
-means the file was never opened. Any other read error means it was opened and is
-broken, and that still fails the command.</p>
-<p>The skip covers files kapi finds through the recipe. A file named on the command
-line, or content read under a format named with <code>--format</code>, still fails the
-command when no reader for that format is installed, and so does a <code>kapi up</code>
-run given <code>--fail-on-unknown</code>. A request that names one unit in such a file,
-such as reviewing, approving or editing it, fails the same way, and its error
-names the plugin to install. Nothing is recorded for the unit.</p>
-<p>A file declared for its comments, in a language only a plugin reads, is
-reported the same way when that plugin is absent. With no manifest to read, kapi
-looks the plugin up in a compiled-in table in <code>host/check_comments_plugin.go</code>
-that maps each extension to its language and plugin, and a test pins the table
-to the plugin&#x27;s manifest. The warning names the language&#x27;s comments and the
-plugin to install, and the file never counts as checked.</p>
+<p>An unread file never counts as checked or converged. A check that reads part of
+the declared content gives its verdict from that content. A run converges the
+collections it can read. If all content for a check, or for a <code>--ship</code> gate,
+was unread, the check did not run, and the cause is <code>content_not_checked</code>. If
+all content for a <code>kapi up</code> run was unread, the run fails and reports that
+nothing was converged. kapi never reports zero coverage as a pass.</p>
+<p>kapi skips only on a missing reader. <code>registry.ErrUnknownFormat</code> is a sentinel,
+so callers match it with <code>errors.Is</code> and not on the message text. An unknown
+format means the file was never opened. Any other read error means the file was
+opened and is broken, and that still fails the command.</p>
+<p>The skip applies to files that kapi finds through the recipe. A file given on
+the command line, or content read under a format set with <code>--format</code>, still
+fails the command when no reader for that format is installed. A <code>kapi up</code> run
+with <code>--fail-on-unknown</code> fails the same way. A request for one unit in such a
+file, such as reviewing, approving or editing it, also fails, and its error
+gives the plugin to install. Nothing is recorded for the unit.</p>
+<p>A file declared for its comments, in a language that only a plugin reads, is
+reported the same way when that plugin is absent. Without a manifest, kapi
+looks up the plugin in a compiled-in table in <code>host/check_comments_plugin.go</code>.
+The table maps each extension to its language and plugin, and a test checks the
+table against the plugin&#x27;s manifest. The warning gives the language&#x27;s comments
+and the plugin to install, and the file never counts as checked.</p>
 <p>A gate written for content in a plugin format installs that plugin
-(<code>make check-governed-prose</code> stages it). Degrading applies to the project-wide
-sweep, not to the gate built for the collection.</p>
+(<code>make check-governed-prose</code> stages it). The skip applies to the project-wide
+sweep, and not to a gate built for the collection.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="registry-and-signing">Registry and signing<a href="#registry-and-signing" class="hash-link" aria-label="Direkte lenke til Registry and signing" title="Direkte lenke til Registry and signing" translate="no">​</a></h3>
 <p>A registry is a JSON index served over HTTPS. The default registry is
 <code>https://neokapi.github.io/registry/manifest-plugins.json</code>. The schema maps
 plugin name → versions → per-platform tarball URL, SHA-256, and cosign
 certificate identity:</p>
 <div class="language-json codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-json codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;plugins&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;okapi-bridge&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">&quot;versions&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token property" style="color:#36acaa">&quot;1.47.0&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          </span><span class="token property" style="color:#36acaa">&quot;channel&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;stable&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          </span><span class="token property" style="color:#36acaa">&quot;min_kapi_version&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;0.1.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          </span><span class="token property" style="color:#36acaa">&quot;platforms&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">            </span><span class="token property" style="color:#36acaa">&quot;darwin/arm64&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">              </span><span class="token property" style="color:#36acaa">&quot;url&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;https://github.com/.../kapi-okapi-bridge_1.47.0_darwin_arm64.tar.gz&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">              </span><span class="token property" style="color:#36acaa">&quot;sha256&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;...&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">              </span><span class="token property" style="color:#36acaa">&quot;signature&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;https://.../kapi-okapi-bridge_1.47.0_darwin_arm64.tar.gz.sigstore.json&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">              </span><span class="token property" style="color:#36acaa">&quot;cert_identity&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;https://github.com/neokapi/okapi-bridge/.github/workflows/release.yml@refs/tags/v2.46.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">              </span><span class="token property" style="color:#36acaa">&quot;cert_oidc_issuer&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;https://token.actions.githubusercontent.com&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">            </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p><code>kapi plugin install</code> downloads the tarball plus the Sigstore JSON bundle,
-verifies SHA-256 against the registry-pinned hash, then verifies the bundle&#x27;s
-signing certificate against the pinned identity and OIDC issuer using
-<a href="https://github.com/sigstore/sigstore-go" target="_blank" rel="noopener noreferrer" class=""><code>sigstore-go</code></a>. A registry entry
-missing a signature, certificate identity, or OIDC issuer fails to install
-unless <code>--unsafe</code> is passed. <code>--unsafe</code> skips both the hash and the signature check
-and prints a warning.</p>
-<p>Auto-install prompts read a cached registry index; explicit
-<code>kapi plugin install / search / update-index</code> always fetches fresh
+<p><code>kapi plugin install</code> downloads the tarball and the Sigstore JSON bundle. It
+verifies the SHA-256 against the hash pinned in the registry. It then verifies
+the bundle&#x27;s signing certificate against the pinned identity and OIDC issuer
+with <a href="https://github.com/sigstore/sigstore-go" target="_blank" rel="noopener noreferrer" class=""><code>sigstore-go</code></a>. If a registry
+entry lacks a signature, certificate identity or OIDC issuer, the install fails
+unless you pass <code>--unsafe</code>. <code>--unsafe</code> skips both the hash check and the
+signature check, and prints a warning.</p>
+<p>Auto-install prompts read a cached registry index. An explicit
+<code>kapi plugin install / search / update-index</code> always fetches a fresh copy
 (<a class="" href="/next/nb/contribute/implementation/engine/plugin-host#the-registry-index-cache">the index cache</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="plugin-signing-vs-os-notarization">Plugin signing vs. OS notarization<a href="#plugin-signing-vs-os-notarization" class="hash-link" aria-label="Direkte lenke til Plugin signing vs. OS notarization" title="Direkte lenke til Plugin signing vs. OS notarization" translate="no">​</a></h3>
-<p>Plugin signing sits on a different trust layer than the OS code signing applied
-to the kapi CLI and desktop apps. The two are independent and answer different
-questions:</p>
+<p>Plugin signing is a different trust layer from the OS code signing on the kapi
+CLI and desktop apps. The two layers are independent and check different
+things:</p>
 <table><thead><tr><th>Layer</th><th>Question</th><th>Mechanism</th><th>Triggered by</th></tr></thead><tbody><tr><td><strong>Supply chain</strong></td><td>Is this the genuine, untampered plugin?</td><td>cosign / Sigstore bundle + SHA-256, verified at install</td><td>every <code>kapi plugin install</code></td></tr><tr><td><strong>OS Gatekeeper / SmartScreen</strong></td><td>Will the OS let the binary run without a warning?</td><td>Apple Developer ID + notarization (macOS); Authenticode (Windows)</td><td>the <code>com.apple.quarantine</code> xattr, set only by browser and mail downloads</td></tr></tbody></table>
-<p>Plugins rely on the <strong>supply-chain</strong> layer only. <code>kapi plugin install</code> fetches
-tarballs over HTTPS using Go&#x27;s HTTP client, which does <strong>not</strong> set the quarantine
-attribute, and unpacks them under the data directory. The extracted binary is
-therefore never quarantined, so macOS Gatekeeper and Windows SmartScreen never
-engage on it; no Apple notarization or Authenticode signature is required for a
-plugin to run. The cosign signature plus the SHA-256 check is the meaningful
-integrity guarantee, and it is enforced on every platform.</p>
-<p>This is the inverse of the kapi CLI and desktop apps, which <strong>are</strong>
-Developer-ID-signed and notarized (macOS) and Authenticode-signed (Windows):
-users fetch those through a browser, so they arrive quarantined and must clear
+<p>Plugins use the <strong>supply-chain</strong> layer only. <code>kapi plugin install</code> fetches
+tarballs over HTTPS with Go&#x27;s HTTP client, which does <strong>not</strong> set the
+quarantine attribute, and unpacks them under the data directory. The extracted
+binary is never quarantined, so macOS Gatekeeper and Windows SmartScreen never
+check it. A plugin needs no Apple notarization or Authenticode signature to
+run. The cosign signature and the SHA-256 check provide the integrity
+guarantee, and kapi enforces them on every platform.</p>
+<p>The kapi CLI and desktop apps are the opposite case. They <strong>are</strong>
+Developer-ID-signed and notarized (macOS) and Authenticode-signed (Windows).
+Users download them in a browser, so they arrive quarantined and must pass
 Gatekeeper or SmartScreen on first launch.</p>
-<p>The reasoning holds even for a plugin that is genuine native code, a JVM
-app-image with a bundled runtime, say. Installed unquarantined via <code>kapi plugin install</code> and verified by cosign plus SHA-256, it runs without OS-level signing.
-Deep-signing and notarizing such a plugin (the launcher plus every bundled
-dynamic library, across each version × OS × architecture) is not done, because
-it buys nothing for the programmatic install path. A plugin would
-need OS code signing only if it were also distributed as a <strong>direct browser
+<p>The same reasoning applies to a plugin that is native code, for example a JVM
+app-image with a bundled runtime. Installed without quarantine by
+<code>kapi plugin install</code> and verified by cosign and SHA-256, it runs without
+OS-level signing. We do not deep-sign and notarize such a plugin (the launcher
+plus every bundled dynamic library, for each version × OS × architecture),
+because it adds nothing for the programmatic install path. A plugin would need
+OS code signing only if it were also distributed as a <strong>direct browser
 download</strong>, which is out of scope for the registry-driven model.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="json-schema-validation-for-schema_extensions">JSON Schema validation for <code>schema_extensions</code><a href="#json-schema-validation-for-schema_extensions" class="hash-link" aria-label="Direkte lenke til json-schema-validation-for-schema_extensions" title="Direkte lenke til json-schema-validation-for-schema_extensions" translate="no">​</a></h3>
-<p>A plugin can declare recipe schema keys it owns:</p>
+<p>A plugin can declare recipe schema keys that it owns:</p>
 <div class="language-json codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-json codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;schema_extensions&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;name&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;myplugin&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;scope&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;project&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;json_schema&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;schemas/myplugin.json&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
-<p>At plugin-register time, kapi loads <code>&lt;plugin-dir&gt;/schemas/myplugin.json</code>,
+<p>When the plugin is registered, kapi loads <code>&lt;plugin-dir&gt;/schemas/myplugin.json</code>,
 compiles it, and registers an extension decoder with <code>core/project</code>. When a
 recipe is loaded, the decoder validates the YAML payload against the compiled
-schema. Failures render with the recipe path prefix and the JSON Schema
-constraint that failed.</p>
+schema. Errors show the recipe path prefix and the JSON Schema constraint that
+failed.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="protocol-versioning-and-conformance">Protocol versioning and conformance<a href="#protocol-versioning-and-conformance" class="hash-link" aria-label="Direkte lenke til Protocol versioning and conformance" title="Direkte lenke til Protocol versioning and conformance" translate="no">​</a></h3>
-<p>The protocol is versioned as a whole, independently of any kapi release.
-<code>conformance.ProtocolVersion</code> names the revision this repository implements.
-Within a version the rules are <strong>additive</strong>: capabilities, manifest fields, and
-conformance checks may be added, but an existing rule does not change and a check
-ID is never renamed or repurposed. A change that would break a conforming plugin
-is a new protocol version.</p>
-<p>There is <strong>no protocol-version handshake on the wire</strong>. The manifest
-is read from disk before any process is launched, so incompatibility is detected
-structurally rather than negotiated at runtime, which is also what keeps
-discovery free of subprocess launches.</p>
-<p><code>core/plugin/conformance</code> is the specification in executable form: a black-box
-driver that exercises the manifest rules, the standard verbs, and whichever
-transports a manifest declares, against an installed plugin directory. Three
-properties make it usable from outside this repository, and each one is a
-constraint on where it may live:</p>
+<p>The protocol has one version for the whole protocol, separate from kapi
+releases. <code>conformance.ProtocolVersion</code> is the revision that this repository
+implements. Within a version, the rules are <strong>additive</strong>. New capabilities,
+manifest fields and conformance checks can be added. An existing rule does not
+change, and a check ID is never renamed or reused. A change that would break a
+conforming plugin requires a new protocol version.</p>
+<p>There is <strong>no protocol-version handshake on the wire</strong>. kapi reads the
+manifest from disk before it launches any process. So kapi detects
+incompatibility from the manifest instead of negotiating at runtime, and
+discovery launches no subprocess.</p>
+<p><code>core/plugin/conformance</code> is the specification as executable code. It is a
+black-box driver that tests the manifest rules, the standard verbs, and the
+transports that a manifest declares, against an installed plugin directory.
+Three properties make it usable outside this repository, and each one limits
+where the package can live:</p>
 <ul>
-<li class=""><strong>Framework-layer, so it is cheap to import.</strong> It sits in the framework module
-and depends only on <code>core/plugin/manifest</code>, <code>core/plugin/proto</code>, and gRPC: no
-host module, no CLI, no cobra tree, nothing under a copyleft licence. A plugin
-repository adds one <code>require</code> on a released <code>github.com/neokapi/neokapi</code>.</li>
-<li class=""><strong>Black-box, so it is language-neutral.</strong> It reads no plugin source and spawns
-the plugin exactly as the host does, so a JVM plugin and a Go plugin are
-checked by the same code.</li>
-<li class=""><strong>Side-effect-free by default.</strong> It runs only the read-only standard verbs plus
-deliberately invalid arguments that prove a plugin rejects them. Invoking a
-declared command, reading a document through a declared format, or calling a
-segmenter is opt-in, because only the plugin author can judge which capabilities
-are safe to exercise unattended.</li>
+<li class=""><strong>It is in the framework layer, so it is cheap to import.</strong> It is in the
+framework module and depends only on <code>core/plugin/manifest</code>,
+<code>core/plugin/proto</code> and gRPC. It uses no host module, no CLI, no cobra tree
+and nothing under a copyleft licence. A plugin repository adds one <code>require</code>
+on a released <code>github.com/neokapi/neokapi</code>.</li>
+<li class=""><strong>It is black-box, so it works for any language.</strong> It reads no plugin
+source, and it starts the plugin the same way the host does. The same code
+checks a JVM plugin and a Go plugin.</li>
+<li class=""><strong>It has no side effects by default.</strong> It runs only the read-only standard
+verbs, plus invalid arguments that test whether a plugin rejects them.
+Running a declared command, reading a document through a declared format, or
+calling a segmenter is opt-in. Only the plugin author can judge which
+capabilities are safe to run unattended.</li>
 </ul>
-<p>Checks are <code>required</code> or <code>advisory</code>: an advisory failure is reported but does not
-clear conformance, naming something the host tolerates today that a plugin should
-still fix. A check that does not apply is skipped, never failed. The
-authoritative check list is <code>conformance.Checks()</code>.</p>
-<p>This is what lets a plugin repository own its own tests. A plugin repository runs
-the suite against released kapi versions on its own schedule and reports its own
-conformance; nothing about it builds, tests, or gates anything here.</p>
+<p>Checks are <code>required</code> or <code>advisory</code>. An advisory failure is reported but does
+not prevent conformance. It marks something the host accepts today that a
+plugin should still fix. A check that does not apply is skipped and never
+failed. The authoritative check list is <code>conformance.Checks()</code>.</p>
+<p>This lets a plugin repository own its tests. It runs the suite against released
+kapi versions on its own schedule and reports its own conformance. None of this
+builds, tests or gates anything in this repository.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="first-party-plugins">First-party plugins<a href="#first-party-plugins" class="hash-link" aria-label="Direkte lenke til First-party plugins" title="Direkte lenke til First-party plugins" translate="no">​</a></h3>
-<p>The first-party plugins are under <code>plugins/</code>, one module each, and are indexed
+<p>The first-party plugins are under <code>plugins/</code>, one module each. They are listed
 in the <a href="https://github.com/neokapi/registry" target="_blank" rel="noopener noreferrer" class="">registry</a> like any third-party
-plugin. They cover the capability kinds the framework keeps out of its own
+plugin. They cover the capability kinds that the framework keeps out of its own
 binary: native-library formats (PDF through PDFium, source code through
 tree-sitter), ML segmentation, speech and media recognition, vision layout, and
-the embedding model behind the similarity checks. Two are described here because
-they shape the format system; the others are described where their capability
-is (<a class="" href="/next/nb/contribute/architecture/multilingual/segmentation">Segmentation</a>,
+the embedding model behind the similarity checks. Two of them are described
+here because they affect the format system. The others are described with
+their capability (<a class="" href="/next/nb/contribute/architecture/multilingual/segmentation">Segmentation</a>,
 <a class="" href="/next/nb/contribute/architecture/multilingual/multimodal-content">Multimodal content</a>,
 <a class="" href="/next/nb/contribute/architecture/engine/document-structure-tiers">Document structure tiers</a>).</p>
-<p><strong>kapi-pdfium</strong> (<code>plugins/pdfium/</code>) is a first-party Mode-C format plugin
-providing a high-fidelity <code>pdf</code> reader backed by Google&#x27;s PDFium (via cgo). It
+<p><strong>kapi-pdfium</strong> (<code>plugins/pdfium/</code>) is a first-party Mode-C format plugin. It
+provides a high-fidelity <code>pdf</code> reader based on Google&#x27;s PDFium (via cgo). It
 extracts correct text, including CID/Type0 fonts and CJK, per-block and
-per-glyph geometry, and document structure, and it runs as an isolated daemon so
-a malformed-PDF crash dies with the subprocess rather than with kapi. The CLI&#x27;s
-Homebrew formula depends on the plugin&#x27;s, so a <code>brew install</code> brings it along;
-any other install adds it with <code>kapi plugin install pdfium</code>, and the desktop app
-installs it on demand the first time a PDF is opened. Both host it over the same
-discovery and daemon pool, so there is one engine rather than one per host. The
-full PDF subsystem is described in <a class="" href="/next/nb/contribute/architecture/engine/document-structure-tiers">Document structure tiers</a>.</p>
+per-glyph geometry, and document structure. It runs as an isolated daemon, so a
+crash on a malformed PDF ends the subprocess and not kapi. The CLI&#x27;s Homebrew
+formula depends on the plugin&#x27;s formula, so <code>brew install</code> installs it too. Any
+other install adds it with <code>kapi plugin install pdfium</code>. The desktop app
+installs it on demand the first time you open a PDF. Both hosts run it through
+the same discovery and daemon pool, so there is one engine for all hosts. The
+full PDF subsystem is described in
+<a class="" href="/next/nb/contribute/architecture/engine/document-structure-tiers">Document structure tiers</a>.</p>
 <p><strong>kapi-sourcecode</strong> (<code>plugins/sourcecode/</code>) is a first-party Mode-C format
-plugin providing a <code>sourcecode</code> reader over tree-sitter grammars. It answers a
-question no other reader can: which strings in a program are prose. A Homebrew
-cask spells both <code>desc &quot;Desktop workbench…&quot;</code> and <code>zap trash: [&quot;~/Library/Caches/Kapi&quot;]</code> as string literals. A pattern cannot separate them.
-The syntax tree can, because it records that the first is an argument to <code>desc</code> and the
-second an element of an array. A recipe names the prose-bearing calls with
-<code>node_path_patterns</code>, the way it already names prose-bearing keys in YAML or JSON.</p>
-<p>It is <strong>read-only</strong>, declared as <code>capabilities: [&quot;read&quot;]</code> and backed by the
-absence of a writer on either side of the boundary. A round-trip error in a
-document mangles a paragraph. In a program it produces something that does not
-compile, or something that does compile with a changed string escape. Writing
-into source is a codemod, a different discipline with different correctness
-conditions, and it stays out of scope.</p>
-<p>Like the PDF reader it runs as a daemon, so a parser fault stays in the
-subprocess. Its config also is in core (<code>core/formats/sourcecode</code>) while the
-cgo stays in the plugin, giving the format one config definition and keeping
-grammars out of the framework.</p>
-<p>The same plugin locates the comments of the languages its manifest lists under
-<code>capabilities.comments</code>, such as TypeScript, Python and CSS, for the comment
-layer (<a class="" href="/next/nb/contribute/architecture/engine/format-system#the-comment-layer">the format system</a>). The host sends a file&#x27;s
-bytes over the <code>LocateComments</code> RPC and reads back what a built-in comment
-provider returns: byte spans, subjects, doc flags, runs and the comments set
-aside. Each language&#x27;s canary is declared in the manifest, so the host holds the
-canary&#x27;s bytes and sends them through the same RPC beside every real file. The
-manifest also names each language&#x27;s comment markers, which the host reads a
-single comment line through when a recipe declares comment directives.</p>
-<p>A language whose entry declares <code>rewrite</code> has its comments written back by the
-host, and the plugin still writes nothing. The host renders the text into the
-comment&#x27;s layout and splices it into the file, then sends the rewritten bytes
-through <code>LocateComments</code>, so the plugin&#x27;s reading of the result is the check the
-rewrite is held to and no call exists for writing. The declaration carries a
-write canary and the formatters a project in the language may use; the host runs
-the one the file&#x27;s project configures and writes nothing when none runs
-(<a class="" href="/next/nb/contribute/architecture/engine/format-system#the-comment-layer">the format system</a>).</p>
-<p>A <strong>separately-licensed platform plugin</strong> demonstrates the licence boundary the
-model exists for: it attaches over the manifest model, is distributed on its own
-terms through its own Homebrew formula (which depends on <code>kapi</code> and drops its
-binary into <code>share/kapi/plugins/&lt;plugin&gt;/</code>), and requires no re-licensing of
-<code>kapi</code>.</p>
-<p>A minimal Go reference plugin in <code>examples/plugins/hello/</code> covers Mode A and Mode
-B with no third-party dependencies.</p>
+plugin. It provides a <code>sourcecode</code> reader over tree-sitter grammars. It finds
+which strings in a program are prose, which no other reader can do. A Homebrew
+cask contains both <code>desc &quot;Desktop workbench…&quot;</code> and
+<code>zap trash: [&quot;~/Library/Caches/Kapi&quot;]</code> as string literals. A pattern cannot
+tell them apart. The syntax tree can, because it records that the first is an
+argument to <code>desc</code> and the second is an element of an array. A recipe lists
+the calls that contain prose with <code>node_path_patterns</code>, in the same way it
+lists the keys that contain prose in YAML or JSON.</p>
+<p>The reader is <strong>read-only</strong>. It is declared as <code>capabilities: [&quot;read&quot;]</code>, and
+neither side of the boundary has a writer. A round-trip error in a document
+damages a paragraph. In a program, it produces code that does not compile, or
+code that compiles with a changed string escape. Writing into source code is a
+codemod, a separate discipline with its own correctness conditions, and it is
+out of scope.</p>
+<p>Like the PDF reader, it runs as a daemon, so a parser fault stays in the
+subprocess. Its config is in core (<code>core/formats/sourcecode</code>) while the cgo
+code stays in the plugin. So the format has one config definition, and the
+grammars stay out of the framework.</p>
+<p>The same plugin locates comments for the languages that its manifest lists
+under <code>capabilities.comments</code>, such as TypeScript, Python and CSS, for the
+comment layer (<a class="" href="/next/nb/contribute/architecture/engine/format-system#the-comment-layer">the format system</a>). The
+host sends a file&#x27;s bytes over the <code>LocateComments</code> RPC and reads back the same
+data that a built-in comment provider returns: byte spans, subjects, doc flags,
+runs and the comments that were set aside. The manifest declares each
+language&#x27;s canary, so the host stores the canary&#x27;s bytes and sends them
+through the same RPC beside every real file. The manifest also lists each
+language&#x27;s comment markers. The host uses them to read a single comment line
+when a recipe declares comment directives.</p>
+<p>For a language whose entry declares <code>rewrite</code>, the host writes comments back,
+and the plugin still writes nothing. The host renders the text into the
+comment&#x27;s layout and inserts it into the file. It then sends the rewritten
+bytes through <code>LocateComments</code>, and the plugin&#x27;s reading of the result checks
+the rewrite. There is no call for writing. The declaration includes a write
+canary and the formatters that a project in the language can use. The host
+runs the formatter that the file&#x27;s project configures, and writes nothing when
+no formatter runs (<a class="" href="/next/nb/contribute/architecture/engine/format-system#the-comment-layer">the format system</a>).</p>
+<p>A <strong>separately licensed platform plugin</strong> shows the licence boundary that the
+model is designed for. It attaches through the manifest model and is
+distributed under its own terms through its own Homebrew formula. That formula
+depends on <code>kapi</code> and places its binary in <code>share/kapi/plugins/&lt;plugin&gt;/</code>. It
+requires no re-licensing of <code>kapi</code>.</p>
+<p>A minimal Go reference plugin in <code>examples/plugins/hello/</code> covers Mode A and
+Mode B with no third-party dependencies.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="code-layout-and-distribution">Code layout and distribution<a href="#code-layout-and-distribution" class="hash-link" aria-label="Direkte lenke til Code layout and distribution" title="Direkte lenke til Code layout and distribution" translate="no">​</a></h2>
-<p>The framework module keeps the parts a plugin author needs (the manifest types
-and schema, the gRPC service definitions, the Part conversion and the
-conformance suite), importable on their own, so an out-of-tree plugin
-repository depends on a released framework module and nothing else. The
-host-side runtime is in <code>host/pluginhost/</code>. A plugin releases on its own tag,
-and its tarball carries its own licence text
+<p>The framework module contains the parts a plugin author needs: the manifest
+types and schema, the gRPC service definitions, the Part conversion and the
+conformance suite. Each can be imported on its own, so an out-of-tree plugin
+repository depends only on a released framework module. The host-side runtime
+is in <code>host/pluginhost/</code>. A plugin releases on its own tag, and its tarball
+includes its own licence text
 (<a class="" href="/next/nb/contribute/implementation/engine/plugin-host#code-layout-and-distribution">layout, platforms and release shape</a>).</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="related">Related<a href="#related" class="hash-link" aria-label="Direkte lenke til Related" title="Direkte lenke til Related" translate="no">​</a></h2>
 <ul>
@@ -431,7 +447,7 @@ and its tarball carries its own licence text
 <li class=""><a href="https://github.com/neokapi/neokapi/tree/main/host/pluginhost" target="_blank" rel="noopener noreferrer" class=""><code>host/pluginhost/</code></a>: host-side runtime (discovery, dispatch, daemon pool, registry, cosign)</li>
 <li class=""><a href="https://github.com/neokapi/neokapi/tree/main/examples/plugins/hello" target="_blank" rel="noopener noreferrer" class=""><code>examples/plugins/hello/</code></a>: minimal Go reference plugin</li>
 <li class=""><a href="https://github.com/neokapi/neokapi/tree/main/core/plugin/conformance" target="_blank" rel="noopener noreferrer" class=""><code>core/plugin/conformance/</code></a>: the protocol conformance suite, importable from a released kapi</li>
-<li class=""><a href="https://github.com/neokapi/okapi-bridge" target="_blank" rel="noopener noreferrer" class="">neokapi/okapi-bridge</a>: a third-party plugin in a non-Go language (a JVM Mode-C daemon exposing the Okapi Framework&#x27;s filters); it consumes released kapi versions and reports conformance on its own schedule</li>
+<li class=""><a href="https://github.com/neokapi/okapi-bridge" target="_blank" rel="noopener noreferrer" class="">neokapi/okapi-bridge</a>: a third-party plugin in a non-Go language (a JVM Mode-C daemon exposing the Okapi Framework&#x27;s filters); it uses released kapi versions and reports conformance on its own schedule</li>
 <li class=""><a href="https://github.com/neokapi/registry" target="_blank" rel="noopener noreferrer" class="">neokapi/registry</a>: the published plugin index</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direkte lenke til Implementation notes" title="Direkte lenke til Implementation notes" translate="no">​</a></h2>
@@ -439,6 +455,6 @@ and its tarball carries its own licence text
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/plugin-protocol-v1">Plugin protocol v1</a>: the versioned protocol specification and conformance suite</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/plugin-model">Plugin model (the in-process registry contract)</a>: the in-process registry a plugin binary composes its features with</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/engine/plugin-host">The plugin host and plugin distribution (host/pluginhost)</a>: the dispatch cache, daemon pool, index cache, code layout and release shape</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/plugin-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/flows-and-io-binding"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Flows and I/O binding</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/engine/execution-trust"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Execution trust</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#manifest" class="table-of-contents__link toc-highlight">Manifest</a></li><li><a href="#discovery" class="table-of-contents__link toc-highlight">Discovery</a></li><li><a href="#three-transport-modes" class="table-of-contents__link toc-highlight">Three transport modes</a></li><li><a href="#lifecycle-commands" class="table-of-contents__link toc-highlight">Lifecycle commands</a></li><li><a href="#recipe-requires-syntax" class="table-of-contents__link toc-highlight">Recipe <code>requires:</code> syntax</a></li><li><a href="#the-venue-extension" class="table-of-contents__link toc-highlight">The venue extension</a></li><li><a href="#missing-plugin-verbs" class="table-of-contents__link toc-highlight">Missing-plugin verbs</a></li><li><a href="#missing-plugin-formats" class="table-of-contents__link toc-highlight">Missing-plugin formats</a></li><li><a href="#registry-and-signing" class="table-of-contents__link toc-highlight">Registry and signing</a></li><li><a href="#plugin-signing-vs-os-notarization" class="table-of-contents__link toc-highlight">Plugin signing vs. OS notarization</a></li><li><a href="#json-schema-validation-for-schema_extensions" class="table-of-contents__link toc-highlight">JSON Schema validation for <code>schema_extensions</code></a></li><li><a href="#protocol-versioning-and-conformance" class="table-of-contents__link toc-highlight">Protocol versioning and conformance</a></li><li><a href="#first-party-plugins" class="table-of-contents__link toc-highlight">First-party plugins</a></li></ul></li><li><a href="#code-layout-and-distribution" class="table-of-contents__link toc-highlight">Code layout and distribution</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:18 UTC · 30e11b2</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/engine/plugin-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/engine/flows-and-io-binding"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Flows and I/O binding</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/engine/execution-trust"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Execution trust</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#manifest" class="table-of-contents__link toc-highlight">Manifest</a></li><li><a href="#discovery" class="table-of-contents__link toc-highlight">Discovery</a></li><li><a href="#three-transport-modes" class="table-of-contents__link toc-highlight">Three transport modes</a></li><li><a href="#lifecycle-commands" class="table-of-contents__link toc-highlight">Lifecycle commands</a></li><li><a href="#recipe-requires-syntax" class="table-of-contents__link toc-highlight">Recipe <code>requires:</code> syntax</a></li><li><a href="#the-venue-extension" class="table-of-contents__link toc-highlight">The venue extension</a></li><li><a href="#missing-plugin-verbs" class="table-of-contents__link toc-highlight">Missing-plugin verbs</a></li><li><a href="#missing-plugin-formats" class="table-of-contents__link toc-highlight">Missing-plugin formats</a></li><li><a href="#registry-and-signing" class="table-of-contents__link toc-highlight">Registry and signing</a></li><li><a href="#plugin-signing-vs-os-notarization" class="table-of-contents__link toc-highlight">Plugin signing vs. OS notarization</a></li><li><a href="#json-schema-validation-for-schema_extensions" class="table-of-contents__link toc-highlight">JSON Schema validation for <code>schema_extensions</code></a></li><li><a href="#protocol-versioning-and-conformance" class="table-of-contents__link toc-highlight">Protocol versioning and conformance</a></li><li><a href="#first-party-plugins" class="table-of-contents__link toc-highlight">First-party plugins</a></li></ul></li><li><a href="#code-layout-and-distribution" class="table-of-contents__link toc-highlight">Code layout and distribution</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:41 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>

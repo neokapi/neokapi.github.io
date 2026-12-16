@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Content-Model Parity Across Wire Projections | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/implementation/foundations/content-parity"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Content-Model Parity Across Wire Projections | neokapi"><meta data-rh="true" name="description" content="The lossless round-trip invariant for a Block across the canonical content schema and every projection of it, what must round-trip, the extend-without-breaking checklist gated by conformance tests, the generated contract artifacts, and the schema guard."><meta data-rh="true" property="og:description" content="The lossless round-trip invariant for a Block across the canonical content schema and every projection of it, what must round-trip, the extend-without-breaking checklist gated by conformance tests, the generated contract artifacts, and the schema guard."><meta data-rh="true" name="keywords" content="content parity,wire schema,projection,round-trip,overlays,protoconvert,kitchen sink,conformance test,drift guard,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/implementation/foundations/content-parity"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/foundations/content-parity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/foundations/content-parity" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/foundations/content-parity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/foundations/content-parity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/foundations/content-parity" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Implementation Notes","item":"https://neokapi.github.io/next/contribute/implementation/index"},{"@type":"ListItem","position":2,"name":"Foundations","item":"https://neokapi.github.io/next/contribute/implementation/foundations"},{"@type":"ListItem","position":3,"name":"Content-Model Parity Across Wire Projections","item":"https://neokapi.github.io/next/contribute/implementation/foundations/content-parity"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
-<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.a2e6fdc4.js" defer="defer"></script>
+<script src="/next/assets/js/main.895f995e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -23,46 +23,47 @@ It is the operational companion to
 <blockquote>
 <p>A <code>model.Block</code> round-trips losslessly through the canonical schema
 (<strong>model → proto → model</strong> and <strong>model → canonical JSON → model</strong>) and
-through every projection of it for the fields that projection carries,
+through every projection of it for the fields that projection includes,
 including the full <strong>model → wire → store → read-back → model</strong> chain of a
 projection that persists.</p>
 </blockquote>
-<p><a class="" href="/next/contribute/architecture/foundations/wire-schema">The content-model wire schema</a> admits exactly one canonical serialization: the <code>neokapi.content.v1</code>
+<p><a class="" href="/next/contribute/architecture/foundations/wire-schema">The content-model wire schema</a> allows exactly one canonical serialization: the <code>neokapi.content.v1</code>
 protobuf in <code>core/proto/content/v1</code>, converted by <code>core/plugin/protoconvert</code>.
 Every other serialized shape (a transport envelope, a REST payload, a set of
-store columns) is an explicitly-labeled <strong>projection</strong>. A projection may carry
-<em>fewer</em> fields than the canonical schema, and it may add envelope properties of
-its own for what <a class="" href="/next/contribute/architecture/foundations/wire-schema">the content-model wire schema</a> keeps out of the canonical messages (per-edition status,
-origin and score, and the block&#x27;s durable <code>Key</code>). What it may not do is
-change the meaning of a field it does carry: for those, the round-trip must be
+store columns) is an explicitly labeled <strong>projection</strong>. A projection may include
+<em>fewer</em> fields than the canonical schema. It may also add envelope properties of
+its own for data that <a class="" href="/next/contribute/architecture/foundations/wire-schema">the content-model wire schema</a> keeps out of the canonical messages (per-edition status,
+origin and score, and the block&#x27;s durable <code>Key</code>). A projection must not change
+the meaning of a field it includes. For those fields, the round-trip must be
 exact.</p>
-<p>That distinction is what makes parity testable. The canonical leg is proved
-once, in the framework, by <code>core/plugin/protoconvert</code>&#x27;s compat corpus and the
-canonical-JSON golden files. Each projection then proves only its own legs, and
-proves them the same way: a fully populated fixture, deep-equal after the trip,
-with reflect-driven guards that fail when a new model field is left unpopulated.</p>
+<p>This distinction makes parity testable. The framework proves the canonical leg
+once, with <code>core/plugin/protoconvert</code>&#x27;s compat corpus and the canonical-JSON
+golden files. Each projection then proves only its own legs, in the same way:
+a fully populated fixture must be deep-equal after the round trip, and
+reflection-based guards fail when a new model field is left unpopulated.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="a-worked-projection-the-sync-wire">A worked projection: the sync wire<a href="#a-worked-projection-the-sync-wire" class="hash-link" aria-label="Direct link to A worked projection: the sync wire" title="Direct link to A worked projection: the sync wire" translate="no">​</a></h2>
 <p>The venue sync wire exercises more of the contract than any other projection
-(two block shapes with a content store between them), so it serves as the worked
-example. A connector, an archive format, or any other projection
-is held to the same three obligations: declare what it carries, convert it in
-both directions, and gate both directions with a populated fixture.</p>
-<table><thead><tr><th>Path</th><th>Direction</th><th>Where</th><th>Overlay carriage</th></tr></thead><tbody><tr><td><strong>Proto push</strong></td><td>kapi → server</td><td><code>core/venue</code> (<code>BlockToProto</code>/<code>ProtoToBlock</code>), message <code>SyncBlock</code> in <code>core/proto/sync/v1</code></td><td>typed <code>neokapi.content.v1.OverlayMessage</code> (reuses <code>protoconvert.OverlayToProto</code>)</td></tr><tr><td><strong>JSON pull</strong></td><td>server → kapi</td><td><code>host/venue/client</code> (<code>StoredBlockToSyncBlock</code>/<code>SyncBlockToBlock</code>), JSON <code>SyncBlock</code></td><td>discriminated JSON blob via <code>core/venue.MarshalOverlays</code> (matches the annotations blob idiom)</td></tr><tr><td><strong>Store</strong></td><td>venue persistence</td><td>a venue implementation&#x27;s store (<code>StoreBlocks</code>/<code>GetBlock</code>)</td><td>an <code>overlays</code> column whose codec delegates to <code>core/venue</code></td></tr></tbody></table>
-<p>The overlay JSON codec is defined once in <code>core/venue</code> (<code>overlays_json.go</code>)
-and is shared by the JSON pull path and the store, so the wire shape is defined
-in one place rather than mirrored per consumer.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="why-the-proto-push-carries-segmentation-explicitly">Why the proto push carries segmentation explicitly<a href="#why-the-proto-push-carries-segmentation-explicitly" class="hash-link" aria-label="Direct link to Why the proto push carries segmentation explicitly" title="Direct link to Why the proto push carries segmentation explicitly" translate="no">​</a></h3>
+(two block shapes with a content store between them), so this note uses it as
+the worked example. A connector, an archive format, or any other projection has
+the same three requirements: declare which fields it includes, convert them in
+both directions, and test both directions with a populated fixture.</p>
+<table><thead><tr><th>Path</th><th>Direction</th><th>Where</th><th>Overlay encoding</th></tr></thead><tbody><tr><td><strong>Proto push</strong></td><td>kapi → server</td><td><code>core/venue</code> (<code>BlockToProto</code>/<code>ProtoToBlock</code>), message <code>SyncBlock</code> in <code>core/proto/sync/v1</code></td><td>typed <code>neokapi.content.v1.OverlayMessage</code> (reuses <code>protoconvert.OverlayToProto</code>)</td></tr><tr><td><strong>JSON pull</strong></td><td>server → kapi</td><td><code>host/venue/client</code> (<code>StoredBlockToSyncBlock</code>/<code>SyncBlockToBlock</code>), JSON <code>SyncBlock</code></td><td>discriminated JSON blob via <code>core/venue.MarshalOverlays</code> (matches the annotations blob idiom)</td></tr><tr><td><strong>Store</strong></td><td>venue persistence</td><td>a venue implementation&#x27;s store (<code>StoreBlocks</code>/<code>GetBlock</code>)</td><td>an <code>overlays</code> column whose codec delegates to <code>core/venue</code></td></tr></tbody></table>
+<p>The overlay JSON codec is defined once in <code>core/venue</code> (<code>overlays_json.go</code>).
+The JSON pull path and the store share it, so the wire shape is defined in one
+place and not copied for each consumer.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="why-the-proto-push-carries-segmentation-explicitly">Segmentation on the proto push<a href="#why-the-proto-push-carries-segmentation-explicitly" class="hash-link" aria-label="Direct link to Segmentation on the proto push" title="Direct link to Segmentation on the proto push" translate="no">​</a></h3>
 <p>The canonical <code>BlockMessage</code> reconstructs segmentation from its multi-segment
-source/target boundaries and therefore <strong>excludes</strong> segmentation from its
-<code>overlays</code> field. A <code>SyncBlock</code> instead carries source/target as a <strong>single wire
-segment</strong>, so segmentation is not reconstructable from segment boundaries; it
-rides in the <code>SyncBlock.overlays</code> list explicitly, alongside term/entity/qa/…
-This is the one intentional divergence from the <code>BlockMessage</code> overlay rule.</p>
+source/target boundaries. It therefore <strong>excludes</strong> segmentation from its
+<code>overlays</code> field. A <code>SyncBlock</code> sends source/target as a <strong>single wire
+segment</strong>, so segmentation cannot be rebuilt from segment boundaries. The
+segmentation overlay is sent explicitly in the <code>SyncBlock.overlays</code> list,
+beside term/entity/qa/… This is the only intentional difference from the
+<code>BlockMessage</code> overlay rule.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="what-must-round-trip">What must round-trip<a href="#what-must-round-trip" class="hash-link" aria-label="Direct link to What must round-trip" title="Direct link to What must round-trip" translate="no">​</a></h2>
-<p>The list below is the model&#x27;s parity surface: what any projection&#x27;s fixture
-has to populate before its round-trip test means anything. The sync wire&#x27;s
-fixture is <code>core/venue/venuetest.KitchenSinkBlock</code>; a new projection writes
-its own against the same list.</p>
+<p>The list below is the model&#x27;s parity surface. A projection&#x27;s fixture must
+populate all of it for the round-trip test to be meaningful. The sync wire&#x27;s
+fixture is <code>core/venue/venuetest.KitchenSinkBlock</code>. A new projection writes its
+own fixture against the same list.</p>
 <ul>
 <li class=""><strong>Scalars</strong>: <code>ID</code>, <code>Name</code>, <code>Key</code>, <code>Type</code>, <code>MimeType</code>, <code>Translatable</code>,
 <code>PreserveWhitespace</code>, <code>IsReferent</code>, <code>SourceLocale</code>, and the status of the
@@ -73,42 +74,42 @@ edition the block was read in.</li>
 <li class=""><strong>The other editions</strong>: multiple <code>EditionKey</code>s (locale-only, locale+tone, and
 a same-language channel edition, <code>en;channel=short</code>), each with
 <code>Status</code>, <code>Score</code>, and a full <code>Origin</code>, both halves of it: how the target was
-made (kind, engine, tool, reference, timestamp, <strong>confidence</strong>) and what
-governed it (<strong>profile</strong>, <strong>profile version</strong>, <strong>context fingerprint</strong>).
-The French translation also records its derivation (<code>Edition.Derived</code>): the
-edition it was made from and that edition&#x27;s revision, the basis its
-staleness is graded against after a pull. Tone/channel ride the target map
-key&#x27;s text form; status/origin/score ride the wire segment&#x27;s properties. The
-derivation rides <code>SyncSegmentList.derived</code> on the protobuf push, the
-<code>__derived_from</code> and <code>__derived_rev</code> segment properties on the JSON pull, and
+made (kind, engine, tool, reference, timestamp, <strong>confidence</strong>) and the
+context applied to it (<strong>profile</strong>, <strong>profile version</strong>, <strong>context
+fingerprint</strong>). The French translation also records its derivation
+(<code>Edition.Derived</code>): the edition it was made from and that edition&#x27;s
+revision. After a pull, its staleness is graded against that basis.
+Tone/channel travel in the text form of the target map key. Status, origin
+and score travel in the wire segment&#x27;s properties. The derivation travels in
+<code>SyncSegmentList.derived</code> on the protobuf push, in the <code>__derived_from</code> and
+<code>__derived_rev</code> segment properties on the JSON pull, and in
 <code>target_json.derived</code> in the platform store.</li>
 <li class=""><strong>Overlays</strong>: <strong>every OverlayType</strong>: segmentation (incl. an ignorable span),
 term, entity, qa, alignment (on a translation&#x27;s edition) and term-candidate,
-each with anchors, props, the edition it sits on, and typed span <code>Value</code>. Typed values (<code>*EntityAnnotation</code>,
-<code>*TermAnnotation</code>, …) must rehydrate to their concrete type via the payload
-registry, not a generic map.</li>
+each with anchors, props, the edition it is on, and typed span <code>Value</code>. Typed values (<code>*EntityAnnotation</code>,
+<code>*TermAnnotation</code>, …) must rehydrate to their concrete type through the
+payload registry. A generic map is not enough.</li>
 <li class=""><strong>Annotations</strong>: block-scoped typed payloads (<code>*Notes</code>, …) keyed by type name.</li>
 <li class=""><strong>Properties</strong>, <strong>Skeleton</strong> (incl. polymorphic <code>SkeletonText</code>/<code>SkeletonRef</code>
 parts), <strong>DisplayHint</strong>, <strong>ContentRef</strong>.</li>
-<li class=""><strong>Unknown/future overlay kinds</strong> degrade gracefully: an unregistered payload
-round-trips by type name + JSON as a <code>GenericAnnotation</code>, never dropped or
-panicking.</li>
+<li class=""><strong>Unknown/future overlay kinds</strong> degrade gracefully. An unregistered payload
+round-trips by type name + JSON as a <code>GenericAnnotation</code>. It is never dropped
+and never causes a panic.</li>
 </ul>
-<p>Two fields are <strong>derived</strong>, and the sync wire&#x27;s completeness guard allow-lists
-them as intentionally not carried (<code>venuetest.BlockDerivedFields</code>):
-<code>Block.Identity</code>, recomputed by <code>model.ComputeIdentity</code>, and <code>Block.Native</code>,
-which a reader records each time it reads a file and a stream, holding no file,
-has no use for. A projection that needs the hash without recomputing
-it stores it in its own envelope, as the sync wire does in
-<code>SyncBlock.content_hash</code>.</p>
+<p>Two fields are <strong>derived</strong>. The sync wire&#x27;s completeness guard allow-lists them
+as intentionally excluded (<code>venuetest.BlockDerivedFields</code>). <code>Block.Identity</code> is
+recomputed by <code>model.ComputeIdentity</code>. <code>Block.Native</code> is recorded by a reader
+each time it reads a file, and a stream has no file, so it has no use for the
+field. A projection that needs the hash without recomputing it stores the hash
+in its own envelope, as the sync wire does in <code>SyncBlock.content_hash</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="the-conformance-gate">The conformance gate<a href="#the-conformance-gate" class="hash-link" aria-label="Direct link to The conformance gate" title="Direct link to The conformance gate" translate="no">​</a></h2>
 <p>The parity contract is enforced by tests.</p>
-<p>The canonical leg is gated in the framework, once for everyone:</p>
+<p>The framework tests the canonical leg once, for every projection:</p>
 <ul>
 <li class=""><strong>Schema uniqueness</strong> (<code>core/proto/content/guard_test.go</code>,
 <code>TestCanonicalContentSchemaIsUnique</code>): rejects a second Block, Run, or Segment
-message defined outside <code>neokapi.content.v1</code>, which is what stops a projection
-from quietly becoming a rival model definition.</li>
+message defined outside <code>neokapi.content.v1</code>. This prevents a projection from
+becoming a second model definition without notice.</li>
 <li class=""><strong>Compat corpus</strong> (<code>core/plugin/protoconvert/compat_test.go</code>): model → proto →
 model is identity across the Run kinds, overlays, multi-locale targets,
 segmentation, skeleton refs, display hints, and registered annotations.</li>
@@ -116,32 +117,32 @@ segmentation, skeleton refs, display hints, and registered annotations.</li>
 <code>TestCanonicalJSONGolden</code>): the checked-in bytes must reproduce, and must keep
 decoding to the same messages.</li>
 </ul>
-<p>Each projection then gates its own legs. For the sync wire:</p>
+<p>Each projection then tests its own legs. For the sync wire:</p>
 <ul>
 <li class=""><strong>Kitchen-sink round-trip</strong> (<code>core/venue/conformance_test.go</code>,
 <code>TestKitchenSinkRoundTrip</code>): model → proto → model is deep-equal for the fully
 populated fixture. The JSON pull equivalent is in
 <code>host/venue/client/sync_conformance_test.go</code>.</li>
-<li class=""><strong>Full chain</strong>: a venue implementation&#x27;s store gates its own leg the same
+<li class=""><strong>Full chain</strong>: a venue implementation&#x27;s store tests its own leg the same
 way, model → proto → <code>StoreBlocks</code> → <code>GetBlock</code> → proto → model against a
-real database, proving the whole wire→store→pull chain preserves overlays and
-core content.</li>
+real database. This proves that the whole wire→store→pull chain preserves
+overlays and core content.</li>
 <li class=""><strong>Reflect completeness guard</strong> (<code>TestBlockFixtureIsComplete</code>): walks
-<code>model.Block</code>&#x27;s exported fields and fails if any is left zero in the fixture,
-so a <strong>new Block field</strong> trips the test until it is populated (or allow-listed
+<code>model.Block</code>&#x27;s exported fields and fails if any is left zero in the fixture.
+A <strong>new Block field</strong> fails the test until it is populated (or allow-listed
 as derived).</li>
 <li class=""><strong>Provenance completeness guard</strong> (<code>TestOriginFixtureIsComplete</code>): the same
 walk one level down, over <code>model.Origin</code>. The Block-level guard only covers
-Block&#x27;s own fields, so a new <code>Origin</code> field sits zero inside a non-zero
-<code>Editions</code> map and slips past it, and the round-trip then passes while
-silently dropping it. Provenance is the one record that cannot be
-reconstructed later, so it gets its own guard.</li>
+Block&#x27;s own fields. A new <code>Origin</code> field would be zero inside a non-zero
+<code>Editions</code> map, and that guard would miss it. The round-trip would then pass
+while silently dropping the field. Provenance is the only record that cannot
+be reconstructed later, so it has its own guard.</li>
 <li class=""><strong>Edition completeness guard</strong> (<code>TestEditionFixtureIsComplete</code>): every
 exported field of <code>model.Edition</code> is set on at least one kitchen-sink
-translation, so a new edition field fails until it is populated and carried.</li>
-<li class=""><strong>Kind tables</strong> (<code>venuetest.AllRunKinds</code>, <code>venuetest.AllOverlayKinds</code>): iterated
-by the round-trip tests; a <strong>new Run/Overlay kind</strong> trips them until it is
-added to the table, the fixture, and the converter.</li>
+translation. A new edition field fails until it is populated and converted.</li>
+<li class=""><strong>Kind tables</strong> (<code>venuetest.AllRunKinds</code>, <code>venuetest.AllOverlayKinds</code>): the
+round-trip tests iterate over them. A <strong>new Run/Overlay kind</strong> fails them
+until it is added to the table, the fixture, and the converter.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="extend-without-breaking-checklist">Extend-without-breaking checklist<a href="#extend-without-breaking-checklist" class="hash-link" aria-label="Direct link to Extend-without-breaking checklist" title="Direct link to Extend-without-breaking checklist" translate="no">​</a></h2>
 <p>Adding a Block/Run/Overlay field, or a new Run/Overlay kind:</p>
@@ -151,7 +152,7 @@ added to the table, the fixture, and the converter.</li>
 <code>core/plugin/protoconvert</code> in both directions and extend the compat corpus.
 Everything downstream reads the model through this schema, so it comes first.</li>
 <li class=""><strong>Each projection&#x27;s converters, both directions</strong>: a projection that must
-carry the field converts it on the way out and on the way back. On the sync
+include the field converts it on the way out and on the way back. On the sync
 wire that is <code>core/venue</code> (<code>BlockToProto</code>/<code>ProtoToBlock</code>) <strong>and</strong> the
 JSON pull path (<code>host/venue/client/sync_convert.go</code>); a projection with its
 own envelope message adds the field there too.</li>
@@ -161,48 +162,51 @@ and <code>core/blockstore/sqlitestore</code> locally.</li>
 <li class=""><strong>Fixtures</strong>: populate the new field or kind in every projection&#x27;s fixture,
 and add a new kind to the kind tables the round-trip tests iterate
 (<code>venuetest.AllRunKinds</code> / <code>venuetest.AllOverlayKinds</code> for the sync wire).</li>
-<li class=""><strong>Run the conformance tests</strong>: they are the gate. Green means parity holds.</li>
+<li class=""><strong>Run the conformance tests</strong>: they are the gate. When they pass, parity
+holds.</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="known-limitations-of-the-sync-wire-projection">Known limitations of the sync-wire projection<a href="#known-limitations-of-the-sync-wire-projection" class="hash-link" aria-label="Direct link to Known limitations of the sync-wire projection" title="Direct link to Known limitations of the sync-wire projection" translate="no">​</a></h2>
-<p>These are properties of that one projection, not of the contract. They are
-recorded here because a projection is required to say what it does not carry.</p>
+<p>These limitations belong to that one projection and not to the contract. They
+are recorded here because each projection must document what it excludes.</p>
 <ul>
 <li class="">The <strong>store persists a subset</strong> of block fields (id/name/type/mime/
 translatable, source runs, properties, overlays, plus targets/annotations in
 side tables). Skeleton, DisplayHint, ContentRef, SourceLocale, SourceStatus,
-IsReferent, and PreserveWhitespace are <strong>not</strong> store columns today, so they do
-not survive the store leg; they <em>do</em> survive the model↔proto and model↔JSON
-legs. The full-chain test therefore asserts overlays + core content, not full
-deep-equal.</li>
-<li class=""><strong><code>Block.Skeleton</code> is not stored: it is a delivery-edge concern.</strong> The skeleton (a format&#x27;s non-translatable
-document frame: comments, attribute order, non-translatable entries, element
-ordering) is <em>typed scaffolding of one format</em> and would couple the
-format-agnostic content store to per-format structure. Instead, a venue&#x27;s
-delivery connector reconstructs it <strong>at the edge</strong>: its write path re-reads the
-co-located <strong>source</strong> document, captures its skeleton with the format reader,
-and splices the reviewed targets back in, exactly the local <code>kapi merge</code>
-round trip, which writes each edition into a re-read of the source through the
-change service&#x27;s file home (<code>host/merge_changes.go</code> <code>materializeEdition</code>). This is always
-available when the same checkout pushes and delivers, so the source sits on
-disk next to the delivery target. Pure-structure formats (json/yaml/arb/po/…) whose block set fully
-determines the file deliver byte-identically either way, so the re-parse path
-is transparent for them.<!-- -->
+IsReferent, and PreserveWhitespace are <strong>not</strong> store columns, so they are
+lost on the store leg. They <em>do</em> survive the model↔proto and model↔JSON legs.
+The full-chain test therefore asserts overlays + core content, and does not
+require full deep-equality.</li>
+<li class=""><strong><code>Block.Skeleton</code> is not stored. Delivery rebuilds it.</strong> The skeleton is a
+format&#x27;s non-translatable document frame: comments, attribute order,
+non-translatable entries, element ordering. It is <em>typed scaffolding of one
+format</em>, and storing it would couple the format-agnostic content store to
+per-format structure. A venue&#x27;s delivery connector rebuilds it <strong>at the
+edge</strong> instead. Its write path re-reads the co-located <strong>source</strong> document,
+captures the skeleton with the format reader, and splices the reviewed
+targets back in. This is the same round trip as the local <code>kapi merge</code>,
+which writes each edition into a re-read of the source through the change
+service&#x27;s file home (<code>host/merge_changes.go</code> <code>materializeEdition</code>). This
+always works when the same checkout pushes and delivers, because the source
+is then on disk next to the delivery target. Pure-structure formats
+(json/yaml/arb/po/…), whose block set fully determines the file, deliver
+byte-identical output either way. The re-parse path makes no difference for
+them.<!-- -->
 <ul>
-<li class="">Content held by a venue with <strong>no</strong> co-located source at delivery time
-degrades to the from-blocks reconstruction rather than reintroducing
-skeleton storage into the venue.</li>
+<li class="">When a venue has <strong>no</strong> co-located source at delivery time, it falls back
+to the from-blocks reconstruction. Skeleton storage is not added to the
+venue for this case.</li>
 </ul>
 </li>
 <li class="">An edition&#x27;s <strong>derivation</strong> (<code>Edition.Derived</code>: the edition it was made from
 and that edition&#x27;s revision) does not cross the sync wire in either direction.
 <code>TestOriginFixtureIsComplete</code> walks <code>model.Origin</code> and no guard walks
-<code>model.Edition</code>, so the round-trip test passes without it. KBF carries it
-(<code>core/kbf/edition.go</code>); a pulled block reads with no recorded basis.</li>
+<code>model.Edition</code>, so the round-trip test passes without it. KBF includes it
+(<code>core/kbf/edition.go</code>). A pulled block has no recorded basis.</li>
 <li class="">On the <strong>proto push</strong> path an <em>unregistered</em> overlay payload degrades to a
 <code>GenericAnnotation</code> whose <code>Fields</code> nests the payload&#x27;s whole JSON (via
-<code>protoconvert</code>), whereas the JSON pull / store codecs reconstruct it exactly.
-No data is lost either way; registered (built-in) overlay kinds round-trip
-exactly on all paths.</li>
+<code>protoconvert</code>). The JSON pull / store codecs reconstruct it exactly. No data
+is lost either way. Registered (built-in) overlay kinds round-trip exactly on
+all paths.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="generated-artifacts">Generated artifacts<a href="#generated-artifacts" class="hash-link" aria-label="Direct link to Generated artifacts" title="Direct link to Generated artifacts" translate="no">​</a></h2>
 <p><code>scripts/gen-contract-types</code>, drift-gated by <code>make check-contract-types</code> in the
@@ -212,23 +216,23 @@ reference-data-drift workflow, derives two artifacts from the canonical schema:<
 shapes as they appear in canonical protojson, rendered from the proto
 descriptors, with <code>RunMessage</code> and <code>ContentRef</code> as discriminated unions; plus
 the <code>model.Run</code> JSON and the content-tree projection shapes, reflected from the
-Go structs. Frontend packages import these rather than hand-mirroring the model.</li>
+Go structs. Frontend packages import these instead of copying the model by hand.</li>
 <li class=""><strong>JSON Schema</strong>: <code>core/proto/content/v1/content.schema.json</code> (draft 2020-12),
 generated from the proto descriptors for non-proto consumers. The protojson
-golden files are the binding contract; the schema is a generated convenience.</li>
+golden files are the binding contract. The schema is a generated convenience.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="the-schema-guard">The schema guard<a href="#the-schema-guard" class="hash-link" aria-label="Direct link to The schema guard" title="Direct link to The schema guard" translate="no">​</a></h2>
 <p><code>core/proto/content/guard_test.go</code> walks every <code>.proto</code> in the repository and
 fails on any message whose name defines Block, Run, or Segment content outside the
 canonical file. The match is on message <em>names</em> (anything ending in <code>Run</code>,
-<code>Block</code>, or <code>Segment</code>, bare or with an <code>s</code>, <code>List</code>, or <code>Message</code> suffix), so a
-request/response envelope named <code>SegmentRequest</code> does not trip it while a
-<code>BlockMessage</code> in the wrong file does. Agent worktrees under <code>.claude</code> are skipped,
-since a whole checkout of this repository is the same file rather than a second
-definition of it.</p>
+<code>Block</code>, or <code>Segment</code>, bare or with an <code>s</code>, <code>List</code>, or <code>Message</code> suffix). A
+request/response envelope named <code>SegmentRequest</code> therefore passes, and a
+<code>BlockMessage</code> in the wrong file fails. Agent worktrees under <code>.claude</code> are
+skipped, because a whole checkout of this repository contains the same file
+and is not a second definition.</p>
 <p>An explicit allowlist maps a proto file to the specific message names it may
-define, each entry an envelope around canonical payloads. A second check fails when
-an allowlisted message <em>disappears</em>, so the allowlist shrinks in step with the
-code rather than accumulating stale exemptions.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/foundations/content-parity.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/foundations"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Foundations</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/foundations/content-model-in-go"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Note: The content model in core/model</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-invariant" class="table-of-contents__link toc-highlight">The invariant</a></li><li><a href="#a-worked-projection-the-sync-wire" class="table-of-contents__link toc-highlight">A worked projection: the sync wire</a><ul><li><a href="#why-the-proto-push-carries-segmentation-explicitly" class="table-of-contents__link toc-highlight">Why the proto push carries segmentation explicitly</a></li></ul></li><li><a href="#what-must-round-trip" class="table-of-contents__link toc-highlight">What must round-trip</a></li><li><a href="#the-conformance-gate" class="table-of-contents__link toc-highlight">The conformance gate</a></li><li><a href="#extend-without-breaking-checklist" class="table-of-contents__link toc-highlight">Extend-without-breaking checklist</a></li><li><a href="#known-limitations-of-the-sync-wire-projection" class="table-of-contents__link toc-highlight">Known limitations of the sync-wire projection</a></li><li><a href="#generated-artifacts" class="table-of-contents__link toc-highlight">Generated artifacts</a></li><li><a href="#the-schema-guard" class="table-of-contents__link toc-highlight">The schema guard</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
+define. Each entry is an envelope around canonical payloads. A second check
+fails when an allowlisted message <em>disappears</em>. The allowlist therefore shrinks
+with the code, and stale exemptions do not build up.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/foundations/content-parity.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/foundations"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Foundations</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/foundations/content-model-in-go"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Note: The content model in core/model</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-invariant" class="table-of-contents__link toc-highlight">The invariant</a></li><li><a href="#a-worked-projection-the-sync-wire" class="table-of-contents__link toc-highlight">A worked projection: the sync wire</a><ul><li><a href="#why-the-proto-push-carries-segmentation-explicitly" class="table-of-contents__link toc-highlight">Segmentation on the proto push</a></li></ul></li><li><a href="#what-must-round-trip" class="table-of-contents__link toc-highlight">What must round-trip</a></li><li><a href="#the-conformance-gate" class="table-of-contents__link toc-highlight">The conformance gate</a></li><li><a href="#extend-without-breaking-checklist" class="table-of-contents__link toc-highlight">Extend-without-breaking checklist</a></li><li><a href="#known-limitations-of-the-sync-wire-projection" class="table-of-contents__link toc-highlight">Known limitations of the sync-wire projection</a></li><li><a href="#generated-artifacts" class="table-of-contents__link toc-highlight">Generated artifacts</a></li><li><a href="#the-schema-guard" class="table-of-contents__link toc-highlight">The schema guard</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:37 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>

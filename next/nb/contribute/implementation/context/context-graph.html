@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Context graph | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context graph | neokapi"><meta data-rh="true" name="description" content="The generic graph copy&#x27;s node and edge labels, the scope tuple and id scheme, how a pass materializes a project&#x27;s subgraph, the term-occurrence index, the query shapes both backing stores answer, and how the decided navigation questions map onto the graph."><meta data-rh="true" property="og:description" content="The generic graph copy&#x27;s node and edge labels, the scope tuple and id scheme, how a pass materializes a project&#x27;s subgraph, the term-occurrence index, the query shapes both backing stores answer, and how the decided navigation questions map onto the graph."><meta data-rh="true" name="keywords" content="context graph,graph_nodes,graph_edges,contextgraph,scope tuple,node identity,uses_term,governed_by,blesses,occurrence index,navigation,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/context-graph" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Implementation Notes","item":"https://neokapi.github.io/next/nb/contribute/implementation/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/nb/contribute/implementation/context"},{"@type":"ListItem","position":3,"name":"Context graph","item":"https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9515cb82.css">
-<script src="/next/nb/assets/js/runtime~main.ffe49e9b.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.d7ea101b.js" defer="defer"></script>
+<title data-rh="true">Context graph | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context graph | neokapi"><meta data-rh="true" name="description" content="The node and edge labels of the generic graph copy, the scope tuple and id scheme, how a pass builds a project&#x27;s subgraph, the term-occurrence index, the query shapes that both backing stores support, and how the navigation questions map onto the graph."><meta data-rh="true" property="og:description" content="The node and edge labels of the generic graph copy, the scope tuple and id scheme, how a pass builds a project&#x27;s subgraph, the term-occurrence index, the query shapes that both backing stores support, and how the navigation questions map onto the graph."><meta data-rh="true" name="keywords" content="context graph,graph_nodes,graph_edges,contextgraph,scope tuple,node identity,uses_term,governed_by,blesses,occurrence index,navigation,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/context-graph" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/context-graph" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Implementation Notes","item":"https://neokapi.github.io/next/nb/contribute/implementation/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/nb/contribute/implementation/context"},{"@type":"ListItem","position":3,"name":"Context graph","item":"https://neokapi.github.io/next/nb/contribute/implementation/context/context-graph"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9515cb82.css">
+<script src="/next/nb/assets/js/runtime~main.e4e7f652.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.5170b652.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -20,175 +20,196 @@ how the navigation questions of
 <a class="" href="/next/nb/contribute/architecture/context/retrieval#navigating-the-graph">Context retrieval</a>
 map onto it.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="labels">Labels<a href="#labels" class="hash-link" aria-label="Direkte lenke til Labels" title="Direkte lenke til Labels" translate="no">​</a></h2>
-<p><code>core/contextgraph</code> owns the vocabulary: the labels, the scope tuple, the id
-scheme, and the node and edge constructors every writer calls.</p>
+<p><code>core/contextgraph</code> defines the vocabulary: the labels, the scope tuple, the id
+scheme, and the node and edge constructors that every writer calls.</p>
 <table><thead><tr><th>Node label</th><th>What it is</th><th>Kind</th></tr></thead><tbody><tr><td><code>block</code></td><td>a unit of source content, keyed by its content key</td><td>instance</td></tr><tr><td><code>collection</code></td><td>a content collection, keyed by its label</td><td>instance</td></tr><tr><td><code>unit_state</code></td><td>the decision state of one block in one document, for one edition</td><td>instance</td></tr><tr><td><code>concept</code></td><td>a terminology concept</td><td>vocabulary</td></tr><tr><td><code>coordinate</code></td><td>a point on the structural axes, a <code>(profile, channel)</code> pair</td><td>vocabulary</td></tr></tbody></table>
-<p>The coordinate node is the structural pair only. A collection&#x27;s declared axes
-(brand, mode, and whatever else a recipe names under <code>coordinates:</code>) are sent on
-its context entry and folded into that entry&#x27;s hash
-(<a class="" href="/next/nb/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>); the
-graph&#x27;s coordinate queries take the profile and the channel.</p>
-<table><thead><tr><th>Edge label</th><th>Relates</th><th>Carries</th></tr></thead><tbody><tr><td><code>uses_term</code></td><td>block → concept</td><td>the term used, its status, the locale, the document, a use count, and the term&#x27;s own validity window</td></tr><tr><td><code>in_collection</code></td><td>block → collection</td><td>membership</td></tr><tr><td><code>governed_by</code></td><td>collection → coordinate</td><td>the governing profile&#x27;s validity window</td></tr><tr><td><code>blesses</code></td><td>unit state → block</td><td>the pairing the decision was written against: the translation and the source basis, by revision where the decision carries them and by hash</td></tr></tbody></table>
-<p>The term is an edge discriminator because a concept holds several spellings
-and a project uses one of them. A block that still contains the deprecated word
-is a different finding from one that contains the preferred word, so the edge
-records the status of the term it names and that term&#x27;s own window. The
-standing is a property of the concept at a coordinate: the same block gives a
-different result before and after a deprecation date, and inside the market a
-deprecation applies to versus outside it.</p>
-<p><code>governed_by</code> carries the half-open validity window the recipe declares, so
-<em>what governed here on that date</em> is answered by the graph under the same
+<p>The coordinate node contains only the structural pair. A collection&#x27;s declared
+axes (brand, mode, and any others a recipe lists under <code>coordinates:</code>) are sent
+on its context entry and included in that entry&#x27;s hash
+(<a class="" href="/next/nb/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>).
+The graph&#x27;s coordinate queries take the profile and the channel.</p>
+<table><thead><tr><th>Edge label</th><th>Relates</th><th>Properties</th></tr></thead><tbody><tr><td><code>uses_term</code></td><td>block → concept</td><td>the term used, its status, the locale, the document, a use count, and the term&#x27;s own validity window</td></tr><tr><td><code>in_collection</code></td><td>block → collection</td><td>membership</td></tr><tr><td><code>governed_by</code></td><td>collection → coordinate</td><td>the governing profile&#x27;s validity window</td></tr><tr><td><code>blesses</code></td><td>unit state → block</td><td>the pairing the decision was written against: the translation and the source basis, by revision where the decision records them, and by hash</td></tr></tbody></table>
+<p>The term is an edge discriminator because a concept has several spellings and
+a project uses one of them. A block that still contains the deprecated word is
+a different finding from a block that contains the preferred word. The edge
+therefore records the status of its term and that term&#x27;s own window. The status
+is a property of the concept at a coordinate. The same block gives a different
+result before and after a deprecation date. It also gives a different result
+inside and outside the market that a deprecation applies to.</p>
+<p><code>governed_by</code> stores the half-open validity window that the recipe declares.
+The graph can therefore answer <em>what governed here on that date</em> with the same
 temporal model as the resolution ladder.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="materializing-a-subgraph">Materializing a subgraph<a href="#materializing-a-subgraph" class="hash-link" aria-label="Direkte lenke til Materializing a subgraph" title="Direkte lenke til Materializing a subgraph" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="materializing-a-subgraph">Building a subgraph<a href="#materializing-a-subgraph" class="hash-link" aria-label="Direkte lenke til Building a subgraph" title="Direkte lenke til Building a subgraph" translate="no">​</a></h2>
 <p><code>host.MaterializeContextGraphInDB</code> writes all four edge kinds after extraction
-commits its block-write transaction. <code>App.ExtractToProjectStore</code> is the one
-extract-into-the-cache path, taken by <code>kapi up</code> on source drift and by the
-desktop&#x27;s Re-extract, and it rebuilds the graph after the blocks, so no surface
-refreshes one without the other. A failed graph rebuild is a warning on the
-extraction&#x27;s stats. The rows land in the workspace database for a project
-bound to a workspace, and in the projection in the embedded layout.</p>
-<p>Each pass clears what its scope tuple covers and rebuilds it, so several
-projects&#x27; subgraphs coexist in one <code>workspace.db</code>. Occurrence edges come from a
-term search over the block cache (<code>core/occurrence</code>), where repeated uses of one
-term in one block fold into a <code>count</code> property; <code>governed_by</code> comes from
-resolving each named collection&#x27;s governance; <code>blesses</code> joins the decision
-ledger against the block cache, so a record whose block has left the cache
-keeps its node and loses its edge. A unit state names its document by the
-durable key the ledger&#x27;s view records; the writer turns that key back into the
-path the block cache files blocks under before joining.</p>
+commits its block-write transaction. <code>App.ExtractToProjectStore</code> is the only
+path that extracts into the cache. <code>kapi up</code> uses it on source drift, and the
+desktop&#x27;s Re-extract uses it. It rebuilds the graph after the blocks, so no
+surface refreshes one without the other. A failed graph rebuild appears as a
+warning in the extraction&#x27;s stats. For a project bound to a workspace, the rows
+are written to the workspace database. In the embedded layout they are written
+to the projection.</p>
+<p>Each pass clears the part of the graph its scope tuple covers and rebuilds it,
+so the subgraphs of several projects can exist in one <code>workspace.db</code>:</p>
+<ul>
+<li class="">Occurrence edges come from a term search over the block cache
+(<code>core/occurrence</code>). Repeated uses of one term in one block are combined into
+a <code>count</code> property.</li>
+<li class=""><code>governed_by</code> edges come from resolving the governance of each listed
+collection.</li>
+<li class=""><code>blesses</code> edges come from joining the decision ledger with the block cache. If
+a record&#x27;s block is no longer in the cache, the record keeps its node and
+loses its edge.</li>
+</ul>
+<p>A unit state identifies its document by the durable key that the ledger&#x27;s view
+records. Before the join, the writer converts that key back into the path under
+which the block cache files blocks.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="keeping-the-copy-current">Keeping the copy current<a href="#keeping-the-copy-current" class="hash-link" aria-label="Direkte lenke til Keeping the copy current" title="Direkte lenke til Keeping the copy current" translate="no">​</a></h2>
 <p>The server rebuilds a project&#x27;s subgraph after each push that changes its
-content, and rebuilds every project of a workspace after the workspace&#x27;s terms
-change. Locally, each pass stamps the terms store&#x27;s fingerprint in
-<code>store_meta</code>. A navigation read or a context search compares the store against
-the stamp first, and rebuilds the subgraph when they differ
+content. It rebuilds every project of a workspace after the workspace&#x27;s terms
+change. Locally, each pass writes the terms store&#x27;s fingerprint to
+<code>store_meta</code>. A navigation read or a context search first compares the store
+with that fingerprint, and rebuilds the subgraph when they differ
 (<code>host.App.RefreshContextGraph</code>).</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="node-identity">Node identity<a href="#node-identity" class="hash-link" aria-label="Direkte lenke til Node identity" title="Direkte lenke til Node identity" translate="no">​</a></h2>
-<p>An id is <code>&lt;label&gt;:&lt;workspace&gt;/&lt;project&gt;/&lt;stream&gt;:&lt;local&gt;</code>, with the separators
-percent-escaped inside each component so two different tuples never render to
-one id. The scope segment always has three fields.</p>
+<p>An id is <code>&lt;label&gt;:&lt;workspace&gt;/&lt;project&gt;/&lt;stream&gt;:&lt;local&gt;</code>. The separators are
+percent-escaped inside each component, so two different tuples never produce
+the same id. The scope segment always has three fields.</p>
 <ul>
-<li class=""><strong>Vocabulary nodes</strong> drop the instance dimensions. One concept is one node
-however many projects use it, so <em>which projects use this concept</em> is a
+<li class=""><strong>Vocabulary nodes</strong> omit the instance dimensions. One concept is one node,
+however many projects use it. <em>Which projects use this concept</em> is therefore a
 two-hop traversal.</li>
-<li class=""><strong>Instance nodes</strong> carry <code>(project, stream)</code>. Two projects holding identical
-wording hold two block nodes with the same content key, and <em>same wording</em> is
-a content-key equality query.</li>
+<li class=""><strong>Instance nodes</strong> include <code>(project, stream)</code>. If two projects contain
+identical wording, they have two block nodes with the same content key, and
+<em>same wording</em> is a content-key equality query.</li>
 </ul>
-<p>Every node carries the non-empty components of its scope tuple as properties as
-well as in its id, so slicing a view by project or stream is a filter. An empty
-dimension is an absent key, because a property filter compares against a value.
-Locally the workspace dimension is absent: the implicit workspace has no name to
-carry. Projects relate through the vocabulary they share and through no
-project-to-project edge.</p>
-<p>Within a scope, identity is durable: a block is its content key
-(<a class="" href="/next/nb/contribute/architecture/foundations/identity">Identity</a>), and a unit state
-is its document, block and edition. The document is part of a unit state&#x27;s
-identity because a block id is unique inside its document and nowhere wider
+<p>Every node stores the non-empty components of its scope tuple as properties,
+as well as in its id. Slicing a view by project or stream is therefore a
+filter. An empty dimension is stored as an absent key, because a property
+filter compares against a value. Locally the workspace dimension is absent,
+because the implicit workspace has no name. Projects are related only through
+the vocabulary they share. There are no project-to-project edges.</p>
+<p>Within a scope, identity is durable. A block is identified by its content key
+(<a class="" href="/next/nb/contribute/architecture/foundations/identity">Identity</a>). A unit state is
+identified by its document, block and edition. The document is part of a unit
+state&#x27;s identity because a block id is unique only inside its document
 (<a class="" href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>).
-Changing a scope value changes the id, so a rename is a deterministic re-key,
-safe because a writer clears the scope it writes in the same pass. Where the
-project dimension is the recipe&#x27;s <code>id:</code>, a rename of the display name leaves it
-alone, and the name rides as the <code>project_name</code> property.</p>
+Changing a scope value changes the id, so a rename is a deterministic re-key.
+This is safe because a writer clears the scope it writes in the same pass.
+Where the project dimension is the recipe&#x27;s <code>id:</code>, renaming the display name
+leaves the id unchanged, and the name is stored as the <code>project_name</code> property.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="finding-a-term-inside-blocks">Finding a term inside blocks<a href="#finding-a-term-inside-blocks" class="hash-link" aria-label="Direkte lenke til Finding a term inside blocks" title="Direkte lenke til Finding a term inside blocks" translate="no">​</a></h2>
-<p>Term occurrence searches text inside a JSON payload no SQL can read, so the
-block cache keeps <code>block_texts</code>: a row per block per locale (the source under
-the empty locale, each target under its own) with a contentless FTS5 trigram
-index over it, in the projection beside the blocks.</p>
-<p>The index is built before a search rather than during a write. Maintaining it
-inside every block write costs roughly seven times the write, and extraction
-writes every block in the project. A write marks the block stale, and the first
-search reconciles exactly what changed. The index selects candidates and Go
-code verifies them. The browser build uses the same matcher with a scan.</p>
-<p><code>kapi terms occurrences</code> lists uses live from this index, with positions. The
-usage count is a different reading: <code>kapi context search</code>, the
+<p>A term occurrence search looks at text inside a JSON payload that SQL cannot
+read. The block cache therefore keeps <code>block_texts</code>, in the projection beside
+the blocks. It has one row per block per locale: the source under the empty
+locale, and each target under its own locale. A contentless FTS5 trigram index
+covers the table.</p>
+<p>The index is built before a search, not during a write. Maintaining it inside
+every block write costs roughly seven times the write, and extraction writes
+every block in the project. A write marks the block stale, and the first search
+updates exactly what changed. The index selects candidates, and Go code
+verifies them. The browser build uses the same matcher with a scan.</p>
+<p><code>kapi terms occurrences</code> lists uses directly from this index, with positions.
+The usage count comes from a different source. <code>kapi context search</code>, the
 <code>context_search</code> tool, the desktop&#x27;s concept views and the hosted concept page
 all read it from the <code>uses_term</code> edges through <code>contextgraph.UsesByProject</code>
-(<code>host.FindContextUses</code> locally). One producer gives one number wherever the
-question is asked, as of the last extraction, and each surface states that
-beside the count. The passage a use sits in is read from the block cache by the
-content key the edge names, so a block missing from the cache costs the snippet
-and never the count.</p>
+(<code>host.FindContextUses</code> locally). One producer gives the same number on every
+surface, as of the last extraction, and each surface shows that date beside the
+count. The passage that contains a use is read from the block cache by the
+content key on the edge. If the block is missing from the cache, the snippet is
+lost but the count is still correct.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="query-shapes">Query shapes<a href="#query-shapes" class="hash-link" aria-label="Direkte lenke til Query shapes" title="Direkte lenke til Query shapes" translate="no">​</a></h2>
-<p>The queries are in <code>core/contextgraph/query.go</code>, against two narrow read
-interfaces, <code>EdgeReader</code> and <code>NodeFinder</code>, that the local store and the hosted
-store both satisfy:</p>
-<table><thead><tr><th>Query</th><th>Question</th></tr></thead><tbody><tr><td><code>Uses</code></td><td>term → blocks → collection, by traversal</td></tr><tr><td><code>ProjectsUsingConcept</code></td><td>which projects use this concept</td></tr><tr><td><code>UsesByProject</code></td><td>how much of it sits in each, in which words, and how it stands there at this point</td></tr><tr><td><code>CollectionsAtCoordinate</code></td><td>what is governed at this point, at this instant</td></tr><tr><td><code>BlessingsOfBlock</code></td><td>which decision covers this block, at which basis</td></tr><tr><td><code>BlocksWithContentKey</code></td><td>who else holds this same wording</td></tr></tbody></table>
-<p><code>core/contextgraph/graphtest</code> is the shared suite: one fixture of two projects
-sharing a concept, one table of expected answers, run against every store that
-holds this vocabulary. Scope filtering is one predicate, <code>Scope.Contains</code>,
-treating an empty dimension as <em>any</em>, so the same call serves a project-scoped
-surface and a rollup across projects.</p>
+<p>The queries are in <code>core/contextgraph/query.go</code>. They use two narrow read
+interfaces, <code>EdgeReader</code> and <code>NodeFinder</code>, which both the local store and the
+hosted store implement:</p>
+<table><thead><tr><th>Query</th><th>Question</th></tr></thead><tbody><tr><td><code>Uses</code></td><td>term → blocks → collection, by traversal</td></tr><tr><td><code>ProjectsUsingConcept</code></td><td>which projects use this concept</td></tr><tr><td><code>UsesByProject</code></td><td>how much of it each project contains, in which words, and its status there at this point</td></tr><tr><td><code>CollectionsAtCoordinate</code></td><td>what is governed at this point, at this instant</td></tr><tr><td><code>BlessingsOfBlock</code></td><td>which decision covers this block, at which basis</td></tr><tr><td><code>BlocksWithContentKey</code></td><td>which other blocks contain this same wording</td></tr></tbody></table>
+<p><code>core/contextgraph/graphtest</code> is the shared suite. It has one fixture of two
+projects that share a concept and one table of expected results, and it runs
+against every store that implements this vocabulary. Scope filtering is one
+predicate, <code>Scope.Contains</code>, which treats an empty dimension as <em>any</em>. The same
+call therefore serves a project-scoped surface and a rollup across projects.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="navigation-over-the-graph">Navigation over the graph<a href="#navigation-over-the-graph" class="hash-link" aria-label="Direkte lenke til Navigation over the graph" title="Direkte lenke til Navigation over the graph" translate="no">​</a></h2>
-<p>The navigation questions (<a class="" href="/next/nb/contribute/architecture/context/retrieval#navigating-the-graph">Context retrieval</a>)
-are answered by <code>core/contextnav</code> over a <code>contextnav.Sources</code>, which each venue
-assembles from its own stores:</p>
-<table><thead><tr><th>Source</th><th>Local project</th><th>Server</th></tr></thead><tbody><tr><td>block catalog (<code>blockstore.Catalog</code>)</td><td>the block cache: <code>COUNT</code> grouped by the <code>collection</code> column, file and kind read with <code>json_extract</code> from the payload, narrowed by the collection index</td><td>the <code>blocks</code> table joined to <code>items</code> and <code>collections</code>, ordered by <code>position</code></td></tr><tr><td>text index (<code>blockstore.TextSearcher</code>)</td><td>the FTS5 trigram over <code>block_texts</code></td><td>the run-text match over <code>source_json</code></td></tr><tr><td>context graph</td><td><code>graph_nodes</code> and <code>graph_edges</code> in <code>workspace.db</code></td><td>the workspace graph in PostgreSQL</td></tr><tr><td>placements</td><td>the recipe, resolved per collection (<code>host.RecipePlacements</code>)</td><td>each collection&#x27;s recorded <code>product</code> and <code>channel</code></td></tr><tr><td>decision ledger</td><td><code>unit_decision</code>, by unit and by actor</td><td><code>unit_decisions</code> joined to <code>items</code> by id: by item and unit on the ledger&#x27;s key, by a handful of units, and by decider on <code>idx_unit_decisions_decider</code> (<code>DecisionIndexReader</code>)</td></tr><tr><td>previous versions</td><td>the project&#x27;s content memory, by chain key (<code>memory.VersionReader</code>)</td><td>the workspace&#x27;s content memory on <code>idx_tm_ws_unit</code>, keeping the answers recorded for the project</td></tr><tr><td>health per file</td><td>not graded yet</td><td><code>TallyDecisionBasis</code>, one aggregate</td></tr><tr><td>governing context before and after a change</td><td>the recipe and an in-memory copy with the change applied, folded per collection and language through the function the staleness gate uses (<code>host.App.governingContextAt</code>)</td><td><code>jobs.TranslateBinding.GoverningFingerprintAt</code> per collection and language; term rules only</td></tr><tr><td>approvals by governing basis</td><td><code>unit_decision</code> in force for each <code>unit_view</code> row, grouped by file, variant, review state and basis (<code>state.WorkStore.GoverningTallies</code>)</td><td><code>unit_decisions</code> grouped by item, variant and <code>governing_fingerprint</code> (<code>TallyGoverningBases</code>)</td></tr><tr><td>resolution trace</td><td>the recipe (<code>project.KapiProject.TraceGovernance</code>)</td><td>the governance document of the newest admitted governance write</td></tr><tr><td>limits at a block&#x27;s place</td><td>the recipe with the context store&#x27;s surface profiles and allowance attached (<code>contextnav.RecipeConstraints</code>)</td><td>the governance document with the surface profiles and allowance folded from the operation log (<code>projector.SurfacesAsOf</code>, <code>platstore.ProjectContextAssets</code>)</td></tr><tr><td>blocks over a limit per file</td><td>the check cache&#x27;s <code>over_limit</code> column, from the latest project check of each file (<code>host.checkOverLimits</code>)</td><td>the project-wide check&#x27;s tallies (<code>item_check_tallies.over_limit</code>)</td></tr><tr><td>context history</td><td>the workspace log, folded as of an instant (<code>projector.ConceptsAsOf</code>, <code>projector.VoicesAsOf</code>) and the voice store&#x27;s archived revisions</td><td>none: the server keeps no operation log of its voice profiles and terms</td></tr></tbody></table>
+<p><code>core/contextnav</code> handles the navigation questions
+(<a class="" href="/next/nb/contribute/architecture/context/retrieval#navigating-the-graph">Context retrieval</a>)
+over a <code>contextnav.Sources</code>, which each venue assembles from its own stores:</p>
+<table><thead><tr><th>Source</th><th>Local project</th><th>Server</th></tr></thead><tbody><tr><td>block catalog (<code>blockstore.Catalog</code>)</td><td>the block cache: <code>COUNT</code> grouped by the <code>collection</code> column, file and kind read with <code>json_extract</code> from the payload, narrowed by the collection index</td><td>the <code>blocks</code> table joined to <code>items</code> and <code>collections</code>, ordered by <code>position</code></td></tr><tr><td>text index (<code>blockstore.TextSearcher</code>)</td><td>the FTS5 trigram over <code>block_texts</code></td><td>the run-text match over <code>source_json</code></td></tr><tr><td>context graph</td><td><code>graph_nodes</code> and <code>graph_edges</code> in <code>workspace.db</code></td><td>the workspace graph in PostgreSQL</td></tr><tr><td>placements</td><td>the recipe, resolved per collection (<code>host.RecipePlacements</code>)</td><td>each collection&#x27;s recorded <code>product</code> and <code>channel</code></td></tr><tr><td>decision ledger</td><td><code>unit_decision</code>, by unit and by actor</td><td><code>unit_decisions</code> joined to <code>items</code> by id: by item and unit on the ledger&#x27;s key, by a small set of units, and by decider on <code>idx_unit_decisions_decider</code> (<code>DecisionIndexReader</code>)</td></tr><tr><td>previous versions</td><td>the project&#x27;s content memory, by chain key (<code>memory.VersionReader</code>)</td><td>the workspace&#x27;s content memory on <code>idx_tm_ws_unit</code>, keeping the entries recorded for the project</td></tr><tr><td>health per file</td><td>not graded yet</td><td><code>TallyDecisionBasis</code>, one aggregate</td></tr><tr><td>governing context before and after a change</td><td>the recipe and an in-memory copy with the change applied, combined per collection and language through the function the staleness gate uses (<code>host.App.governingContextAt</code>)</td><td><code>jobs.TranslateBinding.GoverningFingerprintAt</code> per collection and language; term rules only</td></tr><tr><td>approvals by governing basis</td><td><code>unit_decision</code> in force for each <code>unit_view</code> row, grouped by file, variant, review state and basis (<code>state.WorkStore.GoverningTallies</code>)</td><td><code>unit_decisions</code> grouped by item, variant and <code>governing_fingerprint</code> (<code>TallyGoverningBases</code>)</td></tr><tr><td>resolution trace</td><td>the recipe (<code>project.KapiProject.TraceGovernance</code>)</td><td>the governance document of the newest accepted governance write</td></tr><tr><td>limits at a block&#x27;s place</td><td>the recipe with the context store&#x27;s surface profiles and allowance attached (<code>contextnav.RecipeConstraints</code>)</td><td>the governance document with the surface profiles and allowance built from the operation log (<code>projector.SurfacesAsOf</code>, <code>platstore.ProjectContextAssets</code>)</td></tr><tr><td>blocks over a limit per file</td><td>the check cache&#x27;s <code>over_limit</code> column, from the latest project check of each file (<code>host.checkOverLimits</code>)</td><td>the project-wide check&#x27;s tallies (<code>item_check_tallies.over_limit</code>)</td></tr><tr><td>context history</td><td>the workspace log, replayed up to an instant (<code>projector.ConceptsAsOf</code>, <code>projector.VoicesAsOf</code>) and the voice store&#x27;s archived revisions</td><td>none: the server keeps no operation log of its voice profiles and terms</td></tr></tbody></table>
 <p>What each question reads:</p>
-<table><thead><tr><th>Question</th><th>Reads</th><th>Bound</th></tr></thead><tbody><tr><td>neighbours of a block</td><td>the catalog row for its key, its <code>uses_term</code> edges, its file&#x27;s page, the ledger rows for its unit, the version chain of its structural key</td><td>one page per shelf; each text in <code>content</code> up to 2,000 characters</td></tr><tr><td>neighbours of a concept</td><td>its incoming <code>uses_term</code> edges; the outgoing edges of up to 50 of its blocks for the terms used beside it, and the ledger rows on those blocks; the project&#x27;s context operations for <code>decided_by</code></td><td>the concept&#x27;s degree; a sampled shelf is marked <code>floor</code>; one page of operations</td></tr><tr><td>neighbours of a point, collection, file or voice</td><td>the placements and one grouped catalog count</td><td>one aggregate</td></tr><tr><td>neighbours of a decision or person</td><td>the ledger rows of one unit, or a page of one actor&#x27;s entries</td><td>one page</td></tr><tr><td>similar, point and kind</td><td>one catalog page filtered by collection and kind</td><td>one page</td></tr><tr><td>similar, wording</td><td>the text index for the block&#x27;s longest word, then the next only while fewer than 50 candidates are found; each candidate is scored on its four longest words in its own text</td><td>one text search in the ordinary case, at most four</td></tr><tr><td>similar, terms</td><td>the block&#x27;s concepts, then up to 500 blocks per concept</td><td>marked <code>floor</code> past the cap</td></tr><tr><td>map summary</td><td>one grouped catalog count, and the venue&#x27;s per-file grading</td><td>one aggregate each</td></tr><tr><td>impact</td><td>one grouped catalog count; the ledger tally by basis; the governing context per distinct governance, language and recipe; up to 100 translatable blocks per re-governed collection to price a re-draft</td><td>one aggregate each, and one resolution per distinct governance</td></tr><tr><td>explain</td><td>the catalog row for a block&#x27;s key, then the recipe&#x27;s ladder for its file</td><td>one row and the recipe</td></tr><tr><td>decision context</td><td>one ledger row; the project&#x27;s <code>terms.write</code> and <code>voice.write</code> operations, folded up to the decision&#x27;s instant; one archived voice revision; the context operations since the decision</td><td>the project&#x27;s terms and voice writes, a page of operations</td></tr></tbody></table>
-<p>A block&#x27;s page carries <code>content</code>: the source and each translation the block
-holds, as plain text, each cut at <code>contextnav.ContentRunes</code> (2,000 characters)
-and marked <code>truncated</code> when cut. List items keep the 120-character source in
-<code>text</code>. The <code>previous_versions</code> shelf lists the answers the content memory holds
-for the block&#x27;s structural key, one item per translation (<code>kind: version</code>,
-with the prior source in <code>text</code> and the approved translation in <code>target</code>),
-and leaves out the answer the block holds now.</p>
-<p>A block is named by its content key in every answer (<code>Ref.ID</code>; the label is
-its structural key), and <code>neighbours</code> of <code>block:&lt;content key&gt;</code> reads it
-directly, with its text in each language. The review deck&#x27;s cards carry the
+<table><thead><tr><th>Question</th><th>Reads</th><th>Bound</th></tr></thead><tbody><tr><td>neighbours of a block</td><td>the catalog row for its key, its <code>uses_term</code> edges, its file&#x27;s page, the ledger rows for its unit, the version chain of its structural key</td><td>one page per shelf; each text in <code>content</code> up to 2,000 characters</td></tr><tr><td>neighbours of a concept</td><td>its incoming <code>uses_term</code> edges; the outgoing edges of up to 50 of its blocks for the terms used beside it, and the ledger rows on those blocks; the project&#x27;s context operations for <code>decided_by</code></td><td>the concept&#x27;s degree; a sampled shelf is marked <code>floor</code>; one page of operations</td></tr><tr><td>neighbours of a point, collection, file or voice</td><td>the placements and one grouped catalog count</td><td>one aggregate</td></tr><tr><td>neighbours of a decision or person</td><td>the ledger rows of one unit, or a page of one actor&#x27;s entries</td><td>one page</td></tr><tr><td>similar, point and kind</td><td>one catalog page filtered by collection and kind</td><td>one page</td></tr><tr><td>similar, wording</td><td>the text index for the block&#x27;s longest word, then the next only while fewer than 50 candidates are found; each candidate is scored on its four longest words in its own text</td><td>one text search in the ordinary case, at most four</td></tr><tr><td>similar, terms</td><td>the block&#x27;s concepts, then up to 500 blocks per concept</td><td>marked <code>floor</code> past the cap</td></tr><tr><td>map summary</td><td>one grouped catalog count, and the venue&#x27;s per-file grading</td><td>one aggregate each</td></tr><tr><td>impact</td><td>one grouped catalog count; the ledger tally by basis; the governing context per distinct governance, language and recipe; up to 100 translatable blocks per re-governed collection to price a re-draft</td><td>one aggregate each, and one resolution per distinct governance</td></tr><tr><td>explain</td><td>the catalog row for a block&#x27;s key, then the recipe&#x27;s ladder for its file</td><td>one row and the recipe</td></tr><tr><td>decision context</td><td>one ledger row; the project&#x27;s <code>terms.write</code> and <code>voice.write</code> operations, replayed up to the decision&#x27;s instant; one archived voice revision; the context operations since the decision</td><td>the project&#x27;s terms and voice writes, a page of operations</td></tr></tbody></table>
+<p>A block&#x27;s page contains <code>content</code>: the source and each translation of the
+block, as plain text. Each text is cut at <code>contextnav.ContentRunes</code> (2,000
+characters) and marked <code>truncated</code> when cut. List items keep the 120-character
+source in <code>text</code>. The <code>previous_versions</code> shelf lists the content memory entries
+for the block&#x27;s structural key, one item per translation (<code>kind: version</code>, with
+the prior source in <code>text</code> and the approved translation in <code>target</code>). It omits
+the block&#x27;s current entry.</p>
+<p>Every response identifies a block by its content key (<code>Ref.ID</code>; the label is
+its structural key). <code>neighbours</code> of <code>block:&lt;content key&gt;</code> reads the block
+directly, with its text in each language. The review deck&#x27;s cards contain the
 same key as <code>content_key</code>, so a card opens its block&#x27;s page and its Why.</p>
-<p>A term&#x27;s <code>decided_by</code> shelf lists the context operations on its rules, the
-newest first: a rule that names the concept, or one that names none and
-whose term or replacement is one of the concept&#x27;s terms. A checkout reads
-the ledger <code>kapi context log</code> reads; a hosted venue reads the project&#x27;s
-operation log, and a term with no context graph still answers it.</p>
-<p>Term uses come from the <code>uses_term</code> edges, as of the last extraction, the same
-reading every other surface reports a usage count from. A health measure a
-venue cannot grade is listed in the answer&#x27;s <code>unavailable</code>.</p>
+<p>A term&#x27;s <code>decided_by</code> shelf lists the context operations on its rules, newest
+first. It includes a rule that refers to the concept, and a rule that refers to
+no concept but whose term or replacement is one of the concept&#x27;s terms. A
+checkout reads the same ledger as <code>kapi context log</code>. A hosted venue reads the
+project&#x27;s operation log, so this shelf works even for a term with no context
+graph.</p>
+<p>Term uses come from the <code>uses_term</code> edges, as of the last extraction. Every
+other surface reads its usage count from the same source. When a venue cannot
+grade a health measure, the response lists it in <code>unavailable</code>.</p>
 <p>A checkout grades the stale and awaiting-review counts live, with one
 <code>projectdb.DB.Join</code> over its view of the ledger, the block history and the
-block cache. The cache indexes each block by its document, its unit key (the
-key a decision names it by: <code>Key</code>, else <code>Name</code>, else the reader&#x27;s id) and its
-source revisions under each key a reader may take one under, so a decision
-meets its block by equality and is graded without decoding a payload. The
-grading is <code>kapi status</code>&#x27;s: a decision is stale when its basis is none of the
-block&#x27;s source revisions, and awaits review when the block history&#x27;s latest
-change to the translation left another revision than the one it blessed; a
-translation nobody decided is graded by the loop&#x27;s latest write. A cache
-extracted before it carried these columns grades nothing, and the map says so
-until the next run re-extracts it.</p>
-<p><code>over_limit</code> counts the blocks whose source ran past a hard limit or the
+block cache. The cache indexes each block by these values:</p>
+<ul>
+<li class="">its document;</li>
+<li class="">its unit key, the key a decision uses for it (<code>Key</code>, else <code>Name</code>, else the
+reader&#x27;s id);</li>
+<li class="">its source revisions, under each key a reader may record one under.</li>
+</ul>
+<p>A decision therefore matches its block by equality and is graded without
+decoding a payload. The grading is the same as in <code>kapi status</code>. A decision is
+stale when its basis matches none of the block&#x27;s source revisions. It awaits
+review when the latest change to the translation in the block history left a
+revision other than the one it blessed. A translation without a decision is
+graded by the loop&#x27;s latest write. A cache extracted before these columns
+existed grades nothing, and the map reports this until the next run
+re-extracts it.</p>
+<p><code>over_limit</code> counts the blocks whose source exceeded a hard limit or the
 surface&#x27;s guidance (<code>check.LengthCategory</code>) at the last project-wide check of
-each file. A file checked before the count was kept reports no count. On the
-server the count is the project check&#x27;s tally. A checkout reads it from the
+each file. A file checked before the count existed reports no count. On the
+server, the count is the project check&#x27;s tally. A checkout reads it from the
 check cache: a project check records it per file, and one grouped query reads
-each file&#x27;s latest. The project check is a <code>kapi check</code> of the whole project
-with no flag that changes which findings a block gets: no length or pattern
-flags, no voice gate, no reader validation, no format override and no encoding
-other than the default. The map reads no count from a run with any of them.</p>
-<p>A block&#x27;s page carries <code>limits</code>: each edition measured against the limit it is
-held to in its language (<code>constraint.Limit</code>, with the hard limit and the
-surface&#x27;s guidance), its character, line and word counts, and whether it runs
-past a hard limit (<code>over</code>) or the guidance only (<code>over_guidance</code>). The limit is
-the one <code>kapi check</code> holds the block to: the point&#x27;s constraint, the slot kind
-read from the block&#x27;s key, and the language&#x27;s allowance for a translation.</p>
-<p>Impact keys each resolution on what the governing context is resolved from:
-the governing profile, channel, voice binding and terms store, the coordinates
-of the point, the language, and whether the change&#x27;s term rule holds there. A
-project&#x27;s files therefore resolve once per distinct governance, not once per
-file. A file whose item declares a channel of its own is graded at its own
+the latest count for each file. The project check is a <code>kapi check</code> of the whole
+project with no flag that changes the findings a block gets. That means no
+length or pattern flags, no voice gate, no reader validation, no format override
+and only the default encoding. The map reads no count from a run with any of
+these flags.</p>
+<p>A block&#x27;s page contains <code>limits</code>. For each edition it lists:</p>
+<ul>
+<li class="">the limit for that edition&#x27;s language (<code>constraint.Limit</code>, with the hard
+limit and the surface&#x27;s guidance);</li>
+<li class="">its character, line and word counts;</li>
+<li class="">whether it exceeds a hard limit (<code>over</code>) or only the guidance
+(<code>over_guidance</code>).</li>
+</ul>
+<p>The limit is the same one <code>kapi check</code> applies to the block: the point&#x27;s
+constraint, the slot kind read from the block&#x27;s key, and the language&#x27;s
+allowance for a translation.</p>
+<p>Impact keys each resolution on the inputs of the governing context: the
+governing profile, channel, voice binding and terms store, the coordinates of
+the point, the language, and whether the change&#x27;s term rule applies there. A
+project&#x27;s files therefore resolve once per distinct governance, and not once
+per file. A file whose item declares its own channel is graded at its own
 point. The re-draft rate is the mean <code>tool.EstimateTokens</code> over the source of
-the blocks read, which is every translatable block when a collection holds 100
-or fewer.</p>
+the blocks read. When a collection contains 100 or fewer translatable blocks,
+every one of them is read.</p>
 <p>Explain lists each layer of the governance ladder with the recipe key that
 declared it, its state (<code>governs</code>, <code>out_of_window</code> or <code>not_reached</code>) and its
-profile&#x27;s window. The decision context reconstructs the voice revision in force
-at an instant as the current revision less the revisions the log recorded for
-the profile after it, and reads that revision from the voice store&#x27;s archived
-versions. The terms in force are the concepts the terms writes had left by the
-instant, selected for the point and locale exactly as a run selects them. A
-reset accepted by the instant sets aside what it set aside then. Both fold the
-whole of one project&#x27;s terms and voice writes, which are few beside its blocks;
-neither reads a block.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/context-graph.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/context/checkout-state"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Checkout state</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/context/decision-ledger"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Decision ledger</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#labels" class="table-of-contents__link toc-highlight">Labels</a></li><li><a href="#materializing-a-subgraph" class="table-of-contents__link toc-highlight">Materializing a subgraph</a></li><li><a href="#keeping-the-copy-current" class="table-of-contents__link toc-highlight">Keeping the copy current</a></li><li><a href="#node-identity" class="table-of-contents__link toc-highlight">Node identity</a></li><li><a href="#finding-a-term-inside-blocks" class="table-of-contents__link toc-highlight">Finding a term inside blocks</a></li><li><a href="#query-shapes" class="table-of-contents__link toc-highlight">Query shapes</a></li><li><a href="#navigation-over-the-graph" class="table-of-contents__link toc-highlight">Navigation over the graph</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:18 UTC · 30e11b2</div></div></div></footer></div>
+profile&#x27;s window. The decision context rebuilds the voice revision in force at
+an instant. It starts from the current revision and removes the revisions the
+log recorded for the profile after that instant. It then reads that revision
+from the voice store&#x27;s archived versions. The terms in force are the concepts
+left by the terms writes up to the instant, selected for the point and locale
+in the same way a run selects them. A reset accepted by the instant excludes
+what it excluded at that time. Both steps replay all of one project&#x27;s terms and
+voice writes, which are few compared with its blocks. Neither step reads a
+block.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/context-graph.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/context/checkout-state"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Checkout state</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/context/decision-ledger"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Decision ledger</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#labels" class="table-of-contents__link toc-highlight">Labels</a></li><li><a href="#materializing-a-subgraph" class="table-of-contents__link toc-highlight">Building a subgraph</a></li><li><a href="#keeping-the-copy-current" class="table-of-contents__link toc-highlight">Keeping the copy current</a></li><li><a href="#node-identity" class="table-of-contents__link toc-highlight">Node identity</a></li><li><a href="#finding-a-term-inside-blocks" class="table-of-contents__link toc-highlight">Finding a term inside blocks</a></li><li><a href="#query-shapes" class="table-of-contents__link toc-highlight">Query shapes</a></li><li><a href="#navigation-over-the-graph" class="table-of-contents__link toc-highlight">Navigation over the graph</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:41 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>

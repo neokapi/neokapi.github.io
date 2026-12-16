@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">In-app help: topics and guards | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/implementation/surfaces/in-app-help"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="In-app help: topics and guards | neokapi"><meta data-rh="true" name="description" content="How Kapi Desktop&#x27;s Help panel finds and cuts its topics from the docs page: the topic registry, the raw import, the section cut, what is dropped, how links are rewritten, and the tests that guard it."><meta data-rh="true" property="og:description" content="How Kapi Desktop&#x27;s Help panel finds and cuts its topics from the docs page: the topic registry, the raw import, the section cut, what is dropped, how links are rewritten, and the tests that guard it."><meta data-rh="true" name="keywords" content="in-app help,help panel,topicsFromDocs,guided tour,kapi-desktop,implementation note"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/implementation/surfaces/in-app-help"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/surfaces/in-app-help" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/surfaces/in-app-help" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/surfaces/in-app-help" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/surfaces/in-app-help" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/surfaces/in-app-help" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Implementation Notes","item":"https://neokapi.github.io/next/contribute/implementation/index"},{"@type":"ListItem","position":2,"name":"Surfaces","item":"https://neokapi.github.io/next/contribute/implementation/surfaces"},{"@type":"ListItem","position":3,"name":"In-app help: topics and guards","item":"https://neokapi.github.io/next/contribute/implementation/surfaces/in-app-help"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
-<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.a2e6fdc4.js" defer="defer"></script>
+<script src="/next/assets/js/main.895f995e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -19,50 +19,52 @@
 each topic as an id, the heading id of its section, and the tours that walk
 through it. The topics are sections of one page,
 <code>web/docs/kapi/desktop/overview.mdx</code>, the page that describes where each part of
-the app is. A section the app embeds carries an explicit heading id
+the app is. Each section the app embeds has an explicit heading id
 (<code>## Decide {#decide}</code>), so rewording a heading changes neither the
 website&#x27;s anchor nor the app&#x27;s topic. A comment at the top of the page lists
 which headings the app reads.</li>
-<li class=""><strong>The import.</strong> The app imports the page with Vite&#x27;s <code>?raw</code> query, so the
-source is in the bundle and no request leaves the machine to show a topic.
+<li class=""><strong>The import.</strong> The app imports the page with Vite&#x27;s <code>?raw</code> query. The page
+source is then part of the bundle, and showing a topic makes no network
+request.
 The development server, the test runner and Storybook resolve the import the
 same way the release build does.</li>
-<li class=""><strong>The cut.</strong> <code>topicsFromDocs</code> in <code>@neokapi/ui-primitives</code>
+<li class=""><strong>Section extraction.</strong> <code>topicsFromDocs</code> in <code>@neokapi/ui-primitives</code>
 (<code>packages/ui/src/components/guide/docs-topics.ts</code>) reads a section from its
 heading to the next heading at the same level or above, and keeps its
 subsections. The heading is the topic&#x27;s title. The first sentence of the
-first paragraph, without its markup, is the line the topic list shows under
-the title, so an embedded section opens with a sentence that states what the
-part is for.</li>
-<li class=""><strong>What it leaves out.</strong> MDX comments and the import lines. Screenshots and
-videos (<code>ThemedImage</code>, <code>ThemedVideo</code>) are dropped on purpose: the reader has
-the screen they show in front of them. Any other component is reported, and
-the test suite fails on a report, because the panel renders Markdown and a
-component it cannot draw would vanish without a trace.</li>
+first paragraph, without its markup, appears under the title in the topic
+list. Each embedded section therefore starts with a sentence that says what
+the part is for.</li>
+<li class=""><strong>Dropped content.</strong> <code>topicsFromDocs</code> drops MDX comments and the import
+lines. It also drops screenshots and videos (<code>ThemedImage</code>, <code>ThemedVideo</code>) on
+purpose, because the screen they show is already in front of the reader. It
+reports any other component, and the test suite fails on a report. The panel
+renders only Markdown, so a component it cannot draw would disappear without
+any notice.</li>
 <li class=""><strong>Links.</strong> A link to another embedded section of the same page becomes a
 link to that topic and opens it in the panel. A root-relative link becomes
-an absolute link to the site. The panel hands every link to the app&#x27;s
-<code>onOpenUrl</code>, which opens the system browser, so no link navigates the
-webview away from the app.</li>
-<li class=""><strong>The way out.</strong> The topic&#x27;s last line, <strong>Open on the website</strong>, opens the
+an absolute link to the site. The panel passes every link to the app&#x27;s
+<code>onOpenUrl</code>, which opens it in the system browser. The webview therefore
+stays on the app.</li>
+<li class=""><strong>Link to the website.</strong> The topic&#x27;s last line, <strong>Open on the website</strong>, opens the
 section&#x27;s own anchor on the site. The reader lands on the text they just
 read, with the rest of the page around it.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="guards">Guards<a href="#guards" class="hash-link" aria-label="Direct link to Guards" title="Direct link to Guards" translate="no">​</a></h2>
 <ul>
 <li class=""><code>apps/kapi-desktop/frontend/src/__tests__/guides.test.ts</code> fails when a
-topic names a section the page does not have, when a section holds a
-component the panel cannot draw, when a link in a topic names a topic or a
-docs page that does not exist, when a page title names a topic the registry
-lacks, and when a tour step points at a <code>data-slot</code> the frontend never
-draws.</li>
+topic refers to a section that is not on the page, when a section contains
+a component the panel cannot draw, when a link in a topic points to a topic
+or a docs page that does not exist, when a page title refers to a topic that
+is not in the registry, and when a tour step points at a <code>data-slot</code> that the
+frontend never draws.</li>
 <li class=""><code>packages/ui/src/__tests__/docs-topics.test.ts</code> covers the cut: section
 bounds, subsections, fenced code, dropped and reported components, link
 rewriting and the summary line.</li>
 <li class=""><code>packages/ui/src/__tests__/Guide.test.tsx</code> covers the panel and the tours,
 including that a link in a topic opens another topic or goes out through
-<code>onOpenUrl</code>, and that an info button for a topic the provider lacks draws
-nothing.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/surfaces/in-app-help.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/surfaces/i18n-runtime"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">i18n runtime: review middleware</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/surfaces/kapi-desktop"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Kapi Desktop: implementation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#topics" class="table-of-contents__link toc-highlight">Topics</a></li><li><a href="#guards" class="table-of-contents__link toc-highlight">Guards</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
+<code>onOpenUrl</code>, and that an info button for a topic that the provider does not
+have draws nothing.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/surfaces/in-app-help.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/surfaces/i18n-runtime"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">i18n runtime: review middleware</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/surfaces/kapi-desktop"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Kapi Desktop: implementation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#topics" class="table-of-contents__link toc-highlight">Topics</a></li><li><a href="#guards" class="table-of-contents__link toc-highlight">Guards</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:37 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>

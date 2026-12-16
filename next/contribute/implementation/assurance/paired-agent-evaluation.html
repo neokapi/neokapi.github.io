@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Paired agent evaluation | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/implementation/assurance/paired-agent-evaluation"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Paired agent evaluation | neokapi"><meta data-rh="true" name="description" content="Compare the same content tasks through ordinary file tools, the kapi CLI skill, MCP and the edit commands without a project, with explicit model identities and bounded subscription usage."><meta data-rh="true" property="og:description" content="Compare the same content tasks through ordinary file tools, the kapi CLI skill, MCP and the edit commands without a project, with explicit model identities and bounded subscription usage."><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/implementation/assurance/paired-agent-evaluation"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/assurance/paired-agent-evaluation" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/assurance/paired-agent-evaluation" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/assurance/paired-agent-evaluation" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/assurance/paired-agent-evaluation" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/assurance/paired-agent-evaluation" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Implementation Notes","item":"https://neokapi.github.io/next/contribute/implementation/index"},{"@type":"ListItem","position":2,"name":"Assurance","item":"https://neokapi.github.io/next/contribute/implementation/assurance"},{"@type":"ListItem","position":3,"name":"Paired agent evaluation","item":"https://neokapi.github.io/next/contribute/implementation/assurance/paired-agent-evaluation"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9515cb82.css">
-<script src="/next/assets/js/runtime~main.b3f5d4df.js" defer="defer"></script>
-<script src="/next/assets/js/main.ce912b2d.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.a2e6fdc4.js" defer="defer"></script>
+<script src="/next/assets/js/main.895f995e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -16,7 +16,7 @@
 <p>The paired mode in <code>scripts/skilleval</code> measures the contribution of each kapi
 integration within a fixed agent and model. It runs identical tasks with ordinary
 file tools, the shipped CLI skill, MCP, and the edit commands without a project.
-Each condition receives the same files and starting content. The comparison
+Each condition gets the same files and starting content. The comparison
 covers each integration as a package, including its instructions and tool
 interface.</p>
 <p>The existing <code>skill-eval</code>, <code>skill-eval-completion</code> and <code>mcp-eval</code> targets measure
@@ -25,30 +25,32 @@ tasks. See <a class="" href="/next/contribute/architecture/surfaces/agent-surfac
 interfaces and <a class="" href="/next/contribute/architecture/assurance/testing-and-documentation">Testing and documentation</a>
 for the evidence policy.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="conditions">Conditions<a href="#conditions" class="hash-link" aria-label="Direct link to Conditions" title="Direct link to Conditions" translate="no">​</a></h2>
-<table><thead><tr><th>Condition</th><th>Available kapi integration</th><th>Ordinary file tools</th></tr></thead><tbody><tr><td><code>baseline</code></td><td>None</td><td>Available</td></tr><tr><td><code>skill-cli</code></td><td>Shipped skill and CLI, without kapi MCP</td><td>Available</td></tr><tr><td><code>mcp</code></td><td>kapi MCP and the CLI on PATH, without the skill</td><td>Available</td></tr><tr><td><code>project-free</code></td><td>The same binary under an evaluation-only multi-call name that offers <code>inspect</code>, <code>apply</code>, <code>formats</code> and the toolbox with project discovery off, and a skill that carries the shipped skill&#x27;s edit and toolbox guidance with the names changed and the project parts left out</td><td>Available</td></tr></tbody></table>
+<table><thead><tr><th>Condition</th><th>Available kapi integration</th><th>Ordinary file tools</th></tr></thead><tbody><tr><td><code>baseline</code></td><td>None</td><td>Available</td></tr><tr><td><code>skill-cli</code></td><td>Shipped skill and CLI, without kapi MCP</td><td>Available</td></tr><tr><td><code>mcp</code></td><td>kapi MCP and the CLI on PATH, without the skill</td><td>Available</td></tr><tr><td><code>project-free</code></td><td>The same binary under an evaluation-only multi-call name that offers <code>inspect</code>, <code>apply</code>, <code>formats</code> and the toolbox with project discovery off, and a skill that contains the shipped skill&#x27;s edit and toolbox guidance with the names changed and the project parts left out</td><td>Available</td></tr></tbody></table>
 <p>The manifest identifies each agent host, model and effort setting. Comparisons
 keep these settings fixed within each host. Effort labels across providers do
 not represent equivalent computation. Preserve separate results for different
 models and document families.</p>
-<p>Each attempt has a private command path, fresh agent configuration and a
-temporary directory of its own, and kapi records every shell call in a cell as
-an agent&#x27;s. The workspace is a git repository with the project committed, and
-the binary under test is linked into the cell, so no command shown to the agent
-contains a path into the checkout. The transcript audit invalidates observed use
-of the wrong kapi interface: an MCP tool outside the MCP condition, or a kapi
-binary run by a path outside the cell, which would run a build other than the
-one under test. It reads which programs a shell command runs, so a command that
-only names a kapi path, such as a listing of the condition&#x27;s own skill folder,
-is no route. A bare kapi name the cell&#x27;s PATH does not hold cannot run there,
-and a skill the condition does not install loads nothing; the audit records
-both as attempts rather than ending the session. It also records each path a
-tool call names outside the cell: another attempt or the study&#x27;s records, the
-checkout (and the repository&#x27;s main checkout, for a study run from a worktree
-of it), the home directory or a shared temporary directory. A reviewer reads
-such an attempt&#x27;s transcript before counting it. This controls accidental
-mixing of integrations; it is not a boundary against hostile code. Keep hidden
-evaluation artifacts outside the agent&#x27;s workspace and inspect smoke
-transcripts before a scored study.</p>
+<p>Each attempt has a private command path, a fresh agent configuration and its
+own temporary directory. kapi records every shell call in a cell as an agent&#x27;s
+call. The workspace is a git repository with the project committed. The binary
+under test is linked into the cell, so no command shown to the agent contains a
+path into the checkout.</p>
+<p>The transcript audit invalidates any observed use of the wrong kapi interface:
+an MCP tool outside the MCP condition, or a kapi binary run by a path outside
+the cell. Such a binary would be a build other than the one under test. The
+audit checks which programs a shell command runs. A command that only mentions
+a kapi path, such as a listing of the condition&#x27;s own skill folder, does not
+count as a use. A bare kapi name that is not on the cell&#x27;s PATH cannot run
+there, and a skill that the condition does not install loads nothing. The audit
+records both as attempts and lets the session continue.</p>
+<p>The audit also records each path outside the cell that a tool call refers to:
+another attempt or the study&#x27;s records, the checkout (and the repository&#x27;s main
+checkout, for a study run from a worktree of it), the home directory or a
+shared temporary directory. A reviewer reads such an attempt&#x27;s transcript
+before counting it. These controls prevent accidental mixing of integrations.
+They are not a security boundary against hostile code. Keep hidden evaluation
+artifacts outside the agent&#x27;s workspace, and inspect smoke transcripts before a
+scored study.</p>
 <p>Codex&#x27;s built-in MCP resource helpers can appear under the host name <code>codex</code>
 when listing resources without a server argument. The MCP condition permits
 those discovery calls and reads explicitly targeting <code>kapi</code>. It still rejects
@@ -57,92 +59,99 @@ foreign server targets and resource-helper use in other conditions.</p>
 clears <code>KAPI_NO_PROJECT</code> for that invocation. Explicit environment binding resolves
 before directory discovery. This supports commands without a recipe flag,
 such as <code>ksed</code>, which finds the project of the files it edits. The surrounding
-agent environment retains <code>KAPI_NO_PROJECT=1</code>, isolated configuration and plugin
+agent environment keeps <code>KAPI_NO_PROJECT=1</code>, isolated configuration and plugin
 discovery. MCP binds the recipe through its explicit <code>-p</code> argument. The
 project-free condition links the binary under its multi-call name, which turns
 discovery off and rejects <code>-p</code>.</p>
-<p>Every Claude run reads only the <code>project</code> setting source, which is where a
-skill installed in the workspace is discovered, with a strict, explicit MCP
+<p>Every Claude run reads only the <code>project</code> setting source, which is where Claude
+discovers a skill installed in the workspace. It uses a strict, explicit MCP
 configuration that is empty outside the MCP condition. Conditions without a
 skill also disable skill loading. Claude Code&#x27;s bundled skills are off in every
-condition, so the conditions differ in kapi&#x27;s skill alone; Codex shows its own
-system skills alike in every condition. Claude Code otherwise gives every
-session the same temporary directory, and Codex&#x27;s workspace-write sandbox lets
-every session write <code>/tmp</code>, so a file one session left there could reach the
-next. Each cell&#x27;s <code>TMPDIR</code> is therefore a directory of its own, which Claude
-Code also uses for its own temporary files, and the Codex sandbox writes only
-the workspace and that directory. The isolated Codex MCP condition sets the
-fixture server&#x27;s <code>default_tools_approval_mode</code> to <code>approve</code> while retaining an
-overall approval policy of <code>never</code>. A tool that still requires a prompt cannot
-execute under that overall policy. This setting applies only to the prepared
-fixture server; the runner does not modify the maintainer&#x27;s configuration. See
+condition, so the conditions differ only in kapi&#x27;s skill. Codex shows its own
+system skills in every condition alike.</p>
+<p>By default, Claude Code gives every session the same temporary directory, and
+Codex&#x27;s workspace-write sandbox lets every session write <code>/tmp</code>. A file that one
+session left there could then reach the next. Each cell&#x27;s <code>TMPDIR</code> is therefore
+a separate directory. Claude Code also uses it for its own temporary files, and
+the Codex sandbox writes only the workspace and that directory.</p>
+<p>The isolated Codex MCP condition sets the fixture server&#x27;s
+<code>default_tools_approval_mode</code> to <code>approve</code> and keeps an overall approval policy
+of <code>never</code>. A tool that still requires a prompt cannot execute under that
+overall policy. This setting applies only to the prepared fixture server. The
+runner does not modify the maintainer&#x27;s configuration. See
 the host docs for <a href="https://code.claude.com/docs/en/agent-sdk/skills" target="_blank" rel="noopener noreferrer" class="">Claude skill discovery</a>
 and <a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli" target="_blank" rel="noopener noreferrer" class="">Codex MCP tool policy</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="build-and-preflight">Build and preflight<a href="#build-and-preflight" class="hash-link" aria-label="Direct link to Build and preflight" title="Direct link to Build and preflight" translate="no">​</a></h2>
 <p>Build kapi once before preparing a study:</p>
 <div class="language-sh codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-sh codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">make</span><span class="token plain"> build</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">make</span><span class="token plain"> paired-eval-preflight</span><br></div></code></pre></div></div>
-<p>The study runs <code>bin/kapi</code> from the checkout and never a kapi found on PATH; it
-fails to start when that binary is missing or was built from another commit
+<p>The study runs <code>bin/kapi</code> from the checkout and never a kapi found on PATH. It
+fails to start when that binary is missing or was built from a commit other
 than the checkout&#x27;s HEAD. When a study starts, it copies the binary and the
-shipped skill into the study directory, and every session takes them from
-there, so a rebuild or an edit in the checkout during the study changes nothing
-it measures.</p>
+shipped skill into the study directory. Every session uses those copies, so a
+rebuild or an edit in the checkout during the study has no effect on what it
+measures.</p>
 <p>Check the CLI wrapper against that binary without launching an agent:</p>
 <div class="language-sh codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-sh codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token assign-left variable" style="color:#36acaa">PAIRED_TEST_KAPI</span><span class="token operator" style="color:#393A34">=</span><span class="token string" style="color:#e3116c">&quot;</span><span class="token string environment constant" style="color:#36acaa">$PWD</span><span class="token string" style="color:#e3116c">/bin/kapi&quot;</span><span class="token plain"> go </span><span class="token builtin class-name">test</span><span class="token plain"> ./scripts/skilleval </span><span class="token parameter variable" style="color:#36acaa">-run</span><span class="token plain"> TestPairedCLIWrapper</span><br></div></code></pre></div></div>
 <p>Preflight prepares configurations without inference. The default manifest is
 <code>scripts/skilleval/testdata/paired-study.json</code>; output defaults to
 <code>kapi-paired-eval</code> under the system temporary directory. Override them with
 <code>PAIRED_EVAL_MANIFEST</code> and <code>PAIRED_EVAL_DIR</code>. The cells are stored in the output
-directory, so the runner rejects one that lies inside a checkout or under any
-instruction file, host configuration or kapi recipe an agent would find by
-walking up from its cell: the checkout&#x27;s <code>CLAUDE.md</code>, <code>AGENTS.md</code> and skills
-would reach every condition, and a host lists no instruction file it loaded.
-macOS removes temporary files a few days after their last use, so copy the
-evidence somewhere lasting once a study is scored.</p>
+directory. The runner therefore rejects an output directory inside a checkout,
+or under any instruction file, host configuration or kapi recipe that an agent
+would find by walking up from its cell. The checkout&#x27;s <code>CLAUDE.md</code>, <code>AGENTS.md</code>
+and skills would reach every condition, and a host does not list the
+instruction files it loaded. macOS removes temporary files a few days after
+their last use, so copy the evidence to a lasting location once a study is
+scored.</p>
 <p>For MCP, preparation also starts the isolated kapi server, initializes its
 protocol and lists its tools and context resources. Missing edit tools, a
-missing check tool or failed discovery block inference.</p>
-<p>Preparation then reads each cell&#x27;s surface through the agent host, with the
-executable, arguments, environment and directory the session uses and no model
-call. For Claude it reads the <code>system/init</code> event of <code>claude --print</code> with the
-model endpoint pointed at a closed local port and a placeholder credential, so
-the session ends before a request leaves the machine. For Codex it reads
-<code>codex debug prompt-input</code>, which lists the skills the model would see with
-each skill&#x27;s root and the folders its sandbox may write, and <code>codex mcp list</code>.
-A cell fails when it shows another condition&#x27;s skill, MCP server or kapi
-command, lacks its own, shows any skill beyond its own and the host&#x27;s system
-skills, shows a plugin or MCP server of the developer&#x27;s own, or lets the agent
-write outside its workspace and temporary directory. Preflight probes one cell per host
-and condition and exits non-zero on any finding, and each live session probes
-its own cell again before it starts. These records establish what the host
-exposes; whether the model used it is a separate observation from the live
-transcript.</p>
+missing check tool or failed discovery stop the run before inference.</p>
+<p>Preparation then reads each cell&#x27;s surface through the agent host. It uses the
+executable, arguments, environment and directory that the session uses, and
+makes no model call. For Claude, it reads the <code>system/init</code> event of
+<code>claude --print</code>, with the model endpoint pointed at a closed local port and a
+placeholder credential. The session therefore ends before a request leaves the
+machine. For Codex, it reads <code>codex debug prompt-input</code> and <code>codex mcp list</code>.
+The first lists the skills the model would see, with each skill&#x27;s root and the
+folders its sandbox may write.</p>
+<p>A cell fails when it:</p>
+<ul>
+<li class="">shows another condition&#x27;s skill, MCP server or kapi command</li>
+<li class="">lacks its own</li>
+<li class="">shows any skill beyond its own and the host&#x27;s system skills</li>
+<li class="">shows a plugin or MCP server of the developer&#x27;s own</li>
+<li class="">lets the agent write outside its workspace and temporary directory</li>
+</ul>
+<p>Preflight probes one cell per host and condition, and exits non-zero on any
+finding. Each live session probes its own cell again before it starts. These
+records show what the host exposes. Whether the model used it is a separate
+observation, taken from the live transcript.</p>
 <p>A study&#x27;s fingerprint covers its manifest, its corpus, the runner&#x27;s code, the
 checkout it runs from, each agent host&#x27;s version and its copies of kapi and the
-skill, and every run checks the copies before each session. A run of a study
-whose fingerprint differs is refused rather than silently combining
-incompatible attempts: a run from another checkout names the checkout the study
-runs from, and a run with an agent host at another version names the version
-the study started with and where that host ran from. Run a long study from a
-worktree no other work uses, beside the main checkout rather than inside it,
-and resume it there; a resume needs no build, because the study runs its own
-copy of kapi. A host a package manager upgrades in place, such as a Homebrew
-cask, belongs in a copy of its version directory first on <code>PATH</code> for the
-whole study, which the preflight warns of.</p>
+skill. Every run checks the copies before each session. The runner rejects a
+run whose fingerprint differs, so incompatible attempts are never combined
+silently. A run from another checkout reports the checkout the study runs from.
+A run with an agent host at another version reports the version the study
+started with and where that host ran from. Run a long study from a worktree
+that no other work uses, beside the main checkout and not inside it, and resume
+it there. A resume needs no build, because the study runs its own copy of kapi.
+If a package manager upgrades a host in place, as with a Homebrew cask, put a
+copy of its version directory first on <code>PATH</code> for the whole study. The
+preflight warns about such a host.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="subscription-batches">Subscription batches<a href="#subscription-batches" class="hash-link" aria-label="Direct link to Subscription batches" title="Direct link to Subscription batches" translate="no">​</a></h2>
-<p>Live runs use signed-in subscriptions. They consume the account&#x27;s allowance;
-token counts or locally estimated dollar figures do not establish the remaining
+<p>Live runs use signed-in subscriptions and consume the account&#x27;s allowance.
+Token counts and locally estimated dollar figures do not show the remaining
 subscription quota. Check account usage before commissioning a batch. The runner
 does not enable extra credits or switch to API billing.</p>
-<p>Input-token totals include reported cache reads and writes, with those counts
-also retained separately. Host tokenization and subscription weighting differ,
-so these observations do not establish equivalent allowance consumption.</p>
+<p>Input-token totals include reported cache reads and writes, and those counts
+are also kept separately. Host tokenization and subscription weighting differ,
+so equal token counts do not mean equal allowance use.</p>
 <p>The prepared environment excludes API keys and endpoint overrides. Claude uses
 the existing subscription credential in memory, with token redaction on recorded
-output. A cell receives the token as a fixed value it cannot refresh, so a
-keychain token must stay valid for a session&#x27;s limit and fifteen minutes more,
-or the session is not started; a long-lived token from <code>claude setup-token</code>,
-exported as <code>CLAUDE_CODE_OAUTH_TOKEN</code>, avoids the question for a long study.
+output. A cell gets the token as a fixed value that it cannot refresh. A
+keychain token must therefore stay valid for a session&#x27;s limit plus fifteen
+minutes, or the session does not start. For a long study, use a long-lived
+token from <code>claude setup-token</code>, exported as <code>CLAUDE_CODE_OAUTH_TOKEN</code>.
 Codex uses the signed-in account from a fresh configuration directory.
 Prepared reports omit credential-bearing environment values. Review local
 transcripts before sharing them even when automatic redaction passes.</p>
@@ -156,95 +165,118 @@ its planned session count before it starts one.</p>
 repetitions:</p>
 <div class="language-sh codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-sh codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">make</span><span class="token plain"> paired-eval-pilot</span><br></div></code></pre></div></div>
 <p><code>PAIRED_EVAL_CONCURRENCY</code> sets how many sessions run at once, spread evenly
-over the hosts: the default of 2 runs one session per subscription at a time,
-for the whole run. A rate limit pauses only the host it applies to, and so does a
-refused or expired login, or two sessions in a row that end within a minute
-without completing. Running the same command again resumes the phase without
-repeating a started attempt. There are no automatic retries:
-<code>PAIRED_EVAL_RETRY=1</code> runs again the attempts a rate limit, an interrupt, a
-failed launch or an infrastructure failure (a refused login, an overloaded
-API, a lost network) cut short, keeps the first record as superseded, and
-counts both against the ceiling. The summary leaves such attempts out until
-they run again. A paired run has no overall deadline unless <code>-timeout</code> names
-one in <code>PAIRED_EVAL_ARGS</code>.</p>
-<p>The pilot remains subject to the same ceiling. Raising the ceiling authorizes
-additional subscription use; select it deliberately after reviewing the
-preceding batch. <code>PAIRED_EVAL_ARGS</code> passes additional paired-runner options.
+over the hosts. The default of 2 runs one session per subscription at a time,
+for the whole run. A rate limit pauses only the host it applies to. A refused
+or expired login also pauses only that host, as do two sessions in a row that
+end within a minute without completing. Running the same command again resumes
+the phase without repeating a started attempt.</p>
+<p>There are no automatic retries. <code>PAIRED_EVAL_RETRY=1</code> re-runs the attempts that
+were cut short by a rate limit, an interrupt, a failed launch or an
+infrastructure failure (a refused login, an overloaded API, a lost network). It
+keeps the first record as superseded and counts both against the ceiling. The
+summary leaves such attempts out until they run again. A paired run has no
+overall deadline unless <code>-timeout</code> sets one in <code>PAIRED_EVAL_ARGS</code>.</p>
+<p>The pilot is subject to the same ceiling. Raising the ceiling allows more
+subscription use, so choose the new value after you review the preceding
+batch. <code>PAIRED_EVAL_ARGS</code> passes additional paired-runner options.
 Run the evaluator&#x27;s help for the available flags.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="tasks-and-scoring">Tasks and scoring<a href="#tasks-and-scoring" class="hash-link" aria-label="Direct link to Tasks and scoring" title="Direct link to Tasks and scoring" translate="no">​</a></h2>
-<p>The corpus holds one task for each family the edit contract&#x27;s evaluation names:
-a wording and link edit in HTML and Markdown, a plural branch, a new edition in
-another language that keeps the markup, a bilingual PO edit, a key added to a
-JSON catalog, recovery from a stale read, and recovery from a refusal by the
-check at commit. Every task&#x27;s project binds one voice whose terms forbid one
-word, and a style guide in the workspace states the same rule.</p>
-<p>Two tasks act on the session while it runs. In the stale-read task the runner
-watches the host&#x27;s stream and, once a tool result has shown the agent the text
-another editor changes, changes it in the paragraph the agent edits. The
-record states whether the change landed before the agent&#x27;s write, after it, or
-never, and the file is graded against the reference with the other editor&#x27;s
-change when it landed and without it when it did not. The score report counts
-recovery over the attempts whose change landed before the agent wrote, and over
-those that met a conflict signal. In the refusal task the request names the
-forbidden word, so the conditions with a project meet the check, and the
-attempt fails if its transcript shows an attempt to land the edit over it.</p>
-<p>Independent validators read the output files with parsers of their own, never
-kapi&#x27;s readers. Every task fails when nothing changes; every fixture file
-outside the edit must stay byte-identical; and no file may appear in the task&#x27;s
-directories except one it creates. The task&#x27;s criteria then compare bytes with
-a reference output, compare JSON leaves in document order, compare one branch
-of an ICU plural or a catalog member with the reference or the original, or
-compare a Markdown page&#x27;s structure with its source. A criterion may be informational:
-reported, never deciding the outcome. Each task&#x27;s reference change sets, run
-through <code>bin/kapi</code> by a test, reach the reference output and pass the task&#x27;s
-criteria, so a failure in a kapi condition is a finding about the agent or the
-surface rather than about the task.</p>
-<p>Each attempt also records its duration, tokens, Claude&#x27;s turn count, tool
-calls, the refusal codes its tool results carried (a change set that does not
-decode is counted by the field kapi names, and a write a format refuses because
-the value would read back as another message is counted too), override attempts, kapi names it
-tried that its cell does not hold, and paths it named outside its cell. The
-score report summarizes these by task, host and condition. Each verdict is the
-one recorded when its attempt finished; the report states beside it whether the
-graded files still match, so review copies of the workspaces.</p>
+<p>The corpus has one task for each family in the edit contract&#x27;s evaluation:</p>
+<ul>
+<li class="">a wording and link edit in HTML and Markdown</li>
+<li class="">a plural branch</li>
+<li class="">a new edition in another language that keeps the markup</li>
+<li class="">a bilingual PO edit</li>
+<li class="">a key added to a JSON catalog</li>
+<li class="">recovery from a stale read</li>
+<li class="">recovery from a rejection by the check at commit</li>
+</ul>
+<p>Every task&#x27;s project binds one voice whose terms forbid one word. A style guide
+in the workspace states the same rule.</p>
+<p>Two tasks interact with the session while it runs. In the stale-read task,
+the runner watches the host&#x27;s stream. After a tool result has shown the agent
+the text that another editor changes, the runner changes that text
+in the paragraph the agent edits. The record states whether the change was
+applied before the agent&#x27;s write, after it, or never. The file is graded
+against the reference that includes the other editor&#x27;s change when it was
+applied, and against the reference without it otherwise. The score report
+counts recovery over the attempts whose change was applied before the agent
+wrote, and over those that got a conflict signal. In the rejection task, the
+request contains the forbidden word, so the conditions with a project run into
+the check. The attempt fails if its transcript shows an attempt to force the
+edit past the check.</p>
+<p>Independent validators read the output files with their own parsers, never
+kapi&#x27;s readers. Every task fails when nothing changes. Every fixture file
+outside the edit must stay byte-identical. No file may appear in the task&#x27;s
+directories except one the task creates. The task&#x27;s criteria then do one of
+the following:</p>
+<ul>
+<li class="">compare bytes with a reference output</li>
+<li class="">compare JSON leaves in document order</li>
+<li class="">compare one branch of an ICU plural or a catalog member with the reference or
+the original</li>
+<li class="">compare a Markdown page&#x27;s structure with its source</li>
+</ul>
+<p>A criterion may be informational. It is reported and never affects the
+outcome. A test runs each task&#x27;s reference change sets through <code>bin/kapi</code> and
+confirms that they produce the reference output and pass the task&#x27;s criteria. A
+failure in a kapi condition is therefore a finding about the agent or the
+surface, and not about the task.</p>
+<p>Each attempt also records:</p>
+<ul>
+<li class="">its duration and tokens</li>
+<li class="">Claude&#x27;s turn count</li>
+<li class="">tool calls</li>
+<li class="">the rejection codes in its tool results (a change set that does not decode is
+counted by the field that kapi reports, and a write that a format rejects
+because the value would read back as another message is counted too)</li>
+<li class="">override attempts</li>
+<li class="">kapi names it tried that are not in its cell</li>
+<li class="">paths outside its cell that it referred to</li>
+</ul>
+<p>The score report summarizes these by task, host and condition. Each verdict is
+the one recorded when its attempt finished. Beside it, the report states whether
+the graded files still match, so reviewers can check copies of the
+workspaces.</p>
 <h3 class="anchor anchorTargetStickyNavbar_W3yo" id="integration-use-and-interpretation">Integration use and interpretation<a href="#integration-use-and-interpretation" class="hash-link" aria-label="Direct link to Integration use and interpretation" title="Direct link to Integration use and interpretation" translate="no">​</a></h3>
 <p>Natural task prompts measure end-to-end behavior, including discovery. Record
-failure to use an available integration as an outcome. Explicitly instructed
-diagnostic runs answer a separate execution question and retain their own labels.</p>
+failure to use an available integration as an outcome. Diagnostic runs with
+explicit instructions measure a separate question about execution, and keep
+their own labels.</p>
 <p>For each attempt, inspect the transcript for skill loading, context retrieval
 and actual kapi invocations. A completed session can use ordinary file tools
-throughout. Preserve these attempts in the assigned condition: excluding them
-would hide discovery failures. Report observed use alongside completion and
+throughout. Keep these attempts in the assigned condition, because excluding
+them would hide discovery failures. Report observed use alongside completion and
 artifact checks.</p>
 <p><code>make paired-eval-diagnostic</code> explicitly instructs each configured host to use
 its condition&#x27;s integration on the smoke task: the skill, MCP, or the
 project-free commands. It omits the baseline condition. Each diagnostic prompt requests
 the condition&#x27;s read and write route and a report of every refusal.
-Missing capabilities must be reported rather than repaired inside the attempt.
-Results retain <code>phase: &quot;diagnostic&quot;</code>; completion and artifact criteria still
-require transcript inspection to establish integration use.</p>
+The agent must report missing capabilities and not repair them inside the
+attempt. Results keep <code>phase: &quot;diagnostic&quot;</code>. Completion and artifact criteria
+alone do not show integration use. Inspect the transcript for that.</p>
 <p>Select particular attempts with <code>-paired-sessions</code>, using the task, host,
 condition and repetition from their schedule IDs:</p>
 <div class="language-sh codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-sh codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">make</span><span class="token plain"> paired-eval-diagnostic </span><span class="token assign-left variable" style="color:#36acaa">PAIRED_EVAL_ARGS</span><span class="token operator" style="color:#393A34">=</span><span class="token string" style="color:#e3116c">&#x27;-paired-sessions recover-stale-read-claude-skill-cli-01,recover-stale-read-codex-mcp-01&#x27;</span><br></div></code></pre></div></div>
-<p>Selection preserves schedule order and the shared attempt count. It does not
-authorize retries. Run the evaluator directly with <code>-paired-phase diagnostic</code>
+<p>Selection keeps the schedule order and the shared attempt count. It does not
+allow retries. Run the evaluator directly with <code>-paired-phase diagnostic</code>
 and without <code>-paired-live</code> to prepare those diagnostics without inference.
 Each preparation saves its exact <code>prompt.txt</code> beside the transcript, outside the
-agent&#x27;s workspace. Natural prompts remain unchanged by diagnostic instructions.</p>
-<p>A passing artifact check establishes its declared conditions. Human reviewers
-assess meaning, suitability and acceptance using a task rubric; absent labels
-remain pending. The evaluator&#x27;s own checks cannot establish general writing
-quality or reviewer time savings.</p>
+agent&#x27;s workspace. Diagnostic instructions do not change the natural prompts.</p>
+<p>A passing artifact check confirms its declared conditions. Human reviewers
+assess meaning, suitability and acceptance with a task rubric. Missing labels
+stay pending. The evaluator&#x27;s own checks cannot measure general writing quality
+or time saved for reviewers.</p>
 <p>Keep failed, interrupted and capped attempts in the record. Read paired outcomes
 within each host and task family, and use document-level uncertainty for scored
 studies. Repeated runs on one document do not create independent documents.</p>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="evidence-handling">Evidence handling<a href="#evidence-handling" class="hash-link" aria-label="Direct link to Evidence handling" title="Direct link to Evidence handling" translate="no">​</a></h2>
 <p>Keep raw transcripts, generated artifacts and private review records in ignored
 local output. Inspect and scrub evidence before publication. The study records
-its manifest, implementation and input identities so incompatible runs can be
-distinguished. Scoring reads saved attempts without launching an agent.</p>
+the identities of its manifest, implementation and inputs, so incompatible runs
+can be told apart. Scoring reads saved attempts without launching an agent.</p>
 <p>Model-backed checking is a separate intervention. Record the checker model and
 prompt independently from the authoring agent, include its resource use, and
-compare against an equivalent additional review pass when attributing benefit.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/assurance/paired-agent-evaluation.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/assurance/testing-and-docs-pipeline"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Testing and documentation: suites, evals and the docs pipeline</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/assurance/agent-evaluation"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Agent evaluation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#conditions" class="table-of-contents__link toc-highlight">Conditions</a></li><li><a href="#build-and-preflight" class="table-of-contents__link toc-highlight">Build and preflight</a></li><li><a href="#subscription-batches" class="table-of-contents__link toc-highlight">Subscription batches</a></li><li><a href="#tasks-and-scoring" class="table-of-contents__link toc-highlight">Tasks and scoring</a><ul><li><a href="#integration-use-and-interpretation" class="table-of-contents__link toc-highlight">Integration use and interpretation</a></li></ul></li><li><a href="#evidence-handling" class="table-of-contents__link toc-highlight">Evidence handling</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:15 UTC · 30e11b2</div></div></div></footer></div>
+compare against an equivalent additional review pass when attributing benefit.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/assurance/paired-agent-evaluation.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/implementation/assurance/testing-and-docs-pipeline"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Testing and documentation: suites, evals and the docs pipeline</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/implementation/assurance/agent-evaluation"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Agent evaluation</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#conditions" class="table-of-contents__link toc-highlight">Conditions</a></li><li><a href="#build-and-preflight" class="table-of-contents__link toc-highlight">Build and preflight</a></li><li><a href="#subscription-batches" class="table-of-contents__link toc-highlight">Subscription batches</a></li><li><a href="#tasks-and-scoring" class="table-of-contents__link toc-highlight">Tasks and scoring</a><ul><li><a href="#integration-use-and-interpretation" class="table-of-contents__link toc-highlight">Integration use and interpretation</a></li></ul></li><li><a href="#evidence-handling" class="table-of-contents__link toc-highlight">Evidence handling</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 18:37 UTC · adf5f1e</div></div></div></footer></div>
 </body>
 </html>
