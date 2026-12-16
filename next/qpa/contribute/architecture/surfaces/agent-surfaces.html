@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Agent surfaces: MCP and skills | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Agent surfaces: MCP and skills | neokapi"><meta data-rh="true" name="description" content="An AI assistant uses kapi in two ways: a shipped Agent Skill that drives the CLI, and a curated MCP server for non-CLI clients. Content and asset edits are kapi.change/v1 change sets, applied whole or not at all by the change service, sent with kapi apply on the command line and with apply_edits over MCP, where an agent reads blocks with read_blocks and records a pre-review as a decide operation with outcome prereview."><meta data-rh="true" property="og:description" content="An AI assistant uses kapi in two ways: a shipped Agent Skill that drives the CLI, and a curated MCP server for non-CLI clients. Content and asset edits are kapi.change/v1 change sets, applied whole or not at all by the change service, sent with kapi apply on the command line and with apply_edits over MCP, where an agent reads blocks with read_blocks and records a pre-review as a decide operation with outcome prereview."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,agent skill,SKILL.md,MCP,model context protocol,kapi apply,apply_edits,change set,hooks,progressive disclosure"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/agent-surfaces" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Surfaces","item":"https://neokapi.github.io/next/qpa/contribute/architecture/surfaces"},{"@type":"ListItem","position":3,"name":"Agent surfaces: MCP and skills","item":"https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.9515cb82.css">
-<script src="/next/qpa/assets/js/runtime~main.6600274e.js" defer="defer"></script>
-<script src="/next/qpa/assets/js/main.64bf621a.js" defer="defer"></script>
+<title data-rh="true">Agent surfaces: MCP and skills | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Agent surfaces: MCP and skills | neokapi"><meta data-rh="true" name="description" content="Ạṇ ẠỊ ạṣṣịṣṭạṇṭ ụṣẹṣ kapi ịṇ ṭẉọ ẉạỵṣ: ạ ṣḥịp̣p̣ẹḍ Ạg̣ẹṇṭ Ṣḳịḷḷ ṭḥạṭ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ, ạṇḍ ạ çụṛạṭẹḍ ṂÇP̣ ṣẹṛṿẹṛ f̣ọṛ ṇọṇ-ÇḶỊ çḷịẹṇṭṣ. Çọṇṭẹṇṭ ạṇḍ ạṣṣẹṭ ẹḍịṭṣ ạṛẹ kapi.çḥạṇg̣ẹ/ṿ1 çḥạṇg̣ẹ ṣẹṭṣ, ạp̣p̣ḷịẹḍ ẉḥọḷẹ ọṛ ṇọṭ ạṭ ạḷḷ ḅỵ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ, ṣẹṇṭ ẉịṭḥ kapi ạp̣p̣ḷỵ ọṇ ṭḥẹ çọṃṃạṇḍ ḷịṇẹ ạṇḍ ẉịṭḥ ạp̣p̣ḷỵ_ẹḍịṭṣ ọṿẹṛ ṂÇP̣, ẉḥẹṛẹ ạṇ ạg̣ẹṇṭ ṛẹạḍṣ ḅḷọçḳṣ ẉịṭḥ ṛẹạḍ_ḅḷọçḳṣ ạṇḍ ṛẹçọṛḍṣ ạ p̣ṛẹ-ṛẹṿịẹẉ ạṣ ạ ḍẹçịḍẹ ọp̣ẹṛạṭịọṇ ẉịṭḥ ọụṭçọṃẹ p̣ṛẹṛẹṿịẹẉ."><meta data-rh="true" property="og:description" content="Ạṇ ẠỊ ạṣṣịṣṭạṇṭ ụṣẹṣ kapi ịṇ ṭẉọ ẉạỵṣ: ạ ṣḥịp̣p̣ẹḍ Ạg̣ẹṇṭ Ṣḳịḷḷ ṭḥạṭ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ, ạṇḍ ạ çụṛạṭẹḍ ṂÇP̣ ṣẹṛṿẹṛ f̣ọṛ ṇọṇ-ÇḶỊ çḷịẹṇṭṣ. Çọṇṭẹṇṭ ạṇḍ ạṣṣẹṭ ẹḍịṭṣ ạṛẹ kapi.çḥạṇg̣ẹ/ṿ1 çḥạṇg̣ẹ ṣẹṭṣ, ạp̣p̣ḷịẹḍ ẉḥọḷẹ ọṛ ṇọṭ ạṭ ạḷḷ ḅỵ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ, ṣẹṇṭ ẉịṭḥ kapi ạp̣p̣ḷỵ ọṇ ṭḥẹ çọṃṃạṇḍ ḷịṇẹ ạṇḍ ẉịṭḥ ạp̣p̣ḷỵ_ẹḍịṭṣ ọṿẹṛ ṂÇP̣, ẉḥẹṛẹ ạṇ ạg̣ẹṇṭ ṛẹạḍṣ ḅḷọçḳṣ ẉịṭḥ ṛẹạḍ_ḅḷọçḳṣ ạṇḍ ṛẹçọṛḍṣ ạ p̣ṛẹ-ṛẹṿịẹẉ ạṣ ạ ḍẹçịḍẹ ọp̣ẹṛạṭịọṇ ẉịṭḥ ọụṭçọṃẹ p̣ṛẹṛẹṿịẹẉ."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,agent skill,SKILL.md,MCP,model context protocol,kapi apply,apply_edits,change set,hooks,progressive disclosure"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/agent-surfaces" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Surfaces","item":"https://neokapi.github.io/next/qpa/contribute/architecture/surfaces"},{"@type":"ListItem","position":3,"name":"Agent surfaces: MCP and skills","item":"https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/agent-surfaces"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.e5f7084c.css">
+<script src="/next/qpa/assets/js/runtime~main.84056944.js" defer="defer"></script>
+<script src="/next/qpa/assets/js/main.2562d696.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/qpa/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc8<!-- -->, the release in progress. <a href="/next/qpa/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Skip to main content"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/qpa/"><div class="navbar__logo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/qpa/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/qpa/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/qpa/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/qpa/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/qpa/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/qpa/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/qpa/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/qpa/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/qpa/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/next/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/next/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/next/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/next/qpa/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/architecture"><span class="linkLabel_lcsp">Architecture</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/concepts"><span class="linkLabel_lcsp">Concepts</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-model"><span class="linkLabel_lcsp">Content Model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/inline-formatting"><span class="linkLabel_lcsp">Inline Formatting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/vocabularies"><span class="linkLabel_lcsp">Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/formats"><span class="linkLabel_lcsp">Formats</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/tools"><span class="linkLabel_lcsp">Tools</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/flows"><span class="linkLabel_lcsp">Flows</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/pipeline"><span class="linkLabel_lcsp">Pipeline</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/terminology"><span class="linkLabel_lcsp">Terminology</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-preparation"><span class="linkLabel_lcsp">Content preparation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/segmentation"><span class="linkLabel_lcsp">Segmentation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/translation"><span class="linkLabel_lcsp">Translation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/prompts"><span class="linkLabel_lcsp">Prompts</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/redaction"><span class="linkLabel_lcsp">Redaction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/qpa/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tool-authoring"><span class="linkLabel_lcsp">Tool Authoring with Parameter Schemas</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/flow-authoring"><span class="linkLabel_lcsp">YAML Flow Authoring</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/script-step"><span class="linkLabel_lcsp">JavaScript Script Step</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/formats"><span class="linkLabel_lcsp">Implementing a Format</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tools"><span class="linkLabel_lcsp">Implementing a Tool</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/plugins"><span class="linkLabel_lcsp">Plugin System</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/testing"><span class="linkLabel_lcsp">Testing Strategy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/graph"><span class="linkLabel_lcsp">Graph Store Library</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/vocabularies"><span class="linkLabel_lcsp">Authoring Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/interfaces"><span class="linkLabel_lcsp">Interface Reference</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" href="/next/qpa/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/index"><span class="linkLabel_lcsp">Architecture Decisions Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/foundations"><span class="categoryLinkLabel_rIFd">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/engine"><span class="categoryLinkLabel_rIFd">Engine</span></a><button aria-label="Expand sidebar category &#x27;Engine&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/context"><span class="categoryLinkLabel_rIFd">Context</span></a><button aria-label="Expand sidebar category &#x27;Context&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/qpa/contribute/architecture/surfaces"><span class="categoryLinkLabel_rIFd">Surfaces</span></a><button aria-label="Collapse sidebar category &#x27;Surfaces&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/kapi-cli"><span class="linkLabel_lcsp">The kapi CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/kapi-desktop"><span class="linkLabel_lcsp">Kapi Desktop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/agent-surfaces"><span class="linkLabel_lcsp">Agent surfaces: MCP and skills</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/toolbox"><span class="linkLabel_lcsp">Toolbox utilities</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/i18n-runtime"><span class="linkLabel_lcsp">The i18n runtime for React</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/visual-editor"><span class="linkLabel_lcsp">The visual editor data model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/context-centric-review"><span class="linkLabel_lcsp">The review model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/in-app-help"><span class="linkLabel_lcsp">In-app help</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/multilingual"><span class="categoryLinkLabel_rIFd">Multilingual</span></a><button aria-label="Expand sidebar category &#x27;Multilingual&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/assurance"><span class="categoryLinkLabel_rIFd">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" href="/next/qpa/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/next/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/surfaces"><span>Surfaces</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Agent surfaces: MCP and skills</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Agent surfaces: MCP and skills</h1></header>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/qpa/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc8<!-- -->, the release in progress. <a href="/next/qpa/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Skip to main content"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/qpa/"><div class="navbar__logo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/qpa/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/qpa/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/qpa/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/qpa/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/qpa/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/qpa/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/qpa/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/qpa/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/qpa/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/next/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/next/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/next/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/next/qpa/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/architecture"><span class="linkLabel_lcsp">Ạṛçḥịṭẹçṭụṛẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/concepts"><span class="linkLabel_lcsp">Çọṇçẹp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-model"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ Ṃọḍẹḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/inline-formatting"><span class="linkLabel_lcsp">Ịṇḷịṇẹ F̣ọṛṃạṭṭịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/vocabularies"><span class="linkLabel_lcsp">Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/formats"><span class="linkLabel_lcsp">F̣ọṛṃạṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/tools"><span class="linkLabel_lcsp">Ṭọọḷṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/flows"><span class="linkLabel_lcsp">F̣ḷọẉṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/pipeline"><span class="linkLabel_lcsp">P̣ịp̣ẹḷịṇẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-memory"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ ṃẹṃọṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/terminology"><span class="linkLabel_lcsp">Ṭẹṛṃịṇọḷọg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-preparation"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ p̣ṛẹp̣ạṛạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/segmentation"><span class="linkLabel_lcsp">Ṣẹg̣ṃẹṇṭạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/translation"><span class="linkLabel_lcsp">Ṭṛạṇṣḷạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/prompts"><span class="linkLabel_lcsp">P̣ṛọṃp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/redaction"><span class="linkLabel_lcsp">Ṛẹḍạçṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/qpa/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tool-authoring"><span class="linkLabel_lcsp">Ṭọọḷ Ạụṭḥọṛịṇg̣ ẉịṭḥ P̣ạṛạṃẹṭẹṛ Ṣçḥẹṃạṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/flow-authoring"><span class="linkLabel_lcsp">ỴẠṂḶ F̣ḷọẉ Ạụṭḥọṛịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/script-step"><span class="linkLabel_lcsp">J̣ạṿạṢçṛịp̣ṭ Ṣçṛịp̣ṭ Ṣṭẹp̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/formats"><span class="linkLabel_lcsp">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ F̣ọṛṃạṭ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tools"><span class="linkLabel_lcsp">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ Ṭọọḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/plugins"><span class="linkLabel_lcsp">P̣ḷụg̣ịṇ Ṣỵṣṭẹṃ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/testing"><span class="linkLabel_lcsp">Ṭẹṣṭịṇg̣ Ṣṭṛạṭẹg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/graph"><span class="linkLabel_lcsp">Ģṛạp̣ḥ Ṣṭọṛẹ Ḷịḅṛạṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/vocabularies"><span class="linkLabel_lcsp">Ạụṭḥọṛịṇg̣ Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/interfaces"><span class="linkLabel_lcsp">Ịṇṭẹṛf̣ạçẹ Ṛẹf̣ẹṛẹṇçẹ</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" href="/next/qpa/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/index"><span class="linkLabel_lcsp">Ạṛçḥịṭẹçṭụṛẹ Ḍẹçịṣịọṇṣ Ọṿẹṛṿịẹẉ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/foundations"><span class="categoryLinkLabel_rIFd">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/engine"><span class="categoryLinkLabel_rIFd">Engine</span></a><button aria-label="Expand sidebar category &#x27;Engine&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/context"><span class="categoryLinkLabel_rIFd">Context</span></a><button aria-label="Expand sidebar category &#x27;Context&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/qpa/contribute/architecture/surfaces"><span class="categoryLinkLabel_rIFd">Surfaces</span></a><button aria-label="Collapse sidebar category &#x27;Surfaces&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/kapi-cli"><span class="linkLabel_lcsp">The kapi CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/kapi-desktop"><span class="linkLabel_lcsp">Kapi Desktop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/agent-surfaces"><span class="linkLabel_lcsp">Agent surfaces: MCP and skills</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/toolbox"><span class="linkLabel_lcsp">Toolbox utilities</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/i18n-runtime"><span class="linkLabel_lcsp">The i18n runtime for React</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/visual-editor"><span class="linkLabel_lcsp">The visual editor data model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/context-centric-review"><span class="linkLabel_lcsp">Ṣ-07: Ṭḥẹ ṛẹṿịẹẉ ṃọḍẹḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/surfaces/in-app-help"><span class="linkLabel_lcsp">Ṣ-08: Ịṇ-ạp̣p̣ ḥẹḷp̣</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/multilingual"><span class="categoryLinkLabel_rIFd">Multilingual</span></a><button aria-label="Expand sidebar category &#x27;Multilingual&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/assurance"><span class="categoryLinkLabel_rIFd">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/server"><span class="categoryLinkLabel_rIFd">Server</span></a><button aria-label="Expand sidebar category &#x27;Server&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" href="/next/qpa/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/next/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/surfaces"><span>Surfaces</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Agent surfaces: MCP and skills</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Ṣ-03: Ạg̣ẹṇṭ ṣụṛf̣ạçẹṣ: ṂÇP̣ ạṇḍ ṣḳịḷḷṣ</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Ṣụṃṃạṛỵ<a href="#summary" class="hash-link" aria-label="Direct link to Ṣụṃṃạṛỵ" title="Direct link to Ṣụṃṃạṛỵ" translate="no">​</a></h2>
 <p>An AI assistant uses kapi through two surfaces over one implementation. The
 <strong>Agent Skill</strong>, one short <code>SKILL.md</code> sourced at <code>host/skills/data/kapi/</code>,
 teaches an assistant that runs shell commands <em>when</em> to use kapi and
@@ -28,48 +28,48 @@ contract the change service applies for every surface. On the MCP server an
 agent reads a document&#x27;s blocks with <code>read_blocks</code> and sends the same change
 set with <code>apply_edits</code>. A pre-review is a <code>decide</code> operation with outcome
 <code>prereview</code> in such a change set, and a review decision stays a person&#x27;s.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
-<p>The assistant already writes the prose and the code. What it lacks is the
-project&#x27;s own context (what a thing is called here, what wording is approved,
-what tone applies at this location) and the ability to write an edit back into
-a <code>.docx</code> or an XLIFF without corrupting it. Those are exactly what kapi holds.</p>
-<p>In the attended workflow, the assistant authors the text and uses scoped
-findings to repair it. Format readers and writers determine the supported
-round-trip behavior; the resulting diff remains reviewable. Provider tools also
-support unattended work. A completed check gate covers its configured analyzers.
-Applicable guidance that requires semantic judgment is explicitly unassessed
-when no analyzer implements it.</p>
-<p>The connective tissue has to be cheap. An assistant&#x27;s context is finite, and a
-document describing every kapi command would crowd out the task. Hence a skill
-that stays small, and reference topics the assistant requests from the binary only
-when the task matches.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-skill-is-a-directory-and-its-source-lives-beside-the-cli">A skill is a directory, and its source sits beside the CLI<a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="hash-link" aria-label="Direct link to A skill is a directory, and its source sits beside the CLI" title="Direct link to A skill is a directory, and its source sits beside the CLI" translate="no">​</a></h3>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Çọṇṭẹx̣ṭ<a href="#context" class="hash-link" aria-label="Direct link to Çọṇṭẹx̣ṭ" title="Direct link to Çọṇṭẹx̣ṭ" translate="no">​</a></h2>
+<p>Ṭḥẹ ạṣṣịṣṭạṇṭ ạḷṛẹạḍỵ ẉṛịṭẹṣ ṭḥẹ p̣ṛọṣẹ ạṇḍ ṭḥẹ çọḍẹ. Ẉḥạṭ ịṭ ḷạçḳṣ ịṣ ṭḥẹ
+p̣ṛọj̣ẹçṭ&#x27;ṣ ọẉṇ çọṇṭẹx̣ṭ (ẉḥạṭ ạ ṭḥịṇg̣ ịṣ çạḷḷẹḍ ḥẹṛẹ, ẉḥạṭ ẉọṛḍịṇg̣ ịṣ ạp̣p̣ṛọṿẹḍ,
+ẉḥạṭ ṭọṇẹ ạp̣p̣ḷịẹṣ ạṭ ṭḥịṣ ḷọçạṭịọṇ) ạṇḍ ṭḥẹ ạḅịḷịṭỵ ṭọ ẉṛịṭẹ ạṇ ẹḍịṭ ḅạçḳ ịṇṭọ
+ạ <code>.ḍọçx̣</code> ọṛ ạṇ X̣ḶỊF̣F̣ ẉịṭḥọụṭ çọṛṛụp̣ṭịṇg̣ ịṭ. Ṭḥọṣẹ ạṛẹ ẹx̣ạçṭḷỵ ẉḥạṭ kapi ḥọḷḍṣ.</p>
+<p>Ịṇ ṭḥẹ ạṭṭẹṇḍẹḍ ẉọṛḳf̣ḷọẉ, ṭḥẹ ạṣṣịṣṭạṇṭ ạụṭḥọṛṣ ṭḥẹ ṭẹx̣ṭ ạṇḍ ụṣẹṣ ṣçọp̣ẹḍ
+f̣ịṇḍịṇg̣ṣ ṭọ ṛẹp̣ạịṛ ịṭ. F̣ọṛṃạṭ ṛẹạḍẹṛṣ ạṇḍ ẉṛịṭẹṛṣ ḍẹṭẹṛṃịṇẹ ṭḥẹ ṣụp̣p̣ọṛṭẹḍ
+ṛọụṇḍ-ṭṛịp̣ ḅẹḥạṿịọṛ; ṭḥẹ ṛẹṣụḷṭịṇg̣ ḍịf̣f̣ ṛẹṃạịṇṣ ṛẹṿịẹẉạḅḷẹ. P̣ṛọṿịḍẹṛ ṭọọḷṣ ạḷṣọ
+ṣụp̣p̣ọṛṭ ụṇạṭṭẹṇḍẹḍ ẉọṛḳ. Ạ çọṃp̣ḷẹṭẹḍ çḥẹçḳ g̣ạṭẹ çọṿẹṛṣ ịṭṣ çọṇf̣ịg̣ụṛẹḍ ạṇạḷỵẓẹṛṣ.
+Ạp̣p̣ḷịçạḅḷẹ g̣ụịḍạṇçẹ ṭḥạṭ ṛẹq̣ụịṛẹṣ ṣẹṃạṇṭịç j̣ụḍg̣ṃẹṇṭ ịṣ ẹx̣p̣ḷịçịṭḷỵ ụṇạṣṣẹṣṣẹḍ
+ẉḥẹṇ ṇọ ạṇạḷỵẓẹṛ ịṃp̣ḷẹṃẹṇṭṣ ịṭ.</p>
+<p>Ṭḥẹ çọṇṇẹçṭịṿẹ ṭịṣṣụẹ ḥạṣ ṭọ ḅẹ çḥẹạp̣. Ạṇ ạṣṣịṣṭạṇṭ&#x27;ṣ çọṇṭẹx̣ṭ ịṣ f̣ịṇịṭẹ, ạṇḍ ạ
+ḍọçụṃẹṇṭ ḍẹṣçṛịḅịṇg̣ ẹṿẹṛỵ kapi çọṃṃạṇḍ ẉọụḷḍ çṛọẉḍ ọụṭ ṭḥẹ ṭạṣḳ. Ḥẹṇçẹ ạ ṣḳịḷḷ
+ṭḥạṭ ṣṭạỵṣ ṣṃạḷḷ, ạṇḍ ṛẹf̣ẹṛẹṇçẹ ṭọp̣ịçṣ ṭḥẹ ạṣṣịṣṭạṇṭ ṛẹq̣ụẹṣṭṣ f̣ṛọṃ ṭḥẹ ḅịṇạṛỵ ọṇḷỵ
+ẉḥẹṇ ṭḥẹ ṭạṣḳ ṃạṭçḥẹṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Ḍẹçịṣịọṇ<a href="#decision" class="hash-link" aria-label="Direct link to Ḍẹçịṣịọṇ" title="Direct link to Ḍẹçịṣịọṇ" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-skill-is-a-directory-and-its-source-lives-beside-the-cli">Ạ ṣḳịḷḷ ịṣ ạ ḍịṛẹçṭọṛỵ, ạṇḍ ịṭṣ ṣọụṛçẹ ṣịṭṣ ḅẹṣịḍẹ ṭḥẹ ÇḶỊ<a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="hash-link" aria-label="Direct link to Ạ ṣḳịḷḷ ịṣ ạ ḍịṛẹçṭọṛỵ, ạṇḍ ịṭṣ ṣọụṛçẹ ṣịṭṣ ḅẹṣịḍẹ ṭḥẹ ÇḶỊ" title="Direct link to Ạ ṣḳịḷḷ ịṣ ạ ḍịṛẹçṭọṛỵ, ạṇḍ ịṭṣ ṣọụṛçẹ ṣịṭṣ ḅẹṣịḍẹ ṭḥẹ ÇḶỊ" translate="no">​</a></h3>
 <p>The source tree holds <code>SKILL.md</code> and a <code>references/</code> folder of topics; its
 file layout is in <a class="" href="/next/qpa/contribute/implementation/surfaces/agent-skill#layout">the agent skill note</a>.</p>
-<p><code>SKILL.md</code> is the <strong>four habits</strong> an assistant keeps inside other work: follow
-the rules kapi writes into <code>AGENTS.md</code> and <code>CLAUDE.md</code>, record what the project
-does every time while reading it, record the wording the person changes, and
-check what it changed before reporting the work done and reporting what the
-session recorded. Under the first habit, the assistant queries kapi only for a file no section covers,
-or for the full answer, with <code>kapi context &lt;path&gt;</code> or <code>context_read</code>. The other
-habits are each a CLI command and an MCP tool: <code>kapi context note</code> and
-<code>context_note</code> for both kinds of
-recording, and <code>kapi check</code> then <code>kapi context log --session this</code>, or
-<code>check_file</code> then <code>context_session_summary</code>. The skill teaches only the verbs
-<code>kapi context</code> lists for assistants. Review, reset and sync are a person&#x27;s,
-and an assistant can at most suggest that the person run <code>kapi context review</code>. One
-line links the edit topic,
-<code>references/edit.md</code> (<code>kapi help edit</code>), for an assistant about to change
-content inside a file, so the edit guidance is one step from the skill; the
-references folder ships with the skill in a plugin install, and <code>kapi help edit</code> prints it where <code>kapi init</code> writes <code>SKILL.md</code> alone. A last line states that
-<code>kapi help</code> lists the topics for everything else. The recording habit also lists what
-to record (names as written, the spelling variety, a word chosen over a common
-alternative) and what to leave alone (a word the project writes two ways, an
-interface label, the wording of the task), because an assistant that runs
-kapi from the shell reads the skill and no tool description. The skill&#x27;s description stays under the 1,024
-characters agent hosts load at startup, and <code>host/skills/skills_test.go</code> holds
-both limits.</p>
+<p><code>ṢḲỊḶḶ.ṃḍ</code> ịṣ ṭḥẹ <strong>f̣ọụṛ ḥạḅịṭṣ</strong> ạṇ ạṣṣịṣṭạṇṭ ḳẹẹp̣ṣ ịṇṣịḍẹ ọṭḥẹṛ ẉọṛḳ: f̣ọḷḷọẉ
+ṭḥẹ ṛụḷẹṣ kapi ẉṛịṭẹṣ ịṇṭọ <code>ẠĢẸṆṬṢ.ṃḍ</code> ạṇḍ <code>ÇḶẠỤḌẸ.ṃḍ</code>, ṛẹçọṛḍ ẉḥạṭ ṭḥẹ p̣ṛọj̣ẹçṭ
+ḍọẹṣ ẹṿẹṛỵ ṭịṃẹ ẉḥịḷẹ ṛẹạḍịṇg̣ ịṭ, ṛẹçọṛḍ ṭḥẹ ẉọṛḍịṇg̣ ṭḥẹ p̣ẹṛṣọṇ çḥạṇg̣ẹṣ, ạṇḍ
+çḥẹçḳ ẉḥạṭ ịṭ çḥạṇg̣ẹḍ ḅẹf̣ọṛẹ ṛẹp̣ọṛṭịṇg̣ ṭḥẹ ẉọṛḳ ḍọṇẹ ạṇḍ ṛẹp̣ọṛṭịṇg̣ ẉḥạṭ ṭḥẹ
+ṣẹṣṣịọṇ ṛẹçọṛḍẹḍ. Ụṇḍẹṛ ṭḥẹ f̣ịṛṣṭ ḥạḅịṭ, ṭḥẹ ạṣṣịṣṭạṇṭ q̣ụẹṛịẹṣ kapi ọṇḷỵ f̣ọṛ ạ f̣ịḷẹ ṇọ ṣẹçṭịọṇ çọṿẹṛṣ,
+ọṛ f̣ọṛ ṭḥẹ f̣ụḷḷ ạṇṣẉẹṛ, ẉịṭḥ <code>kapi çọṇṭẹx̣ṭ &lt;path&gt;</code> ọṛ <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code>. Ṭḥẹ ọṭḥẹṛ
+ḥạḅịṭṣ ạṛẹ ẹạçḥ ạ ÇḶỊ çọṃṃạṇḍ ạṇḍ ạṇ ṂÇP̣ ṭọọḷ: <code>kapi çọṇṭẹx̣ṭ ṇọṭẹ</code> ạṇḍ
+<code>çọṇṭẹx̣ṭ_ṇọṭẹ</code> f̣ọṛ ḅọṭḥ ḳịṇḍṣ ọf̣
+ṛẹçọṛḍịṇg̣, ạṇḍ <code>kapi çḥẹçḳ</code> ṭḥẹṇ <code>kapi çọṇṭẹx̣ṭ ḷọg̣ --ṣẹṣṣịọṇ ṭḥịṣ</code>, ọṛ
+<code>çḥẹçḳ_f̣ịḷẹ</code> ṭḥẹṇ <code>çọṇṭẹx̣ṭ_ṣẹṣṣịọṇ_ṣụṃṃạṛỵ</code>. Ṭḥẹ ṣḳịḷḷ ṭẹạçḥẹṣ ọṇḷỵ ṭḥẹ ṿẹṛḅṣ
+<code>kapi çọṇṭẹx̣ṭ</code> ḷịṣṭṣ f̣ọṛ ạṣṣịṣṭạṇṭṣ. Ṛẹṿịẹẉ, ṛẹṣẹṭ ạṇḍ ṣỵṇç ạṛẹ ạ p̣ẹṛṣọṇ&#x27;ṣ,
+ạṇḍ ạṇ ạṣṣịṣṭạṇṭ çạṇ ạṭ ṃọṣṭ ṣụg̣g̣ẹṣṭ ṭḥạṭ ṭḥẹ p̣ẹṛṣọṇ ṛụṇ <code>kapi çọṇṭẹx̣ṭ ṛẹṿịẹẉ</code>. Ọṇẹ
+ḷịṇẹ ḷịṇḳṣ ṭḥẹ ẹḍịṭ ṭọp̣ịç,
+<code>ṛẹf̣ẹṛẹṇçẹṣ/ẹḍịṭ.ṃḍ</code> (<code>kapi ḥẹḷp̣ ẹḍịṭ</code>), f̣ọṛ ạṇ ạṣṣịṣṭạṇṭ ạḅọụṭ ṭọ çḥạṇg̣ẹ
+çọṇṭẹṇṭ ịṇṣịḍẹ ạ f̣ịḷẹ, ṣọ ṭḥẹ ẹḍịṭ g̣ụịḍạṇçẹ ịṣ ọṇẹ ṣṭẹp̣ f̣ṛọṃ ṭḥẹ ṣḳịḷḷ; ṭḥẹ
+ṛẹf̣ẹṛẹṇçẹṣ f̣ọḷḍẹṛ ṣḥịp̣ṣ ẉịṭḥ ṭḥẹ ṣḳịḷḷ ịṇ ạ p̣ḷụg̣ịṇ ịṇṣṭạḷḷ, ạṇḍ <code>kapi ḥẹḷp̣ ẹḍịṭ</code> p̣ṛịṇṭṣ ịṭ ẉḥẹṛẹ <code>kapi ịṇịṭ</code> ẉṛịṭẹṣ <code>ṢḲỊḶḶ.ṃḍ</code> ạḷọṇẹ. Ạ ḷạṣṭ ḷịṇẹ ṣṭạṭẹṣ ṭḥạṭ
+<code>kapi ḥẹḷp̣</code> ḷịṣṭṣ ṭḥẹ ṭọp̣ịçṣ f̣ọṛ ẹṿẹṛỵṭḥịṇg̣ ẹḷṣẹ. Ṭḥẹ ṛẹçọṛḍịṇg̣ ḥạḅịṭ ạḷṣọ ḷịṣṭṣ ẉḥạṭ
+ṭọ ṛẹçọṛḍ (ṇạṃẹṣ ạṣ ẉṛịṭṭẹṇ, ṭḥẹ ṣp̣ẹḷḷịṇg̣ ṿạṛịẹṭỵ, ạ ẉọṛḍ çḥọṣẹṇ ọṿẹṛ ạ çọṃṃọṇ
+ạḷṭẹṛṇạṭịṿẹ) ạṇḍ ẉḥạṭ ṭọ ḷẹạṿẹ ạḷọṇẹ (ạ ẉọṛḍ ṭḥẹ p̣ṛọj̣ẹçṭ ẉṛịṭẹṣ ṭẉọ ẉạỵṣ, ạṇ
+ịṇṭẹṛf̣ạçẹ ḷạḅẹḷ, ṭḥẹ ẉọṛḍịṇg̣ ọf̣ ṭḥẹ ṭạṣḳ), ḅẹçạụṣẹ ạṇ ạṣṣịṣṭạṇṭ ṭḥạṭ ṛụṇṣ
+kapi f̣ṛọṃ ṭḥẹ ṣḥẹḷḷ ṛẹạḍṣ ṭḥẹ ṣḳịḷḷ ạṇḍ ṇọ ṭọọḷ ḍẹṣçṛịp̣ṭịọṇ. Ṭḥẹ ṣḳịḷḷ&#x27;ṣ ḍẹṣçṛịp̣ṭịọṇ ṣṭạỵṣ ụṇḍẹṛ ṭḥẹ 1,024
+çḥạṛạçṭẹṛṣ ạg̣ẹṇṭ ḥọṣṭṣ ḷọạḍ ạṭ ṣṭạṛṭụp̣, ạṇḍ <code>ḥọṣṭ/ṣḳịḷḷṣ/ṣḳịḷḷṣ_ṭẹṣṭ.g̣ọ</code> ḥọḷḍṣ
+ḅọṭḥ ḷịṃịṭṣ.</p>
 <p>The references carry the task detail, one per concern, and the binary serves
 them: <code>kapi help &lt;topic&gt;</code> prints one, with links between references rewritten
 as the <code>kapi help</code> command that serves each (<a class="" href="/next/qpa/contribute/architecture/surfaces/kapi-cli">the kapi CLI</a>). A
@@ -84,70 +84,70 @@ assistant proposes context from the user&#x27;s material. During a refresh, it
 compares new material with existing context and proposes changes. The user can
 keep individual suggestions in <code>kapi context review</code> or approve a prepared
 change set with <code>kapi apply refresh.jsonl</code>.</p>
-<p>The <code>i18n</code> concern is itself a tree. <code>references/i18n.md</code> detects the stack and
-routes into <code>references/i18n/</code>, driven by a machine-readable framework registry
-(<code>frameworks.yaml</code>) carrying detection signals, catalog layouts, kapi presets,
-and a maintenance-cost grade per framework.</p>
-<p>The source is in <code>host/skills/data</code> because the skill refers to specific commands
-and flags. A verb change and its skill update are then one reviewed change, and
-the reviewer sees both.</p>
-<p>Skill content is <strong>agent-actionable only</strong>: when to trigger, which command,
-what footgun to avoid. Architecture and implementation belong in these
-documents, not in a file an assistant loads into a live context window.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-skill-is-a-copy-never-a-second-tree">The skill is a copy, never a second tree<a href="#the-skill-is-a-copy-never-a-second-tree" class="hash-link" aria-label="Direct link to The skill is a copy, never a second tree" title="Direct link to The skill is a copy, never a second tree" translate="no">​</a></h3>
+<p>Ṭḥẹ <code>ị18ṇ</code> çọṇçẹṛṇ ịṣ ịṭṣẹḷf̣ ạ ṭṛẹẹ. <code>ṛẹf̣ẹṛẹṇçẹṣ/ị18ṇ.ṃḍ</code> ḍẹṭẹçṭṣ ṭḥẹ ṣṭạçḳ ạṇḍ
+ṛọụṭẹṣ ịṇṭọ <code>ṛẹf̣ẹṛẹṇçẹṣ/ị18ṇ/</code>, ḍṛịṿẹṇ ḅỵ ạ ṃạçḥịṇẹ-ṛẹạḍạḅḷẹ f̣ṛạṃẹẉọṛḳ ṛẹg̣ịṣṭṛỵ
+(<code>f̣ṛạṃẹẉọṛḳṣ.ỵạṃḷ</code>) çạṛṛỵịṇg̣ ḍẹṭẹçṭịọṇ ṣịg̣ṇạḷṣ, çạṭạḷọg̣ ḷạỵọụṭṣ, kapi p̣ṛẹṣẹṭṣ,
+ạṇḍ ạ ṃạịṇṭẹṇạṇçẹ-çọṣṭ g̣ṛạḍẹ p̣ẹṛ f̣ṛạṃẹẉọṛḳ.</p>
+<p>Ṭḥẹ ṣọụṛçẹ ịṣ ịṇ <code>ḥọṣṭ/ṣḳịḷḷṣ/ḍạṭạ</code> ḅẹçạụṣẹ ṭḥẹ ṣḳịḷḷ ṛẹf̣ẹṛṣ ṭọ ṣp̣ẹçịf̣ịç çọṃṃạṇḍṣ
+ạṇḍ f̣ḷạg̣ṣ. Ạ ṿẹṛḅ çḥạṇg̣ẹ ạṇḍ ịṭṣ ṣḳịḷḷ ụp̣ḍạṭẹ ạṛẹ ṭḥẹṇ ọṇẹ ṛẹṿịẹẉẹḍ çḥạṇg̣ẹ, ạṇḍ
+ṭḥẹ ṛẹṿịẹẉẹṛ ṣẹẹṣ ḅọṭḥ.</p>
+<p>Ṣḳịḷḷ çọṇṭẹṇṭ ịṣ <strong>ạg̣ẹṇṭ-ạçṭịọṇạḅḷẹ ọṇḷỵ</strong>: ẉḥẹṇ ṭọ ṭṛịg̣g̣ẹṛ, ẉḥịçḥ çọṃṃạṇḍ,
+ẉḥạṭ f̣ọọṭg̣ụṇ ṭọ ạṿọịḍ. Ạṛçḥịṭẹçṭụṛẹ ạṇḍ ịṃp̣ḷẹṃẹṇṭạṭịọṇ ḅẹḷọṇg̣ ịṇ ṭḥẹṣẹ
+ḍọçụṃẹṇṭṣ, ṇọṭ ịṇ ạ f̣ịḷẹ ạṇ ạṣṣịṣṭạṇṭ ḷọạḍṣ ịṇṭọ ạ ḷịṿẹ çọṇṭẹx̣ṭ ẉịṇḍọẉ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-skill-is-a-copy-never-a-second-tree">Ṭḥẹ ṣḳịḷḷ ịṣ ạ çọp̣ỵ, ṇẹṿẹṛ ạ ṣẹçọṇḍ ṭṛẹẹ<a href="#the-skill-is-a-copy-never-a-second-tree" class="hash-link" aria-label="Direct link to Ṭḥẹ ṣḳịḷḷ ịṣ ạ çọp̣ỵ, ṇẹṿẹṛ ạ ṣẹçọṇḍ ṭṛẹẹ" title="Direct link to Ṭḥẹ ṣḳịḷḷ ịṣ ạ çọp̣ỵ, ṇẹṿẹṛ ạ ṣẹçọṇḍ ṭṛẹẹ" translate="no">​</a></h3>
 <p>Several build targets distribute copies of one source tree: the Claude Code
 plugin bundle and its marketplace mirror, the portable skill collection, the
 repository&#x27;s own dogfood copy, and the copy embedded in the binary for
 <code>kapi init</code> and <code>kapi help</code>. The targets are listed in
 <a class="" href="/next/qpa/contribute/implementation/surfaces/agent-skill#distribution">the agent skill note</a>.</p>
-<p>The embedded copy is the one a release can make a promise about. A plugin
-cannot pin a CLI version, so a marketplace skill that named an unreleased
-command would break an up-to-date plugin against a released binary; the
-embedded copy is the skill the running binary was built with, and the commands
-and flags it names are the ones that binary has.</p>
-<p>The marketplace and collection repos are <strong>generated distribution artifacts</strong>,
-like a package-manager tap: never hand-edited. Publication is on kapi release,
-not on merge.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="kapi-init-wires-an-agent-up"><code>kapi init</code> wires an agent up<a href="#kapi-init-wires-an-agent-up" class="hash-link" aria-label="Direct link to kapi-init-wires-an-agent-up" title="Direct link to kapi-init-wires-an-agent-up" translate="no">​</a></h3>
-<p>A project has a voice, terms and a check gate before any assistant is
-configured to use them. The rules files state them, in the <code>AGENTS.md</code> and
-<code>CLAUDE.md</code> an agent loads before it reads anything
-(<a href="#the-rules-files" class="">below</a>). The wiring registers kapi in the files an agent host
-reads as configuration, so an agent opened in the project finds kapi with
-nothing else installed:</p>
-<table><thead><tr><th>Host</th><th>What is written</th><th>Convention</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>.mcp.json</code> (<code>mcpServers</code>), <code>.claude/skills/kapi/SKILL.md</code></td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer" class="">project MCP file</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer" class="">project skills</a></td></tr><tr><td>Cursor</td><td><code>.cursor/mcp.json</code> (<code>mcpServers</code>)</td><td><a href="https://cursor.com/docs/context/mcp" target="_blank" rel="noopener noreferrer" class="">Cursor MCP</a></td></tr><tr><td>VS Code</td><td><code>.vscode/mcp.json</code> (<code>servers</code>)</td><td><a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener noreferrer" class="">MCP configuration reference</a></td></tr><tr><td>Codex</td><td><code>.codex/config.toml</code> (<code>mcp_servers</code>, with <code>env_vars</code> naming the variables kapi resolves its roots from, <code>host.RootEnvVars</code>)</td><td>read once the person trusts the repository; Codex starts a stdio server with a fixed environment and forwards other variables only by name</td></tr><tr><td>Cross-client</td><td><code>.agents/skills/kapi/SKILL.md</code></td><td><a href="https://agentskills.io/client-implementation/adding-skills-support" target="_blank" rel="noopener noreferrer" class="">Agent Skills client guide</a></td></tr></tbody></table>
-<p>Host configuration follows each client&#x27;s documented format.
-<code>host/agentwiring_test.go</code> verifies differences such as the <code>servers</code> and
-<code>mcpServers</code> keys.</p>
-<p>Claude Code is wired unconditionally, because its MCP file sits at the project
-root and its skills directory is one kapi creates, so there is nothing to
-detect. The others are wired where the project already keeps their directory.
-<code>--agents</code> takes a list, <code>all</code>, or <code>none</code>; <code>kapi init</code> on a project that
-already has a recipe is how an existing project gains the same wiring.</p>
-<p>Five properties hold for everything written:</p>
+<p>Ṭḥẹ ẹṃḅẹḍḍẹḍ çọp̣ỵ ịṣ ṭḥẹ ọṇẹ ạ ṛẹḷẹạṣẹ çạṇ ṃạḳẹ ạ p̣ṛọṃịṣẹ ạḅọụṭ. Ạ p̣ḷụg̣ịṇ
+çạṇṇọṭ p̣ịṇ ạ ÇḶỊ ṿẹṛṣịọṇ, ṣọ ạ ṃạṛḳẹṭp̣ḷạçẹ ṣḳịḷḷ ṭḥạṭ ṇạṃẹḍ ạṇ ụṇṛẹḷẹạṣẹḍ
+çọṃṃạṇḍ ẉọụḷḍ ḅṛẹạḳ ạṇ ụp̣-ṭọ-ḍạṭẹ p̣ḷụg̣ịṇ ạg̣ạịṇṣṭ ạ ṛẹḷẹạṣẹḍ ḅịṇạṛỵ; ṭḥẹ
+ẹṃḅẹḍḍẹḍ çọp̣ỵ ịṣ ṭḥẹ ṣḳịḷḷ ṭḥẹ ṛụṇṇịṇg̣ ḅịṇạṛỵ ẉạṣ ḅụịḷṭ ẉịṭḥ, ạṇḍ ṭḥẹ çọṃṃạṇḍṣ
+ạṇḍ f̣ḷạg̣ṣ ịṭ ṇạṃẹṣ ạṛẹ ṭḥẹ ọṇẹṣ ṭḥạṭ ḅịṇạṛỵ ḥạṣ.</p>
+<p>Ṭḥẹ ṃạṛḳẹṭp̣ḷạçẹ ạṇḍ çọḷḷẹçṭịọṇ ṛẹp̣ọṣ ạṛẹ <strong>g̣ẹṇẹṛạṭẹḍ ḍịṣṭṛịḅụṭịọṇ ạṛṭịf̣ạçṭṣ</strong>,
+ḷịḳẹ ạ p̣ạçḳạg̣ẹ-ṃạṇạg̣ẹṛ ṭạp̣: ṇẹṿẹṛ ḥạṇḍ-ẹḍịṭẹḍ. P̣ụḅḷịçạṭịọṇ ịṣ ọṇ kapi ṛẹḷẹạṣẹ,
+ṇọṭ ọṇ ṃẹṛg̣ẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="kapi-init-wires-an-agent-up"><code>kapi ịṇịṭ</code> ẉịṛẹṣ ạṇ ạg̣ẹṇṭ ụp̣<a href="#kapi-init-wires-an-agent-up" class="hash-link" aria-label="Direct link to kapi-init-wires-an-agent-up" title="Direct link to kapi-init-wires-an-agent-up" translate="no">​</a></h3>
+<p>Ạ p̣ṛọj̣ẹçṭ ḥạṣ ạ ṿọịçẹ, ṭẹṛṃṣ ạṇḍ ạ çḥẹçḳ g̣ạṭẹ ḅẹf̣ọṛẹ ạṇỵ ạṣṣịṣṭạṇṭ ịṣ
+çọṇf̣ịg̣ụṛẹḍ ṭọ ụṣẹ ṭḥẹṃ. Ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ ṣṭạṭẹ ṭḥẹṃ, ịṇ ṭḥẹ <code>ẠĢẸṆṬṢ.ṃḍ</code> ạṇḍ
+<code>ÇḶẠỤḌẸ.ṃḍ</code> ạṇ ạg̣ẹṇṭ ḷọạḍṣ ḅẹf̣ọṛẹ ịṭ ṛẹạḍṣ ạṇỵṭḥịṇg̣
+(<a href="#the-rules-files" class="">ḅẹḷọẉ</a>). Ṭḥẹ ẉịṛịṇg̣ ṛẹg̣ịṣṭẹṛṣ kapi ịṇ ṭḥẹ f̣ịḷẹṣ ạṇ ạg̣ẹṇṭ ḥọṣṭ
+ṛẹạḍṣ ạṣ çọṇf̣ịg̣ụṛạṭịọṇ, ṣọ ạṇ ạg̣ẹṇṭ ọp̣ẹṇẹḍ ịṇ ṭḥẹ p̣ṛọj̣ẹçṭ f̣ịṇḍṣ kapi ẉịṭḥ
+ṇọṭḥịṇg̣ ẹḷṣẹ ịṇṣṭạḷḷẹḍ:</p>
+<table><thead><tr><th>Ḥọṣṭ</th><th>Ẉḥạṭ ịṣ ẉṛịṭṭẹṇ</th><th>Çọṇṿẹṇṭịọṇ</th></tr></thead><tbody><tr><td>Çḷạụḍẹ Çọḍẹ</td><td><code>.ṃçp̣.j̣ṣọṇ</code> (<code>ṃçp̣Ṣẹṛṿẹṛṣ</code>), <code>.çḷạụḍẹ/ṣḳịḷḷṣ/kapi/ṢḲỊḶḶ.ṃḍ</code></td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer" class="">p̣ṛọj̣ẹçṭ ṂÇP̣ f̣ịḷẹ</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer" class="">p̣ṛọj̣ẹçṭ ṣḳịḷḷṣ</a></td></tr><tr><td>Çụṛṣọṛ</td><td><code>.çụṛṣọṛ/ṃçp̣.j̣ṣọṇ</code> (<code>ṃçp̣Ṣẹṛṿẹṛṣ</code>)</td><td><a href="https://cursor.com/docs/context/mcp" target="_blank" rel="noopener noreferrer" class="">Çụṛṣọṛ ṂÇP̣</a></td></tr><tr><td>ṾṢ Çọḍẹ</td><td><code>.ṿṣçọḍẹ/ṃçp̣.j̣ṣọṇ</code> (<code>ṣẹṛṿẹṛṣ</code>)</td><td><a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener noreferrer" class="">ṂÇP̣ çọṇf̣ịg̣ụṛạṭịọṇ ṛẹf̣ẹṛẹṇçẹ</a></td></tr><tr><td>Çọḍẹx̣</td><td><code>.çọḍẹx̣/çọṇf̣ịg̣.ṭọṃḷ</code> (<code>ṃçp̣_ṣẹṛṿẹṛṣ</code>, ẉịṭḥ <code>ẹṇṿ_ṿạṛṣ</code> ṇạṃịṇg̣ ṭḥẹ ṿạṛịạḅḷẹṣ kapi ṛẹṣọḷṿẹṣ ịṭṣ ṛọọṭṣ f̣ṛọṃ, <code>ḥọṣṭ.ṚọọṭẸṇṿṾạṛṣ</code>)</td><td>ṛẹạḍ ọṇçẹ ṭḥẹ p̣ẹṛṣọṇ ṭṛụṣṭṣ ṭḥẹ ṛẹp̣ọṣịṭọṛỵ; Çọḍẹx̣ ṣṭạṛṭṣ ạ ṣṭḍịọ ṣẹṛṿẹṛ ẉịṭḥ ạ f̣ịx̣ẹḍ ẹṇṿịṛọṇṃẹṇṭ ạṇḍ f̣ọṛẉạṛḍṣ ọṭḥẹṛ ṿạṛịạḅḷẹṣ ọṇḷỵ ḅỵ ṇạṃẹ</td></tr><tr><td>Çṛọṣṣ-çḷịẹṇṭ</td><td><code>.ạg̣ẹṇṭṣ/ṣḳịḷḷṣ/kapi/ṢḲỊḶḶ.ṃḍ</code></td><td><a href="https://agentskills.io/client-implementation/adding-skills-support" target="_blank" rel="noopener noreferrer" class="">Ạg̣ẹṇṭ Ṣḳịḷḷṣ çḷịẹṇṭ g̣ụịḍẹ</a></td></tr></tbody></table>
+<p>Ḥọṣṭ çọṇf̣ịg̣ụṛạṭịọṇ f̣ọḷḷọẉṣ ẹạçḥ çḷịẹṇṭ&#x27;ṣ ḍọçụṃẹṇṭẹḍ f̣ọṛṃạṭ.
+<code>ḥọṣṭ/ạg̣ẹṇṭẉịṛịṇg̣_ṭẹṣṭ.g̣ọ</code> ṿẹṛịf̣ịẹṣ ḍịf̣f̣ẹṛẹṇçẹṣ ṣụçḥ ạṣ ṭḥẹ <code>ṣẹṛṿẹṛṣ</code> ạṇḍ
+<code>ṃçp̣Ṣẹṛṿẹṛṣ</code> ḳẹỵṣ.</p>
+<p>Çḷạụḍẹ Çọḍẹ ịṣ ẉịṛẹḍ ụṇçọṇḍịṭịọṇạḷḷỵ, ḅẹçạụṣẹ ịṭṣ ṂÇP̣ f̣ịḷẹ ṣịṭṣ ạṭ ṭḥẹ p̣ṛọj̣ẹçṭ
+ṛọọṭ ạṇḍ ịṭṣ ṣḳịḷḷṣ ḍịṛẹçṭọṛỵ ịṣ ọṇẹ kapi çṛẹạṭẹṣ, ṣọ ṭḥẹṛẹ ịṣ ṇọṭḥịṇg̣ ṭọ
+ḍẹṭẹçṭ. Ṭḥẹ ọṭḥẹṛṣ ạṛẹ ẉịṛẹḍ ẉḥẹṛẹ ṭḥẹ p̣ṛọj̣ẹçṭ ạḷṛẹạḍỵ ḳẹẹp̣ṣ ṭḥẹịṛ ḍịṛẹçṭọṛỵ.
+<code>--ạg̣ẹṇṭṣ</code> ṭạḳẹṣ ạ ḷịṣṭ, <code>ạḷḷ</code>, ọṛ <code>ṇọṇẹ</code>; <code>kapi ịṇịṭ</code> ọṇ ạ p̣ṛọj̣ẹçṭ ṭḥạṭ
+ạḷṛẹạḍỵ ḥạṣ ạ ṛẹçịp̣ẹ ịṣ ḥọẉ ạṇ ẹx̣ịṣṭịṇg̣ p̣ṛọj̣ẹçṭ g̣ạịṇṣ ṭḥẹ ṣạṃẹ ẉịṛịṇg̣.</p>
+<p>F̣ịṿẹ p̣ṛọp̣ẹṛṭịẹṣ ḥọḷḍ f̣ọṛ ẹṿẹṛỵṭḥịṇg̣ ẉṛịṭṭẹṇ:</p>
 <ul>
-<li class=""><strong>Project scope only.</strong> Every path is under the project root. Nothing under
-the user&#x27;s home directory and nothing machine-wide is read or written.</li>
-<li class=""><strong>A command, and nothing else.</strong> The entry holds the binary, the <code>mcp</code>
-verb, the project it serves and, when the recipe declares target
-languages, <code>--tools writing,translation</code>. No shell, no environment, no
-credential: these files are committed, shared, and loaded by a program that
-runs what they say.</li>
-<li class=""><strong>The entry names the project.</strong> <code>kapi mcp --project kapi.yaml</code>, so the
-server binds this project rather than whichever one is above the directory
-the host happened to start it in. The path is relative, because the file is
-shared with everyone on the project and an absolute one resolves on one
-machine.</li>
-<li class=""><strong>An entry someone else wrote is left alone.</strong> An entry called kapi that is
-exactly what kapi writes, differing only in its tool sets, is kapi&#x27;s own and
-follows the recipe. Any other entry called kapi is read and not written.</li>
-<li class=""><strong>The skill directory holds what this binary ships.</strong> <code>SKILL.md</code> is refreshed.
-A file an earlier kapi copied there (a reference file from before the skill
-was one file) is recognised by its content, against the embedded tree and the
-closed list in <code>host/skills/retired.sha256</code>, and removed. Anything else stays,
-and <code>kapi init</code> names it.</li>
+<li class=""><strong>P̣ṛọj̣ẹçṭ ṣçọp̣ẹ ọṇḷỵ.</strong> Ẹṿẹṛỵ p̣ạṭḥ ịṣ ụṇḍẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ ṛọọṭ. Ṇọṭḥịṇg̣ ụṇḍẹṛ
+ṭḥẹ ụṣẹṛ&#x27;ṣ ḥọṃẹ ḍịṛẹçṭọṛỵ ạṇḍ ṇọṭḥịṇg̣ ṃạçḥịṇẹ-ẉịḍẹ ịṣ ṛẹạḍ ọṛ ẉṛịṭṭẹṇ.</li>
+<li class=""><strong>Ạ çọṃṃạṇḍ, ạṇḍ ṇọṭḥịṇg̣ ẹḷṣẹ.</strong> Ṭḥẹ ẹṇṭṛỵ ḥọḷḍṣ ṭḥẹ ḅịṇạṛỵ, ṭḥẹ <code>ṃçp̣</code>
+ṿẹṛḅ, ṭḥẹ p̣ṛọj̣ẹçṭ ịṭ ṣẹṛṿẹṣ ạṇḍ, ẉḥẹṇ ṭḥẹ ṛẹçịp̣ẹ ḍẹçḷạṛẹṣ ṭạṛg̣ẹṭ
+ḷạṇg̣ụạg̣ẹṣ, <code>--ṭọọḷṣ ẉṛịṭịṇg̣,ṭṛạṇṣḷạṭịọṇ</code>. Ṇọ ṣḥẹḷḷ, ṇọ ẹṇṿịṛọṇṃẹṇṭ, ṇọ
+çṛẹḍẹṇṭịạḷ: ṭḥẹṣẹ f̣ịḷẹṣ ạṛẹ çọṃṃịṭṭẹḍ, ṣḥạṛẹḍ, ạṇḍ ḷọạḍẹḍ ḅỵ ạ p̣ṛọg̣ṛạṃ ṭḥạṭ
+ṛụṇṣ ẉḥạṭ ṭḥẹỵ ṣạỵ.</li>
+<li class=""><strong>Ṭḥẹ ẹṇṭṛỵ ṇạṃẹṣ ṭḥẹ p̣ṛọj̣ẹçṭ.</strong> <code>kapi ṃçp̣ --p̣ṛọj̣ẹçṭ kapi.ỵạṃḷ</code>, ṣọ ṭḥẹ
+ṣẹṛṿẹṛ ḅịṇḍṣ ṭḥịṣ p̣ṛọj̣ẹçṭ ṛạṭḥẹṛ ṭḥạṇ ẉḥịçḥẹṿẹṛ ọṇẹ ịṣ ạḅọṿẹ ṭḥẹ ḍịṛẹçṭọṛỵ
+ṭḥẹ ḥọṣṭ ḥạp̣p̣ẹṇẹḍ ṭọ ṣṭạṛṭ ịṭ ịṇ. Ṭḥẹ p̣ạṭḥ ịṣ ṛẹḷạṭịṿẹ, ḅẹçạụṣẹ ṭḥẹ f̣ịḷẹ ịṣ
+ṣḥạṛẹḍ ẉịṭḥ ẹṿẹṛỵọṇẹ ọṇ ṭḥẹ p̣ṛọj̣ẹçṭ ạṇḍ ạṇ ạḅṣọḷụṭẹ ọṇẹ ṛẹṣọḷṿẹṣ ọṇ ọṇẹ
+ṃạçḥịṇẹ.</li>
+<li class=""><strong>Ạṇ ẹṇṭṛỵ ṣọṃẹọṇẹ ẹḷṣẹ ẉṛọṭẹ ịṣ ḷẹf̣ṭ ạḷọṇẹ.</strong> Ạṇ ẹṇṭṛỵ çạḷḷẹḍ kapi ṭḥạṭ ịṣ
+ẹx̣ạçṭḷỵ ẉḥạṭ kapi ẉṛịṭẹṣ, ḍịf̣f̣ẹṛịṇg̣ ọṇḷỵ ịṇ ịṭṣ ṭọọḷ ṣẹṭṣ, ịṣ kapi&#x27;ṣ ọẉṇ ạṇḍ
+f̣ọḷḷọẉṣ ṭḥẹ ṛẹçịp̣ẹ. Ạṇỵ ọṭḥẹṛ ẹṇṭṛỵ çạḷḷẹḍ kapi ịṣ ṛẹạḍ ạṇḍ ṇọṭ ẉṛịṭṭẹṇ.</li>
+<li class=""><strong>Ṭḥẹ ṣḳịḷḷ ḍịṛẹçṭọṛỵ ḥọḷḍṣ ẉḥạṭ ṭḥịṣ ḅịṇạṛỵ ṣḥịp̣ṣ.</strong> <code>ṢḲỊḶḶ.ṃḍ</code> ịṣ ṛẹf̣ṛẹṣḥẹḍ.
+Ạ f̣ịḷẹ ạṇ ẹạṛḷịẹṛ kapi çọp̣ịẹḍ ṭḥẹṛẹ (ạ ṛẹf̣ẹṛẹṇçẹ f̣ịḷẹ f̣ṛọṃ ḅẹf̣ọṛẹ ṭḥẹ ṣḳịḷḷ
+ẉạṣ ọṇẹ f̣ịḷẹ) ịṣ ṛẹçọg̣ṇịṣẹḍ ḅỵ ịṭṣ çọṇṭẹṇṭ, ạg̣ạịṇṣṭ ṭḥẹ ẹṃḅẹḍḍẹḍ ṭṛẹẹ ạṇḍ ṭḥẹ
+çḷọṣẹḍ ḷịṣṭ ịṇ <code>ḥọṣṭ/ṣḳịḷḷṣ/ṛẹṭịṛẹḍ.ṣḥạ256</code>, ạṇḍ ṛẹṃọṿẹḍ. Ạṇỵṭḥịṇg̣ ẹḷṣẹ ṣṭạỵṣ,
+ạṇḍ <code>kapi ịṇịṭ</code> ṇạṃẹṣ ịṭ.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-rules-files">The rules files<a href="#the-rules-files" class="hash-link" aria-label="Direct link to The rules files" title="Direct link to The rules files" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-rules-files">Ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ<a href="#the-rules-files" class="hash-link" aria-label="Direct link to Ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ" title="Direct link to Ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ" translate="no">​</a></h3>
 <p>An agent reads the <code>AGENTS.md</code> or <code>CLAUDE.md</code> of its folder before any tool
 call, with the files they import, and a rule stated there is followed more
 often, at a fraction of the input, than the same rule fetched through
@@ -163,44 +163,44 @@ kept for one campaign&#x27;s pages is written into that campaign folder&#x27;s f
 Every file ends with the one line that names <code>kapi check</code>, which stays the
 gate. What goes into each file, the budget, and when the files are refreshed
 are in <a class="" href="/next/qpa/contribute/architecture/context/retrieval#rules-files">Context retrieval</a>.</p>
-<p>Four properties hold for the rules files:</p>
+<p>F̣ọụṛ p̣ṛọp̣ẹṛṭịẹṣ ḥọḷḍ f̣ọṛ ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ:</p>
 <ul>
-<li class=""><strong>kapi owns its files outright.</strong> It rewrites them whole and deletes a
-folder&#x27;s file once the folder has no rules of its own. A person&#x27;s own
-<code>AGENTS.md</code> and <code>CLAUDE.md</code> carry one line of kapi&#x27;s, the import, and kapi
-adds it only when a person sets the files up.</li>
-<li class=""><strong>An unattended run stays inside kapi&#x27;s files.</strong> A refresh after a decision,
-a sync or <code>kapi up</code> writes <code>.kapi/rules.md</code> and <code>.claude/rules/kapi-*.md</code> and
-nothing else, so CI can check its output by path.</li>
-<li class=""><strong>One copy per agent.</strong> A <code>CLAUDE.md</code> that imports <code>@AGENTS.md</code>, or is the
-same file, gets no import line of its own, so Claude Code reads the rules
-once.</li>
-<li class=""><strong>No new verb.</strong> <code>kapi init</code> and <code>kapi connect</code> set them up, the context
-surfaces refresh them, and <code>kapi context sync --files-only</code> sets them up on
-demand, which also moves the section earlier versions of kapi wrote inside
-<code>AGENTS.md</code> and <code>CLAUDE.md</code> out of them; <code>kapi init --no-rules-files</code> opts a
-project out.</li>
+<li class=""><strong>kapi ọẉṇṣ ịṭṣ f̣ịḷẹṣ ọụṭṛịg̣ḥṭ.</strong> Ịṭ ṛẹẉṛịṭẹṣ ṭḥẹṃ ẉḥọḷẹ ạṇḍ ḍẹḷẹṭẹṣ ạ
+f̣ọḷḍẹṛ&#x27;ṣ f̣ịḷẹ ọṇçẹ ṭḥẹ f̣ọḷḍẹṛ ḥạṣ ṇọ ṛụḷẹṣ ọf̣ ịṭṣ ọẉṇ. Ạ p̣ẹṛṣọṇ&#x27;ṣ ọẉṇ
+<code>ẠĢẸṆṬṢ.ṃḍ</code> ạṇḍ <code>ÇḶẠỤḌẸ.ṃḍ</code> çạṛṛỵ ọṇẹ ḷịṇẹ ọf̣ kapi&#x27;ṣ, ṭḥẹ ịṃp̣ọṛṭ, ạṇḍ kapi
+ạḍḍṣ ịṭ ọṇḷỵ ẉḥẹṇ ạ p̣ẹṛṣọṇ ṣẹṭṣ ṭḥẹ f̣ịḷẹṣ ụp̣.</li>
+<li class=""><strong>Ạṇ ụṇạṭṭẹṇḍẹḍ ṛụṇ ṣṭạỵṣ ịṇṣịḍẹ kapi&#x27;ṣ f̣ịḷẹṣ.</strong> Ạ ṛẹf̣ṛẹṣḥ ạf̣ṭẹṛ ạ ḍẹçịṣịọṇ,
+ạ ṣỵṇç ọṛ <code>kapi ụp̣</code> ẉṛịṭẹṣ <code>.kapi/ṛụḷẹṣ.ṃḍ</code> ạṇḍ <code>.çḷạụḍẹ/ṛụḷẹṣ/kapi-*.ṃḍ</code> ạṇḍ
+ṇọṭḥịṇg̣ ẹḷṣẹ, ṣọ ÇỊ çạṇ çḥẹçḳ ịṭṣ ọụṭp̣ụṭ ḅỵ p̣ạṭḥ.</li>
+<li class=""><strong>Ọṇẹ çọp̣ỵ p̣ẹṛ ạg̣ẹṇṭ.</strong> Ạ <code>ÇḶẠỤḌẸ.ṃḍ</code> ṭḥạṭ ịṃp̣ọṛṭṣ <code>@ẠĢẸṆṬṢ.ṃḍ</code>, ọṛ ịṣ ṭḥẹ
+ṣạṃẹ f̣ịḷẹ, g̣ẹṭṣ ṇọ ịṃp̣ọṛṭ ḷịṇẹ ọf̣ ịṭṣ ọẉṇ, ṣọ Çḷạụḍẹ Çọḍẹ ṛẹạḍṣ ṭḥẹ ṛụḷẹṣ
+ọṇçẹ.</li>
+<li class=""><strong>Ṇọ ṇẹẉ ṿẹṛḅ.</strong> <code>kapi ịṇịṭ</code> ạṇḍ <code>kapi çọṇṇẹçṭ</code> ṣẹṭ ṭḥẹṃ ụp̣, ṭḥẹ çọṇṭẹx̣ṭ
+ṣụṛf̣ạçẹṣ ṛẹf̣ṛẹṣḥ ṭḥẹṃ, ạṇḍ <code>kapi çọṇṭẹx̣ṭ ṣỵṇç --f̣ịḷẹṣ-ọṇḷỵ</code> ṣẹṭṣ ṭḥẹṃ ụp̣ ọṇ
+ḍẹṃạṇḍ, ẉḥịçḥ ạḷṣọ ṃọṿẹṣ ṭḥẹ ṣẹçṭịọṇ ẹạṛḷịẹṛ ṿẹṛṣịọṇṣ ọf̣ kapi ẉṛọṭẹ ịṇṣịḍẹ
+<code>ẠĢẸṆṬṢ.ṃḍ</code> ạṇḍ <code>ÇḶẠỤḌẸ.ṃḍ</code> ọụṭ ọf̣ ṭḥẹṃ; <code>kapi ịṇịṭ --ṇọ-ṛụḷẹṣ-f̣ịḷẹṣ</code> ọp̣ṭṣ ạ
+p̣ṛọj̣ẹçṭ ọụṭ.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-mcp-server-introduces-itself">The MCP server introduces itself<a href="#the-mcp-server-introduces-itself" class="hash-link" aria-label="Direct link to The MCP server introduces itself" title="Direct link to The MCP server introduces itself" translate="no">​</a></h3>
-<p><code>initialize</code> carries an <code>instructions</code> string to every client, ahead of the
-tool list and whether or not the host loads a skill. It is the only text a
-client with no skill support ever reads about kapi, so it states the task in
-about a hundred and forty words: follow the rules kapi writes, which
-<code>AGENTS.md</code> and <code>CLAUDE.md</code> load, and call <code>context_read</code> only for a file no
-rules file covers or for the full answer, which also names the old names that stay correct
-there; record with
-<code>context_note</code> consistent wording in the files (names as written, the spelling
-variety, a word chosen over a common alternative), with the path it was seen
-in, since a note applies only there, and leave alone a word they write two
-ways; record the person&#x27;s changes with <code>context_note</code> too (<code>from</code>,
-<code>to</code>, <code>path</code>); take back a mistake with its <code>withdraw</code> field; run <code>check_file</code>
-on each changed file; and, after a note, end with <code>context_session_summary</code>.</p>
-<p>It points at <code>context_read</code> rather than the <code>context://&lt;path&gt;</code> resource. Some
-clients list only concrete resources and never a resource template, so a model
-there gets the answer through the tool, which returns the same text. The
-instructions name the writing set&#x27;s tools, so a server that does not serve that
-set sends none. <code>host/mcp_instructions_test.go</code> holds the text to the names the
-writing set serves and to a word budget.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-mcp-server-introduces-itself">Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṇṭṛọḍụçẹṣ ịṭṣẹḷf̣<a href="#the-mcp-server-introduces-itself" class="hash-link" aria-label="Direct link to Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṇṭṛọḍụçẹṣ ịṭṣẹḷf̣" title="Direct link to Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṇṭṛọḍụçẹṣ ịṭṣẹḷf̣" translate="no">​</a></h3>
+<p><code>ịṇịṭịạḷịẓẹ</code> çạṛṛịẹṣ ạṇ <code>ịṇṣṭṛụçṭịọṇṣ</code> ṣṭṛịṇg̣ ṭọ ẹṿẹṛỵ çḷịẹṇṭ, ạḥẹạḍ ọf̣ ṭḥẹ
+ṭọọḷ ḷịṣṭ ạṇḍ ẉḥẹṭḥẹṛ ọṛ ṇọṭ ṭḥẹ ḥọṣṭ ḷọạḍṣ ạ ṣḳịḷḷ. Ịṭ ịṣ ṭḥẹ ọṇḷỵ ṭẹx̣ṭ ạ
+çḷịẹṇṭ ẉịṭḥ ṇọ ṣḳịḷḷ ṣụp̣p̣ọṛṭ ẹṿẹṛ ṛẹạḍṣ ạḅọụṭ kapi, ṣọ ịṭ ṣṭạṭẹṣ ṭḥẹ ṭạṣḳ ịṇ
+ạḅọụṭ ạ ḥụṇḍṛẹḍ ạṇḍ f̣ọṛṭỵ ẉọṛḍṣ: f̣ọḷḷọẉ ṭḥẹ ṛụḷẹṣ kapi ẉṛịṭẹṣ, ẉḥịçḥ
+<code>ẠĢẸṆṬṢ.ṃḍ</code> ạṇḍ <code>ÇḶẠỤḌẸ.ṃḍ</code> ḷọạḍ, ạṇḍ çạḷḷ <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code> ọṇḷỵ f̣ọṛ ạ f̣ịḷẹ ṇọ
+ṛụḷẹṣ f̣ịḷẹ çọṿẹṛṣ ọṛ f̣ọṛ ṭḥẹ f̣ụḷḷ ạṇṣẉẹṛ, ẉḥịçḥ ạḷṣọ ṇạṃẹṣ ṭḥẹ ọḷḍ ṇạṃẹṣ ṭḥạṭ ṣṭạỵ çọṛṛẹçṭ
+ṭḥẹṛẹ; ṛẹçọṛḍ ẉịṭḥ
+<code>çọṇṭẹx̣ṭ_ṇọṭẹ</code> çọṇṣịṣṭẹṇṭ ẉọṛḍịṇg̣ ịṇ ṭḥẹ f̣ịḷẹṣ (ṇạṃẹṣ ạṣ ẉṛịṭṭẹṇ, ṭḥẹ ṣp̣ẹḷḷịṇg̣
+ṿạṛịẹṭỵ, ạ ẉọṛḍ çḥọṣẹṇ ọṿẹṛ ạ çọṃṃọṇ ạḷṭẹṛṇạṭịṿẹ), ẉịṭḥ ṭḥẹ p̣ạṭḥ ịṭ ẉạṣ ṣẹẹṇ
+ịṇ, ṣịṇçẹ ạ ṇọṭẹ ạp̣p̣ḷịẹṣ ọṇḷỵ ṭḥẹṛẹ, ạṇḍ ḷẹạṿẹ ạḷọṇẹ ạ ẉọṛḍ ṭḥẹỵ ẉṛịṭẹ ṭẉọ
+ẉạỵṣ; ṛẹçọṛḍ ṭḥẹ p̣ẹṛṣọṇ&#x27;ṣ çḥạṇg̣ẹṣ ẉịṭḥ <code>çọṇṭẹx̣ṭ_ṇọṭẹ</code> ṭọọ (<code>f̣ṛọṃ</code>,
+<code>ṭọ</code>, <code>p̣ạṭḥ</code>); ṭạḳẹ ḅạçḳ ạ ṃịṣṭạḳẹ ẉịṭḥ ịṭṣ <code>ẉịṭḥḍṛạẉ</code> f̣ịẹḷḍ; ṛụṇ <code>çḥẹçḳ_f̣ịḷẹ</code>
+ọṇ ẹạçḥ çḥạṇg̣ẹḍ f̣ịḷẹ; ạṇḍ, ạf̣ṭẹṛ ạ ṇọṭẹ, ẹṇḍ ẉịṭḥ <code>çọṇṭẹx̣ṭ_ṣẹṣṣịọṇ_ṣụṃṃạṛỵ</code>.</p>
+<p>Ịṭ p̣ọịṇṭṣ ạṭ <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code> ṛạṭḥẹṛ ṭḥạṇ ṭḥẹ <code>çọṇṭẹx̣ṭ://&lt;path&gt;</code> ṛẹṣọụṛçẹ. Ṣọṃẹ
+çḷịẹṇṭṣ ḷịṣṭ ọṇḷỵ çọṇçṛẹṭẹ ṛẹṣọụṛçẹṣ ạṇḍ ṇẹṿẹṛ ạ ṛẹṣọụṛçẹ ṭẹṃp̣ḷạṭẹ, ṣọ ạ ṃọḍẹḷ
+ṭḥẹṛẹ g̣ẹṭṣ ṭḥẹ ạṇṣẉẹṛ ṭḥṛọụg̣ḥ ṭḥẹ ṭọọḷ, ẉḥịçḥ ṛẹṭụṛṇṣ ṭḥẹ ṣạṃẹ ṭẹx̣ṭ. Ṭḥẹ
+ịṇṣṭṛụçṭịọṇṣ ṇạṃẹ ṭḥẹ ẉṛịṭịṇg̣ ṣẹṭ&#x27;ṣ ṭọọḷṣ, ṣọ ạ ṣẹṛṿẹṛ ṭḥạṭ ḍọẹṣ ṇọṭ ṣẹṛṿẹ ṭḥạṭ
+ṣẹṭ ṣẹṇḍṣ ṇọṇẹ. <code>ḥọṣṭ/ṃçp̣_ịṇṣṭṛụçṭịọṇṣ_ṭẹṣṭ.g̣ọ</code> ḥọḷḍṣ ṭḥẹ ṭẹx̣ṭ ṭọ ṭḥẹ ṇạṃẹṣ ṭḥẹ
+ẉṛịṭịṇg̣ ṣẹṭ ṣẹṛṿẹṣ ạṇḍ ṭọ ạ ẉọṛḍ ḅụḍg̣ẹṭ.</p>
 <p>The server also writes one row into the workspace saying that an agent is at
 work: the session id it records operations under, the project, the client&#x27;s own
 name from <code>initialize</code>, when the session opened and when it was last seen. A
@@ -228,109 +228,109 @@ whether the agent discovers the available integration. Results retain failed
 attempts and distinguish these outcomes from human judgments of the content.
 The <a class="" href="/next/qpa/contribute/implementation/assurance/paired-agent-evaluation">paired evaluation runner</a>
 records the model and integration configuration for each attempt.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="three-hooks-and-a-protocol-for-failing-open">Three hooks, and a protocol for failing open<a href="#three-hooks-and-a-protocol-for-failing-open" class="hash-link" aria-label="Direct link to Three hooks, and a protocol for failing open" title="Direct link to Three hooks, and a protocol for failing open" translate="no">​</a></h3>
-<p>The Claude Code plugin ships three project-scoped hooks that drive kapi rather
-than being kapi:</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="three-hooks-and-a-protocol-for-failing-open">Ṭḥṛẹẹ ḥọọḳṣ, ạṇḍ ạ p̣ṛọṭọçọḷ f̣ọṛ f̣ạịḷịṇg̣ ọp̣ẹṇ<a href="#three-hooks-and-a-protocol-for-failing-open" class="hash-link" aria-label="Direct link to Ṭḥṛẹẹ ḥọọḳṣ, ạṇḍ ạ p̣ṛọṭọçọḷ f̣ọṛ f̣ạịḷịṇg̣ ọp̣ẹṇ" title="Direct link to Ṭḥṛẹẹ ḥọọḳṣ, ạṇḍ ạ p̣ṛọṭọçọḷ f̣ọṛ f̣ạịḷịṇg̣ ọp̣ẹṇ" translate="no">​</a></h3>
+<p>Ṭḥẹ Çḷạụḍẹ Çọḍẹ p̣ḷụg̣ịṇ ṣḥịp̣ṣ ṭḥṛẹẹ p̣ṛọj̣ẹçṭ-ṣçọp̣ẹḍ ḥọọḳṣ ṭḥạṭ ḍṛịṿẹ kapi ṛạṭḥẹṛ
+ṭḥạṇ ḅẹịṇg̣ kapi:</p>
 <ul>
-<li class="">a <strong>PostToolUse</strong> hook on <code>Edit|Write|MultiEdit</code> running
-<code>kapi hook post-edit</code>, which runs the writing check (<code>kapi check &lt;file&gt;</code>) on
-the one file an edit wrote and returns a failing finding beside the edit&#x27;s
-result as <code>{&quot;decision&quot;:&quot;block&quot;,&quot;reason&quot;:…}</code>, so the assistant corrects the
-file before it reports done;</li>
-<li class="">a <strong>Stop</strong> hook running <code>kapi hook stop</code>, which runs the project&#x27;s ship gates
-and keeps the assistant working until they are green;</li>
-<li class="">a <strong>PreToolUse</strong> hook running <code>kapi hook pre-edit</code>, which blocks direct
-hand-edits of files the project generates as translation targets.</li>
+<li class="">ạ <strong>P̣ọṣṭṬọọḷỤṣẹ</strong> ḥọọḳ ọṇ <code>Ẹḍịṭ|Ẉṛịṭẹ|ṂụḷṭịẸḍịṭ</code> ṛụṇṇịṇg̣
+<code>kapi ḥọọḳ p̣ọṣṭ-ẹḍịṭ</code>, ẉḥịçḥ ṛụṇṣ ṭḥẹ ẉṛịṭịṇg̣ çḥẹçḳ (<code>kapi çḥẹçḳ &lt;file&gt;</code>) ọṇ
+ṭḥẹ ọṇẹ f̣ịḷẹ ạṇ ẹḍịṭ ẉṛọṭẹ ạṇḍ ṛẹṭụṛṇṣ ạ f̣ạịḷịṇg̣ f̣ịṇḍịṇg̣ ḅẹṣịḍẹ ṭḥẹ ẹḍịṭ&#x27;ṣ
+ṛẹṣụḷṭ ạṣ <code>{&quot;decision&quot;:&quot;block&quot;,&quot;reason&quot;:…}</code>, ṣọ ṭḥẹ ạṣṣịṣṭạṇṭ çọṛṛẹçṭṣ ṭḥẹ
+f̣ịḷẹ ḅẹf̣ọṛẹ ịṭ ṛẹp̣ọṛṭṣ ḍọṇẹ;</li>
+<li class="">ạ <strong>Ṣṭọp̣</strong> ḥọọḳ ṛụṇṇịṇg̣ <code>kapi ḥọọḳ ṣṭọp̣</code>, ẉḥịçḥ ṛụṇṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣḥịp̣ g̣ạṭẹṣ
+ạṇḍ ḳẹẹp̣ṣ ṭḥẹ ạṣṣịṣṭạṇṭ ẉọṛḳịṇg̣ ụṇṭịḷ ṭḥẹỵ ạṛẹ g̣ṛẹẹṇ;</li>
+<li class="">ạ <strong>P̣ṛẹṬọọḷỤṣẹ</strong> ḥọọḳ ṛụṇṇịṇg̣ <code>kapi ḥọọḳ p̣ṛẹ-ẹḍịṭ</code>, ẉḥịçḥ ḅḷọçḳṣ ḍịṛẹçṭ
+ḥạṇḍ-ẹḍịṭṣ ọf̣ f̣ịḷẹṣ ṭḥẹ p̣ṛọj̣ẹçṭ g̣ẹṇẹṛạṭẹṣ ạṣ ṭṛạṇṣḷạṭịọṇ ṭạṛg̣ẹṭṣ.</li>
 </ul>
-<p>Both <strong>fail open</strong>. A guard that cannot evaluate must never block work that has
-nothing wrong with it: failing closed on an unparseable payload would stop an
-unrelated edit, or trap an assistant that has finished.</p>
-<p>What fail-open needs is a way to <em>say so</em>, because the zero value of a hook
-payload is indistinguishable from a legitimate one. An empty file path reads as
-&quot;nothing to guard&quot;; an empty working directory lets the project walk run from
-wherever the hook process started. Both allow, and neither leaves a trace, so
-without the protocol below a guard that never ran looks exactly like a guard
-that passed.</p>
-<table><thead><tr><th>Situation</th><th>stdout</th><th>Exit</th></tr></thead><tbody><tr><td>Guard evaluated, verdict negative</td><td>the decision shape, with a reason</td><td>0</td></tr><tr><td>Guard evaluated, nothing to report</td><td>nothing</td><td>0</td></tr><tr><td>Guard could not run</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code>, and the same warning on stderr, naming the hook</td><td>0</td></tr><tr><td>Guard evaluated, gates did not run</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code> naming the <code>did_not_run_cause</code>, and the same warning on stderr</td><td>0</td></tr></tbody></table>
-<p>Three consequences follow.</p>
+<p>Ḅọṭḥ <strong>f̣ạịḷ ọp̣ẹṇ</strong>. Ạ g̣ụạṛḍ ṭḥạṭ çạṇṇọṭ ẹṿạḷụạṭẹ ṃụṣṭ ṇẹṿẹṛ ḅḷọçḳ ẉọṛḳ ṭḥạṭ ḥạṣ
+ṇọṭḥịṇg̣ ẉṛọṇg̣ ẉịṭḥ ịṭ: f̣ạịḷịṇg̣ çḷọṣẹḍ ọṇ ạṇ ụṇp̣ạṛṣẹạḅḷẹ p̣ạỵḷọạḍ ẉọụḷḍ ṣṭọp̣ ạṇ
+ụṇṛẹḷạṭẹḍ ẹḍịṭ, ọṛ ṭṛạp̣ ạṇ ạṣṣịṣṭạṇṭ ṭḥạṭ ḥạṣ f̣ịṇịṣḥẹḍ.</p>
+<p>Ẉḥạṭ f̣ạịḷ-ọp̣ẹṇ ṇẹẹḍṣ ịṣ ạ ẉạỵ ṭọ <em>ṣạỵ ṣọ</em>, ḅẹçạụṣẹ ṭḥẹ ẓẹṛọ ṿạḷụẹ ọf̣ ạ ḥọọḳ
+p̣ạỵḷọạḍ ịṣ ịṇḍịṣṭịṇg̣ụịṣḥạḅḷẹ f̣ṛọṃ ạ ḷẹg̣ịṭịṃạṭẹ ọṇẹ. Ạṇ ẹṃp̣ṭỵ f̣ịḷẹ p̣ạṭḥ ṛẹạḍṣ ạṣ
+&quot;ṇọṭḥịṇg̣ ṭọ g̣ụạṛḍ&quot;; ạṇ ẹṃp̣ṭỵ ẉọṛḳịṇg̣ ḍịṛẹçṭọṛỵ ḷẹṭṣ ṭḥẹ p̣ṛọj̣ẹçṭ ẉạḷḳ ṛụṇ f̣ṛọṃ
+ẉḥẹṛẹṿẹṛ ṭḥẹ ḥọọḳ p̣ṛọçẹṣṣ ṣṭạṛṭẹḍ. Ḅọṭḥ ạḷḷọẉ, ạṇḍ ṇẹịṭḥẹṛ ḷẹạṿẹṣ ạ ṭṛạçẹ, ṣọ
+ẉịṭḥọụṭ ṭḥẹ p̣ṛọṭọçọḷ ḅẹḷọẉ ạ g̣ụạṛḍ ṭḥạṭ ṇẹṿẹṛ ṛạṇ ḷọọḳṣ ẹx̣ạçṭḷỵ ḷịḳẹ ạ g̣ụạṛḍ
+ṭḥạṭ p̣ạṣṣẹḍ.</p>
+<table><thead><tr><th>Ṣịṭụạṭịọṇ</th><th>ṣṭḍọụṭ</th><th>Ẹx̣ịṭ</th></tr></thead><tbody><tr><td>Ģụạṛḍ ẹṿạḷụạṭẹḍ, ṿẹṛḍịçṭ ṇẹg̣ạṭịṿẹ</td><td>ṭḥẹ ḍẹçịṣịọṇ ṣḥạp̣ẹ, ẉịṭḥ ạ ṛẹạṣọṇ</td><td>0</td></tr><tr><td>Ģụạṛḍ ẹṿạḷụạṭẹḍ, ṇọṭḥịṇg̣ ṭọ ṛẹp̣ọṛṭ</td><td>ṇọṭḥịṇg̣</td><td>0</td></tr><tr><td>Ģụạṛḍ çọụḷḍ ṇọṭ ṛụṇ</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code>, ạṇḍ ṭḥẹ ṣạṃẹ ẉạṛṇịṇg̣ ọṇ ṣṭḍẹṛṛ, ṇạṃịṇg̣ ṭḥẹ ḥọọḳ</td><td>0</td></tr><tr><td>Ģụạṛḍ ẹṿạḷụạṭẹḍ, g̣ạṭẹṣ ḍịḍ ṇọṭ ṛụṇ</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code> ṇạṃịṇg̣ ṭḥẹ <code>ḍịḍ_ṇọṭ_ṛụṇ_çạụṣẹ</code>, ạṇḍ ṭḥẹ ṣạṃẹ ẉạṛṇịṇg̣ ọṇ ṣṭḍẹṛṛ</td><td>0</td></tr></tbody></table>
+<p>Ṭḥṛẹẹ çọṇṣẹq̣ụẹṇçẹṣ f̣ọḷḷọẉ.</p>
 <p><strong>The verdict is in the JSON, never in the exit code.</strong> A non-zero exit
 reads as a broken hook, so reporting a denial there converts an enforced decision
 into a hook error. A denial is exit 0 with the verdict in the payload. In
 particular it never uses <code>ExitGate</code> (3): that code belongs to a human or a CI
 step running the gate directly (<a class="" href="/next/qpa/contribute/architecture/surfaces/kapi-cli">the kapi CLI</a>). The hook <em>drives</em>
 the gate; it is not the gate.</p>
-<p><strong>A payload carrying only <code>systemMessage</code> carries no decision</strong>, so the normal
-permission flow is untouched and fail-open is preserved exactly.</p>
-<p><strong>The warning goes to stderr as well</strong>, naming the hook, because a hand-run or CI
-invocation has no session to surface a <code>systemMessage</code> into.</p>
-<p>The discriminating case: <strong>no payload at all is not a failure</strong>. When stdin is a
-character device, the command was run by hand with nothing piped in; there is
-nothing to read and nothing to report. Likewise &quot;there is no kapi project here&quot;
-is nothing to gate, not a guard that failed. Warning on either would make every
-session outside a project noisy, which is how a guard gets uninstalled.</p>
-<p>These are the assistant-integration hooks.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-two-loops-the-skill-drives">The two loops the skill drives<a href="#the-two-loops-the-skill-drives" class="hash-link" aria-label="Direct link to The two loops the skill drives" title="Direct link to The two loops the skill drives" translate="no">​</a></h3>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:320px;max-width:416px"><svg viewBox="0 0 416 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cycle: Read then Edit then Write then Check, then back to start"><defs><marker id="kdx-arrow-cyc" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><path d="M280.62236868832474,112.46994417411331 A 120 120 0 0 1 303.53005582588673,135.37763131167526" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M303.53005582588673,280.62236868832474 A 120 120 0 0 1 280.62236868832474,303.5300558258867" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M135.37763131167526,303.53005582588673 A 120 120 0 0 1 112.46994417411331,280.62236868832474" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M112.46994417411328,135.37763131167526 A 120 120 0 0 1 135.3776313116752,112.46994417411334" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><g><rect x="160" y="67" width="96" height="42" rx="9" class="kdx-box"></rect><text x="208" y="87" text-anchor="middle" font-size="11.5" class="kdx-label">Read</text><text x="208" y="99" text-anchor="middle" font-size="8.5" class="kdx-note">kapi inspect</text></g><g><rect x="256" y="187" width="144" height="42" rx="9" class="kdx-box"></rect><text x="328" y="207" text-anchor="middle" font-size="11.5" class="kdx-label">Edit</text><text x="328" y="219" text-anchor="middle" font-size="8.5" class="kdx-note">the assistant writes</text></g><g><rect x="166" y="307" width="84" height="42" rx="9" class="kdx-box"></rect><text x="208" y="327" text-anchor="middle" font-size="11.5" class="kdx-label">Write</text><text x="208" y="339" text-anchor="middle" font-size="8.5" class="kdx-note">kapi apply</text></g><g><rect x="25" y="187.00000000000003" width="126" height="42" rx="9" class="kdx-box"></rect><text x="88" y="207.00000000000003" text-anchor="middle" font-size="11.5" class="kdx-label">Check</text><text x="88" y="219.00000000000003" text-anchor="middle" font-size="8.5" class="kdx-note">kapi check &lt;path&gt;</text></g></svg></div></div><p class="kdx-caption">The edit loop: the assistant supplies the words; kapi reads, applies and checks the content. Findings guide revisions, while unsupported guidance remains for review.</p></div>
-<p><strong>Editing existing content.</strong> <code>kapi inspect</code> is the read leg: it reads any
-format through the change service into one read record per block: the block&#x27;s
-reference (<code>ref</code>: document, block key and edition) and the revision of its text
-(<code>rev</code>), the text with inline codes rendered as <code>&lt;x id=&quot;…&quot;/&gt;</code> placeholders so an
-edit can round-trip, each code with the attributes an edit may change, its
-plurals and selects with the path to each branch, its other editions, the
-operations it accepts, and its structural role and nesting level. The assistant
-rewrites the text and returns a change set whose operations copy <code>ref</code> into
-<code>at</code> and <code>rev</code> into <code>if_match</code>; <code>kapi apply</code> writes it.</p>
-<p><strong>Creating new content.</strong> With no frozen source, the assistant authors in a
-<em>generative</em> format, one whose writer can produce a document from the content
-model alone, and uses <code>kapi inspect</code> or <code>kapi inspect --stats</code> to parse it back as the
-first check, then <code>kapi check</code> as the voice-and-terminology gate, revising until
-green. Binary office formats are editable but not generative: authored
-elsewhere, edited in place.</p>
-<p>Both loops are provider-free by default. The assistant is the writer; kapi is the
-format engine and the checker.</p>
-<p>In the ordinary authoring loop, the assistant follows the rules files while editing, runs
-<code>kapi context &lt;path&gt;</code> only where they do not cover a file, and runs
-<code>kapi check &lt;path&gt;</code> afterwards. The file path determines the applicable voice
-channel and terms. The assistant reads analyzer coverage alongside findings;
-a passing score establishes only the checks that ran. In a repository the loop
-checks the change rather than the project: <code>kapi check --diff-against HEAD</code>
-checks each content block the edit touched, whole, and reports the lines it
-spans, so the check costs one read per changed file and runs after every edit.
-<code>kapi check --ship</code> enforces project release policy when that is part of the
-task.</p>
-<p>For MCP, a file the rules files do not cover is answered by <code>context_read</code>,
-which returns the text of the <code>context://&lt;path&gt;</code> resource.
-<code>check_file</code> checks saved content in its project scope. A draft can be checked
-with <code>check_text</code> and <code>context_path</code>, the intended project-relative destination.
-This binds the same voice and terms without reading the destination file.
-Explicit profile overrides belong to unscoped snippet checks and cannot be
-combined with <code>context_path</code>. A bound-context failure is an operation error.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="kapi-apply-the-write-verb-for-content-and-assets"><code>kapi apply</code>, the write verb for content and assets<a href="#kapi-apply-the-write-verb-for-content-and-assets" class="hash-link" aria-label="Direct link to kapi-apply-the-write-verb-for-content-and-assets" title="Direct link to kapi-apply-the-write-verb-for-content-and-assets" translate="no">​</a></h3>
+<p><strong>Ạ p̣ạỵḷọạḍ çạṛṛỵịṇg̣ ọṇḷỵ <code>ṣỵṣṭẹṃṂẹṣṣạg̣ẹ</code> çạṛṛịẹṣ ṇọ ḍẹçịṣịọṇ</strong>, ṣọ ṭḥẹ ṇọṛṃạḷ
+p̣ẹṛṃịṣṣịọṇ f̣ḷọẉ ịṣ ụṇṭọụçḥẹḍ ạṇḍ f̣ạịḷ-ọp̣ẹṇ ịṣ p̣ṛẹṣẹṛṿẹḍ ẹx̣ạçṭḷỵ.</p>
+<p><strong>Ṭḥẹ ẉạṛṇịṇg̣ g̣ọẹṣ ṭọ ṣṭḍẹṛṛ ạṣ ẉẹḷḷ</strong>, ṇạṃịṇg̣ ṭḥẹ ḥọọḳ, ḅẹçạụṣẹ ạ ḥạṇḍ-ṛụṇ ọṛ ÇỊ
+ịṇṿọçạṭịọṇ ḥạṣ ṇọ ṣẹṣṣịọṇ ṭọ ṣụṛf̣ạçẹ ạ <code>ṣỵṣṭẹṃṂẹṣṣạg̣ẹ</code> ịṇṭọ.</p>
+<p>Ṭḥẹ ḍịṣçṛịṃịṇạṭịṇg̣ çạṣẹ: <strong>ṇọ p̣ạỵḷọạḍ ạṭ ạḷḷ ịṣ ṇọṭ ạ f̣ạịḷụṛẹ</strong>. Ẉḥẹṇ ṣṭḍịṇ ịṣ ạ
+çḥạṛạçṭẹṛ ḍẹṿịçẹ, ṭḥẹ çọṃṃạṇḍ ẉạṣ ṛụṇ ḅỵ ḥạṇḍ ẉịṭḥ ṇọṭḥịṇg̣ p̣ịp̣ẹḍ ịṇ; ṭḥẹṛẹ ịṣ
+ṇọṭḥịṇg̣ ṭọ ṛẹạḍ ạṇḍ ṇọṭḥịṇg̣ ṭọ ṛẹp̣ọṛṭ. Ḷịḳẹẉịṣẹ &quot;ṭḥẹṛẹ ịṣ ṇọ kapi p̣ṛọj̣ẹçṭ ḥẹṛẹ&quot;
+ịṣ ṇọṭḥịṇg̣ ṭọ g̣ạṭẹ, ṇọṭ ạ g̣ụạṛḍ ṭḥạṭ f̣ạịḷẹḍ. Ẉạṛṇịṇg̣ ọṇ ẹịṭḥẹṛ ẉọụḷḍ ṃạḳẹ ẹṿẹṛỵ
+ṣẹṣṣịọṇ ọụṭṣịḍẹ ạ p̣ṛọj̣ẹçṭ ṇọịṣỵ, ẉḥịçḥ ịṣ ḥọẉ ạ g̣ụạṛḍ g̣ẹṭṣ ụṇịṇṣṭạḷḷẹḍ.</p>
+<p>Ṭḥẹṣẹ ạṛẹ ṭḥẹ ạṣṣịṣṭạṇṭ-ịṇṭẹg̣ṛạṭịọṇ ḥọọḳṣ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-two-loops-the-skill-drives">Ṭḥẹ ṭẉọ ḷọọp̣ṣ ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ<a href="#the-two-loops-the-skill-drives" class="hash-link" aria-label="Direct link to Ṭḥẹ ṭẉọ ḷọọp̣ṣ ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ" title="Direct link to Ṭḥẹ ṭẉọ ḷọọp̣ṣ ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ" translate="no">​</a></h3>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:320px;max-width:416px"><svg viewBox="0 0 416 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cycle: Read then Edit then Write then Check, then back to start"><defs><marker id="kdx-arrow-cyc" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><path d="M280.62236868832474,112.46994417411331 A 120 120 0 0 1 303.53005582588673,135.37763131167526" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M303.53005582588673,280.62236868832474 A 120 120 0 0 1 280.62236868832474,303.5300558258867" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M135.37763131167526,303.53005582588673 A 120 120 0 0 1 112.46994417411331,280.62236868832474" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M112.46994417411328,135.37763131167526 A 120 120 0 0 1 135.3776313116752,112.46994417411334" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><g><rect x="160" y="67" width="96" height="42" rx="9" class="kdx-box"></rect><text x="208" y="87" text-anchor="middle" font-size="11.5" class="kdx-label">Read</text><text x="208" y="99" text-anchor="middle" font-size="8.5" class="kdx-note">kapi inspect</text></g><g><rect x="256" y="187" width="144" height="42" rx="9" class="kdx-box"></rect><text x="328" y="207" text-anchor="middle" font-size="11.5" class="kdx-label">Edit</text><text x="328" y="219" text-anchor="middle" font-size="8.5" class="kdx-note">the assistant writes</text></g><g><rect x="166" y="307" width="84" height="42" rx="9" class="kdx-box"></rect><text x="208" y="327" text-anchor="middle" font-size="11.5" class="kdx-label">Write</text><text x="208" y="339" text-anchor="middle" font-size="8.5" class="kdx-note">kapi apply</text></g><g><rect x="25" y="187.00000000000003" width="126" height="42" rx="9" class="kdx-box"></rect><text x="88" y="207.00000000000003" text-anchor="middle" font-size="11.5" class="kdx-label">Check</text><text x="88" y="219.00000000000003" text-anchor="middle" font-size="8.5" class="kdx-note">kapi check &lt;path&gt;</text></g></svg></div></div><p class="kdx-caption">Ṭḥẹ ẹḍịṭ ḷọọp̣: ṭḥẹ ạṣṣịṣṭạṇṭ ṣụp̣p̣ḷịẹṣ ṭḥẹ ẉọṛḍṣ; kapi ṛẹạḍṣ, ạp̣p̣ḷịẹṣ ạṇḍ çḥẹçḳṣ ṭḥẹ çọṇṭẹṇṭ. F̣ịṇḍịṇg̣ṣ g̣ụịḍẹ ṛẹṿịṣịọṇṣ, ẉḥịḷẹ ụṇṣụp̣p̣ọṛṭẹḍ g̣ụịḍạṇçẹ ṛẹṃạịṇṣ f̣ọṛ ṛẹṿịẹẉ.</p></div>
+<p><strong>Ẹḍịṭịṇg̣ ẹx̣ịṣṭịṇg̣ çọṇṭẹṇṭ.</strong> <code>kapi ịṇṣp̣ẹçṭ</code> ịṣ ṭḥẹ ṛẹạḍ ḷẹg̣: ịṭ ṛẹạḍṣ ạṇỵ
+f̣ọṛṃạṭ ṭḥṛọụg̣ḥ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ ịṇṭọ ọṇẹ ṛẹạḍ ṛẹçọṛḍ p̣ẹṛ ḅḷọçḳ: ṭḥẹ ḅḷọçḳ&#x27;ṣ
+ṛẹf̣ẹṛẹṇçẹ (<code>ṛẹf̣</code>: ḍọçụṃẹṇṭ, ḅḷọçḳ ḳẹỵ ạṇḍ ẹḍịṭịọṇ) ạṇḍ ṭḥẹ ṛẹṿịṣịọṇ ọf̣ ịṭṣ ṭẹx̣ṭ
+(<code>ṛẹṿ</code>), ṭḥẹ ṭẹx̣ṭ ẉịṭḥ ịṇḷịṇẹ çọḍẹṣ ṛẹṇḍẹṛẹḍ ạṣ <code>&lt;x id=&quot;…&quot;/&gt;</code> p̣ḷạçẹḥọḷḍẹṛṣ ṣọ ạṇ
+ẹḍịṭ çạṇ ṛọụṇḍ-ṭṛịp̣, ẹạçḥ çọḍẹ ẉịṭḥ ṭḥẹ ạṭṭṛịḅụṭẹṣ ạṇ ẹḍịṭ ṃạỵ çḥạṇg̣ẹ, ịṭṣ
+p̣ḷụṛạḷṣ ạṇḍ ṣẹḷẹçṭṣ ẉịṭḥ ṭḥẹ p̣ạṭḥ ṭọ ẹạçḥ ḅṛạṇçḥ, ịṭṣ ọṭḥẹṛ ẹḍịṭịọṇṣ, ṭḥẹ
+ọp̣ẹṛạṭịọṇṣ ịṭ ạççẹp̣ṭṣ, ạṇḍ ịṭṣ ṣṭṛụçṭụṛạḷ ṛọḷẹ ạṇḍ ṇẹṣṭịṇg̣ ḷẹṿẹḷ. Ṭḥẹ ạṣṣịṣṭạṇṭ
+ṛẹẉṛịṭẹṣ ṭḥẹ ṭẹx̣ṭ ạṇḍ ṛẹṭụṛṇṣ ạ çḥạṇg̣ẹ ṣẹṭ ẉḥọṣẹ ọp̣ẹṛạṭịọṇṣ çọp̣ỵ <code>ṛẹf̣</code> ịṇṭọ
+<code>ạṭ</code> ạṇḍ <code>ṛẹṿ</code> ịṇṭọ <code>ịf̣_ṃạṭçḥ</code>; <code>kapi ạp̣p̣ḷỵ</code> ẉṛịṭẹṣ ịṭ.</p>
+<p><strong>Çṛẹạṭịṇg̣ ṇẹẉ çọṇṭẹṇṭ.</strong> Ẉịṭḥ ṇọ f̣ṛọẓẹṇ ṣọụṛçẹ, ṭḥẹ ạṣṣịṣṭạṇṭ ạụṭḥọṛṣ ịṇ ạ
+<em>g̣ẹṇẹṛạṭịṿẹ</em> f̣ọṛṃạṭ, ọṇẹ ẉḥọṣẹ ẉṛịṭẹṛ çạṇ p̣ṛọḍụçẹ ạ ḍọçụṃẹṇṭ f̣ṛọṃ ṭḥẹ çọṇṭẹṇṭ
+ṃọḍẹḷ ạḷọṇẹ, ạṇḍ ụṣẹṣ <code>kapi ịṇṣp̣ẹçṭ</code> ọṛ <code>kapi ịṇṣp̣ẹçṭ --ṣṭạṭṣ</code> ṭọ p̣ạṛṣẹ ịṭ ḅạçḳ ạṣ ṭḥẹ
+f̣ịṛṣṭ çḥẹçḳ, ṭḥẹṇ <code>kapi çḥẹçḳ</code> ạṣ ṭḥẹ ṿọịçẹ-ạṇḍ-ṭẹṛṃịṇọḷọg̣ỵ g̣ạṭẹ, ṛẹṿịṣịṇg̣ ụṇṭịḷ
+g̣ṛẹẹṇ. Ḅịṇạṛỵ ọf̣f̣ịçẹ f̣ọṛṃạṭṣ ạṛẹ ẹḍịṭạḅḷẹ ḅụṭ ṇọṭ g̣ẹṇẹṛạṭịṿẹ: ạụṭḥọṛẹḍ
+ẹḷṣẹẉḥẹṛẹ, ẹḍịṭẹḍ ịṇ p̣ḷạçẹ.</p>
+<p>Ḅọṭḥ ḷọọp̣ṣ ạṛẹ p̣ṛọṿịḍẹṛ-f̣ṛẹẹ ḅỵ ḍẹf̣ạụḷṭ. Ṭḥẹ ạṣṣịṣṭạṇṭ ịṣ ṭḥẹ ẉṛịṭẹṛ; kapi ịṣ ṭḥẹ
+f̣ọṛṃạṭ ẹṇg̣ịṇẹ ạṇḍ ṭḥẹ çḥẹçḳẹṛ.</p>
+<p>Ịṇ ṭḥẹ ọṛḍịṇạṛỵ ạụṭḥọṛịṇg̣ ḷọọp̣, ṭḥẹ ạṣṣịṣṭạṇṭ f̣ọḷḷọẉṣ ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ ẉḥịḷẹ ẹḍịṭịṇg̣, ṛụṇṣ
+<code>kapi çọṇṭẹx̣ṭ &lt;path&gt;</code> ọṇḷỵ ẉḥẹṛẹ ṭḥẹỵ ḍọ ṇọṭ çọṿẹṛ ạ f̣ịḷẹ, ạṇḍ ṛụṇṣ
+<code>kapi çḥẹçḳ &lt;path&gt;</code> ạf̣ṭẹṛẉạṛḍṣ. Ṭḥẹ f̣ịḷẹ p̣ạṭḥ ḍẹṭẹṛṃịṇẹṣ ṭḥẹ ạp̣p̣ḷịçạḅḷẹ ṿọịçẹ
+çḥạṇṇẹḷ ạṇḍ ṭẹṛṃṣ. Ṭḥẹ ạṣṣịṣṭạṇṭ ṛẹạḍṣ ạṇạḷỵẓẹṛ çọṿẹṛạg̣ẹ ạḷọṇg̣ṣịḍẹ f̣ịṇḍịṇg̣ṣ;
+ạ p̣ạṣṣịṇg̣ ṣçọṛẹ ẹṣṭạḅḷịṣḥẹṣ ọṇḷỵ ṭḥẹ çḥẹçḳṣ ṭḥạṭ ṛạṇ. Ịṇ ạ ṛẹp̣ọṣịṭọṛỵ ṭḥẹ ḷọọp̣
+çḥẹçḳṣ ṭḥẹ çḥạṇg̣ẹ ṛạṭḥẹṛ ṭḥạṇ ṭḥẹ p̣ṛọj̣ẹçṭ: <code>kapi çḥẹçḳ --ḍịf̣f̣-ạg̣ạịṇṣṭ ḤẸẠḌ</code>
+çḥẹçḳṣ ẹạçḥ çọṇṭẹṇṭ ḅḷọçḳ ṭḥẹ ẹḍịṭ ṭọụçḥẹḍ, ẉḥọḷẹ, ạṇḍ ṛẹp̣ọṛṭṣ ṭḥẹ ḷịṇẹṣ ịṭ
+ṣp̣ạṇṣ, ṣọ ṭḥẹ çḥẹçḳ çọṣṭṣ ọṇẹ ṛẹạḍ p̣ẹṛ çḥạṇg̣ẹḍ f̣ịḷẹ ạṇḍ ṛụṇṣ ạf̣ṭẹṛ ẹṿẹṛỵ ẹḍịṭ.
+<code>kapi çḥẹçḳ --ṣḥịp̣</code> ẹṇf̣ọṛçẹṣ p̣ṛọj̣ẹçṭ ṛẹḷẹạṣẹ p̣ọḷịçỵ ẉḥẹṇ ṭḥạṭ ịṣ p̣ạṛṭ ọf̣ ṭḥẹ
+ṭạṣḳ.</p>
+<p>F̣ọṛ ṂÇP̣, ạ f̣ịḷẹ ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ ḍọ ṇọṭ çọṿẹṛ ịṣ ạṇṣẉẹṛẹḍ ḅỵ <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code>,
+ẉḥịçḥ ṛẹṭụṛṇṣ ṭḥẹ ṭẹx̣ṭ ọf̣ ṭḥẹ <code>çọṇṭẹx̣ṭ://&lt;path&gt;</code> ṛẹṣọụṛçẹ.
+<code>çḥẹçḳ_f̣ịḷẹ</code> çḥẹçḳṣ ṣạṿẹḍ çọṇṭẹṇṭ ịṇ ịṭṣ p̣ṛọj̣ẹçṭ ṣçọp̣ẹ. Ạ ḍṛạf̣ṭ çạṇ ḅẹ çḥẹçḳẹḍ
+ẉịṭḥ <code>çḥẹçḳ_ṭẹx̣ṭ</code> ạṇḍ <code>çọṇṭẹx̣ṭ_p̣ạṭḥ</code>, ṭḥẹ ịṇṭẹṇḍẹḍ p̣ṛọj̣ẹçṭ-ṛẹḷạṭịṿẹ ḍẹṣṭịṇạṭịọṇ.
+Ṭḥịṣ ḅịṇḍṣ ṭḥẹ ṣạṃẹ ṿọịçẹ ạṇḍ ṭẹṛṃṣ ẉịṭḥọụṭ ṛẹạḍịṇg̣ ṭḥẹ ḍẹṣṭịṇạṭịọṇ f̣ịḷẹ.
+Ẹx̣p̣ḷịçịṭ p̣ṛọf̣ịḷẹ ọṿẹṛṛịḍẹṣ ḅẹḷọṇg̣ ṭọ ụṇṣçọp̣ẹḍ ṣṇịp̣p̣ẹṭ çḥẹçḳṣ ạṇḍ çạṇṇọṭ ḅẹ
+çọṃḅịṇẹḍ ẉịṭḥ <code>çọṇṭẹx̣ṭ_p̣ạṭḥ</code>. Ạ ḅọụṇḍ-çọṇṭẹx̣ṭ f̣ạịḷụṛẹ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ẹṛṛọṛ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="kapi-apply-the-write-verb-for-content-and-assets"><code>kapi ạp̣p̣ḷỵ</code>, ṭḥẹ ẉṛịṭẹ ṿẹṛḅ f̣ọṛ çọṇṭẹṇṭ ạṇḍ ạṣṣẹṭṣ<a href="#kapi-apply-the-write-verb-for-content-and-assets" class="hash-link" aria-label="Direct link to kapi-apply-the-write-verb-for-content-and-assets" title="Direct link to kapi-apply-the-write-verb-for-content-and-assets" translate="no">​</a></h3>
 <p>Every deliberate, reviewed change to content or to an asset is an operation of
 a kapi.change/v1 change set, and on the command line every one lands through
 <code>kapi apply</code>, which hands the set to the change service
 (<a class="" href="/next/qpa/contribute/architecture/engine/the-change-contract">the change contract</a>):</p>
-<table><thead><tr><th>Operation</th><th>What it edits</th><th>How it lands</th></tr></thead><tbody><tr><td><code>set_content</code>, <code>replace_text</code></td><td>an edition of a block, named by <code>at</code> and guarded by the revision read in <code>if_match</code></td><td>the file home&#x27;s byte-faithful round-trip, refused when the edition moved or an inline code or plural would be lost</td></tr><tr><td><code>set_content</code> on a code comment</td><td>one comment&#x27;s prose in a source file, keyed as <code>kapi check</code> reports it, its revision taken from the comment&#x27;s fingerprint</td><td>the comment write path: the file must still parse and the language&#x27;s formatter must agree, and what was written is checked again</td></tr><tr><td><code>decide</code></td><td>a review outcome on the edition revision a person read</td><td>the decision ledger (<a class="" href="/next/qpa/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>)</td></tr><tr><td><code>term</code></td><td>a term, including every word rule (<code>advisory</code>, <code>competitor</code>)</td><td>the terms tables of the project store, with a context operation recorded</td></tr><tr><td><code>memory</code></td><td>a content-memory pair</td><td>the memory tables of the project store, with a context operation recorded</td></tr><tr><td><code>recipe</code></td><td>an allowlisted recipe field</td><td>the <code>kapi.yaml</code> recipe, via project load and save</td></tr></tbody></table>
-<p>Three properties make this one verb.</p>
-<p><strong>A change set lands whole or not at all.</strong> The service applies every content
-operation in memory and stages every document before it writes one; when any
-operation is refused, nothing is written, the refused operation names its error
-code, and every other operation reports <code>not_applied</code>. Decisions and asset
-operations land after the content they refer to. A change set edits code
-comments or documents, never both, because a comment is rewritten through its
-language&#x27;s comment layer rather than a format&#x27;s writer.</p>
-<p><strong>An edit carries its own guards.</strong> Each content operation names the revision
-it read; if the edition moved since, the operation is refused <code>stale</code> with the
-current revision and text, so the sender can rebase without another read. An
-edit that drops, invents, or unbalances an inline code is refused <code>guard</code>, and
-so is flat text in place of a plural or select, whose branches an edit addresses
-by <code>path</code>. A reference to no document or block is <code>not_found</code>; a block the
-format reads as not translatable, such as a code block, lists no operations and
-refuses an edit <code>unsupported</code>. A refusal exits 3 so the fix loop re-reads and
-retries; a change set that does not decode exits 2. A change set resent after
-it landed writes nothing: the revisions it names have moved, so it is refused
-<code>stale</code> with the current text. An operation whose <code>if_match</code> still holds and
-whose content the edition already holds reports <code>unchanged</code>.</p>
+<table><thead><tr><th>Ọp̣ẹṛạṭịọṇ</th><th>Ẉḥạṭ ịṭ ẹḍịṭṣ</th><th>Ḥọẉ ịṭ ḷạṇḍṣ</th></tr></thead><tbody><tr><td><code>ṣẹṭ_çọṇṭẹṇṭ</code>, <code>ṛẹp̣ḷạçẹ_ṭẹx̣ṭ</code></td><td>ạṇ ẹḍịṭịọṇ ọf̣ ạ ḅḷọçḳ, ṇạṃẹḍ ḅỵ <code>ạṭ</code> ạṇḍ g̣ụạṛḍẹḍ ḅỵ ṭḥẹ ṛẹṿịṣịọṇ ṛẹạḍ ịṇ <code>ịf̣_ṃạṭçḥ</code></td><td>ṭḥẹ f̣ịḷẹ ḥọṃẹ&#x27;ṣ ḅỵṭẹ-f̣ạịṭḥf̣ụḷ ṛọụṇḍ-ṭṛịp̣, ṛẹf̣ụṣẹḍ ẉḥẹṇ ṭḥẹ ẹḍịṭịọṇ ṃọṿẹḍ ọṛ ạṇ ịṇḷịṇẹ çọḍẹ ọṛ p̣ḷụṛạḷ ẉọụḷḍ ḅẹ ḷọṣṭ</td></tr><tr><td><code>ṣẹṭ_çọṇṭẹṇṭ</code> ọṇ ạ çọḍẹ çọṃṃẹṇṭ</td><td>ọṇẹ çọṃṃẹṇṭ&#x27;ṣ p̣ṛọṣẹ ịṇ ạ ṣọụṛçẹ f̣ịḷẹ, ḳẹỵẹḍ ạṣ <code>kapi çḥẹçḳ</code> ṛẹp̣ọṛṭṣ ịṭ, ịṭṣ ṛẹṿịṣịọṇ ṭạḳẹṇ f̣ṛọṃ ṭḥẹ çọṃṃẹṇṭ&#x27;ṣ f̣ịṇg̣ẹṛp̣ṛịṇṭ</td><td>ṭḥẹ çọṃṃẹṇṭ ẉṛịṭẹ p̣ạṭḥ: ṭḥẹ f̣ịḷẹ ṃụṣṭ ṣṭịḷḷ p̣ạṛṣẹ ạṇḍ ṭḥẹ ḷạṇg̣ụạg̣ẹ&#x27;ṣ f̣ọṛṃạṭṭẹṛ ṃụṣṭ ạg̣ṛẹẹ, ạṇḍ ẉḥạṭ ẉạṣ ẉṛịṭṭẹṇ ịṣ çḥẹçḳẹḍ ạg̣ạịṇ</td></tr><tr><td><code>ḍẹçịḍẹ</code></td><td>ạ ṛẹṿịẹẉ ọụṭçọṃẹ ọṇ ṭḥẹ ẹḍịṭịọṇ ṛẹṿịṣịọṇ ạ p̣ẹṛṣọṇ ṛẹạḍ</td><td>the decision ledger (<a class="" href="/next/qpa/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>)</td></tr><tr><td><code>ṭẹṛṃ</code></td><td>ạ ṭẹṛṃ, ịṇçḷụḍịṇg̣ ẹṿẹṛỵ ẉọṛḍ ṛụḷẹ (<code>ạḍṿịṣọṛỵ</code>, <code>çọṃp̣ẹṭịṭọṛ</code>)</td><td>ṭḥẹ ṭẹṛṃṣ ṭạḅḷẹṣ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ ṣṭọṛẹ, ẉịṭḥ ạ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍẹḍ</td></tr><tr><td><code>ṃẹṃọṛỵ</code></td><td>ạ çọṇṭẹṇṭ-ṃẹṃọṛỵ p̣ạịṛ</td><td>ṭḥẹ ṃẹṃọṛỵ ṭạḅḷẹṣ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ ṣṭọṛẹ, ẉịṭḥ ạ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍẹḍ</td></tr><tr><td><code>ṛẹçịp̣ẹ</code></td><td>ạṇ ạḷḷọẉḷịṣṭẹḍ ṛẹçịp̣ẹ f̣ịẹḷḍ</td><td>ṭḥẹ <code>kapi.ỵạṃḷ</code> ṛẹçịp̣ẹ, ṿịạ p̣ṛọj̣ẹçṭ ḷọạḍ ạṇḍ ṣạṿẹ</td></tr></tbody></table>
+<p>Ṭḥṛẹẹ p̣ṛọp̣ẹṛṭịẹṣ ṃạḳẹ ṭḥịṣ ọṇẹ ṿẹṛḅ.</p>
+<p><strong>Ạ çḥạṇg̣ẹ ṣẹṭ ḷạṇḍṣ ẉḥọḷẹ ọṛ ṇọṭ ạṭ ạḷḷ.</strong> Ṭḥẹ ṣẹṛṿịçẹ ạp̣p̣ḷịẹṣ ẹṿẹṛỵ çọṇṭẹṇṭ
+ọp̣ẹṛạṭịọṇ ịṇ ṃẹṃọṛỵ ạṇḍ ṣṭạg̣ẹṣ ẹṿẹṛỵ ḍọçụṃẹṇṭ ḅẹf̣ọṛẹ ịṭ ẉṛịṭẹṣ ọṇẹ; ẉḥẹṇ ạṇỵ
+ọp̣ẹṛạṭịọṇ ịṣ ṛẹf̣ụṣẹḍ, ṇọṭḥịṇg̣ ịṣ ẉṛịṭṭẹṇ, ṭḥẹ ṛẹf̣ụṣẹḍ ọp̣ẹṛạṭịọṇ ṇạṃẹṣ ịṭṣ ẹṛṛọṛ
+çọḍẹ, ạṇḍ ẹṿẹṛỵ ọṭḥẹṛ ọp̣ẹṛạṭịọṇ ṛẹp̣ọṛṭṣ <code>ṇọṭ_ạp̣p̣ḷịẹḍ</code>. Ḍẹçịṣịọṇṣ ạṇḍ ạṣṣẹṭ
+ọp̣ẹṛạṭịọṇṣ ḷạṇḍ ạf̣ṭẹṛ ṭḥẹ çọṇṭẹṇṭ ṭḥẹỵ ṛẹf̣ẹṛ ṭọ. Ạ çḥạṇg̣ẹ ṣẹṭ ẹḍịṭṣ çọḍẹ
+çọṃṃẹṇṭṣ ọṛ ḍọçụṃẹṇṭṣ, ṇẹṿẹṛ ḅọṭḥ, ḅẹçạụṣẹ ạ çọṃṃẹṇṭ ịṣ ṛẹẉṛịṭṭẹṇ ṭḥṛọụg̣ḥ ịṭṣ
+ḷạṇg̣ụạg̣ẹ&#x27;ṣ çọṃṃẹṇṭ ḷạỵẹṛ ṛạṭḥẹṛ ṭḥạṇ ạ f̣ọṛṃạṭ&#x27;ṣ ẉṛịṭẹṛ.</p>
+<p><strong>Ạṇ ẹḍịṭ çạṛṛịẹṣ ịṭṣ ọẉṇ g̣ụạṛḍṣ.</strong> Ẹạçḥ çọṇṭẹṇṭ ọp̣ẹṛạṭịọṇ ṇạṃẹṣ ṭḥẹ ṛẹṿịṣịọṇ
+ịṭ ṛẹạḍ; ịf̣ ṭḥẹ ẹḍịṭịọṇ ṃọṿẹḍ ṣịṇçẹ, ṭḥẹ ọp̣ẹṛạṭịọṇ ịṣ ṛẹf̣ụṣẹḍ <code>ṣṭạḷẹ</code> ẉịṭḥ ṭḥẹ
+çụṛṛẹṇṭ ṛẹṿịṣịọṇ ạṇḍ ṭẹx̣ṭ, ṣọ ṭḥẹ ṣẹṇḍẹṛ çạṇ ṛẹḅạṣẹ ẉịṭḥọụṭ ạṇọṭḥẹṛ ṛẹạḍ. Ạṇ
+ẹḍịṭ ṭḥạṭ ḍṛọp̣ṣ, ịṇṿẹṇṭṣ, ọṛ ụṇḅạḷạṇçẹṣ ạṇ ịṇḷịṇẹ çọḍẹ ịṣ ṛẹf̣ụṣẹḍ <code>g̣ụạṛḍ</code>, ạṇḍ
+ṣọ ịṣ f̣ḷạṭ ṭẹx̣ṭ ịṇ p̣ḷạçẹ ọf̣ ạ p̣ḷụṛạḷ ọṛ ṣẹḷẹçṭ, ẉḥọṣẹ ḅṛạṇçḥẹṣ ạṇ ẹḍịṭ ạḍḍṛẹṣṣẹṣ
+ḅỵ <code>p̣ạṭḥ</code>. Ạ ṛẹf̣ẹṛẹṇçẹ ṭọ ṇọ ḍọçụṃẹṇṭ ọṛ ḅḷọçḳ ịṣ <code>ṇọṭ_f̣ọụṇḍ</code>; ạ ḅḷọçḳ ṭḥẹ
+f̣ọṛṃạṭ ṛẹạḍṣ ạṣ ṇọṭ ṭṛạṇṣḷạṭạḅḷẹ, ṣụçḥ ạṣ ạ çọḍẹ ḅḷọçḳ, ḷịṣṭṣ ṇọ ọp̣ẹṛạṭịọṇṣ ạṇḍ
+ṛẹf̣ụṣẹṣ ạṇ ẹḍịṭ <code>ụṇṣụp̣p̣ọṛṭẹḍ</code>. Ạ ṛẹf̣ụṣạḷ ẹx̣ịṭṣ 3 ṣọ ṭḥẹ f̣ịx̣ ḷọọp̣ ṛẹ-ṛẹạḍṣ ạṇḍ
+ṛẹṭṛịẹṣ; ạ çḥạṇg̣ẹ ṣẹṭ ṭḥạṭ ḍọẹṣ ṇọṭ ḍẹçọḍẹ ẹx̣ịṭṣ 2. Ạ çḥạṇg̣ẹ ṣẹṭ ṛẹṣẹṇṭ ạf̣ṭẹṛ
+ịṭ ḷạṇḍẹḍ ẉṛịṭẹṣ ṇọṭḥịṇg̣: ṭḥẹ ṛẹṿịṣịọṇṣ ịṭ ṇạṃẹṣ ḥạṿẹ ṃọṿẹḍ, ṣọ ịṭ ịṣ ṛẹf̣ụṣẹḍ
+<code>ṣṭạḷẹ</code> ẉịṭḥ ṭḥẹ çụṛṛẹṇṭ ṭẹx̣ṭ. Ạṇ ọp̣ẹṛạṭịọṇ ẉḥọṣẹ <code>ịf̣_ṃạṭçḥ</code> ṣṭịḷḷ ḥọḷḍṣ ạṇḍ
+ẉḥọṣẹ çọṇṭẹṇṭ ṭḥẹ ẹḍịṭịọṇ ạḷṛẹạḍỵ ḥọḷḍṣ ṛẹp̣ọṛṭṣ <code>ụṇçḥạṇg̣ẹḍ</code>.</p>
 <p><strong>An asset edit writes the project&#x27;s store and records what it did.</strong> The edit
 lands in the terms store or the content memory, and the same call appends a
 context operation carrying the actor and the evidence
@@ -338,25 +338,25 @@ context operation carrying the actor and the evidence
 exactly one writer, and <code>kapi context log</code> is the uniform review surface for
 every kind. The command line stamps the actor its environment names; a change
 set has no field that could name another.</p>
-<p><code>kapi apply --dry-run</code> computes and checks a change set and prints a diff per
-document without writing. <code>--print-ops</code> echoes the decoded set, and
-<code>ksed --print-ops</code> prints the change set a substitution compiles to, so the
-path a person takes and the path an agent takes share one format.</p>
-<p>A review decision belongs to a person. An agent pre-reviews: <code>review_block</code>
-reads a queued block with the reference and revision of the edition under
-review, and <code>apply_edits</code> records a <code>decide</code> operation at that reference with
-outcome <code>prereview</code>, a score from 0 to 100 and its reasons. The pre-review is
-bound to the revision the agent read and recorded as <code>agent/&lt;client&gt;</code>, and the
-person working the queue reads it beside the block. An agent&#x27;s <code>establish</code>,
-<code>reject</code> or <code>withdraw</code> is refused as <code>not_permitted</code>. A person&#x27;s decision
-is written to the decision ledger through the desktop, <code>kapi apply</code> run as a person,
-or a hosted review session.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="governance-at-commit">Governance at commit<a href="#governance-at-commit" class="hash-link" aria-label="Direct link to Governance at commit" title="Direct link to Governance at commit" translate="no">​</a></h3>
-<p>The change service (<code>core/change</code>) checks the editions a change set changes
-before it writes anything, through two hooks a host supplies: a commit check
-and an actor policy. The package defines both and has no dependency on
-projects. kapi&#x27;s host implements them as <code>App.CommitCheck</code> and
-<code>ChangePolicy</code>.</p>
+<p><code>kapi ạp̣p̣ḷỵ --ḍṛỵ-ṛụṇ</code> çọṃp̣ụṭẹṣ ạṇḍ çḥẹçḳṣ ạ çḥạṇg̣ẹ ṣẹṭ ạṇḍ p̣ṛịṇṭṣ ạ ḍịf̣f̣ p̣ẹṛ
+ḍọçụṃẹṇṭ ẉịṭḥọụṭ ẉṛịṭịṇg̣. <code>--p̣ṛịṇṭ-ọp̣ṣ</code> ẹçḥọẹṣ ṭḥẹ ḍẹçọḍẹḍ ṣẹṭ, ạṇḍ
+<code>ḳṣẹḍ --p̣ṛịṇṭ-ọp̣ṣ</code> p̣ṛịṇṭṣ ṭḥẹ çḥạṇg̣ẹ ṣẹṭ ạ ṣụḅṣṭịṭụṭịọṇ çọṃp̣ịḷẹṣ ṭọ, ṣọ ṭḥẹ
+p̣ạṭḥ ạ p̣ẹṛṣọṇ ṭạḳẹṣ ạṇḍ ṭḥẹ p̣ạṭḥ ạṇ ạg̣ẹṇṭ ṭạḳẹṣ ṣḥạṛẹ ọṇẹ f̣ọṛṃạṭ.</p>
+<p>Ạ ṛẹṿịẹẉ ḍẹçịṣịọṇ ḅẹḷọṇg̣ṣ ṭọ ạ p̣ẹṛṣọṇ. Ạṇ ạg̣ẹṇṭ p̣ṛẹ-ṛẹṿịẹẉṣ: <code>ṛẹṿịẹẉ_ḅḷọçḳ</code>
+ṛẹạḍṣ ạ q̣ụẹụẹḍ ḅḷọçḳ ẉịṭḥ ṭḥẹ ṛẹf̣ẹṛẹṇçẹ ạṇḍ ṛẹṿịṣịọṇ ọf̣ ṭḥẹ ẹḍịṭịọṇ ụṇḍẹṛ
+ṛẹṿịẹẉ, ạṇḍ <code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code> ṛẹçọṛḍṣ ạ <code>ḍẹçịḍẹ</code> ọp̣ẹṛạṭịọṇ ạṭ ṭḥạṭ ṛẹf̣ẹṛẹṇçẹ ẉịṭḥ
+ọụṭçọṃẹ <code>p̣ṛẹṛẹṿịẹẉ</code>, ạ ṣçọṛẹ f̣ṛọṃ 0 ṭọ 100 ạṇḍ ịṭṣ ṛẹạṣọṇṣ. Ṭḥẹ p̣ṛẹ-ṛẹṿịẹẉ ịṣ
+ḅọụṇḍ ṭọ ṭḥẹ ṛẹṿịṣịọṇ ṭḥẹ ạg̣ẹṇṭ ṛẹạḍ ạṇḍ ṛẹçọṛḍẹḍ ạṣ <code>ạg̣ẹṇṭ/&lt;client&gt;</code>, ạṇḍ ṭḥẹ
+p̣ẹṛṣọṇ ẉọṛḳịṇg̣ ṭḥẹ q̣ụẹụẹ ṛẹạḍṣ ịṭ ḅẹṣịḍẹ ṭḥẹ ḅḷọçḳ. Ạṇ ạg̣ẹṇṭ&#x27;ṣ <code>ẹṣṭạḅḷịṣḥ</code>,
+<code>ṛẹj̣ẹçṭ</code> ọṛ <code>ẉịṭḥḍṛạẉ</code> ịṣ ṛẹf̣ụṣẹḍ ạṣ <code>ṇọṭ_p̣ẹṛṃịṭṭẹḍ</code>. Ạ p̣ẹṛṣọṇ&#x27;ṣ ḍẹçịṣịọṇ
+ịṣ ẉṛịṭṭẹṇ ṭọ ṭḥẹ ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ ṭḥṛọụg̣ḥ ṭḥẹ ḍẹṣḳṭọp̣, <code>kapi ạp̣p̣ḷỵ</code> ṛụṇ ạṣ ạ p̣ẹṛṣọṇ,
+ọṛ ạ ḥọṣṭẹḍ ṛẹṿịẹẉ ṣẹṣṣịọṇ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="governance-at-commit">Ģọṿẹṛṇạṇçẹ ạṭ çọṃṃịṭ<a href="#governance-at-commit" class="hash-link" aria-label="Direct link to Ģọṿẹṛṇạṇçẹ ạṭ çọṃṃịṭ" title="Direct link to Ģọṿẹṛṇạṇçẹ ạṭ çọṃṃịṭ" translate="no">​</a></h3>
+<p>Ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ (<code>çọṛẹ/çḥạṇg̣ẹ</code>) çḥẹçḳṣ ṭḥẹ ẹḍịṭịọṇṣ ạ çḥạṇg̣ẹ ṣẹṭ çḥạṇg̣ẹṣ
+ḅẹf̣ọṛẹ ịṭ ẉṛịṭẹṣ ạṇỵṭḥịṇg̣, ṭḥṛọụg̣ḥ ṭẉọ ḥọọḳṣ ạ ḥọṣṭ ṣụp̣p̣ḷịẹṣ: ạ çọṃṃịṭ çḥẹçḳ
+ạṇḍ ạṇ ạçṭọṛ p̣ọḷịçỵ. Ṭḥẹ p̣ạçḳạg̣ẹ ḍẹf̣ịṇẹṣ ḅọṭḥ ạṇḍ ḥạṣ ṇọ ḍẹp̣ẹṇḍẹṇçỵ ọṇ
+p̣ṛọj̣ẹçṭṣ. kapi&#x27;ṣ ḥọṣṭ ịṃp̣ḷẹṃẹṇṭṣ ṭḥẹṃ ạṣ <code>Ạp̣p̣.ÇọṃṃịṭÇḥẹçḳ</code> ạṇḍ
+<code>Çḥạṇg̣ẹP̣ọḷịçỵ</code>.</p>
 <p>The commit check holds each changed edition to what <code>kapi check</code> holds it to,
 resolved the same way: the voice and the terms at the point its document sits
 at (<a class="" href="/next/qpa/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>), and for a
@@ -370,27 +370,27 @@ the rules that read a whole document (a voice&#x27;s required patterns) and the
 model-backed analyzers run in <code>kapi check</code>. Each call resolves the project,
 its source language and its governance for itself, so one long-lived host
 checks change sets for several projects at once.</p>
-<p>The check reports findings on each edition before and after the change, and
-the service refuses a change set as <code>gate_failed</code> only for a failing finding
-the edit introduces. A violation the edition already had is reported beside
-the edit and lands with it, so a typo fix in a paragraph with an old term
-violation is written. Findings carry <code>fails</code> and <code>suggested</code> as the check
-report does: an advisory rule, and a suggested rule nobody has kept, report
-and never block the edit. A source edit is checked against the source analyzers alone; the
-translations it leaves behind are pending work for the loop. Before the
-change, a translation is checked against the source it was written against,
-so a change set that edits a source and its translation together is held to
-the rules the new source demands. An edition the change set removed, alone or
-with its deleted block, has nothing after the change and introduces nothing.</p>
-<p>The check returns the governance fingerprint it resolved, and the record
-stores it. Each document and language the change set touches sits under the
-governance the staleness gate recomputes a fingerprint for
-(<code>profile.GovernanceContext</code> over the voice and the term rules there), so a
-later reader can tell whether the governance an edit was made under still
-holds. A change set under one governance carries its fingerprint. One under
-several carries <code>tool.OverlayConfigFingerprint</code> over their distinct
-fingerprints in sorted order, which a reader recomputes from the documents and
-languages of the record&#x27;s transitions.</p>
+<p>Ṭḥẹ çḥẹçḳ ṛẹp̣ọṛṭṣ f̣ịṇḍịṇg̣ṣ ọṇ ẹạçḥ ẹḍịṭịọṇ ḅẹf̣ọṛẹ ạṇḍ ạf̣ṭẹṛ ṭḥẹ çḥạṇg̣ẹ, ạṇḍ
+ṭḥẹ ṣẹṛṿịçẹ ṛẹf̣ụṣẹṣ ạ çḥạṇg̣ẹ ṣẹṭ ạṣ <code>g̣ạṭẹ_f̣ạịḷẹḍ</code> ọṇḷỵ f̣ọṛ ạ f̣ạịḷịṇg̣ f̣ịṇḍịṇg̣
+ṭḥẹ ẹḍịṭ ịṇṭṛọḍụçẹṣ. Ạ ṿịọḷạṭịọṇ ṭḥẹ ẹḍịṭịọṇ ạḷṛẹạḍỵ ḥạḍ ịṣ ṛẹp̣ọṛṭẹḍ ḅẹṣịḍẹ
+ṭḥẹ ẹḍịṭ ạṇḍ ḷạṇḍṣ ẉịṭḥ ịṭ, ṣọ ạ ṭỵp̣ọ f̣ịx̣ ịṇ ạ p̣ạṛạg̣ṛạp̣ḥ ẉịṭḥ ạṇ ọḷḍ ṭẹṛṃ
+ṿịọḷạṭịọṇ ịṣ ẉṛịṭṭẹṇ. F̣ịṇḍịṇg̣ṣ çạṛṛỵ <code>f̣ạịḷṣ</code> ạṇḍ <code>ṣụg̣g̣ẹṣṭẹḍ</code> ạṣ ṭḥẹ çḥẹçḳ
+ṛẹp̣ọṛṭ ḍọẹṣ: ạṇ ạḍṿịṣọṛỵ ṛụḷẹ, ạṇḍ ạ ṣụg̣g̣ẹṣṭẹḍ ṛụḷẹ ṇọḅọḍỵ ḥạṣ ḳẹp̣ṭ, ṛẹp̣ọṛṭ
+ạṇḍ ṇẹṿẹṛ ḅḷọçḳ ṭḥẹ ẹḍịṭ. Ạ ṣọụṛçẹ ẹḍịṭ ịṣ çḥẹçḳẹḍ ạg̣ạịṇṣṭ ṭḥẹ ṣọụṛçẹ ạṇạḷỵẓẹṛṣ ạḷọṇẹ; ṭḥẹ
+ṭṛạṇṣḷạṭịọṇṣ ịṭ ḷẹạṿẹṣ ḅẹḥịṇḍ ạṛẹ p̣ẹṇḍịṇg̣ ẉọṛḳ f̣ọṛ ṭḥẹ ḷọọp̣. Ḅẹf̣ọṛẹ ṭḥẹ
+çḥạṇg̣ẹ, ạ ṭṛạṇṣḷạṭịọṇ ịṣ çḥẹçḳẹḍ ạg̣ạịṇṣṭ ṭḥẹ ṣọụṛçẹ ịṭ ẉạṣ ẉṛịṭṭẹṇ ạg̣ạịṇṣṭ,
+ṣọ ạ çḥạṇg̣ẹ ṣẹṭ ṭḥạṭ ẹḍịṭṣ ạ ṣọụṛçẹ ạṇḍ ịṭṣ ṭṛạṇṣḷạṭịọṇ ṭọg̣ẹṭḥẹṛ ịṣ ḥẹḷḍ ṭọ
+ṭḥẹ ṛụḷẹṣ ṭḥẹ ṇẹẉ ṣọụṛçẹ ḍẹṃạṇḍṣ. Ạṇ ẹḍịṭịọṇ ṭḥẹ çḥạṇg̣ẹ ṣẹṭ ṛẹṃọṿẹḍ, ạḷọṇẹ ọṛ
+ẉịṭḥ ịṭṣ ḍẹḷẹṭẹḍ ḅḷọçḳ, ḥạṣ ṇọṭḥịṇg̣ ạf̣ṭẹṛ ṭḥẹ çḥạṇg̣ẹ ạṇḍ ịṇṭṛọḍụçẹṣ ṇọṭḥịṇg̣.</p>
+<p>Ṭḥẹ çḥẹçḳ ṛẹṭụṛṇṣ ṭḥẹ g̣ọṿẹṛṇạṇçẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ ịṭ ṛẹṣọḷṿẹḍ, ạṇḍ ṭḥẹ ṛẹçọṛḍ
+ṣṭọṛẹṣ ịṭ. Ẹạçḥ ḍọçụṃẹṇṭ ạṇḍ ḷạṇg̣ụạg̣ẹ ṭḥẹ çḥạṇg̣ẹ ṣẹṭ ṭọụçḥẹṣ ṣịṭṣ ụṇḍẹṛ ṭḥẹ
+g̣ọṿẹṛṇạṇçẹ ṭḥẹ ṣṭạḷẹṇẹṣṣ g̣ạṭẹ ṛẹçọṃp̣ụṭẹṣ ạ f̣ịṇg̣ẹṛp̣ṛịṇṭ f̣ọṛ
+(<code>p̣ṛọf̣ịḷẹ.ĢọṿẹṛṇạṇçẹÇọṇṭẹx̣ṭ</code> ọṿẹṛ ṭḥẹ ṿọịçẹ ạṇḍ ṭḥẹ ṭẹṛṃ ṛụḷẹṣ ṭḥẹṛẹ), ṣọ ạ
+ḷạṭẹṛ ṛẹạḍẹṛ çạṇ ṭẹḷḷ ẉḥẹṭḥẹṛ ṭḥẹ g̣ọṿẹṛṇạṇçẹ ạṇ ẹḍịṭ ẉạṣ ṃạḍẹ ụṇḍẹṛ ṣṭịḷḷ
+ḥọḷḍṣ. Ạ çḥạṇg̣ẹ ṣẹṭ ụṇḍẹṛ ọṇẹ g̣ọṿẹṛṇạṇçẹ çạṛṛịẹṣ ịṭṣ f̣ịṇg̣ẹṛp̣ṛịṇṭ. Ọṇẹ ụṇḍẹṛ
+ṣẹṿẹṛạḷ çạṛṛịẹṣ <code>ṭọọḷ.ỌṿẹṛḷạỵÇọṇf̣ịg̣F̣ịṇg̣ẹṛp̣ṛịṇṭ</code> ọṿẹṛ ṭḥẹịṛ ḍịṣṭịṇçṭ
+f̣ịṇg̣ẹṛp̣ṛịṇṭṣ ịṇ ṣọṛṭẹḍ ọṛḍẹṛ, ẉḥịçḥ ạ ṛẹạḍẹṛ ṛẹçọṃp̣ụṭẹṣ f̣ṛọṃ ṭḥẹ ḍọçụṃẹṇṭṣ ạṇḍ
+ḷạṇg̣ụạg̣ẹṣ ọf̣ ṭḥẹ ṛẹçọṛḍ&#x27;ṣ ṭṛạṇṣịṭịọṇṣ.</p>
 <p><code>ChangePolicy</code> extends the context policy
 (<a class="" href="/next/qpa/contribute/architecture/context/context-operations">Context operations</a>) to the operations of a change
 set. A person may send every operation, write over whatever an edition holds,
@@ -405,7 +405,7 @@ A tool records a decision only with <code>prereview</code>, as an agent does; a 
 carries a person&#x27;s decision sends it as that person. The transport names the
 sender, and a sender of any other kind, or of none, is refused every
 operation.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="format-editability-is-declarative">Format editability is declarative<a href="#format-editability-is-declarative" class="hash-link" aria-label="Direct link to Format editability is declarative" title="Direct link to Format editability is declarative" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="format-editability-is-declarative">F̣ọṛṃạṭ ẹḍịṭạḅịḷịṭỵ ịṣ ḍẹçḷạṛạṭịṿẹ<a href="#format-editability-is-declarative" class="hash-link" aria-label="Direct link to F̣ọṛṃạṭ ẹḍịṭạḅịḷịṭỵ ịṣ ḍẹçḷạṛạṭịṿẹ" title="Direct link to F̣ọṛṃạṭ ẹḍịṭạḅịḷịṭỵ ịṣ ḍẹçḷạṛạṭịṿẹ" translate="no">​</a></h3>
 <p>A skill needs to know, before it edits, whether a format can be written back.
 <a class="" href="/next/qpa/reference/commands/formats"><code>kapi formats</code></a> carries an <strong>Edit</strong> column, and its JSON adds <code>editable</code>,
 <code>round_trip</code>, and <code>generative</code>. A format is <em>editable</em> when it has a reader and a
@@ -415,55 +415,55 @@ binary container safe. <em>Round-trip</em> means the writer reconstructs from a
 skeleton, so an edit changes only the edited text. <em>Generative</em> gates authoring
 from scratch. All three resolve declaratively, without loading a plugin
 (<a class="" href="/next/qpa/contribute/architecture/engine/format-system">the format system</a>).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-mcp-server-is-curated">The MCP server is curated<a href="#the-mcp-server-is-curated" class="hash-link" aria-label="Direct link to The MCP server is curated" title="Direct link to The MCP server is curated" translate="no">​</a></h3>
-<p>An MCP session binds to an explicit recipe (<code>kapi mcp -p project.kapi.yaml</code>) or
-an implicitly discovered project. An explicit path wins when discovery is
-disabled. Invalid bound context fails startup or the affected check operation;
-it cannot silently become an ungoverned successful result. File checks retain
-the recipe path the call resolved and resolve the file&#x27;s effective profile at
-that path. CLI and MCP reports share finding, gate and execution semantics.
-Their transport and timing boundaries remain distinct.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-project-is-an-argument-of-the-call">The project is an argument of the call<a href="#the-project-is-an-argument-of-the-call" class="hash-link" aria-label="Direct link to The project is an argument of the call" title="Direct link to The project is an argument of the call" translate="no">​</a></h3>
-<p>An assistant works in more than one project, and an MCP server outlives any one
-of them. So every project-scoped tool takes an optional <code>project</code>, and the
-<code>context://</code> resource takes a <code>?project=</code> parameter. The value names the
-project&#x27;s <code>kapi.yaml</code>, its root directory, or any path inside it: a call can
-pass the file it is editing.</p>
-<p>Resolution runs per call, through the seam the CLI uses (<code>host.ResolveProjectPath</code>
-→ <code>core/project.ResolveRecipePath</code> → <code>core/project.ResolveLayout</code>), so a call and
-a <code>kapi -p …</code> invocation reach the same recipe. <code>KAPI_NO_PROJECT</code> is honoured
-exactly as it is on the CLI: it disables discovery, and an explicit path still
-resolves. A path that holds no project is refused with a typed error naming the
-path, rather than falling back to whichever project the server&#x27;s working
-directory sits in.</p>
-<p>The project the server resolved at start remains the default, so a client
-configured for one project keeps the behaviour it had.</p>
-<p>Four properties follow from resolving per call rather than per process.</p>
-<p><strong>Call state is isolated.</strong> The handler passes the resolved recipe through its
-command object. Concurrent calls for different projects do not change the
-server&#x27;s default project.</p>
-<p><strong>Each project gets its own store handle.</strong> <code>App.ProjectDB</code> memoizes one handle
-per project root, and <code>Shutdown</code> closes all of them, so a second project opens a
-second connection pool and neither outlives the server.</p>
-<p><strong>Source language resolves per call.</strong> Each run uses the resolved project&#x27;s
-source language for exact locale matching in term lookups. An explicit server
-source-language setting takes precedence over the recipe. Calls without a
-project use the server default.</p>
-<p><strong>The tool list is fixed at startup.</strong> A client reads <code>tools/list</code> once, so
-which tools exist is fixed when the server starts. A per-call project determines
-which context applies to the content, and for a registry tool it sets the target-language
-default; it does not add or remove tools.</p>
-<p><code>kapi mcp</code> starts a stdio JSON-RPC server. Its surface is a <strong>decision with a
-name attached</strong>, never a consequence of a tool being CLI-visible. Exposing every
-registry tool produced an agent surface nobody chose, most of it pipeline steps
-(<code>whitespace-correct</code>, <code>encoding-detect</code>, <code>xml-validation</code>) that no caller
-should be assembling by hand, plus verbs like recycling that the catch-up loop
-does automatically and invisibly.</p>
-<p>The surface is served in <strong>tool sets</strong>, because an assistant reads every
-description it is offered and a writing session needs a handful of tools.
-<code>--tools &lt;set&gt;[,&lt;set&gt;...]</code> names them, and <code>writing</code> is served when it names
-none:</p>
-<table><thead><tr><th>Set</th><th>Serves</th></tr></thead><tbody><tr><td><code>writing</code></td><td>the <code>context://</code> resources, <code>context_read</code>, <code>context_search</code>, <code>context_note</code>, <code>context_session_summary</code>, <code>check_file</code>, <code>read_blocks</code>, <code>apply_edits</code>, <code>describe_format</code></td></tr><tr><td><code>content</code></td><td><code>check_text</code>, <code>voice_check</code>, <code>voice_rewrite</code>, <code>term-check</code>, <code>detect_format</code>, <code>redact</code></td></tr><tr><td><code>translation</code></td><td><code>translate</code>, <code>up</code>, <code>up_plan</code>, <code>stats</code></td></tr><tr><td><code>review</code></td><td><code>review_queue</code>, <code>review_block</code>, <code>apply_edits</code></td></tr><tr><td><code>all</code></td><td>every set</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-mcp-server-is-curated">Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṣ çụṛạṭẹḍ<a href="#the-mcp-server-is-curated" class="hash-link" aria-label="Direct link to Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṣ çụṛạṭẹḍ" title="Direct link to Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṣ çụṛạṭẹḍ" translate="no">​</a></h3>
+<p>Ạṇ ṂÇP̣ ṣẹṣṣịọṇ ḅịṇḍṣ ṭọ ạṇ ẹx̣p̣ḷịçịṭ ṛẹçịp̣ẹ (<code>kapi ṃçp̣ -p̣ p̣ṛọj̣ẹçṭ.kapi.ỵạṃḷ</code>) ọṛ
+ạṇ ịṃp̣ḷịçịṭḷỵ ḍịṣçọṿẹṛẹḍ p̣ṛọj̣ẹçṭ. Ạṇ ẹx̣p̣ḷịçịṭ p̣ạṭḥ ẉịṇṣ ẉḥẹṇ ḍịṣçọṿẹṛỵ ịṣ
+ḍịṣạḅḷẹḍ. Ịṇṿạḷịḍ ḅọụṇḍ çọṇṭẹx̣ṭ f̣ạịḷṣ ṣṭạṛṭụp̣ ọṛ ṭḥẹ ạf̣f̣ẹçṭẹḍ çḥẹçḳ ọp̣ẹṛạṭịọṇ;
+ịṭ çạṇṇọṭ ṣịḷẹṇṭḷỵ ḅẹçọṃẹ ạṇ ụṇg̣ọṿẹṛṇẹḍ ṣụççẹṣṣf̣ụḷ ṛẹṣụḷṭ. F̣ịḷẹ çḥẹçḳṣ ṛẹṭạịṇ
+ṭḥẹ ṛẹçịp̣ẹ p̣ạṭḥ ṭḥẹ çạḷḷ ṛẹṣọḷṿẹḍ ạṇḍ ṛẹṣọḷṿẹ ṭḥẹ f̣ịḷẹ&#x27;ṣ ẹf̣f̣ẹçṭịṿẹ p̣ṛọf̣ịḷẹ ạṭ
+ṭḥạṭ p̣ạṭḥ. ÇḶỊ ạṇḍ ṂÇP̣ ṛẹp̣ọṛṭṣ ṣḥạṛẹ f̣ịṇḍịṇg̣, g̣ạṭẹ ạṇḍ ẹx̣ẹçụṭịọṇ ṣẹṃạṇṭịçṣ.
+Ṭḥẹịṛ ṭṛạṇṣp̣ọṛṭ ạṇḍ ṭịṃịṇg̣ ḅọụṇḍạṛịẹṣ ṛẹṃạịṇ ḍịṣṭịṇçṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-project-is-an-argument-of-the-call">Ṭḥẹ p̣ṛọj̣ẹçṭ ịṣ ạṇ ạṛg̣ụṃẹṇṭ ọf̣ ṭḥẹ çạḷḷ<a href="#the-project-is-an-argument-of-the-call" class="hash-link" aria-label="Direct link to Ṭḥẹ p̣ṛọj̣ẹçṭ ịṣ ạṇ ạṛg̣ụṃẹṇṭ ọf̣ ṭḥẹ çạḷḷ" title="Direct link to Ṭḥẹ p̣ṛọj̣ẹçṭ ịṣ ạṇ ạṛg̣ụṃẹṇṭ ọf̣ ṭḥẹ çạḷḷ" translate="no">​</a></h3>
+<p>Ạṇ ạṣṣịṣṭạṇṭ ẉọṛḳṣ ịṇ ṃọṛẹ ṭḥạṇ ọṇẹ p̣ṛọj̣ẹçṭ, ạṇḍ ạṇ ṂÇP̣ ṣẹṛṿẹṛ ọụṭḷịṿẹṣ ạṇỵ ọṇẹ
+ọf̣ ṭḥẹṃ. Ṣọ ẹṿẹṛỵ p̣ṛọj̣ẹçṭ-ṣçọp̣ẹḍ ṭọọḷ ṭạḳẹṣ ạṇ ọp̣ṭịọṇạḷ <code>p̣ṛọj̣ẹçṭ</code>, ạṇḍ ṭḥẹ
+<code>çọṇṭẹx̣ṭ://</code> ṛẹṣọụṛçẹ ṭạḳẹṣ ạ <code>?p̣ṛọj̣ẹçṭ=</code> p̣ạṛạṃẹṭẹṛ. Ṭḥẹ ṿạḷụẹ ṇạṃẹṣ ṭḥẹ
+p̣ṛọj̣ẹçṭ&#x27;ṣ <code>kapi.ỵạṃḷ</code>, ịṭṣ ṛọọṭ ḍịṛẹçṭọṛỵ, ọṛ ạṇỵ p̣ạṭḥ ịṇṣịḍẹ ịṭ: ạ çạḷḷ çạṇ
+p̣ạṣṣ ṭḥẹ f̣ịḷẹ ịṭ ịṣ ẹḍịṭịṇg̣.</p>
+<p>Ṛẹṣọḷụṭịọṇ ṛụṇṣ p̣ẹṛ çạḷḷ, ṭḥṛọụg̣ḥ ṭḥẹ ṣẹạṃ ṭḥẹ ÇḶỊ ụṣẹṣ (<code>ḥọṣṭ.ṚẹṣọḷṿẹP̣ṛọj̣ẹçṭP̣ạṭḥ</code>
+→ <code>çọṛẹ/p̣ṛọj̣ẹçṭ.ṚẹṣọḷṿẹṚẹçịp̣ẹP̣ạṭḥ</code> → <code>çọṛẹ/p̣ṛọj̣ẹçṭ.ṚẹṣọḷṿẹḶạỵọụṭ</code>), ṣọ ạ çạḷḷ ạṇḍ
+ạ <code>kapi -p̣ …</code> ịṇṿọçạṭịọṇ ṛẹạçḥ ṭḥẹ ṣạṃẹ ṛẹçịp̣ẹ. <code>KAPI_ṆỌ_P̣ṚỌJ̣ẸÇṬ</code> ịṣ ḥọṇọụṛẹḍ
+ẹx̣ạçṭḷỵ ạṣ ịṭ ịṣ ọṇ ṭḥẹ ÇḶỊ: ịṭ ḍịṣạḅḷẹṣ ḍịṣçọṿẹṛỵ, ạṇḍ ạṇ ẹx̣p̣ḷịçịṭ p̣ạṭḥ ṣṭịḷḷ
+ṛẹṣọḷṿẹṣ. Ạ p̣ạṭḥ ṭḥạṭ ḥọḷḍṣ ṇọ p̣ṛọj̣ẹçṭ ịṣ ṛẹf̣ụṣẹḍ ẉịṭḥ ạ ṭỵp̣ẹḍ ẹṛṛọṛ ṇạṃịṇg̣ ṭḥẹ
+p̣ạṭḥ, ṛạṭḥẹṛ ṭḥạṇ f̣ạḷḷịṇg̣ ḅạçḳ ṭọ ẉḥịçḥẹṿẹṛ p̣ṛọj̣ẹçṭ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ẉọṛḳịṇg̣
+ḍịṛẹçṭọṛỵ ṣịṭṣ ịṇ.</p>
+<p>Ṭḥẹ p̣ṛọj̣ẹçṭ ṭḥẹ ṣẹṛṿẹṛ ṛẹṣọḷṿẹḍ ạṭ ṣṭạṛṭ ṛẹṃạịṇṣ ṭḥẹ ḍẹf̣ạụḷṭ, ṣọ ạ çḷịẹṇṭ
+çọṇf̣ịg̣ụṛẹḍ f̣ọṛ ọṇẹ p̣ṛọj̣ẹçṭ ḳẹẹp̣ṣ ṭḥẹ ḅẹḥạṿịọụṛ ịṭ ḥạḍ.</p>
+<p>F̣ọụṛ p̣ṛọp̣ẹṛṭịẹṣ f̣ọḷḷọẉ f̣ṛọṃ ṛẹṣọḷṿịṇg̣ p̣ẹṛ çạḷḷ ṛạṭḥẹṛ ṭḥạṇ p̣ẹṛ p̣ṛọçẹṣṣ.</p>
+<p><strong>Çạḷḷ ṣṭạṭẹ ịṣ ịṣọḷạṭẹḍ.</strong> Ṭḥẹ ḥạṇḍḷẹṛ p̣ạṣṣẹṣ ṭḥẹ ṛẹṣọḷṿẹḍ ṛẹçịp̣ẹ ṭḥṛọụg̣ḥ ịṭṣ
+çọṃṃạṇḍ ọḅj̣ẹçṭ. Çọṇçụṛṛẹṇṭ çạḷḷṣ f̣ọṛ ḍịf̣f̣ẹṛẹṇṭ p̣ṛọj̣ẹçṭṣ ḍọ ṇọṭ çḥạṇg̣ẹ ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ḍẹf̣ạụḷṭ p̣ṛọj̣ẹçṭ.</p>
+<p><strong>Ẹạçḥ p̣ṛọj̣ẹçṭ g̣ẹṭṣ ịṭṣ ọẉṇ ṣṭọṛẹ ḥạṇḍḷẹ.</strong> <code>Ạp̣p̣.P̣ṛọj̣ẹçṭḌḄ</code> ṃẹṃọịẓẹṣ ọṇẹ ḥạṇḍḷẹ
+p̣ẹṛ p̣ṛọj̣ẹçṭ ṛọọṭ, ạṇḍ <code>Ṣḥụṭḍọẉṇ</code> çḷọṣẹṣ ạḷḷ ọf̣ ṭḥẹṃ, ṣọ ạ ṣẹçọṇḍ p̣ṛọj̣ẹçṭ ọp̣ẹṇṣ ạ
+ṣẹçọṇḍ çọṇṇẹçṭịọṇ p̣ọọḷ ạṇḍ ṇẹịṭḥẹṛ ọụṭḷịṿẹṣ ṭḥẹ ṣẹṛṿẹṛ.</p>
+<p><strong>Ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ ṛẹṣọḷṿẹṣ p̣ẹṛ çạḷḷ.</strong> Ẹạçḥ ṛụṇ ụṣẹṣ ṭḥẹ ṛẹṣọḷṿẹḍ p̣ṛọj̣ẹçṭ&#x27;ṣ
+ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ f̣ọṛ ẹx̣ạçṭ ḷọçạḷẹ ṃạṭçḥịṇg̣ ịṇ ṭẹṛṃ ḷọọḳụp̣ṣ. Ạṇ ẹx̣p̣ḷịçịṭ ṣẹṛṿẹṛ
+ṣọụṛçẹ-ḷạṇg̣ụạg̣ẹ ṣẹṭṭịṇg̣ ṭạḳẹṣ p̣ṛẹçẹḍẹṇçẹ ọṿẹṛ ṭḥẹ ṛẹçịp̣ẹ. Çạḷḷṣ ẉịṭḥọụṭ ạ
+p̣ṛọj̣ẹçṭ ụṣẹ ṭḥẹ ṣẹṛṿẹṛ ḍẹf̣ạụḷṭ.</p>
+<p><strong>Ṭḥẹ ṭọọḷ ḷịṣṭ ịṣ f̣ịx̣ẹḍ ạṭ ṣṭạṛṭụp̣.</strong> Ạ çḷịẹṇṭ ṛẹạḍṣ <code>ṭọọḷṣ/ḷịṣṭ</code> ọṇçẹ, ṣọ
+ẉḥịçḥ ṭọọḷṣ ẹx̣ịṣṭ ịṣ f̣ịx̣ẹḍ ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ṣṭạṛṭṣ. Ạ p̣ẹṛ-çạḷḷ p̣ṛọj̣ẹçṭ ḍẹṭẹṛṃịṇẹṣ
+ẉḥịçḥ çọṇṭẹx̣ṭ ạp̣p̣ḷịẹṣ ṭọ ṭḥẹ çọṇṭẹṇṭ, ạṇḍ f̣ọṛ ạ ṛẹg̣ịṣṭṛỵ ṭọọḷ ịṭ ṣẹṭṣ ṭḥẹ ṭạṛg̣ẹṭ-ḷạṇg̣ụạg̣ẹ
+ḍẹf̣ạụḷṭ; ịṭ ḍọẹṣ ṇọṭ ạḍḍ ọṛ ṛẹṃọṿẹ ṭọọḷṣ.</p>
+<p><code>kapi ṃçp̣</code> ṣṭạṛṭṣ ạ ṣṭḍịọ J̣ṢỌṆ-ṚP̣Ç ṣẹṛṿẹṛ. Ịṭṣ ṣụṛf̣ạçẹ ịṣ ạ <strong>ḍẹçịṣịọṇ ẉịṭḥ ạ
+ṇạṃẹ ạṭṭạçḥẹḍ</strong>, ṇẹṿẹṛ ạ çọṇṣẹq̣ụẹṇçẹ ọf̣ ạ ṭọọḷ ḅẹịṇg̣ ÇḶỊ-ṿịṣịḅḷẹ. Ẹx̣p̣ọṣịṇg̣ ẹṿẹṛỵ
+ṛẹg̣ịṣṭṛỵ ṭọọḷ p̣ṛọḍụçẹḍ ạṇ ạg̣ẹṇṭ ṣụṛf̣ạçẹ ṇọḅọḍỵ çḥọṣẹ, ṃọṣṭ ọf̣ ịṭ p̣ịp̣ẹḷịṇẹ ṣṭẹp̣ṣ
+(<code>ẉḥịṭẹṣp̣ạçẹ-çọṛṛẹçṭ</code>, <code>ẹṇçọḍịṇg̣-ḍẹṭẹçṭ</code>, <code>x̣ṃḷ-ṿạḷịḍạṭịọṇ</code>) ṭḥạṭ ṇọ çạḷḷẹṛ
+ṣḥọụḷḍ ḅẹ ạṣṣẹṃḅḷịṇg̣ ḅỵ ḥạṇḍ, p̣ḷụṣ ṿẹṛḅṣ ḷịḳẹ ṛẹçỵçḷịṇg̣ ṭḥạṭ ṭḥẹ çạṭçḥ-ụp̣ ḷọọp̣
+ḍọẹṣ ạụṭọṃạṭịçạḷḷỵ ạṇḍ ịṇṿịṣịḅḷỵ.</p>
+<p>Ṭḥẹ ṣụṛf̣ạçẹ ịṣ ṣẹṛṿẹḍ ịṇ <strong>ṭọọḷ ṣẹṭṣ</strong>, ḅẹçạụṣẹ ạṇ ạṣṣịṣṭạṇṭ ṛẹạḍṣ ẹṿẹṛỵ
+ḍẹṣçṛịp̣ṭịọṇ ịṭ ịṣ ọf̣f̣ẹṛẹḍ ạṇḍ ạ ẉṛịṭịṇg̣ ṣẹṣṣịọṇ ṇẹẹḍṣ ạ ḥạṇḍf̣ụḷ ọf̣ ṭọọḷṣ.
+<code>--ṭọọḷṣ &lt;set&gt;[,&lt;set&gt;...]</code> ṇạṃẹṣ ṭḥẹṃ, ạṇḍ <code>ẉṛịṭịṇg̣</code> ịṣ ṣẹṛṿẹḍ ẉḥẹṇ ịṭ ṇạṃẹṣ
+ṇọṇẹ:</p>
+<table><thead><tr><th>Ṣẹṭ</th><th>Ṣẹṛṿẹṣ</th></tr></thead><tbody><tr><td><code>ẉṛịṭịṇg̣</code></td><td>ṭḥẹ <code>çọṇṭẹx̣ṭ://</code> ṛẹṣọụṛçẹṣ, <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code>, <code>çọṇṭẹx̣ṭ_ṣẹạṛçḥ</code>, <code>çọṇṭẹx̣ṭ_ṇọṭẹ</code>, <code>çọṇṭẹx̣ṭ_ṣẹṣṣịọṇ_ṣụṃṃạṛỵ</code>, <code>çḥẹçḳ_f̣ịḷẹ</code>, <code>ṛẹạḍ_ḅḷọçḳṣ</code>, <code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code>, <code>ḍẹṣçṛịḅẹ_f̣ọṛṃạṭ</code></td></tr><tr><td><code>çọṇṭẹṇṭ</code></td><td><code>çḥẹçḳ_ṭẹx̣ṭ</code>, <code>ṿọịçẹ_çḥẹçḳ</code>, <code>ṿọịçẹ_ṛẹẉṛịṭẹ</code>, <code>ṭẹṛṃ-çḥẹçḳ</code>, <code>ḍẹṭẹçṭ_f̣ọṛṃạṭ</code>, <code>ṛẹḍạçṭ</code></td></tr><tr><td><code>ṭṛạṇṣḷạṭịọṇ</code></td><td><code>ṭṛạṇṣḷạṭẹ</code>, <code>ụp̣</code>, <code>ụp̣_p̣ḷạṇ</code>, <code>ṣṭạṭṣ</code></td></tr><tr><td><code>ṛẹṿịẹẉ</code></td><td><code>ṛẹṿịẹẉ_q̣ụẹụẹ</code>, <code>ṛẹṿịẹẉ_ḅḷọçḳ</code>, <code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code></td></tr><tr><td><code>ạḷḷ</code></td><td>ẹṿẹṛỵ ṣẹṭ</td></tr></tbody></table>
 <p>The sets are one table in <code>host/mcp_sets.go</code>, and a tool may sit in more than
 one: <code>apply_edits</code> is in the review set too, because an agent records its
 pre-review through it. Every factory registers its tools, and the server then
@@ -480,15 +480,15 @@ a name the way <code>kapi run</code> does (<a class="" href="/next/qpa/contribut
 <code>term-check</code> and <code>redact</code> are the registry tools on a set: they produce
 something a caller cannot produce itself or check something with no porcelain
 equivalent. The full generated list is in the <a class="" href="/next/qpa/reference/mcp">MCP reference</a>.</p>
-<p>Tests assert three curation rules:</p>
+<p>Ṭẹṣṭṣ ạṣṣẹṛṭ ṭḥṛẹẹ çụṛạṭịọṇ ṛụḷẹṣ:</p>
 <ul>
-<li class=""><strong>Nothing that executes caller-supplied code is ever agent-facing</strong>, not even
-under <code>--all-tools</code>. &quot;Show me every tool&quot; and &quot;let a caller run arbitrary
-commands and JavaScript&quot; are different classes of decision, and bundling them
-would mean enabling the first silently grants the second. Neither is removed
-from the CLI: <code>kapi exec</code> still runs both.</li>
-<li class=""><strong>No curated tool shadows a porcelain one.</strong> Two names for one job means the
-caller picks wrong half the time.</li>
+<li class=""><strong>Ṇọṭḥịṇg̣ ṭḥạṭ ẹx̣ẹçụṭẹṣ çạḷḷẹṛ-ṣụp̣p̣ḷịẹḍ çọḍẹ ịṣ ẹṿẹṛ ạg̣ẹṇṭ-f̣ạçịṇg̣</strong>, ṇọṭ ẹṿẹṇ
+ụṇḍẹṛ <code>--ạḷḷ-ṭọọḷṣ</code>. &quot;Ṣḥọẉ ṃẹ ẹṿẹṛỵ ṭọọḷ&quot; ạṇḍ &quot;ḷẹṭ ạ çạḷḷẹṛ ṛụṇ ạṛḅịṭṛạṛỵ
+çọṃṃạṇḍṣ ạṇḍ J̣ạṿạṢçṛịp̣ṭ&quot; ạṛẹ ḍịf̣f̣ẹṛẹṇṭ çḷạṣṣẹṣ ọf̣ ḍẹçịṣịọṇ, ạṇḍ ḅụṇḍḷịṇg̣ ṭḥẹṃ
+ẉọụḷḍ ṃẹạṇ ẹṇạḅḷịṇg̣ ṭḥẹ f̣ịṛṣṭ ṣịḷẹṇṭḷỵ g̣ṛạṇṭṣ ṭḥẹ ṣẹçọṇḍ. Ṇẹịṭḥẹṛ ịṣ ṛẹṃọṿẹḍ
+f̣ṛọṃ ṭḥẹ ÇḶỊ: <code>kapi ẹx̣ẹç</code> ṣṭịḷḷ ṛụṇṣ ḅọṭḥ.</li>
+<li class=""><strong>Ṇọ çụṛạṭẹḍ ṭọọḷ ṣḥạḍọẉṣ ạ p̣ọṛçẹḷạịṇ ọṇẹ.</strong> Ṭẉọ ṇạṃẹṣ f̣ọṛ ọṇẹ j̣ọḅ ṃẹạṇṣ ṭḥẹ
+çạḷḷẹṛ p̣ịçḳṣ ẉṛọṇg̣ ḥạḷf̣ ṭḥẹ ṭịṃẹ.</li>
 <li class=""><strong>No agent-facing tool records a person&#x27;s decision.</strong> <code>context_note</code> records what an
 agent may record, each as a suggestion: what it found, or a person&#x27;s
 change (<code>from</code>, <code>to</code>, <code>suggest</code>). With <code>withdraw</code> it takes back what the same
@@ -501,29 +501,29 @@ The server assigns the actor identity: kind <code>agent</code>, the name from
 <code>initialize</code>, and a session minted once per server process, so a caller cannot
 claim to be a person.</li>
 </ul>
-<p>In project mode the set narrows further to tools whose source the recipe
-declares, and the project&#x27;s first target language becomes the default.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-edit-contract-over-mcp">The edit contract over MCP<a href="#the-edit-contract-over-mcp" class="hash-link" aria-label="Direct link to The edit contract over MCP" title="Direct link to The edit contract over MCP" translate="no">​</a></h3>
+<p>Ịṇ p̣ṛọj̣ẹçṭ ṃọḍẹ ṭḥẹ ṣẹṭ ṇạṛṛọẉṣ f̣ụṛṭḥẹṛ ṭọ ṭọọḷṣ ẉḥọṣẹ ṣọụṛçẹ ṭḥẹ ṛẹçịp̣ẹ
+ḍẹçḷạṛẹṣ, ạṇḍ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ f̣ịṛṣṭ ṭạṛg̣ẹṭ ḷạṇg̣ụạg̣ẹ ḅẹçọṃẹṣ ṭḥẹ ḍẹf̣ạụḷṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-edit-contract-over-mcp">Ṭḥẹ ẹḍịṭ çọṇṭṛạçṭ ọṿẹṛ ṂÇP̣<a href="#the-edit-contract-over-mcp" class="hash-link" aria-label="Direct link to Ṭḥẹ ẹḍịṭ çọṇṭṛạçṭ ọṿẹṛ ṂÇP̣" title="Direct link to Ṭḥẹ ẹḍịṭ çọṇṭṛạçṭ ọṿẹṛ ṂÇP̣" translate="no">​</a></h3>
 <p>Three tools carry the change contract (<a class="" href="/next/qpa/contribute/architecture/engine/the-change-contract">the change contract</a>)
 to an agent, each over the change service the host builds for the call&#x27;s
 project:</p>
-<table><thead><tr><th>Tool</th><th>Takes</th><th>Returns</th></tr></thead><tbody><tr><td><code>read_blocks</code></td><td><code>doc</code>, optionally <code>blocks</code>, <code>editions</code>, <code>cursor</code> and <code>limit</code></td><td>a page of blocks, each with its <code>ref</code> and <code>rev</code>, its text with inline codes as <code>&lt;x id=&quot;…&quot;/&gt;</code> placeholders, its codes and their attributes, its plural and select branches, its other editions and the operations it accepts, and <code>next</code> for the following page</td></tr><tr><td><code>apply_edits</code></td><td>a <code>kapi.change/v1</code> change set: its input schema is the change-set schema with the per-call <code>project</code> added</td><td>a <code>kapi.change-result/v1</code> result</td></tr><tr><td><code>describe_format</code></td><td><code>format</code>, or <code>doc</code> for the format kapi reads it in</td><td>what each operation supports in that format, or null where the format refuses it</td></tr></tbody></table>
-<p>The read and the write go through one service and one reader for a document,
-so a reference and a revision <code>read_blocks</code> reports are the ones <code>apply_edits</code>
-resolves. The service reads each project in that project&#x27;s source language,
-resolved for the call from its recipe and any language the server was started
-with, so an edition is a translation whichever project the server started in
-or answered last. A refused change set writes nothing; a partial one landed in
-part, after an interrupted write or a decision refused once the content was
-written. Either is an error result carrying the same structured result, so a
-client that reads only <code>isError</code> still learns that nothing, or not
-everything, landed. The results are written with HTML escaping off, so the
-placeholders a block&#x27;s text holds reach the agent as written.</p>
-<p>Code comments are written by <code>kapi apply</code>, whose <code>set_content</code> on a comment
-takes the comment write path outside the change service. A read or an edit of
-a source code file kapi reads for its comments is refused as <code>unsupported</code> with
-the capability <code>comment</code>, and an agent edits the comment in the file and runs
-<code>check_file</code> on it.</p>
+<table><thead><tr><th>Ṭọọḷ</th><th>Ṭạḳẹṣ</th><th>Ṛẹṭụṛṇṣ</th></tr></thead><tbody><tr><td><code>ṛẹạḍ_ḅḷọçḳṣ</code></td><td><code>ḍọç</code>, ọp̣ṭịọṇạḷḷỵ <code>ḅḷọçḳṣ</code>, <code>ẹḍịṭịọṇṣ</code>, <code>çụṛṣọṛ</code> ạṇḍ <code>ḷịṃịṭ</code></td><td>ạ p̣ạg̣ẹ ọf̣ ḅḷọçḳṣ, ẹạçḥ ẉịṭḥ ịṭṣ <code>ṛẹf̣</code> ạṇḍ <code>ṛẹṿ</code>, ịṭṣ ṭẹx̣ṭ ẉịṭḥ ịṇḷịṇẹ çọḍẹṣ ạṣ <code>&lt;x id=&quot;…&quot;/&gt;</code> p̣ḷạçẹḥọḷḍẹṛṣ, ịṭṣ çọḍẹṣ ạṇḍ ṭḥẹịṛ ạṭṭṛịḅụṭẹṣ, ịṭṣ p̣ḷụṛạḷ ạṇḍ ṣẹḷẹçṭ ḅṛạṇçḥẹṣ, ịṭṣ ọṭḥẹṛ ẹḍịṭịọṇṣ ạṇḍ ṭḥẹ ọp̣ẹṛạṭịọṇṣ ịṭ ạççẹp̣ṭṣ, ạṇḍ <code>ṇẹx̣ṭ</code> f̣ọṛ ṭḥẹ f̣ọḷḷọẉịṇg̣ p̣ạg̣ẹ</td></tr><tr><td><code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code></td><td>ạ <code>kapi.çḥạṇg̣ẹ/ṿ1</code> çḥạṇg̣ẹ ṣẹṭ: ịṭṣ ịṇp̣ụṭ ṣçḥẹṃạ ịṣ ṭḥẹ çḥạṇg̣ẹ-ṣẹṭ ṣçḥẹṃạ ẉịṭḥ ṭḥẹ p̣ẹṛ-çạḷḷ <code>p̣ṛọj̣ẹçṭ</code> ạḍḍẹḍ</td><td>ạ <code>kapi.çḥạṇg̣ẹ-ṛẹṣụḷṭ/ṿ1</code> ṛẹṣụḷṭ</td></tr><tr><td><code>ḍẹṣçṛịḅẹ_f̣ọṛṃạṭ</code></td><td><code>f̣ọṛṃạṭ</code>, ọṛ <code>ḍọç</code> f̣ọṛ ṭḥẹ f̣ọṛṃạṭ kapi ṛẹạḍṣ ịṭ ịṇ</td><td>ẉḥạṭ ẹạçḥ ọp̣ẹṛạṭịọṇ ṣụp̣p̣ọṛṭṣ ịṇ ṭḥạṭ f̣ọṛṃạṭ, ọṛ ṇụḷḷ ẉḥẹṛẹ ṭḥẹ f̣ọṛṃạṭ ṛẹf̣ụṣẹṣ ịṭ</td></tr></tbody></table>
+<p>Ṭḥẹ ṛẹạḍ ạṇḍ ṭḥẹ ẉṛịṭẹ g̣ọ ṭḥṛọụg̣ḥ ọṇẹ ṣẹṛṿịçẹ ạṇḍ ọṇẹ ṛẹạḍẹṛ f̣ọṛ ạ ḍọçụṃẹṇṭ,
+ṣọ ạ ṛẹf̣ẹṛẹṇçẹ ạṇḍ ạ ṛẹṿịṣịọṇ <code>ṛẹạḍ_ḅḷọçḳṣ</code> ṛẹp̣ọṛṭṣ ạṛẹ ṭḥẹ ọṇẹṣ <code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code>
+ṛẹṣọḷṿẹṣ. Ṭḥẹ ṣẹṛṿịçẹ ṛẹạḍṣ ẹạçḥ p̣ṛọj̣ẹçṭ ịṇ ṭḥạṭ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ,
+ṛẹṣọḷṿẹḍ f̣ọṛ ṭḥẹ çạḷḷ f̣ṛọṃ ịṭṣ ṛẹçịp̣ẹ ạṇḍ ạṇỵ ḷạṇg̣ụạg̣ẹ ṭḥẹ ṣẹṛṿẹṛ ẉạṣ ṣṭạṛṭẹḍ
+ẉịṭḥ, ṣọ ạṇ ẹḍịṭịọṇ ịṣ ạ ṭṛạṇṣḷạṭịọṇ ẉḥịçḥẹṿẹṛ p̣ṛọj̣ẹçṭ ṭḥẹ ṣẹṛṿẹṛ ṣṭạṛṭẹḍ ịṇ
+ọṛ ạṇṣẉẹṛẹḍ ḷạṣṭ. Ạ ṛẹf̣ụṣẹḍ çḥạṇg̣ẹ ṣẹṭ ẉṛịṭẹṣ ṇọṭḥịṇg̣; ạ p̣ạṛṭịạḷ ọṇẹ ḷạṇḍẹḍ ịṇ
+p̣ạṛṭ, ạf̣ṭẹṛ ạṇ ịṇṭẹṛṛụp̣ṭẹḍ ẉṛịṭẹ ọṛ ạ ḍẹçịṣịọṇ ṛẹf̣ụṣẹḍ ọṇçẹ ṭḥẹ çọṇṭẹṇṭ ẉạṣ
+ẉṛịṭṭẹṇ. Ẹịṭḥẹṛ ịṣ ạṇ ẹṛṛọṛ ṛẹṣụḷṭ çạṛṛỵịṇg̣ ṭḥẹ ṣạṃẹ ṣṭṛụçṭụṛẹḍ ṛẹṣụḷṭ, ṣọ ạ
+çḷịẹṇṭ ṭḥạṭ ṛẹạḍṣ ọṇḷỵ <code>ịṣẸṛṛọṛ</code> ṣṭịḷḷ ḷẹạṛṇṣ ṭḥạṭ ṇọṭḥịṇg̣, ọṛ ṇọṭ
+ẹṿẹṛỵṭḥịṇg̣, ḷạṇḍẹḍ. Ṭḥẹ ṛẹṣụḷṭṣ ạṛẹ ẉṛịṭṭẹṇ ẉịṭḥ ḤṬṂḶ ẹṣçạp̣ịṇg̣ ọf̣f̣, ṣọ ṭḥẹ
+p̣ḷạçẹḥọḷḍẹṛṣ ạ ḅḷọçḳ&#x27;ṣ ṭẹx̣ṭ ḥọḷḍṣ ṛẹạçḥ ṭḥẹ ạg̣ẹṇṭ ạṣ ẉṛịṭṭẹṇ.</p>
+<p>Çọḍẹ çọṃṃẹṇṭṣ ạṛẹ ẉṛịṭṭẹṇ ḅỵ <code>kapi ạp̣p̣ḷỵ</code>, ẉḥọṣẹ <code>ṣẹṭ_çọṇṭẹṇṭ</code> ọṇ ạ çọṃṃẹṇṭ
+ṭạḳẹṣ ṭḥẹ çọṃṃẹṇṭ ẉṛịṭẹ p̣ạṭḥ ọụṭṣịḍẹ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ. Ạ ṛẹạḍ ọṛ ạṇ ẹḍịṭ ọf̣
+ạ ṣọụṛçẹ çọḍẹ f̣ịḷẹ kapi ṛẹạḍṣ f̣ọṛ ịṭṣ çọṃṃẹṇṭṣ ịṣ ṛẹf̣ụṣẹḍ ạṣ <code>ụṇṣụp̣p̣ọṛṭẹḍ</code> ẉịṭḥ
+ṭḥẹ çạp̣ạḅịḷịṭỵ <code>çọṃṃẹṇṭ</code>, ạṇḍ ạṇ ạg̣ẹṇṭ ẹḍịṭṣ ṭḥẹ çọṃṃẹṇṭ ịṇ ṭḥẹ f̣ịḷẹ ạṇḍ ṛụṇṣ
+<code>çḥẹçḳ_f̣ịḷẹ</code> ọṇ ịṭ.</p>
 <p>The transport stamps the actor: every change set <code>apply_edits</code> applies is the
 calling agent&#x27;s, named by its <code>initialize</code> name, in the server&#x27;s session. The
 context policy refuses an agent&#x27;s <code>term</code>, <code>memory</code> and <code>recipe</code> operations, and
@@ -531,82 +531,82 @@ the change set holding one is refused whole; an agent records a term rule as a
 suggestion instead. An applied edit that writes the form a suggestion prefers
 adds to that suggestion&#x27;s standing as an agent signal
 (<a class="" href="/next/qpa/contribute/architecture/context/context-operations">Context operations</a>).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="asking-a-location-is-a-resource">Asking a location is a resource<a href="#asking-a-location-is-a-resource" class="hash-link" aria-label="Direct link to Asking a location is a resource" title="Direct link to Asking a location is a resource" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="asking-a-location-is-a-resource">Ạṣḳịṇg̣ ạ ḷọçạṭịọṇ ịṣ ạ ṛẹṣọụṛçẹ<a href="#asking-a-location-is-a-resource" class="hash-link" aria-label="Direct link to Ạṣḳịṇg̣ ạ ḷọçạṭịọṇ ịṣ ạ ṛẹṣọụṛçẹ" title="Direct link to Ạṣḳịṇg̣ ạ ḷọçạṭịọṇ ịṣ ạ ṛẹṣọụṛçẹ" translate="no">​</a></h3>
 <p>Context retrieval is split by the shape of the question
 (<a class="" href="/next/qpa/contribute/architecture/context/retrieval">Context retrieval</a>). Asking what a <em>word</em> means is a call with
 arguments, so it is a <strong>tool</strong> (<code>context_search</code>). Asking what applies at a
 <em>location</em> is reading something that already exists at an address, so it is a
 <strong>resource</strong>, served in the <code>context://</code> space:</p>
-<table><thead><tr><th>Address</th><th>Answers</th></tr></thead><tbody><tr><td><code>context://{+path}{?format,project}</code></td><td>what applies at a project-relative location: the voice that applies, the words to use and to avoid there, and what has been suggested but not yet established</td></tr><tr><td><code>context://profile/{name}{?format,project}</code></td><td>the same, addressed by governance profile name, for a caller with no file in hand</td></tr></tbody></table>
-<p>Both render markdown by default, the brief a writer reads and nothing about how
-it was reached; <code>?format=json</code> returns the structured shape, which adds the
-point, the full voice guide, the terms, the governance windows and the
-provenance.
-Making the rendering a property of the read, a MIME type, is what avoids a
-second entry point for the same question. One reserved path prefix carries the
-by-name form, so a single scheme carries both address forms. <code>?project=</code> names
-the project the read acts on, the way the tools take a <code>project</code> argument.</p>
-<p>The server offers both addresses as resource templates, and a client lists no
-resources from a template, so an agent that works from its tool list would never
-find one. <code>context_read</code> is the same read as a tool: it takes <code>path</code>, <code>format</code>
-and <code>project</code> and returns exactly the text <code>context://&lt;path&gt;</code> returns.</p>
-<p>Both MCP primitives are thin wrappers over the same host functions the <code>kapi context</code> verbs call. The skill drives the CLI, so a capability that existed on
-only one surface would teach an assistant a kapi the other half does not have.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="parity-is-a-suite-not-a-claim">CLI and MCP conformance<a href="#parity-is-a-suite-not-a-claim" class="hash-link" aria-label="Direct link to CLI and MCP conformance" title="Direct link to CLI and MCP conformance" translate="no">​</a></h3>
-<p>A conformance suite starts the real <code>kapi mcp</code> server over stdio against
-isolated projects. It exercises <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code> and
-<code>resources/read</code>, then compares results with <code>kapi check</code>, <code>kapi exec</code> or
-<code>kapi context</code> on the same input.</p>
-<p>Every check tool has both passing and failing fixtures. Bilingual fixtures
-include target content so the suite detects tools that skip translation checks
-or return an empty result for invalid content. The edit contract is driven the
-way an agent drives it: <code>read_blocks</code>, then <code>apply_edits</code> with the reference
-and revision it reported, the same change set refused as <code>stale</code> with the text
-the block holds now, and an agent&#x27;s decision refused as <code>not_permitted</code>.</p>
-<p>The suite is in <code>kapi/e2e</code> and runs in the <code>Kapi CLI E2E</code> job on pull requests
-that change <code>cli/</code>, <code>host/</code> or <code>kapi/</code>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-skill-drives-the-cli">The skill drives the CLI<a href="#the-skill-drives-the-cli" class="hash-link" aria-label="Direct link to The skill drives the CLI" title="Direct link to The skill drives the CLI" translate="no">​</a></h3>
-<p>The bundled skill issues shell commands and can use the CLI&#x27;s full set of
-checks, credential management and project operations. MCP provides structured
-access for clients without shell execution. Both use the shared host runtime.</p>
+<table><thead><tr><th>Ạḍḍṛẹṣṣ</th><th>Ạṇṣẉẹṛṣ</th></tr></thead><tbody><tr><td><code>çọṇṭẹx̣ṭ://{+path}{?format,project}</code></td><td>ẉḥạṭ ạp̣p̣ḷịẹṣ ạṭ ạ p̣ṛọj̣ẹçṭ-ṛẹḷạṭịṿẹ ḷọçạṭịọṇ: ṭḥẹ ṿọịçẹ ṭḥạṭ ạp̣p̣ḷịẹṣ, ṭḥẹ ẉọṛḍṣ ṭọ ụṣẹ ạṇḍ ṭọ ạṿọịḍ ṭḥẹṛẹ, ạṇḍ ẉḥạṭ ḥạṣ ḅẹẹṇ ṣụg̣g̣ẹṣṭẹḍ ḅụṭ ṇọṭ ỵẹṭ ẹṣṭạḅḷịṣḥẹḍ</td></tr><tr><td><code>çọṇṭẹx̣ṭ://p̣ṛọf̣ịḷẹ/{name}{?format,project}</code></td><td>ṭḥẹ ṣạṃẹ, ạḍḍṛẹṣṣẹḍ ḅỵ g̣ọṿẹṛṇạṇçẹ p̣ṛọf̣ịḷẹ ṇạṃẹ, f̣ọṛ ạ çạḷḷẹṛ ẉịṭḥ ṇọ f̣ịḷẹ ịṇ ḥạṇḍ</td></tr></tbody></table>
+<p>Ḅọṭḥ ṛẹṇḍẹṛ ṃạṛḳḍọẉṇ ḅỵ ḍẹf̣ạụḷṭ, ṭḥẹ ḅṛịẹf̣ ạ ẉṛịṭẹṛ ṛẹạḍṣ ạṇḍ ṇọṭḥịṇg̣ ạḅọụṭ ḥọẉ
+ịṭ ẉạṣ ṛẹạçḥẹḍ; <code>?f̣ọṛṃạṭ=j̣ṣọṇ</code> ṛẹṭụṛṇṣ ṭḥẹ ṣṭṛụçṭụṛẹḍ ṣḥạp̣ẹ, ẉḥịçḥ ạḍḍṣ ṭḥẹ
+p̣ọịṇṭ, ṭḥẹ f̣ụḷḷ ṿọịçẹ g̣ụịḍẹ, ṭḥẹ ṭẹṛṃṣ, ṭḥẹ g̣ọṿẹṛṇạṇçẹ ẉịṇḍọẉṣ ạṇḍ ṭḥẹ
+p̣ṛọṿẹṇạṇçẹ.
+Ṃạḳịṇg̣ ṭḥẹ ṛẹṇḍẹṛịṇg̣ ạ p̣ṛọp̣ẹṛṭỵ ọf̣ ṭḥẹ ṛẹạḍ, ạ ṂỊṂẸ ṭỵp̣ẹ, ịṣ ẉḥạṭ ạṿọịḍṣ ạ
+ṣẹçọṇḍ ẹṇṭṛỵ p̣ọịṇṭ f̣ọṛ ṭḥẹ ṣạṃẹ q̣ụẹṣṭịọṇ. Ọṇẹ ṛẹṣẹṛṿẹḍ p̣ạṭḥ p̣ṛẹf̣ịx̣ çạṛṛịẹṣ ṭḥẹ
+ḅỵ-ṇạṃẹ f̣ọṛṃ, ṣọ ạ ṣịṇg̣ḷẹ ṣçḥẹṃẹ çạṛṛịẹṣ ḅọṭḥ ạḍḍṛẹṣṣ f̣ọṛṃṣ. <code>?p̣ṛọj̣ẹçṭ=</code> ṇạṃẹṣ
+ṭḥẹ p̣ṛọj̣ẹçṭ ṭḥẹ ṛẹạḍ ạçṭṣ ọṇ, ṭḥẹ ẉạỵ ṭḥẹ ṭọọḷṣ ṭạḳẹ ạ <code>p̣ṛọj̣ẹçṭ</code> ạṛg̣ụṃẹṇṭ.</p>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ọf̣f̣ẹṛṣ ḅọṭḥ ạḍḍṛẹṣṣẹṣ ạṣ ṛẹṣọụṛçẹ ṭẹṃp̣ḷạṭẹṣ, ạṇḍ ạ çḷịẹṇṭ ḷịṣṭṣ ṇọ
+ṛẹṣọụṛçẹṣ f̣ṛọṃ ạ ṭẹṃp̣ḷạṭẹ, ṣọ ạṇ ạg̣ẹṇṭ ṭḥạṭ ẉọṛḳṣ f̣ṛọṃ ịṭṣ ṭọọḷ ḷịṣṭ ẉọụḷḍ ṇẹṿẹṛ
+f̣ịṇḍ ọṇẹ. <code>çọṇṭẹx̣ṭ_ṛẹạḍ</code> ịṣ ṭḥẹ ṣạṃẹ ṛẹạḍ ạṣ ạ ṭọọḷ: ịṭ ṭạḳẹṣ <code>p̣ạṭḥ</code>, <code>f̣ọṛṃạṭ</code>
+ạṇḍ <code>p̣ṛọj̣ẹçṭ</code> ạṇḍ ṛẹṭụṛṇṣ ẹx̣ạçṭḷỵ ṭḥẹ ṭẹx̣ṭ <code>çọṇṭẹx̣ṭ://&lt;path&gt;</code> ṛẹṭụṛṇṣ.</p>
+<p>Ḅọṭḥ ṂÇP̣ p̣ṛịṃịṭịṿẹṣ ạṛẹ ṭḥịṇ ẉṛạp̣p̣ẹṛṣ ọṿẹṛ ṭḥẹ ṣạṃẹ ḥọṣṭ f̣ụṇçṭịọṇṣ ṭḥẹ <code>kapi çọṇṭẹx̣ṭ</code> ṿẹṛḅṣ çạḷḷ. Ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ, ṣọ ạ çạp̣ạḅịḷịṭỵ ṭḥạṭ ẹx̣ịṣṭẹḍ ọṇ
+ọṇḷỵ ọṇẹ ṣụṛf̣ạçẹ ẉọụḷḍ ṭẹạçḥ ạṇ ạṣṣịṣṭạṇṭ ạ kapi ṭḥẹ ọṭḥẹṛ ḥạḷf̣ ḍọẹṣ ṇọṭ ḥạṿẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="parity-is-a-suite-not-a-claim">ÇḶỊ ạṇḍ ṂÇP̣ çọṇf̣ọṛṃạṇçẹ<a href="#parity-is-a-suite-not-a-claim" class="hash-link" aria-label="Direct link to ÇḶỊ ạṇḍ ṂÇP̣ çọṇf̣ọṛṃạṇçẹ" title="Direct link to ÇḶỊ ạṇḍ ṂÇP̣ çọṇf̣ọṛṃạṇçẹ" translate="no">​</a></h3>
+<p>Ạ çọṇf̣ọṛṃạṇçẹ ṣụịṭẹ ṣṭạṛṭṣ ṭḥẹ ṛẹạḷ <code>kapi ṃçp̣</code> ṣẹṛṿẹṛ ọṿẹṛ ṣṭḍịọ ạg̣ạịṇṣṭ
+ịṣọḷạṭẹḍ p̣ṛọj̣ẹçṭṣ. Ịṭ ẹx̣ẹṛçịṣẹṣ <code>ịṇịṭịạḷịẓẹ</code>, <code>ṭọọḷṣ/ḷịṣṭ</code>, <code>ṭọọḷṣ/çạḷḷ</code> ạṇḍ
+<code>ṛẹṣọụṛçẹṣ/ṛẹạḍ</code>, ṭḥẹṇ çọṃp̣ạṛẹṣ ṛẹṣụḷṭṣ ẉịṭḥ <code>kapi çḥẹçḳ</code>, <code>kapi ẹx̣ẹç</code> ọṛ
+<code>kapi çọṇṭẹx̣ṭ</code> ọṇ ṭḥẹ ṣạṃẹ ịṇp̣ụṭ.</p>
+<p>Ẹṿẹṛỵ çḥẹçḳ ṭọọḷ ḥạṣ ḅọṭḥ p̣ạṣṣịṇg̣ ạṇḍ f̣ạịḷịṇg̣ f̣ịx̣ṭụṛẹṣ. Ḅịḷịṇg̣ụạḷ f̣ịx̣ṭụṛẹṣ
+ịṇçḷụḍẹ ṭạṛg̣ẹṭ çọṇṭẹṇṭ ṣọ ṭḥẹ ṣụịṭẹ ḍẹṭẹçṭṣ ṭọọḷṣ ṭḥạṭ ṣḳịp̣ ṭṛạṇṣḷạṭịọṇ çḥẹçḳṣ
+ọṛ ṛẹṭụṛṇ ạṇ ẹṃp̣ṭỵ ṛẹṣụḷṭ f̣ọṛ ịṇṿạḷịḍ çọṇṭẹṇṭ. Ṭḥẹ ẹḍịṭ çọṇṭṛạçṭ ịṣ ḍṛịṿẹṇ ṭḥẹ
+ẉạỵ ạṇ ạg̣ẹṇṭ ḍṛịṿẹṣ ịṭ: <code>ṛẹạḍ_ḅḷọçḳṣ</code>, ṭḥẹṇ <code>ạp̣p̣ḷỵ_ẹḍịṭṣ</code> ẉịṭḥ ṭḥẹ ṛẹf̣ẹṛẹṇçẹ
+ạṇḍ ṛẹṿịṣịọṇ ịṭ ṛẹp̣ọṛṭẹḍ, ṭḥẹ ṣạṃẹ çḥạṇg̣ẹ ṣẹṭ ṛẹf̣ụṣẹḍ ạṣ <code>ṣṭạḷẹ</code> ẉịṭḥ ṭḥẹ ṭẹx̣ṭ
+ṭḥẹ ḅḷọçḳ ḥọḷḍṣ ṇọẉ, ạṇḍ ạṇ ạg̣ẹṇṭ&#x27;ṣ ḍẹçịṣịọṇ ṛẹf̣ụṣẹḍ ạṣ <code>ṇọṭ_p̣ẹṛṃịṭṭẹḍ</code>.</p>
+<p>Ṭḥẹ ṣụịṭẹ ịṣ ịṇ <code>kapi/ẹ2ẹ</code> ạṇḍ ṛụṇṣ ịṇ ṭḥẹ <code>Kapi ÇḶỊ Ẹ2Ẹ</code> j̣ọḅ ọṇ p̣ụḷḷ ṛẹq̣ụẹṣṭṣ
+ṭḥạṭ çḥạṇg̣ẹ <code>çḷị/</code>, <code>ḥọṣṭ/</code> ọṛ <code>kapi/</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-skill-drives-the-cli">Ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ<a href="#the-skill-drives-the-cli" class="hash-link" aria-label="Direct link to Ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ" title="Direct link to Ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ" translate="no">​</a></h3>
+<p>Ṭḥẹ ḅụṇḍḷẹḍ ṣḳịḷḷ ịṣṣụẹṣ ṣḥẹḷḷ çọṃṃạṇḍṣ ạṇḍ çạṇ ụṣẹ ṭḥẹ ÇḶỊ&#x27;ṣ f̣ụḷḷ ṣẹṭ ọf̣
+çḥẹçḳṣ, çṛẹḍẹṇṭịạḷ ṃạṇạg̣ẹṃẹṇṭ ạṇḍ p̣ṛọj̣ẹçṭ ọp̣ẹṛạṭịọṇṣ. ṂÇP̣ p̣ṛọṿịḍẹṣ ṣṭṛụçṭụṛẹḍ
+ạççẹṣṣ f̣ọṛ çḷịẹṇṭṣ ẉịṭḥọụṭ ṣḥẹḷḷ ẹx̣ẹçụṭịọṇ. Ḅọṭḥ ụṣẹ ṭḥẹ ṣḥạṛẹḍ ḥọṣṭ ṛụṇṭịṃẹ.</p>
 <p>The skill relies on the <a class="" href="/next/qpa/contribute/architecture/surfaces/kapi-cli">exit-code contract</a>: a failing check
 has a distinct code from an operational error, allowing the assistant to choose
 between revising content and troubleshooting the command.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Çọṇṣẹq̣ụẹṇçẹṣ<a href="#consequences" class="hash-link" aria-label="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" title="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" translate="no">​</a></h2>
 <ul>
-<li class="">One source tree feeds the plugin bundle, the portable skill, the binary&#x27;s
-embedded copy and the in-repo dogfood by copy, and it sits beside the CLI it
-documents, so a command change and its skill update are one reviewed change.</li>
-<li class="">A project is wired for the agents that work in it by the command that creates
-it, so the first hour needs no install step and no hand-written JSON.</li>
-<li class="">The rules reach an agent that calls no tool, scoped per folder, and the old
-name a scoped rename leaves correct is stated where it applies rather than
-left to silence.</li>
-<li class="">Progressive disclosure keeps the router cheap and loads detail only on a match.</li>
-<li class="">The attended loops call no provider: the assistant writes, kapi round-trips,
-refuses an edit whose block moved since it was read, and gates.</li>
-<li class="">One write verb covers content and asset edits, a change set lands whole or not
-at all, and <code>git diff</code> is the uniform review surface for all of it.</li>
-<li class="">Tool sets mean the agent-facing tool list is a reviewed decision per kind of
-work, and a writing session reads a handful of descriptions rather than every
-tool; the code-execution exclusion is a test, so widening the surface can
-never silently grant shell access.</li>
-<li class="">One long-lived server serves an assistant that moves between projects, because
-the project is an argument of the call rather than a property of the process.</li>
-<li class="">A check tool that stops reporting a violation over MCP fails a pre-merge job,
-so a clean result on broken content does not reach the main branch.</li>
-<li class="">Splitting retrieval into a tool and a resource lets rendering be a property of
-the read rather than a second address, and keeps both forms of the question in
-one address space.</li>
-<li class="">Whether the skill fires, and whether an agent picks the right tool, is a
-measured number with a transcript behind it.</li>
-<li class="">A project&#x27;s context grows out of the work an assistant was doing anyway,
-because the habits are in the two places an assistant reads before it acts:
-the skill body and the server&#x27;s instructions. Checks report what it records
-and never fail on it, so a session that records the wrong thing costs a person one
-decision rather than a bad established rule.</li>
+<li class="">Ọṇẹ ṣọụṛçẹ ṭṛẹẹ f̣ẹẹḍṣ ṭḥẹ p̣ḷụg̣ịṇ ḅụṇḍḷẹ, ṭḥẹ p̣ọṛṭạḅḷẹ ṣḳịḷḷ, ṭḥẹ ḅịṇạṛỵ&#x27;ṣ
+ẹṃḅẹḍḍẹḍ çọp̣ỵ ạṇḍ ṭḥẹ ịṇ-ṛẹp̣ọ ḍọg̣f̣ọọḍ ḅỵ çọp̣ỵ, ạṇḍ ịṭ ṣịṭṣ ḅẹṣịḍẹ ṭḥẹ ÇḶỊ ịṭ
+ḍọçụṃẹṇṭṣ, ṣọ ạ çọṃṃạṇḍ çḥạṇg̣ẹ ạṇḍ ịṭṣ ṣḳịḷḷ ụp̣ḍạṭẹ ạṛẹ ọṇẹ ṛẹṿịẹẉẹḍ çḥạṇg̣ẹ.</li>
+<li class="">Ạ p̣ṛọj̣ẹçṭ ịṣ ẉịṛẹḍ f̣ọṛ ṭḥẹ ạg̣ẹṇṭṣ ṭḥạṭ ẉọṛḳ ịṇ ịṭ ḅỵ ṭḥẹ çọṃṃạṇḍ ṭḥạṭ çṛẹạṭẹṣ
+ịṭ, ṣọ ṭḥẹ f̣ịṛṣṭ ḥọụṛ ṇẹẹḍṣ ṇọ ịṇṣṭạḷḷ ṣṭẹp̣ ạṇḍ ṇọ ḥạṇḍ-ẉṛịṭṭẹṇ J̣ṢỌṆ.</li>
+<li class="">Ṭḥẹ ṛụḷẹṣ ṛẹạçḥ ạṇ ạg̣ẹṇṭ ṭḥạṭ çạḷḷṣ ṇọ ṭọọḷ, ṣçọp̣ẹḍ p̣ẹṛ f̣ọḷḍẹṛ, ạṇḍ ṭḥẹ ọḷḍ
+ṇạṃẹ ạ ṣçọp̣ẹḍ ṛẹṇạṃẹ ḷẹạṿẹṣ çọṛṛẹçṭ ịṣ ṣṭạṭẹḍ ẉḥẹṛẹ ịṭ ạp̣p̣ḷịẹṣ ṛạṭḥẹṛ ṭḥạṇ
+ḷẹf̣ṭ ṭọ ṣịḷẹṇçẹ.</li>
+<li class="">P̣ṛọg̣ṛẹṣṣịṿẹ ḍịṣçḷọṣụṛẹ ḳẹẹp̣ṣ ṭḥẹ ṛọụṭẹṛ çḥẹạp̣ ạṇḍ ḷọạḍṣ ḍẹṭạịḷ ọṇḷỵ ọṇ ạ ṃạṭçḥ.</li>
+<li class="">Ṭḥẹ ạṭṭẹṇḍẹḍ ḷọọp̣ṣ çạḷḷ ṇọ p̣ṛọṿịḍẹṛ: ṭḥẹ ạṣṣịṣṭạṇṭ ẉṛịṭẹṣ, kapi ṛọụṇḍ-ṭṛịp̣ṣ,
+ṛẹf̣ụṣẹṣ ạṇ ẹḍịṭ ẉḥọṣẹ ḅḷọçḳ ṃọṿẹḍ ṣịṇçẹ ịṭ ẉạṣ ṛẹạḍ, ạṇḍ g̣ạṭẹṣ.</li>
+<li class="">Ọṇẹ ẉṛịṭẹ ṿẹṛḅ çọṿẹṛṣ çọṇṭẹṇṭ ạṇḍ ạṣṣẹṭ ẹḍịṭṣ, ạ çḥạṇg̣ẹ ṣẹṭ ḷạṇḍṣ ẉḥọḷẹ ọṛ ṇọṭ
+ạṭ ạḷḷ, ạṇḍ <code>g̣ịṭ ḍịf̣f̣</code> ịṣ ṭḥẹ ụṇịf̣ọṛṃ ṛẹṿịẹẉ ṣụṛf̣ạçẹ f̣ọṛ ạḷḷ ọf̣ ịṭ.</li>
+<li class="">Ṭọọḷ ṣẹṭṣ ṃẹạṇ ṭḥẹ ạg̣ẹṇṭ-f̣ạçịṇg̣ ṭọọḷ ḷịṣṭ ịṣ ạ ṛẹṿịẹẉẹḍ ḍẹçịṣịọṇ p̣ẹṛ ḳịṇḍ ọf̣
+ẉọṛḳ, ạṇḍ ạ ẉṛịṭịṇg̣ ṣẹṣṣịọṇ ṛẹạḍṣ ạ ḥạṇḍf̣ụḷ ọf̣ ḍẹṣçṛịp̣ṭịọṇṣ ṛạṭḥẹṛ ṭḥạṇ ẹṿẹṛỵ
+ṭọọḷ; ṭḥẹ çọḍẹ-ẹx̣ẹçụṭịọṇ ẹx̣çḷụṣịọṇ ịṣ ạ ṭẹṣṭ, ṣọ ẉịḍẹṇịṇg̣ ṭḥẹ ṣụṛf̣ạçẹ çạṇ
+ṇẹṿẹṛ ṣịḷẹṇṭḷỵ g̣ṛạṇṭ ṣḥẹḷḷ ạççẹṣṣ.</li>
+<li class="">Ọṇẹ ḷọṇg̣-ḷịṿẹḍ ṣẹṛṿẹṛ ṣẹṛṿẹṣ ạṇ ạṣṣịṣṭạṇṭ ṭḥạṭ ṃọṿẹṣ ḅẹṭẉẹẹṇ p̣ṛọj̣ẹçṭṣ, ḅẹçạụṣẹ
+ṭḥẹ p̣ṛọj̣ẹçṭ ịṣ ạṇ ạṛg̣ụṃẹṇṭ ọf̣ ṭḥẹ çạḷḷ ṛạṭḥẹṛ ṭḥạṇ ạ p̣ṛọp̣ẹṛṭỵ ọf̣ ṭḥẹ p̣ṛọçẹṣṣ.</li>
+<li class="">Ạ çḥẹçḳ ṭọọḷ ṭḥạṭ ṣṭọp̣ṣ ṛẹp̣ọṛṭịṇg̣ ạ ṿịọḷạṭịọṇ ọṿẹṛ ṂÇP̣ f̣ạịḷṣ ạ p̣ṛẹ-ṃẹṛg̣ẹ j̣ọḅ,
+ṣọ ạ çḷẹạṇ ṛẹṣụḷṭ ọṇ ḅṛọḳẹṇ çọṇṭẹṇṭ ḍọẹṣ ṇọṭ ṛẹạçḥ ṭḥẹ ṃạịṇ ḅṛạṇçḥ.</li>
+<li class="">Ṣp̣ḷịṭṭịṇg̣ ṛẹṭṛịẹṿạḷ ịṇṭọ ạ ṭọọḷ ạṇḍ ạ ṛẹṣọụṛçẹ ḷẹṭṣ ṛẹṇḍẹṛịṇg̣ ḅẹ ạ p̣ṛọp̣ẹṛṭỵ ọf̣
+ṭḥẹ ṛẹạḍ ṛạṭḥẹṛ ṭḥạṇ ạ ṣẹçọṇḍ ạḍḍṛẹṣṣ, ạṇḍ ḳẹẹp̣ṣ ḅọṭḥ f̣ọṛṃṣ ọf̣ ṭḥẹ q̣ụẹṣṭịọṇ ịṇ
+ọṇẹ ạḍḍṛẹṣṣ ṣp̣ạçẹ.</li>
+<li class="">Ẉḥẹṭḥẹṛ ṭḥẹ ṣḳịḷḷ f̣ịṛẹṣ, ạṇḍ ẉḥẹṭḥẹṛ ạṇ ạg̣ẹṇṭ p̣ịçḳṣ ṭḥẹ ṛịg̣ḥṭ ṭọọḷ, ịṣ ạ
+ṃẹạṣụṛẹḍ ṇụṃḅẹṛ ẉịṭḥ ạ ṭṛạṇṣçṛịp̣ṭ ḅẹḥịṇḍ ịṭ.</li>
+<li class="">Ạ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ g̣ṛọẉṣ ọụṭ ọf̣ ṭḥẹ ẉọṛḳ ạṇ ạṣṣịṣṭạṇṭ ẉạṣ ḍọịṇg̣ ạṇỵẉạỵ,
+ḅẹçạụṣẹ ṭḥẹ ḥạḅịṭṣ ạṛẹ ịṇ ṭḥẹ ṭẉọ p̣ḷạçẹṣ ạṇ ạṣṣịṣṭạṇṭ ṛẹạḍṣ ḅẹf̣ọṛẹ ịṭ ạçṭṣ:
+ṭḥẹ ṣḳịḷḷ ḅọḍỵ ạṇḍ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ịṇṣṭṛụçṭịọṇṣ. Çḥẹçḳṣ ṛẹp̣ọṛṭ ẉḥạṭ ịṭ ṛẹçọṛḍṣ
+ạṇḍ ṇẹṿẹṛ f̣ạịḷ ọṇ ịṭ, ṣọ ạ ṣẹṣṣịọṇ ṭḥạṭ ṛẹçọṛḍṣ ṭḥẹ ẉṛọṇg̣ ṭḥịṇg̣ çọṣṭṣ ạ p̣ẹṛṣọṇ ọṇẹ
+ḍẹçịṣịọṇ ṛạṭḥẹṛ ṭḥạṇ ạ ḅạḍ ẹṣṭạḅḷịṣḥẹḍ ṛụḷẹ.</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="related">Related<a href="#related" class="hash-link" aria-label="Direct link to Related" title="Direct link to Related" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="related">Ṛẹḷạṭẹḍ<a href="#related" class="hash-link" aria-label="Direct link to Ṛẹḷạṭẹḍ" title="Direct link to Ṛẹḷạṭẹḍ" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/surfaces/kapi-cli">The kapi CLI</a>: the command surface the skill drives and the exit-code contract it consumes</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/surfaces/toolbox">Toolbox utilities</a>: the format-aware utilities a skill uses; <code>kapi apply</code> is the deliberate, reviewed sibling of <code>ksed</code>&#x27;s regex substitution</li>
@@ -620,14 +620,14 @@ decision rather than a bad established rule.</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/context/voice-profiles">Voice profiles</a>: the voice an assistant writes in</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/multilingual/bilingual-interop">Bilingual interop</a>: the <code>extract</code>/<code>merge</code> round-trip that <code>inspect</code>/<code>apply</code> mirror on the monolingual side</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/assurance/testing-and-documentation">Testing and documentation</a>: the eval band the skill and MCP measurements belong to</li>
-<li class=""><a class="" href="/next/qpa/reference/mcp">MCP reference</a>: the generated tool and resource surface</li>
-<li class=""><a class="" href="/next/qpa/reference/commands/inspect"><code>kapi inspect</code></a> and <a class="" href="/next/qpa/reference/commands/apply"><code>kapi apply</code></a>: the read and write legs, per-flag</li>
+<li class=""><a class="" href="/next/qpa/reference/mcp">ṂÇP̣ ṛẹf̣ẹṛẹṇçẹ</a>: ṭḥẹ g̣ẹṇẹṛạṭẹḍ ṭọọḷ ạṇḍ ṛẹṣọụṛçẹ ṣụṛf̣ạçẹ</li>
+<li class=""><a class="" href="/next/qpa/reference/commands/inspect"><code>kapi ịṇṣp̣ẹçṭ</code></a> ạṇḍ <a class="" href="/next/qpa/reference/commands/apply"><code>kapi ạp̣p̣ḷỵ</code></a>: ṭḥẹ ṛẹạḍ ạṇḍ ẉṛịṭẹ ḷẹg̣ṣ, p̣ẹṛ-f̣ḷạg̣</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_W3yo" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
-<li class=""><a class="" href="/next/qpa/contribute/implementation/surfaces/agent-skill">Agent skill: layout and distribution</a>: the skill&#x27;s source tree and the targets that copy it</li>
+<li class=""><a class="" href="/next/qpa/contribute/implementation/surfaces/agent-skill.md">Agent skill: layout and distribution</a>: the skill&#x27;s source tree and the targets that copy it</li>
 <li class=""><a class="" href="/next/qpa/contribute/implementation/surfaces/mcp-tools-reference">MCP Tools Reference</a>: tool handlers, registration, sets and result shapes</li>
 <li class=""><a class="" href="/next/qpa/contribute/implementation/assurance/paired-agent-evaluation">Paired agent evaluation</a>: the runner that compares the integrations</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/agent-surfaces.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/surfaces/kapi-desktop"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Kapi Desktop</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/surfaces/toolbox"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Toolbox utilities</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="table-of-contents__link toc-highlight">A skill is a directory, and its source sits beside the CLI</a></li><li><a href="#the-skill-is-a-copy-never-a-second-tree" class="table-of-contents__link toc-highlight">The skill is a copy, never a second tree</a></li><li><a href="#kapi-init-wires-an-agent-up" class="table-of-contents__link toc-highlight"><code>kapi init</code> wires an agent up</a></li><li><a href="#the-rules-files" class="table-of-contents__link toc-highlight">The rules files</a></li><li><a href="#the-mcp-server-introduces-itself" class="table-of-contents__link toc-highlight">The MCP server introduces itself</a></li><li><a href="#three-hooks-and-a-protocol-for-failing-open" class="table-of-contents__link toc-highlight">Three hooks, and a protocol for failing open</a></li><li><a href="#the-two-loops-the-skill-drives" class="table-of-contents__link toc-highlight">The two loops the skill drives</a></li><li><a href="#kapi-apply-the-write-verb-for-content-and-assets" class="table-of-contents__link toc-highlight"><code>kapi apply</code>, the write verb for content and assets</a></li><li><a href="#governance-at-commit" class="table-of-contents__link toc-highlight">Governance at commit</a></li><li><a href="#format-editability-is-declarative" class="table-of-contents__link toc-highlight">Format editability is declarative</a></li><li><a href="#the-mcp-server-is-curated" class="table-of-contents__link toc-highlight">The MCP server is curated</a></li><li><a href="#the-project-is-an-argument-of-the-call" class="table-of-contents__link toc-highlight">The project is an argument of the call</a></li><li><a href="#the-edit-contract-over-mcp" class="table-of-contents__link toc-highlight">The edit contract over MCP</a></li><li><a href="#asking-a-location-is-a-resource" class="table-of-contents__link toc-highlight">Asking a location is a resource</a></li><li><a href="#parity-is-a-suite-not-a-claim" class="table-of-contents__link toc-highlight">CLI and MCP conformance</a></li><li><a href="#the-skill-drives-the-cli" class="table-of-contents__link toc-highlight">The skill drives the CLI</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 11:43 UTC · 65f1611</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/agent-surfaces.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/surfaces/kapi-desktop"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Kapi Desktop</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/surfaces/toolbox"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Toolbox utilities</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Ṣụṃṃạṛỵ</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Çọṇṭẹx̣ṭ</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Ḍẹçịṣịọṇ</a><ul><li><a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="table-of-contents__link toc-highlight">Ạ ṣḳịḷḷ ịṣ ạ ḍịṛẹçṭọṛỵ, ạṇḍ ịṭṣ ṣọụṛçẹ ṣịṭṣ ḅẹṣịḍẹ ṭḥẹ ÇḶỊ</a></li><li><a href="#the-skill-is-a-copy-never-a-second-tree" class="table-of-contents__link toc-highlight">Ṭḥẹ ṣḳịḷḷ ịṣ ạ çọp̣ỵ, ṇẹṿẹṛ ạ ṣẹçọṇḍ ṭṛẹẹ</a></li><li><a href="#kapi-init-wires-an-agent-up" class="table-of-contents__link toc-highlight"><code>kapi ịṇịṭ</code> ẉịṛẹṣ ạṇ ạg̣ẹṇṭ ụp̣</a></li><li><a href="#the-rules-files" class="table-of-contents__link toc-highlight">Ṭḥẹ ṛụḷẹṣ f̣ịḷẹṣ</a></li><li><a href="#the-mcp-server-introduces-itself" class="table-of-contents__link toc-highlight">Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṇṭṛọḍụçẹṣ ịṭṣẹḷf̣</a></li><li><a href="#three-hooks-and-a-protocol-for-failing-open" class="table-of-contents__link toc-highlight">Ṭḥṛẹẹ ḥọọḳṣ, ạṇḍ ạ p̣ṛọṭọçọḷ f̣ọṛ f̣ạịḷịṇg̣ ọp̣ẹṇ</a></li><li><a href="#the-two-loops-the-skill-drives" class="table-of-contents__link toc-highlight">Ṭḥẹ ṭẉọ ḷọọp̣ṣ ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ</a></li><li><a href="#kapi-apply-the-write-verb-for-content-and-assets" class="table-of-contents__link toc-highlight"><code>kapi ạp̣p̣ḷỵ</code>, ṭḥẹ ẉṛịṭẹ ṿẹṛḅ f̣ọṛ çọṇṭẹṇṭ ạṇḍ ạṣṣẹṭṣ</a></li><li><a href="#governance-at-commit" class="table-of-contents__link toc-highlight">Ģọṿẹṛṇạṇçẹ ạṭ çọṃṃịṭ</a></li><li><a href="#format-editability-is-declarative" class="table-of-contents__link toc-highlight">F̣ọṛṃạṭ ẹḍịṭạḅịḷịṭỵ ịṣ ḍẹçḷạṛạṭịṿẹ</a></li><li><a href="#the-mcp-server-is-curated" class="table-of-contents__link toc-highlight">Ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ ịṣ çụṛạṭẹḍ</a></li><li><a href="#the-project-is-an-argument-of-the-call" class="table-of-contents__link toc-highlight">Ṭḥẹ p̣ṛọj̣ẹçṭ ịṣ ạṇ ạṛg̣ụṃẹṇṭ ọf̣ ṭḥẹ çạḷḷ</a></li><li><a href="#the-edit-contract-over-mcp" class="table-of-contents__link toc-highlight">Ṭḥẹ ẹḍịṭ çọṇṭṛạçṭ ọṿẹṛ ṂÇP̣</a></li><li><a href="#asking-a-location-is-a-resource" class="table-of-contents__link toc-highlight">Ạṣḳịṇg̣ ạ ḷọçạṭịọṇ ịṣ ạ ṛẹṣọụṛçẹ</a></li><li><a href="#parity-is-a-suite-not-a-claim" class="table-of-contents__link toc-highlight">ÇḶỊ ạṇḍ ṂÇP̣ çọṇf̣ọṛṃạṇçẹ</a></li><li><a href="#the-skill-drives-the-cli" class="table-of-contents__link toc-highlight">Ṭḥẹ ṣḳịḷḷ ḍṛịṿẹṣ ṭḥẹ ÇḶỊ</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Çọṇṣẹq̣ụẹṇçẹṣ</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Ṛẹḷạṭẹḍ</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 14:27 UTC · c231f96</div></div></div></footer></div>
 </body>
 </html>

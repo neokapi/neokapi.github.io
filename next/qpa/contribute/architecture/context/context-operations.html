@@ -3,125 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Context operations | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context operations | neokapi"><meta data-rh="true" name="description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance it was made against. Checks report suggestions and never fail on one; a person keeping one writes the rule into the store that reads it."><meta data-rh="true" property="og:description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance it was made against. Checks report suggestions and never fail on one; a person keeping one writes the rule into the store that reads it."><meta data-rh="true" name="keywords" content="context operations,suggestion,note,review,keep,drop,withdraw,contested,reset,widen,narrow,attest,evidence,policy,actor,operation log,lifetime window,as-of fold,context atlas,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/context-operations" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Context operations","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.9515cb82.css">
-<script src="/next/qpa/assets/js/runtime~main.6600274e.js" defer="defer"></script>
-<script src="/next/qpa/assets/js/main.64bf621a.js" defer="defer"></script>
+<title data-rh="true">Context operations | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context operations | neokapi"><meta data-rh="true" name="description" content="Ạṛçḥịṭẹçṭụṛẹ ḍẹçịṣịọṇ: ẹṿẹṛỵ çḥạṇg̣ẹ ṭọ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ ịṣ ạṇ ạp̣p̣ẹṇḍẹḍ ọp̣ẹṛạṭịọṇ ẉịṭḥ ạṇ ạçṭọṛ, ạ ṣụḅj̣ẹçṭ, ẹṿịḍẹṇçẹ ạṇḍ ṭḥẹ g̣ọṿẹṛṇạṇçẹ ịṭ ẉạṣ ṃạḍẹ ạg̣ạịṇṣṭ. Çḥẹçḳṣ ṛẹp̣ọṛṭ ṣụg̣g̣ẹṣṭịọṇṣ ạṇḍ ṇẹṿẹṛ f̣ạịḷ ọṇ ọṇẹ; ạ p̣ẹṛṣọṇ ḳẹẹp̣ịṇg̣ ọṇẹ ẉṛịṭẹṣ ṭḥẹ ṛụḷẹ ịṇṭọ ṭḥẹ ṣṭọṛẹ ṭḥạṭ ṛẹạḍṣ ịṭ."><meta data-rh="true" property="og:description" content="Ạṛçḥịṭẹçṭụṛẹ ḍẹçịṣịọṇ: ẹṿẹṛỵ çḥạṇg̣ẹ ṭọ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ ịṣ ạṇ ạp̣p̣ẹṇḍẹḍ ọp̣ẹṛạṭịọṇ ẉịṭḥ ạṇ ạçṭọṛ, ạ ṣụḅj̣ẹçṭ, ẹṿịḍẹṇçẹ ạṇḍ ṭḥẹ g̣ọṿẹṛṇạṇçẹ ịṭ ẉạṣ ṃạḍẹ ạg̣ạịṇṣṭ. Çḥẹçḳṣ ṛẹp̣ọṛṭ ṣụg̣g̣ẹṣṭịọṇṣ ạṇḍ ṇẹṿẹṛ f̣ạịḷ ọṇ ọṇẹ; ạ p̣ẹṛṣọṇ ḳẹẹp̣ịṇg̣ ọṇẹ ẉṛịṭẹṣ ṭḥẹ ṛụḷẹ ịṇṭọ ṭḥẹ ṣṭọṛẹ ṭḥạṭ ṛẹạḍṣ ịṭ."><meta data-rh="true" name="keywords" content="context operations,suggestion,note,review,keep,drop,withdraw,contested,reset,widen,narrow,attest,evidence,policy,actor,operation log,lifetime window,as-of fold,context atlas,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/context-operations" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Context","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context"},{"@type":"ListItem","position":3,"name":"Context operations","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context/context-operations"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.e5f7084c.css">
+<script src="/next/qpa/assets/js/runtime~main.84056944.js" defer="defer"></script>
+<script src="/next/qpa/assets/js/main.2562d696.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/qpa/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc8<!-- -->, the release in progress. <a href="/next/qpa/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Skip to main content"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/qpa/"><div class="navbar__logo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/qpa/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/qpa/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/qpa/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/qpa/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/qpa/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/qpa/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/qpa/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/qpa/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/qpa/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/next/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/next/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/next/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/next/qpa/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/context/context-operations">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/architecture"><span class="linkLabel_lcsp">Architecture</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/concepts"><span class="linkLabel_lcsp">Concepts</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-model"><span class="linkLabel_lcsp">Content Model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/inline-formatting"><span class="linkLabel_lcsp">Inline Formatting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/vocabularies"><span class="linkLabel_lcsp">Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/formats"><span class="linkLabel_lcsp">Formats</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/tools"><span class="linkLabel_lcsp">Tools</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/flows"><span class="linkLabel_lcsp">Flows</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/pipeline"><span class="linkLabel_lcsp">Pipeline</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/terminology"><span class="linkLabel_lcsp">Terminology</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-preparation"><span class="linkLabel_lcsp">Content preparation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/segmentation"><span class="linkLabel_lcsp">Segmentation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/translation"><span class="linkLabel_lcsp">Translation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/prompts"><span class="linkLabel_lcsp">Prompts</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/redaction"><span class="linkLabel_lcsp">Redaction</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/qpa/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tool-authoring"><span class="linkLabel_lcsp">Tool Authoring with Parameter Schemas</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/flow-authoring"><span class="linkLabel_lcsp">YAML Flow Authoring</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/script-step"><span class="linkLabel_lcsp">JavaScript Script Step</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/formats"><span class="linkLabel_lcsp">Implementing a Format</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tools"><span class="linkLabel_lcsp">Implementing a Tool</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/plugins"><span class="linkLabel_lcsp">Plugin System</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/testing"><span class="linkLabel_lcsp">Testing Strategy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/graph"><span class="linkLabel_lcsp">Graph Store Library</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/vocabularies"><span class="linkLabel_lcsp">Authoring Vocabularies</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/interfaces"><span class="linkLabel_lcsp">Interface Reference</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" href="/next/qpa/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/index"><span class="linkLabel_lcsp">Architecture Decisions Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/foundations"><span class="categoryLinkLabel_rIFd">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/engine"><span class="categoryLinkLabel_rIFd">Engine</span></a><button aria-label="Expand sidebar category &#x27;Engine&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/qpa/contribute/architecture/context"><span class="categoryLinkLabel_rIFd">Context</span></a><button aria-label="Collapse sidebar category &#x27;Context&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/project-model"><span class="linkLabel_lcsp">The project model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/coordinates-and-governance"><span class="linkLabel_lcsp">Coordinates and governance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/context-store-and-graph"><span class="linkLabel_lcsp">The context store and graph</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/block-state-and-decisions"><span class="linkLabel_lcsp">Block state and the decision record</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/freshness"><span class="linkLabel_lcsp">Freshness and the composite ref</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/retrieval"><span class="linkLabel_lcsp">Context retrieval</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/voice-profiles"><span class="linkLabel_lcsp">Voice profiles</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/terms"><span class="linkLabel_lcsp">Terms</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/redaction"><span class="linkLabel_lcsp">Redaction and clearance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/qpa/contribute/architecture/context/context-operations"><span class="linkLabel_lcsp">Context operations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/places"><span class="linkLabel_lcsp">Places</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/surface-profiles"><span class="linkLabel_lcsp">Surface profiles</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/surfaces"><span class="categoryLinkLabel_rIFd">Surfaces</span></a><button aria-label="Expand sidebar category &#x27;Surfaces&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/multilingual"><span class="categoryLinkLabel_rIFd">Multilingual</span></a><button aria-label="Expand sidebar category &#x27;Multilingual&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/assurance"><span class="categoryLinkLabel_rIFd">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" href="/next/qpa/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/next/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/context"><span>Context</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Context operations</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Context operations</h1></header>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/qpa/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc8<!-- -->, the release in progress. <a href="/next/qpa/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Skip to main content"><a class="skipToContent_wk2D" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/qpa/"><div class="navbar__logo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--light_IxQo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_koec themedComponent--dark_tCJd"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/qpa/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/qpa/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/qpa/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/qpa/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/qpa/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/qpa/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/qpa/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/qpa/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/qpa/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/next/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/next/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/next/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/next/qpa/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/context/context-operations" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/context/context-operations">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/context/context-operations">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_FCc8"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/context/context-operations" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_q_Vh colorModeToggle_PI_K"><button class="clean-btn toggleButton_KFIO toggleButtonDisabled_XKZR" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz lightToggleIcon_bg_k"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz darkToggleIcon_ocrp"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ggnz systemToggleIcon_foul"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_h0wB"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_jtPr"><div class="docsWrapper_oGCk"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_KV3s" type="button"></button><div class="docRoot_s8Id"><aside class="theme-doc-sidebar-container docSidebarContainer_TgsS"><div class="sidebarViewport_tXDd"><div class="sidebar_UGua"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_tloY"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/architecture"><span class="linkLabel_lcsp">Ạṛçḥịṭẹçṭụṛẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/concepts"><span class="linkLabel_lcsp">Çọṇçẹp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-model"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ Ṃọḍẹḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/inline-formatting"><span class="linkLabel_lcsp">Ịṇḷịṇẹ F̣ọṛṃạṭṭịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/vocabularies"><span class="linkLabel_lcsp">Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/formats"><span class="linkLabel_lcsp">F̣ọṛṃạṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/format-maturity"><span class="categoryLinkLabel_rIFd">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/tools"><span class="linkLabel_lcsp">Ṭọọḷṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/flows"><span class="linkLabel_lcsp">F̣ḷọẉṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/pipeline"><span class="linkLabel_lcsp">P̣ịp̣ẹḷịṇẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-memory"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ ṃẹṃọṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/terminology"><span class="linkLabel_lcsp">Ṭẹṛṃịṇọḷọg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-preparation"><span class="linkLabel_lcsp">Çọṇṭẹṇṭ p̣ṛẹp̣ạṛạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/segmentation"><span class="linkLabel_lcsp">Ṣẹg̣ṃẹṇṭạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/translation"><span class="linkLabel_lcsp">Ṭṛạṇṣḷạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/prompts"><span class="linkLabel_lcsp">P̣ṛọṃp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/checks"><span class="categoryLinkLabel_rIFd">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/redaction"><span class="linkLabel_lcsp">Ṛẹḍạçṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/qpa/framework/go-quickstart"><span class="categoryLinkLabel_rIFd">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link"><span class="categoryLinkLabel_rIFd">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tool-authoring"><span class="linkLabel_lcsp">Ṭọọḷ Ạụṭḥọṛịṇg̣ ẉịṭḥ P̣ạṛạṃẹṭẹṛ Ṣçḥẹṃạṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/flow-authoring"><span class="linkLabel_lcsp">ỴẠṂḶ F̣ḷọẉ Ạụṭḥọṛịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/script-step"><span class="linkLabel_lcsp">J̣ạṿạṢçṛịp̣ṭ Ṣçṛịp̣ṭ Ṣṭẹp̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/formats"><span class="linkLabel_lcsp">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ F̣ọṛṃạṭ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tools"><span class="linkLabel_lcsp">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ Ṭọọḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/plugins"><span class="linkLabel_lcsp">P̣ḷụg̣ịṇ Ṣỵṣṭẹṃ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/testing"><span class="linkLabel_lcsp">Ṭẹṣṭịṇg̣ Ṣṭṛạṭẹg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/graph"><span class="linkLabel_lcsp">Ģṛạp̣ḥ Ṣṭọṛẹ Ḷịḅṛạṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/vocabularies"><span class="linkLabel_lcsp">Ạụṭḥọṛịṇg̣ Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/interfaces"><span class="linkLabel_lcsp">Ịṇṭẹṛf̣ạçẹ Ṛẹf̣ẹṛẹṇçẹ</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" href="/next/qpa/contribute/architecture/index"><span class="categoryLinkLabel_rIFd">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/index"><span class="linkLabel_lcsp">Ạṛçḥịṭẹçṭụṛẹ Ḍẹçịṣịọṇṣ Ọṿẹṛṿịẹẉ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/foundations"><span class="categoryLinkLabel_rIFd">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/engine"><span class="categoryLinkLabel_rIFd">Engine</span></a><button aria-label="Expand sidebar category &#x27;Engine&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/qpa/contribute/architecture/context"><span class="categoryLinkLabel_rIFd">Context</span></a><button aria-label="Collapse sidebar category &#x27;Context&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/project-model"><span class="linkLabel_lcsp">The project model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/coordinates-and-governance"><span class="linkLabel_lcsp">Coordinates and governance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/context-store-and-graph"><span class="linkLabel_lcsp">The context store and graph</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/block-state-and-decisions"><span class="linkLabel_lcsp">Block state and the decision record</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/freshness"><span class="linkLabel_lcsp">Freshness and the composite ref</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/retrieval"><span class="linkLabel_lcsp">Context retrieval</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/voice-profiles"><span class="linkLabel_lcsp">Voice profiles</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/terms"><span class="linkLabel_lcsp">Terms</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/content-memory"><span class="linkLabel_lcsp">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/redaction"><span class="linkLabel_lcsp">Redaction and clearance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/qpa/contribute/architecture/context/context-operations"><span class="linkLabel_lcsp">Context operations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/places"><span class="linkLabel_lcsp">Places</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/context/surface-profiles"><span class="linkLabel_lcsp">Surface profiles</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/surfaces"><span class="categoryLinkLabel_rIFd">Surfaces</span></a><button aria-label="Expand sidebar category &#x27;Surfaces&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/multilingual"><span class="categoryLinkLabel_rIFd">Multilingual</span></a><button aria-label="Expand sidebar category &#x27;Multilingual&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/assurance"><span class="categoryLinkLabel_rIFd">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/server"><span class="categoryLinkLabel_rIFd">Server</span></a><button aria-label="Expand sidebar category &#x27;Server&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_UiDU menu__link menu__link--sublist" href="/next/qpa/contribute/implementation/index"><span class="categoryLinkLabel_rIFd">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_AjTB"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_xx54"><div class="docItemContainer_RsSK"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_fGfT" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/next/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_KITZ"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/context"><span>Context</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Context operations</span></li></ul></nav><div class="tocCollapsible_whR9 theme-doc-toc-mobile tocMobile_UEho"><button type="button" class="clean-btn tocCollapsibleButton_lbFy">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Context operations</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="summary">Ṣụṃṃạṛỵ<a href="#summary" class="hash-link" aria-label="Direct link to Ṣụṃṃạṛỵ" title="Direct link to Ṣụṃṃạṛỵ" translate="no">​</a></h2>
 <p>Every change to a project&#x27;s context is an <strong>operation</strong>: an actor, a kind, a
 subject, the evidence behind it, the governance it was made against, and a
 timestamp. Operations are appended to the workspace&#x27;s operation log
 (<a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph">the context store and graph</a>) and never edited. A status change is a
 new operation that names the earlier one.</p>
-<p>A suggested rule takes effect at once as <strong>advice</strong>: checks report it and never
-fail on it. A suggestion is <strong>established</strong> when a person keeps it, or when a
-person&#x27;s signal backs it and nothing open contradicts it. An established rule
-fails a check unless it is marked advisory, and is written into the store that
-already reads it, the terms store or the content memory.</p>
-<p>One policy function, <code>contextop.PersonDecides</code>, says who may record what. An
-agent or a tool may observe, record a correction, and withdraw its own
-suggestion in the session that recorded it. Only a person keeps, edits, drops,
-imports, widens, attests or resets.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
-<p>Projects accumulate context through observations and corrections made during
-ordinary writing work. Agents can propose rules with evidence, and people review
-those proposals before checks enforce them.</p>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:320px;max-width:440px"><svg viewBox="0 0 639.8873577297384 639.8873577297384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cycle: Note then Suggest then Review then Enforce then Note a change, then back to start"><defs><marker id="kdx-arrow-cyc" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><path d="M425.2735227890722,151.17101715927416 A 198.94367886486918 198.94367886486918 0 0 1 447.90730676501335,167.61542378748163" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M513.0047303398924,367.9646926364112 A 198.94367886486918 198.94367886486918 0 0 1 504.35939415510563,394.572301485675" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M333.93212665602357,518.394959255504 A 198.94367886486918 198.94367886486918 0 0 1 305.95523107371486,518.394959255504" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M135.52796357463274,394.572301485675 A 198.94367886486918 198.94367886486918 0 0 1 126.88262738984596,367.9646926364112" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M191.98005096472508,167.6154237874816 A 198.94367886486918 198.94367886486918 0 0 1 214.61383494066604,151.17101715927421" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><g><rect x="214.94367886486918" y="100" width="210" height="42" rx="9" class="kdx-box"></rect><text x="319.9436788648692" y="120" text-anchor="middle" font-size="11.5" class="kdx-label">Note</text><text x="319.9436788648692" y="132" text-anchor="middle" font-size="8.5" class="kdx-note">a fact or a term, with evidence</text></g><g><rect x="422.1503610250335" y="237.46670117215257" width="174" height="42" rx="9" class="kdx-box"></rect><text x="509.1503610250335" y="257.46670117215257" text-anchor="middle" font-size="11.5" class="kdx-label">Suggest</text><text x="509.1503610250335" y="269.46670117215257" text-anchor="middle" font-size="8.5" class="kdx-note">advice reported by checks</text></g><g><rect x="355.8798393384491" y="459.8924959900204" width="162" height="42" rx="9" class="kdx-box"></rect><text x="436.8798393384491" y="479.8924959900204" text-anchor="middle" font-size="11.5" class="kdx-label">Review</text><text x="436.8798393384491" y="491.8924959900204" text-anchor="middle" font-size="8.5" class="kdx-note">a person keeps the rule</text></g><g><rect x="161.00751839128932" y="459.8924959900204" width="84" height="42" rx="9" class="kdx-box"></rect><text x="203.00751839128932" y="479.8924959900204" text-anchor="middle" font-size="11.5" class="kdx-label">Enforce</text><text x="203.00751839128932" y="491.8924959900204" text-anchor="middle" font-size="8.5" class="kdx-note">kapi check</text></g><g><rect x="55.73699670470492" y="237.46670117215257" width="150" height="42" rx="9" class="kdx-box"></rect><text x="130.73699670470492" y="257.46670117215257" text-anchor="middle" font-size="11.5" class="kdx-label">Note a change</text><text x="130.73699670470492" y="269.46670117215257" text-anchor="middle" font-size="8.5" class="kdx-note">what a person rewrote</text></g></svg></div></div><p class="kdx-caption">Notes about consistent wording in the files and what a person changed become suggestions. A person keeps a suggestion in review before checks enforce it.</p></div>
+<p>Ạ ṣụg̣g̣ẹṣṭẹḍ ṛụḷẹ ṭạḳẹṣ ẹf̣f̣ẹçṭ ạṭ ọṇçẹ ạṣ <strong>ạḍṿịçẹ</strong>: çḥẹçḳṣ ṛẹp̣ọṛṭ ịṭ ạṇḍ ṇẹṿẹṛ
+f̣ạịḷ ọṇ ịṭ. Ạ ṣụg̣g̣ẹṣṭịọṇ ịṣ <strong>ẹṣṭạḅḷịṣḥẹḍ</strong> ẉḥẹṇ ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ ịṭ, ọṛ ẉḥẹṇ ạ
+p̣ẹṛṣọṇ&#x27;ṣ ṣịg̣ṇạḷ ḅạçḳṣ ịṭ ạṇḍ ṇọṭḥịṇg̣ ọp̣ẹṇ çọṇṭṛạḍịçṭṣ ịṭ. Ạṇ ẹṣṭạḅḷịṣḥẹḍ ṛụḷẹ
+f̣ạịḷṣ ạ çḥẹçḳ ụṇḷẹṣṣ ịṭ ịṣ ṃạṛḳẹḍ ạḍṿịṣọṛỵ, ạṇḍ ịṣ ẉṛịṭṭẹṇ ịṇṭọ ṭḥẹ ṣṭọṛẹ ṭḥạṭ
+ạḷṛẹạḍỵ ṛẹạḍṣ ịṭ, ṭḥẹ ṭẹṛṃṣ ṣṭọṛẹ ọṛ ṭḥẹ çọṇṭẹṇṭ ṃẹṃọṛỵ.</p>
+<p>Ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ, <code>çọṇṭẹx̣ṭọp̣.P̣ẹṛṣọṇḌẹçịḍẹṣ</code>, ṣạỵṣ ẉḥọ ṃạỵ ṛẹçọṛḍ ẉḥạṭ. Ạṇ
+ạg̣ẹṇṭ ọṛ ạ ṭọọḷ ṃạỵ ọḅṣẹṛṿẹ, ṛẹçọṛḍ ạ çọṛṛẹçṭịọṇ, ạṇḍ ẉịṭḥḍṛạẉ ịṭṣ ọẉṇ
+ṣụg̣g̣ẹṣṭịọṇ ịṇ ṭḥẹ ṣẹṣṣịọṇ ṭḥạṭ ṛẹçọṛḍẹḍ ịṭ. Ọṇḷỵ ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ, ẹḍịṭṣ, ḍṛọp̣ṣ,
+ịṃp̣ọṛṭṣ, ẉịḍẹṇṣ, ạṭṭẹṣṭṣ ọṛ ṛẹṣẹṭṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="context">Çọṇṭẹx̣ṭ<a href="#context" class="hash-link" aria-label="Direct link to Çọṇṭẹx̣ṭ" title="Direct link to Çọṇṭẹx̣ṭ" translate="no">​</a></h2>
+<p>P̣ṛọj̣ẹçṭṣ ạççụṃụḷạṭẹ çọṇṭẹx̣ṭ ṭḥṛọụg̣ḥ ọḅṣẹṛṿạṭịọṇṣ ạṇḍ çọṛṛẹçṭịọṇṣ ṃạḍẹ ḍụṛịṇg̣
+ọṛḍịṇạṛỵ ẉṛịṭịṇg̣ ẉọṛḳ. Ạg̣ẹṇṭṣ çạṇ p̣ṛọp̣ọṣẹ ṛụḷẹṣ ẉịṭḥ ẹṿịḍẹṇçẹ, ạṇḍ p̣ẹọp̣ḷẹ ṛẹṿịẹẉ
+ṭḥọṣẹ p̣ṛọp̣ọṣạḷṣ ḅẹf̣ọṛẹ çḥẹçḳṣ ẹṇf̣ọṛçẹ ṭḥẹṃ.</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:320px;max-width:440px"><svg viewBox="0 0 639.8873577297384 639.8873577297384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cycle: Note then Suggest then Review then Enforce then Note a change, then back to start"><defs><marker id="kdx-arrow-cyc" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><path d="M425.2735227890722,151.17101715927416 A 198.94367886486918 198.94367886486918 0 0 1 447.90730676501335,167.61542378748163" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M513.0047303398924,367.9646926364112 A 198.94367886486918 198.94367886486918 0 0 1 504.35939415510563,394.572301485675" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M333.93212665602357,518.394959255504 A 198.94367886486918 198.94367886486918 0 0 1 305.95523107371486,518.394959255504" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M135.52796357463274,394.572301485675 A 198.94367886486918 198.94367886486918 0 0 1 126.88262738984596,367.9646926364112" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><path d="M191.98005096472508,167.6154237874816 A 198.94367886486918 198.94367886486918 0 0 1 214.61383494066604,151.17101715927421" class="kdx-channel" marker-end="url(#kdx-arrow-cyc)"></path><g><rect x="214.94367886486918" y="100" width="210" height="42" rx="9" class="kdx-box"></rect><text x="319.9436788648692" y="120" text-anchor="middle" font-size="11.5" class="kdx-label">Note</text><text x="319.9436788648692" y="132" text-anchor="middle" font-size="8.5" class="kdx-note">a fact or a term, with evidence</text></g><g><rect x="422.1503610250335" y="237.46670117215257" width="174" height="42" rx="9" class="kdx-box"></rect><text x="509.1503610250335" y="257.46670117215257" text-anchor="middle" font-size="11.5" class="kdx-label">Suggest</text><text x="509.1503610250335" y="269.46670117215257" text-anchor="middle" font-size="8.5" class="kdx-note">advice reported by checks</text></g><g><rect x="355.8798393384491" y="459.8924959900204" width="162" height="42" rx="9" class="kdx-box"></rect><text x="436.8798393384491" y="479.8924959900204" text-anchor="middle" font-size="11.5" class="kdx-label">Review</text><text x="436.8798393384491" y="491.8924959900204" text-anchor="middle" font-size="8.5" class="kdx-note">a person keeps the rule</text></g><g><rect x="161.00751839128932" y="459.8924959900204" width="84" height="42" rx="9" class="kdx-box"></rect><text x="203.00751839128932" y="479.8924959900204" text-anchor="middle" font-size="11.5" class="kdx-label">Enforce</text><text x="203.00751839128932" y="491.8924959900204" text-anchor="middle" font-size="8.5" class="kdx-note">kapi check</text></g><g><rect x="55.73699670470492" y="237.46670117215257" width="150" height="42" rx="9" class="kdx-box"></rect><text x="130.73699670470492" y="257.46670117215257" text-anchor="middle" font-size="11.5" class="kdx-label">Note a change</text><text x="130.73699670470492" y="269.46670117215257" text-anchor="middle" font-size="8.5" class="kdx-note">what a person rewrote</text></g></svg></div></div><p class="kdx-caption">Ṇọṭẹṣ ạḅọụṭ çọṇṣịṣṭẹṇṭ ẉọṛḍịṇg̣ ịṇ ṭḥẹ f̣ịḷẹṣ ạṇḍ ẉḥạṭ ạ p̣ẹṛṣọṇ çḥạṇg̣ẹḍ ḅẹçọṃẹ ṣụg̣g̣ẹṣṭịọṇṣ. Ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ ạ ṣụg̣g̣ẹṣṭịọṇ ịṇ ṛẹṿịẹẉ ḅẹf̣ọṛẹ çḥẹçḳṣ ẹṇf̣ọṛçẹ ịṭ.</p></div>
 <p>A suggestion must not fail a build before review, and every operation must be
 attributable and reversible. The design follows the unit-decision model of
 <a class="" href="/next/qpa/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>: an append-only ledger and one policy
 function for every writer.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="an-operation-is-the-unit">An operation is the unit<a href="#an-operation-is-the-unit" class="hash-link" aria-label="Direct link to An operation is the unit" title="Direct link to An operation is the unit" translate="no">​</a></h3>
-<p><code>contextop.Record</code> is one recorded change
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#the-record">fields</a>). The
-kinds, persisted as <code>context.&lt;kind&gt;</code>, fall into three groups:</p>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="decision">Ḍẹçịṣịọṇ<a href="#decision" class="hash-link" aria-label="Direct link to Ḍẹçịṣịọṇ" title="Direct link to Ḍẹçịṣịọṇ" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="an-operation-is-the-unit">Ạṇ ọp̣ẹṛạṭịọṇ ịṣ ṭḥẹ ụṇịṭ<a href="#an-operation-is-the-unit" class="hash-link" aria-label="Direct link to Ạṇ ọp̣ẹṛạṭịọṇ ịṣ ṭḥẹ ụṇịṭ" title="Direct link to Ạṇ ọp̣ẹṛạṭịọṇ ịṣ ṭḥẹ ụṇịṭ" translate="no">​</a></h3>
+<p><code>çọṇṭẹx̣ṭọp̣.Ṛẹçọṛḍ</code> ịṣ ọṇẹ ṛẹçọṛḍẹḍ çḥạṇg̣ẹ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#the-record">f̣ịẹḷḍṣ</a>). Ṭḥẹ
+ḳịṇḍṣ, p̣ẹṛṣịṣṭẹḍ ạṣ <code>çọṇṭẹx̣ṭ.&lt;kind&gt;</code>, f̣ạḷḷ ịṇṭọ ṭḥṛẹẹ g̣ṛọụp̣ṣ:</p>
 <ul>
-<li class=""><strong>Carrying a subject.</strong> <code>observe</code> records something noticed: a note in prose,
-or a term rule stated as the form to use and the forms to avoid. <code>correct</code>
-records a change of wording at a location and may carry the rule it implies.
-<code>import</code> (a context file a person read in) and <code>edit</code> (a rule or a voice
-profile a person wrote directly) are established from the start.</li>
-<li class=""><strong>Acting on another operation.</strong> <code>keep</code>, <code>drop</code>, <code>withdraw</code> and <code>widen</code> say
-what became of it. <code>reset</code> rewinds to a point in the log
-(<a href="#a-reset-goes-back-to-an-earlier-point" class="">below</a>). <code>signal</code> records evidence,
-and <code>establish</code> records that settling established a suggestion
-(<a href="#suggestions-settle-by-evidence" class="">below</a>). <code>attest</code> records that a person read
-one item at one revision; it changes nothing in force and is the record a
-hosted venue&#x27;s separation-of-duties review reads.</li>
-<li class=""><strong><code>check</code></strong> records one run of an assistant&#x27;s hook checks. It stays on the
-machine that recorded it and changes nothing the context holds
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#check-runs">Check runs</a>).</li>
+<li class=""><strong>Çạṛṛỵịṇg̣ ạ ṣụḅj̣ẹçṭ.</strong> <code>ọḅṣẹṛṿẹ</code> ṛẹçọṛḍṣ ṣọṃẹṭḥịṇg̣ ṇọṭịçẹḍ: ạ ṇọṭẹ ịṇ p̣ṛọṣẹ,
+ọṛ ạ ṭẹṛṃ ṛụḷẹ ṣṭạṭẹḍ ạṣ ṭḥẹ f̣ọṛṃ ṭọ ụṣẹ ạṇḍ ṭḥẹ f̣ọṛṃṣ ṭọ ạṿọịḍ. <code>çọṛṛẹçṭ</code>
+ṛẹçọṛḍṣ ạ çḥạṇg̣ẹ ọf̣ ẉọṛḍịṇg̣ ạṭ ạ ḷọçạṭịọṇ ạṇḍ ṃạỵ çạṛṛỵ ṭḥẹ ṛụḷẹ ịṭ ịṃp̣ḷịẹṣ.
+<code>ịṃp̣ọṛṭ</code> (ạ çọṇṭẹx̣ṭ f̣ịḷẹ ạ p̣ẹṛṣọṇ ṛẹạḍ ịṇ) ạṇḍ <code>ẹḍịṭ</code> (ạ ṛụḷẹ ọṛ ạ ṿọịçẹ
+p̣ṛọf̣ịḷẹ ạ p̣ẹṛṣọṇ ẉṛọṭẹ ḍịṛẹçṭḷỵ) ạṛẹ ẹṣṭạḅḷịṣḥẹḍ f̣ṛọṃ ṭḥẹ ṣṭạṛṭ.</li>
+<li class=""><strong>Ạçṭịṇg̣ ọṇ ạṇọṭḥẹṛ ọp̣ẹṛạṭịọṇ.</strong> <code>ḳẹẹp̣</code>, <code>ḍṛọp̣</code>, <code>ẉịṭḥḍṛạẉ</code> ạṇḍ <code>ẉịḍẹṇ</code> ṣạỵ
+ẉḥạṭ ḅẹçạṃẹ ọf̣ ịṭ. <code>ṛẹṣẹṭ</code> ṛẹẉịṇḍṣ ṭọ ạ p̣ọịṇṭ ịṇ ṭḥẹ ḷọg̣
+(<a href="#a-reset-goes-back-to-an-earlier-point" class="">ḅẹḷọẉ</a>). <code>ṣịg̣ṇạḷ</code> ṛẹçọṛḍṣ ẹṿịḍẹṇçẹ,
+ạṇḍ <code>ẹṣṭạḅḷịṣḥ</code> ṛẹçọṛḍṣ ṭḥạṭ ṣẹṭṭḷịṇg̣ ẹṣṭạḅḷịṣḥẹḍ ạ ṣụg̣g̣ẹṣṭịọṇ
+(<a href="#suggestions-settle-by-evidence" class="">ḅẹḷọẉ</a>). <code>ạṭṭẹṣṭ</code> ṛẹçọṛḍṣ ṭḥạṭ ạ p̣ẹṛṣọṇ ṛẹạḍ
+ọṇẹ ịṭẹṃ ạṭ ọṇẹ ṛẹṿịṣịọṇ; ịṭ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ịṇ f̣ọṛçẹ ạṇḍ ịṣ ṭḥẹ ṛẹçọṛḍ ạ
+ḥọṣṭẹḍ ṿẹṇụẹ&#x27;ṣ ṣẹp̣ạṛạṭịọṇ-ọf̣-ḍụṭịẹṣ ṛẹṿịẹẉ ṛẹạḍṣ.</li>
+<li class=""><strong><code>çḥẹçḳ</code></strong> ṛẹçọṛḍṣ ọṇẹ ṛụṇ ọf̣ ạṇ ạṣṣịṣṭạṇṭ&#x27;ṣ ḥọọḳ çḥẹçḳṣ. Ịṭ ṣṭạỵṣ ọṇ ṭḥẹ
+ṃạçḥịṇẹ ṭḥạṭ ṛẹçọṛḍẹḍ ịṭ ạṇḍ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ṭḥẹ çọṇṭẹx̣ṭ ḥọḷḍṣ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#check-runs">Çḥẹçḳ ṛụṇṣ</a>).</li>
 </ul>
-<p><code>contextop.Ledger</code> derives each subject&#x27;s status by replaying the log in order:</p>
-<table><thead><tr><th>Status</th><th>What it means</th><th>Checks</th></tr></thead><tbody><tr><td><code>suggested</code></td><td>nothing has acted on it</td><td>report</td></tr><tr><td><code>established</code></td><td>a person kept, imported or wrote it, or a person&#x27;s signal settled it</td><td>fail unless advisory</td></tr><tr><td><code>contested</code></td><td>it disagrees with another rule, named in <code>ContestedBy</code></td><td>report</td></tr><tr><td><code>withdrawn</code></td><td>its author took it back in the session that recorded it</td><td>silent</td></tr><tr><td><code>dropped</code></td><td>a person set it aside</td><td>silent</td></tr><tr><td><code>reset</code></td><td>a reset set it aside</td><td>silent</td></tr></tbody></table>
-<p>A term rule is stated by its forms. <code>kapi context note --term Quickcast --instead-of &quot;Quick cast&quot;</code> records the form to use and one to avoid, and
-<code>contextop.AvoidedForms</code> derives the spacing, hyphen and capitalisation variants
-with no model
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#term-rules-from-an-observation">details</a>).</p>
-<p>Suggestions also come from the files. <code>kapi context suggest</code>
-(<code>host.App.SuggestFromFiles</code>) files what it sees, such as a word spelled two
-ways, with no model. With <code>--ai</code>, <code>host.App.DeeperLook</code> asks the connected model
-through <code>term-extract</code> and <code>voice-infer</code> and files its proposals as a tool
-actor. They land in the same review as an assistant&#x27;s notes.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="suggestions-report-kept-rules-fail-checks">Suggestions report; kept rules fail checks<a href="#suggestions-report-kept-rules-fail-checks" class="hash-link" aria-label="Direct link to Suggestions report; kept rules fail checks" title="Direct link to Suggestions report; kept rules fail checks" translate="no">​</a></h3>
-<p>A suggestion or a contested rule enters checks as a suggested rule set
-(<code>profile.TermRuleSet.Suggested</code>). The matcher raises every hit against it with
-<code>Fails</code> false and stamps <code>Suggested</code> on the finding, which weighs zero in the
-score. <code>HitsToFindings</code> words the message as a suggestion: <em>Suggested rule about
-&quot;utilise&quot;, not yet established</em>. Suggested-rule checks run apart from the
-<code>terms</code> analyzer, so a project with no voice profile and no terms store still
-sees its suggestions. Once a person keeps a rule, checks apply the rule&#x27;s own
-advisory setting.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="suggestions-settle-by-evidence">Suggestions settle by evidence<a href="#suggestions-settle-by-evidence" class="hash-link" aria-label="Direct link to Suggestions settle by evidence" title="Direct link to Suggestions settle by evidence" translate="no">​</a></h3>
-<p><code>contextop.settle</code> runs inside the fold and reads each suggestion&#x27;s evidence
-from the log. A correction toward the rule and the change reaching the default
-branch are <strong>person signals</strong>. Another session recording the rule, or the
-preferred form appearing in the content, adds only <strong>standing</strong>. A correction
-away, a withdrawal, or content moving to a rejected form counts <strong>against</strong>
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#settling">Settling</a>).</p>
-<p>A suggestion with a person signal and nothing against it is established. With
-something against it, or a rival rule, it is contested. Without a person signal
-it stays a suggestion, and time alone settles nothing. Evidence counts only
-where the suggestion holds, so a correction in the help pages leaves the legal
-terms&#x27; suggestion as it was.</p>
-<p><code>Ledger.Settle</code> records an <code>establish</code> for each suggestion the log supports,
-content-addressed so two machines settling one log record one operation. The
-fold reads the evidence again on every read, so an <code>establish</code> whose evidence
-stops holding stops binding, whatever order two logs were merged in. Surfaces
-show <code>Record.Standing</code> as counts, never as a score.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="disagreements-are-contested-until-a-person-chooses">Disagreements are contested until a person chooses<a href="#disagreements-are-contested-until-a-person-chooses" class="hash-link" aria-label="Direct link to Disagreements are contested until a person chooses" title="Direct link to Disagreements are contested until a person chooses" translate="no">​</a></h3>
-<p>Two rules disagree when they share a form to avoid and name different forms to
-use, or one avoids what the other prescribes, and both can apply at the same
-point and instant. A rename that ends the day its replacement begins is
-therefore two rules in sequence.</p>
+<p><code>çọṇṭẹx̣ṭọp̣.Ḷẹḍg̣ẹṛ</code> ḍẹṛịṿẹṣ ẹạçḥ ṣụḅj̣ẹçṭ&#x27;ṣ ṣṭạṭụṣ ḅỵ ṛẹp̣ḷạỵịṇg̣ ṭḥẹ ḷọg̣ ịṇ ọṛḍẹṛ:</p>
+<table><thead><tr><th>Ṣṭạṭụṣ</th><th>Ẉḥạṭ ịṭ ṃẹạṇṣ</th><th>Çḥẹçḳṣ</th></tr></thead><tbody><tr><td><code>ṣụg̣g̣ẹṣṭẹḍ</code></td><td>ṇọṭḥịṇg̣ ḥạṣ ạçṭẹḍ ọṇ ịṭ</td><td>ṛẹp̣ọṛṭ</td></tr><tr><td><code>ẹṣṭạḅḷịṣḥẹḍ</code></td><td>ạ p̣ẹṛṣọṇ ḳẹp̣ṭ, ịṃp̣ọṛṭẹḍ ọṛ ẉṛọṭẹ ịṭ, ọṛ ạ p̣ẹṛṣọṇ&#x27;ṣ ṣịg̣ṇạḷ ṣẹṭṭḷẹḍ ịṭ</td><td>f̣ạịḷ ụṇḷẹṣṣ ạḍṿịṣọṛỵ</td></tr><tr><td><code>çọṇṭẹṣṭẹḍ</code></td><td>ịṭ ḍịṣạg̣ṛẹẹṣ ẉịṭḥ ạṇọṭḥẹṛ ṛụḷẹ, ṇạṃẹḍ ịṇ <code>ÇọṇṭẹṣṭẹḍḄỵ</code></td><td>ṛẹp̣ọṛṭ</td></tr><tr><td><code>ẉịṭḥḍṛạẉṇ</code></td><td>ịṭṣ ạụṭḥọṛ ṭọọḳ ịṭ ḅạçḳ ịṇ ṭḥẹ ṣẹṣṣịọṇ ṭḥạṭ ṛẹçọṛḍẹḍ ịṭ</td><td>ṣịḷẹṇṭ</td></tr><tr><td><code>ḍṛọp̣p̣ẹḍ</code></td><td>ạ p̣ẹṛṣọṇ ṣẹṭ ịṭ ạṣịḍẹ</td><td>ṣịḷẹṇṭ</td></tr><tr><td><code>ṛẹṣẹṭ</code></td><td>ạ ṛẹṣẹṭ ṣẹṭ ịṭ ạṣịḍẹ</td><td>ṣịḷẹṇṭ</td></tr></tbody></table>
+<p>Ạ ṭẹṛṃ ṛụḷẹ ịṣ ṣṭạṭẹḍ ḅỵ ịṭṣ f̣ọṛṃṣ. <code>kapi çọṇṭẹx̣ṭ ṇọṭẹ --ṭẹṛṃ Q̣ụịçḳçạṣṭ --ịṇṣṭẹạḍ-ọf̣ &quot;Q̣ụịçḳ çạṣṭ&quot;</code> ṛẹçọṛḍṣ ṭḥẹ f̣ọṛṃ ṭọ ụṣẹ ạṇḍ ọṇẹ ṭọ ạṿọịḍ, ạṇḍ
+<code>çọṇṭẹx̣ṭọp̣.ẠṿọịḍẹḍF̣ọṛṃṣ</code> ḍẹṛịṿẹṣ ṭḥẹ ṣp̣ạçịṇg̣, ḥỵp̣ḥẹṇ ạṇḍ çạp̣ịṭạḷịṣạṭịọṇ ṿạṛịạṇṭṣ
+ẉịṭḥ ṇọ ṃọḍẹḷ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#term-rules-from-an-observation">ḍẹṭạịḷṣ</a>).</p>
+<p>Ṣụg̣g̣ẹṣṭịọṇṣ ạḷṣọ çọṃẹ f̣ṛọṃ ṭḥẹ f̣ịḷẹṣ. <code>kapi çọṇṭẹx̣ṭ ṣụg̣g̣ẹṣṭ</code>
+(<code>ḥọṣṭ.Ạp̣p̣.Ṣụg̣g̣ẹṣṭF̣ṛọṃF̣ịḷẹṣ</code>) f̣ịḷẹṣ ẉḥạṭ ịṭ ṣẹẹṣ, ṣụçḥ ạṣ ạ ẉọṛḍ ṣp̣ẹḷḷẹḍ ṭẉọ
+ẉạỵṣ, ẉịṭḥ ṇọ ṃọḍẹḷ. Ẉịṭḥ <code>--ạị</code>, <code>ḥọṣṭ.Ạp̣p̣.Ḍẹẹp̣ẹṛḶọọḳ</code> ạṣḳṣ ṭḥẹ çọṇṇẹçṭẹḍ ṃọḍẹḷ
+ṭḥṛọụg̣ḥ <code>ṭẹṛṃ-ẹx̣ṭṛạçṭ</code> ạṇḍ <code>ṿọịçẹ-ịṇf̣ẹṛ</code> ạṇḍ f̣ịḷẹṣ ịṭṣ p̣ṛọp̣ọṣạḷṣ ạṣ ạ ṭọọḷ
+ạçṭọṛ. Ṭḥẹỵ ḷạṇḍ ịṇ ṭḥẹ ṣạṃẹ ṛẹṿịẹẉ ạṣ ạṇ ạṣṣịṣṭạṇṭ&#x27;ṣ ṇọṭẹṣ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="suggestions-report-kept-rules-fail-checks">Ṣụg̣g̣ẹṣṭịọṇṣ ṛẹp̣ọṛṭ; ḳẹp̣ṭ ṛụḷẹṣ f̣ạịḷ çḥẹçḳṣ<a href="#suggestions-report-kept-rules-fail-checks" class="hash-link" aria-label="Direct link to Ṣụg̣g̣ẹṣṭịọṇṣ ṛẹp̣ọṛṭ; ḳẹp̣ṭ ṛụḷẹṣ f̣ạịḷ çḥẹçḳṣ" title="Direct link to Ṣụg̣g̣ẹṣṭịọṇṣ ṛẹp̣ọṛṭ; ḳẹp̣ṭ ṛụḷẹṣ f̣ạịḷ çḥẹçḳṣ" translate="no">​</a></h3>
+<p>Ạ ṣụg̣g̣ẹṣṭịọṇ ọṛ ạ çọṇṭẹṣṭẹḍ ṛụḷẹ ẹṇṭẹṛṣ çḥẹçḳṣ ạṣ ạ ṣụg̣g̣ẹṣṭẹḍ ṛụḷẹ ṣẹṭ
+(<code>p̣ṛọf̣ịḷẹ.ṬẹṛṃṚụḷẹṢẹṭ.Ṣụg̣g̣ẹṣṭẹḍ</code>). Ṭḥẹ ṃạṭçḥẹṛ ṛạịṣẹṣ ẹṿẹṛỵ ḥịṭ ạg̣ạịṇṣṭ ịṭ ẉịṭḥ
+<code>F̣ạịḷṣ</code> f̣ạḷṣẹ ạṇḍ ṣṭạṃp̣ṣ <code>Ṣụg̣g̣ẹṣṭẹḍ</code> ọṇ ṭḥẹ f̣ịṇḍịṇg̣, ẉḥịçḥ ẉẹịg̣ḥṣ ẓẹṛọ ịṇ ṭḥẹ
+ṣçọṛẹ. <code>ḤịṭṣṬọF̣ịṇḍịṇg̣ṣ</code> ẉọṛḍṣ ṭḥẹ ṃẹṣṣạg̣ẹ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ: <em>Ṣụg̣g̣ẹṣṭẹḍ ṛụḷẹ ạḅọụṭ
+&quot;ụṭịḷịṣẹ&quot;, ṇọṭ ỵẹṭ ẹṣṭạḅḷịṣḥẹḍ</em>. Ṣụg̣g̣ẹṣṭẹḍ-ṛụḷẹ çḥẹçḳṣ ṛụṇ ạp̣ạṛṭ f̣ṛọṃ ṭḥẹ
+<code>ṭẹṛṃṣ</code> ạṇạḷỵẓẹṛ, ṣọ ạ p̣ṛọj̣ẹçṭ ẉịṭḥ ṇọ ṿọịçẹ p̣ṛọf̣ịḷẹ ạṇḍ ṇọ ṭẹṛṃṣ ṣṭọṛẹ ṣṭịḷḷ
+ṣẹẹṣ ịṭṣ ṣụg̣g̣ẹṣṭịọṇṣ. Ọṇçẹ ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ ạ ṛụḷẹ, çḥẹçḳṣ ạp̣p̣ḷỵ ṭḥẹ ṛụḷẹ&#x27;ṣ ọẉṇ
+ạḍṿịṣọṛỵ ṣẹṭṭịṇg̣.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="suggestions-settle-by-evidence">Ṣụg̣g̣ẹṣṭịọṇṣ ṣẹṭṭḷẹ ḅỵ ẹṿịḍẹṇçẹ<a href="#suggestions-settle-by-evidence" class="hash-link" aria-label="Direct link to Ṣụg̣g̣ẹṣṭịọṇṣ ṣẹṭṭḷẹ ḅỵ ẹṿịḍẹṇçẹ" title="Direct link to Ṣụg̣g̣ẹṣṭịọṇṣ ṣẹṭṭḷẹ ḅỵ ẹṿịḍẹṇçẹ" translate="no">​</a></h3>
+<p><code>çọṇṭẹx̣ṭọp̣.ṣẹṭṭḷẹ</code> ṛụṇṣ ịṇṣịḍẹ ṭḥẹ f̣ọḷḍ ạṇḍ ṛẹạḍṣ ẹạçḥ ṣụg̣g̣ẹṣṭịọṇ&#x27;ṣ ẹṿịḍẹṇçẹ
+f̣ṛọṃ ṭḥẹ ḷọg̣. Ạ çọṛṛẹçṭịọṇ ṭọẉạṛḍ ṭḥẹ ṛụḷẹ ạṇḍ ṭḥẹ çḥạṇg̣ẹ ṛẹạçḥịṇg̣ ṭḥẹ ḍẹf̣ạụḷṭ
+ḅṛạṇçḥ ạṛẹ <strong>p̣ẹṛṣọṇ ṣịg̣ṇạḷṣ</strong>. Ạṇọṭḥẹṛ ṣẹṣṣịọṇ ṛẹçọṛḍịṇg̣ ṭḥẹ ṛụḷẹ, ọṛ ṭḥẹ
+p̣ṛẹf̣ẹṛṛẹḍ f̣ọṛṃ ạp̣p̣ẹạṛịṇg̣ ịṇ ṭḥẹ çọṇṭẹṇṭ, ạḍḍṣ ọṇḷỵ <strong>ṣṭạṇḍịṇg̣</strong>. Ạ çọṛṛẹçṭịọṇ
+ạẉạỵ, ạ ẉịṭḥḍṛạẉạḷ, ọṛ çọṇṭẹṇṭ ṃọṿịṇg̣ ṭọ ạ ṛẹj̣ẹçṭẹḍ f̣ọṛṃ çọụṇṭṣ <strong>ạg̣ạịṇṣṭ</strong>
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#settling">Ṣẹṭṭḷịṇg̣</a>).</p>
+<p>Ạ ṣụg̣g̣ẹṣṭịọṇ ẉịṭḥ ạ p̣ẹṛṣọṇ ṣịg̣ṇạḷ ạṇḍ ṇọṭḥịṇg̣ ạg̣ạịṇṣṭ ịṭ ịṣ ẹṣṭạḅḷịṣḥẹḍ. Ẉịṭḥ
+ṣọṃẹṭḥịṇg̣ ạg̣ạịṇṣṭ ịṭ, ọṛ ạ ṛịṿạḷ ṛụḷẹ, ịṭ ịṣ çọṇṭẹṣṭẹḍ. Ẉịṭḥọụṭ ạ p̣ẹṛṣọṇ ṣịg̣ṇạḷ
+ịṭ ṣṭạỵṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṇḍ ṭịṃẹ ạḷọṇẹ ṣẹṭṭḷẹṣ ṇọṭḥịṇg̣. Ẹṿịḍẹṇçẹ çọụṇṭṣ ọṇḷỵ
+ẉḥẹṛẹ ṭḥẹ ṣụg̣g̣ẹṣṭịọṇ ḥọḷḍṣ, ṣọ ạ çọṛṛẹçṭịọṇ ịṇ ṭḥẹ ḥẹḷp̣ p̣ạg̣ẹṣ ḷẹạṿẹṣ ṭḥẹ ḷẹg̣ạḷ
+ṭẹṛṃṣ&#x27; ṣụg̣g̣ẹṣṭịọṇ ạṣ ịṭ ẉạṣ.</p>
+<p><code>Ḷẹḍg̣ẹṛ.Ṣẹṭṭḷẹ</code> ṛẹçọṛḍṣ ạṇ <code>ẹṣṭạḅḷịṣḥ</code> f̣ọṛ ẹạçḥ ṣụg̣g̣ẹṣṭịọṇ ṭḥẹ ḷọg̣ ṣụp̣p̣ọṛṭṣ,
+çọṇṭẹṇṭ-ạḍḍṛẹṣṣẹḍ ṣọ ṭẉọ ṃạçḥịṇẹṣ ṣẹṭṭḷịṇg̣ ọṇẹ ḷọg̣ ṛẹçọṛḍ ọṇẹ ọp̣ẹṛạṭịọṇ. Ṭḥẹ
+f̣ọḷḍ ṛẹạḍṣ ṭḥẹ ẹṿịḍẹṇçẹ ạg̣ạịṇ ọṇ ẹṿẹṛỵ ṛẹạḍ, ṣọ ạṇ <code>ẹṣṭạḅḷịṣḥ</code> ẉḥọṣẹ ẹṿịḍẹṇçẹ
+ṣṭọp̣ṣ ḥọḷḍịṇg̣ ṣṭọp̣ṣ ḅịṇḍịṇg̣, ẉḥạṭẹṿẹṛ ọṛḍẹṛ ṭẉọ ḷọg̣ṣ ẉẹṛẹ ṃẹṛg̣ẹḍ ịṇ. Ṣụṛf̣ạçẹṣ
+ṣḥọẉ <code>Ṛẹçọṛḍ.Ṣṭạṇḍịṇg̣</code> ạṣ çọụṇṭṣ, ṇẹṿẹṛ ạṣ ạ ṣçọṛẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="disagreements-are-contested-until-a-person-chooses">Ḍịṣạg̣ṛẹẹṃẹṇṭṣ ạṛẹ çọṇṭẹṣṭẹḍ ụṇṭịḷ ạ p̣ẹṛṣọṇ çḥọọṣẹṣ<a href="#disagreements-are-contested-until-a-person-chooses" class="hash-link" aria-label="Direct link to Ḍịṣạg̣ṛẹẹṃẹṇṭṣ ạṛẹ çọṇṭẹṣṭẹḍ ụṇṭịḷ ạ p̣ẹṛṣọṇ çḥọọṣẹṣ" title="Direct link to Ḍịṣạg̣ṛẹẹṃẹṇṭṣ ạṛẹ çọṇṭẹṣṭẹḍ ụṇṭịḷ ạ p̣ẹṛṣọṇ çḥọọṣẹṣ" translate="no">​</a></h3>
+<p>Ṭẉọ ṛụḷẹṣ ḍịṣạg̣ṛẹẹ ẉḥẹṇ ṭḥẹỵ ṣḥạṛẹ ạ f̣ọṛṃ ṭọ ạṿọịḍ ạṇḍ ṇạṃẹ ḍịf̣f̣ẹṛẹṇṭ f̣ọṛṃṣ ṭọ
+ụṣẹ, ọṛ ọṇẹ ạṿọịḍṣ ẉḥạṭ ṭḥẹ ọṭḥẹṛ p̣ṛẹṣçṛịḅẹṣ, ạṇḍ ḅọṭḥ çạṇ ạp̣p̣ḷỵ ạṭ ṭḥẹ ṣạṃẹ
+p̣ọịṇṭ ạṇḍ ịṇṣṭạṇṭ. Ạ ṛẹṇạṃẹ ṭḥạṭ ẹṇḍṣ ṭḥẹ ḍạỵ ịṭṣ ṛẹp̣ḷạçẹṃẹṇṭ ḅẹg̣ịṇṣ ịṣ
+ṭḥẹṛẹf̣ọṛẹ ṭẉọ ṛụḷẹṣ ịṇ ṣẹq̣ụẹṇçẹ.</p>
 <ul>
-<li class="">Two suggestions about one word are both contested, each naming the other.
-Neither can be kept until a person chooses one (<code>kapi context review --choose</code>, <code>host.App.ChooseContextSide</code>).</li>
-<li class="">A suggestion that contradicts an established rule is contested by the rule,
-and the rule stays established.</li>
-<li class="">A person&#x27;s correction that reverses an established rule contests it. The rule
-leaves the terms store and reports instead of failing until a person keeps it
-again or drops the correction, so a person&#x27;s own edit never fails their
-build.</li>
+<li class="">Ṭẉọ ṣụg̣g̣ẹṣṭịọṇṣ ạḅọụṭ ọṇẹ ẉọṛḍ ạṛẹ ḅọṭḥ çọṇṭẹṣṭẹḍ, ẹạçḥ ṇạṃịṇg̣ ṭḥẹ ọṭḥẹṛ.
+Ṇẹịṭḥẹṛ çạṇ ḅẹ ḳẹp̣ṭ ụṇṭịḷ ạ p̣ẹṛṣọṇ çḥọọṣẹṣ ọṇẹ (<code>kapi çọṇṭẹx̣ṭ ṛẹṿịẹẉ --çḥọọṣẹ</code>, <code>ḥọṣṭ.Ạp̣p̣.ÇḥọọṣẹÇọṇṭẹx̣ṭṢịḍẹ</code>).</li>
+<li class="">Ạ ṣụg̣g̣ẹṣṭịọṇ ṭḥạṭ çọṇṭṛạḍịçṭṣ ạṇ ẹṣṭạḅḷịṣḥẹḍ ṛụḷẹ ịṣ çọṇṭẹṣṭẹḍ ḅỵ ṭḥẹ ṛụḷẹ,
+ạṇḍ ṭḥẹ ṛụḷẹ ṣṭạỵṣ ẹṣṭạḅḷịṣḥẹḍ.</li>
+<li class="">Ạ p̣ẹṛṣọṇ&#x27;ṣ çọṛṛẹçṭịọṇ ṭḥạṭ ṛẹṿẹṛṣẹṣ ạṇ ẹṣṭạḅḷịṣḥẹḍ ṛụḷẹ çọṇṭẹṣṭṣ ịṭ. Ṭḥẹ ṛụḷẹ
+ḷẹạṿẹṣ ṭḥẹ ṭẹṛṃṣ ṣṭọṛẹ ạṇḍ ṛẹp̣ọṛṭṣ ịṇṣṭẹạḍ ọf̣ f̣ạịḷịṇg̣ ụṇṭịḷ ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ ịṭ
+ạg̣ạịṇ ọṛ ḍṛọp̣ṣ ṭḥẹ çọṛṛẹçṭịọṇ, ṣọ ạ p̣ẹṛṣọṇ&#x27;ṣ ọẉṇ ẹḍịṭ ṇẹṿẹṛ f̣ạịḷṣ ṭḥẹịṛ
+ḅụịḷḍ.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="review-is-where-a-person-decides">Review is where a person decides<a href="#review-is-where-a-person-decides" class="hash-link" aria-label="Direct link to Review is where a person decides" title="Direct link to Review is where a person decides" translate="no">​</a></h3>
-<p><code>host.App.DecideContextReview</code> takes one round of decisions and records the
-choice, then the drops, then the keeps, so a keep never meets a rival the same
-round drops. Two commands drive it. <code>kapi rules</code> asks about each suggestion in
-turn and shows what keeping it would do; its <code>narrow</code> subcommand limits a kept
-rule to the point a collection or folder sits at (<code>host.App.NarrowRule</code>).
-<code>kapi context review</code> records the same decisions with flags and adds widening
-and lifetime windows
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#review">Review</a>).</p>
-<p>A single decision has no undo. Changing one&#x27;s mind about a rule is a new
-decision recorded beside the one it replaces.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="keeping-writes-through-the-existing-appliers">Keeping writes through the existing appliers<a href="#keeping-writes-through-the-existing-appliers" class="hash-link" aria-label="Direct link to Keeping writes through the existing appliers" title="Direct link to Keeping writes through the existing appliers" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="review-is-where-a-person-decides">Ṛẹṿịẹẉ ịṣ ẉḥẹṛẹ ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ<a href="#review-is-where-a-person-decides" class="hash-link" aria-label="Direct link to Ṛẹṿịẹẉ ịṣ ẉḥẹṛẹ ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ" title="Direct link to Ṛẹṿịẹẉ ịṣ ẉḥẹṛẹ ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ" translate="no">​</a></h3>
+<p><code>ḥọṣṭ.Ạp̣p̣.ḌẹçịḍẹÇọṇṭẹx̣ṭṚẹṿịẹẉ</code> ṭạḳẹṣ ọṇẹ ṛọụṇḍ ọf̣ ḍẹçịṣịọṇṣ ạṇḍ ṛẹçọṛḍṣ ṭḥẹ
+çḥọịçẹ, ṭḥẹṇ ṭḥẹ ḍṛọp̣ṣ, ṭḥẹṇ ṭḥẹ ḳẹẹp̣ṣ, ṣọ ạ ḳẹẹp̣ ṇẹṿẹṛ ṃẹẹṭṣ ạ ṛịṿạḷ ṭḥẹ ṣạṃẹ
+ṛọụṇḍ ḍṛọp̣ṣ. Ṭẉọ çọṃṃạṇḍṣ ḍṛịṿẹ ịṭ. <code>kapi ṛụḷẹṣ</code> ạṣḳṣ ạḅọụṭ ẹạçḥ ṣụg̣g̣ẹṣṭịọṇ ịṇ
+ṭụṛṇ ạṇḍ ṣḥọẉṣ ẉḥạṭ ḳẹẹp̣ịṇg̣ ịṭ ẉọụḷḍ ḍọ; ịṭṣ <code>ṇạṛṛọẉ</code> ṣụḅçọṃṃạṇḍ ḷịṃịṭṣ ạ ḳẹp̣ṭ
+ṛụḷẹ ṭọ ṭḥẹ p̣ọịṇṭ ạ çọḷḷẹçṭịọṇ ọṛ f̣ọḷḍẹṛ ṣịṭṣ ạṭ (<code>ḥọṣṭ.Ạp̣p̣.ṆạṛṛọẉṚụḷẹ</code>).
+<code>kapi çọṇṭẹx̣ṭ ṛẹṿịẹẉ</code> ṛẹçọṛḍṣ ṭḥẹ ṣạṃẹ ḍẹçịṣịọṇṣ ẉịṭḥ f̣ḷạg̣ṣ ạṇḍ ạḍḍṣ ẉịḍẹṇịṇg̣
+ạṇḍ ḷịf̣ẹṭịṃẹ ẉịṇḍọẉṣ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#review">Ṛẹṿịẹẉ</a>).</p>
+<p>Ạ ṣịṇg̣ḷẹ ḍẹçịṣịọṇ ḥạṣ ṇọ ụṇḍọ. Çḥạṇg̣ịṇg̣ ọṇẹ&#x27;ṣ ṃịṇḍ ạḅọụṭ ạ ṛụḷẹ ịṣ ạ ṇẹẉ
+ḍẹçịṣịọṇ ṛẹçọṛḍẹḍ ḅẹṣịḍẹ ṭḥẹ ọṇẹ ịṭ ṛẹp̣ḷạçẹṣ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="keeping-writes-through-the-existing-appliers">Ḳẹẹp̣ịṇg̣ ẉṛịṭẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ẹx̣ịṣṭịṇg̣ ạp̣p̣ḷịẹṛṣ<a href="#keeping-writes-through-the-existing-appliers" class="hash-link" aria-label="Direct link to Ḳẹẹp̣ịṇg̣ ẉṛịṭẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ẹx̣ịṣṭịṇg̣ ạp̣p̣ḷịẹṛṣ" title="Direct link to Ḳẹẹp̣ịṇg̣ ẉṛịṭẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ẹx̣ịṣṭịṇg̣ ạp̣p̣ḷịẹṛṣ" translate="no">​</a></h3>
 <p><code>kapi apply</code> is the one write verb; its asset operations write the terms store
 or the content memory (<a class="" href="/next/qpa/contribute/architecture/context/terms">Terms</a>, <a class="" href="/next/qpa/contribute/architecture/context/content-memory">Content memory</a>).
 Keeping a rule builds the same change-set entry and runs the same applier, so
@@ -143,7 +143,7 @@ so the log holds each rule twice: the context operation that decided it, which
 folds into a status, and the <code>terms.write</code>, <code>memory.write</code>, <code>voice.write</code> or
 <code>rules.write</code> operation that carries the rows, which replays into the store. A
 call that changes a rule or a note refreshes the rules files when it ends.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reading-a-checkouts-context-files-is-an-operation-too">Reading a checkout&#x27;s context files is an operation too<a href="#reading-a-checkouts-context-files-is-an-operation-too" class="hash-link" aria-label="Direct link to Reading a checkout&#x27;s context files is an operation too" title="Direct link to Reading a checkout&#x27;s context files is an operation too" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="reading-a-checkouts-context-files-is-an-operation-too">Ṛẹạḍịṇg̣ ạ çḥẹçḳọụṭ&#x27;ṣ çọṇṭẹx̣ṭ f̣ịḷẹṣ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ṭọọ<a href="#reading-a-checkouts-context-files-is-an-operation-too" class="hash-link" aria-label="Direct link to Ṛẹạḍịṇg̣ ạ çḥẹçḳọụṭ&#x27;ṣ çọṇṭẹx̣ṭ f̣ịḷẹṣ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ṭọọ" title="Direct link to Ṛẹạḍịṇg̣ ạ çḥẹçḳọụṭ&#x27;ṣ çọṇṭẹx̣ṭ f̣ịḷẹṣ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ṭọọ" translate="no">​</a></h3>
 <p><code>kapi store import</code> is the one command that opens a context file in a checkout
 (<a class="" href="/next/qpa/contribute/architecture/context/project-model">the project model</a>). It records one established <code>import</code> per file,
 with the file&#x27;s path and the SHA-256 of its bytes as evidence, and stores the
@@ -156,7 +156,7 @@ and <code>--force</code> reads regardless. <code>host.App.ContextFilesUnread</co
 files beside an empty store from file metadata, without reading them, and
 <code>kapi check</code> reports it as a configuration warning that names the import
 command.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="scope-is-set-by-evidence-and-widened-deliberately">Scope is set by evidence, and widened deliberately<a href="#scope-is-set-by-evidence-and-widened-deliberately" class="hash-link" aria-label="Direct link to Scope is set by evidence, and widened deliberately" title="Direct link to Scope is set by evidence, and widened deliberately" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="scope-is-set-by-evidence-and-widened-deliberately">Ṣçọp̣ẹ ịṣ ṣẹṭ ḅỵ ẹṿịḍẹṇçẹ, ạṇḍ ẉịḍẹṇẹḍ ḍẹḷịḅẹṛạṭẹḷỵ<a href="#scope-is-set-by-evidence-and-widened-deliberately" class="hash-link" aria-label="Direct link to Ṣçọp̣ẹ ịṣ ṣẹṭ ḅỵ ẹṿịḍẹṇçẹ, ạṇḍ ẉịḍẹṇẹḍ ḍẹḷịḅẹṛạṭẹḷỵ" title="Direct link to Ṣçọp̣ẹ ịṣ ṣẹṭ ḅỵ ẹṿịḍẹṇçẹ, ạṇḍ ẉịḍẹṇẹḍ ḍẹḷịḅẹṛạṭẹḷỵ" translate="no">​</a></h3>
 <p>An operation is scoped to the point its evidence was seen at, the coordinates
 <code>ResolveGovernanceFor</code> resolves for the file
 (<a class="" href="/next/qpa/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>). A rule applies where its scope
@@ -166,12 +166,12 @@ the terms store at that point, and checks, retrieval and the translation tools
 read through one filter (<code>terms.AtPointIn</code>). An answer for a point also names
 the rules held elsewhere in the project and not there
 (<a class="" href="/next/qpa/contribute/architecture/context/retrieval#the-prose-is-the-task">Context retrieval</a>).</p>
-<p>A submission may narrow its point (<code>--point axis=value</code>) and never widen it.
-Only a person widens, in review, to an axis, the project or the workspace. A
-workspace rule is recorded under the project where it was decided and syncs with
-that project
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#scope">Scope</a>).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="coverage-reads-the-projects-typed-axes">Coverage reads the project&#x27;s typed axes<a href="#coverage-reads-the-projects-typed-axes" class="hash-link" aria-label="Direct link to Coverage reads the project&#x27;s typed axes" title="Direct link to Coverage reads the project&#x27;s typed axes" translate="no">​</a></h3>
+<p>Ạ ṣụḅṃịṣṣịọṇ ṃạỵ ṇạṛṛọẉ ịṭṣ p̣ọịṇṭ (<code>--p̣ọịṇṭ ạx̣ịṣ=ṿạḷụẹ</code>) ạṇḍ ṇẹṿẹṛ ẉịḍẹṇ ịṭ.
+Ọṇḷỵ ạ p̣ẹṛṣọṇ ẉịḍẹṇṣ, ịṇ ṛẹṿịẹẉ, ṭọ ạṇ ạx̣ịṣ, ṭḥẹ p̣ṛọj̣ẹçṭ ọṛ ṭḥẹ ẉọṛḳṣp̣ạçẹ. Ạ
+ẉọṛḳṣp̣ạçẹ ṛụḷẹ ịṣ ṛẹçọṛḍẹḍ ụṇḍẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ ẉḥẹṛẹ ịṭ ẉạṣ ḍẹçịḍẹḍ ạṇḍ ṣỵṇçṣ ẉịṭḥ
+ṭḥạṭ p̣ṛọj̣ẹçṭ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#scope">Ṣçọp̣ẹ</a>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="coverage-reads-the-projects-typed-axes">Çọṿẹṛạg̣ẹ ṛẹạḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṭỵp̣ẹḍ ạx̣ẹṣ<a href="#coverage-reads-the-projects-typed-axes" class="hash-link" aria-label="Direct link to Çọṿẹṛạg̣ẹ ṛẹạḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṭỵp̣ẹḍ ạx̣ẹṣ" title="Direct link to Çọṿẹṛạg̣ẹ ṛẹạḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṭỵp̣ẹḍ ạx̣ẹṣ" translate="no">​</a></h3>
 <p>The project&#x27;s <code>axes:</code> block defines coverage on each axis
 (<a class="" href="/next/qpa/contribute/architecture/context/coordinates-and-governance#declared-axes-can-be-typed">Coordinates and governance</a>).
 <code>Scope.CoversIn(space, point)</code> holds when, on every axis the scope names, the
@@ -179,12 +179,12 @@ point&#x27;s value sits within the scope&#x27;s value. A rule scoped to <code>ma
 applies at <code>market: no</code> and not at <code>market: de</code>; one scoped to <code>age: 13-17</code>
 applies at <code>14-16</code>. On a geo axis the comparison uses the project&#x27;s gazetteer
 (<a class="" href="/next/qpa/contribute/architecture/context/places">Places</a>). An untyped axis compares by equality.</p>
-<p>Every filter at a point uses the same space, and so does the fold:
-<code>Ledger.WithAxes</code> gives each record its project&#x27;s space before settling and
-contest detection compare scopes. The host builds every ledger through
-<code>App.contextLedger</code>, which types a project&#x27;s axes from a checkout of it on this
-machine and otherwise compares by equality.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-rule-holds-for-a-window-of-time">A rule holds for a window of time<a href="#a-rule-holds-for-a-window-of-time" class="hash-link" aria-label="Direct link to A rule holds for a window of time" title="Direct link to A rule holds for a window of time" translate="no">​</a></h3>
+<p>Ẹṿẹṛỵ f̣ịḷṭẹṛ ạṭ ạ p̣ọịṇṭ ụṣẹṣ ṭḥẹ ṣạṃẹ ṣp̣ạçẹ, ạṇḍ ṣọ ḍọẹṣ ṭḥẹ f̣ọḷḍ:
+<code>Ḷẹḍg̣ẹṛ.ẈịṭḥẠx̣ẹṣ</code> g̣ịṿẹṣ ẹạçḥ ṛẹçọṛḍ ịṭṣ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣp̣ạçẹ ḅẹf̣ọṛẹ ṣẹṭṭḷịṇg̣ ạṇḍ
+çọṇṭẹṣṭ ḍẹṭẹçṭịọṇ çọṃp̣ạṛẹ ṣçọp̣ẹṣ. Ṭḥẹ ḥọṣṭ ḅụịḷḍṣ ẹṿẹṛỵ ḷẹḍg̣ẹṛ ṭḥṛọụg̣ḥ
+<code>Ạp̣p̣.çọṇṭẹx̣ṭḶẹḍg̣ẹṛ</code>, ẉḥịçḥ ṭỵp̣ẹṣ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ạx̣ẹṣ f̣ṛọṃ ạ çḥẹçḳọụṭ ọf̣ ịṭ ọṇ ṭḥịṣ
+ṃạçḥịṇẹ ạṇḍ ọṭḥẹṛẉịṣẹ çọṃp̣ạṛẹṣ ḅỵ ẹq̣ụạḷịṭỵ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-rule-holds-for-a-window-of-time">Ạ ṛụḷẹ ḥọḷḍṣ f̣ọṛ ạ ẉịṇḍọẉ ọf̣ ṭịṃẹ<a href="#a-rule-holds-for-a-window-of-time" class="hash-link" aria-label="Direct link to Ạ ṛụḷẹ ḥọḷḍṣ f̣ọṛ ạ ẉịṇḍọẉ ọf̣ ṭịṃẹ" title="Direct link to Ạ ṛụḷẹ ḥọḷḍṣ f̣ọṛ ạ ẉịṇḍọẉ ọf̣ ṭịṃẹ" translate="no">​</a></h3>
 <p><code>Scope</code> carries a lifetime window, <code>ValidFrom</code> (inclusive) and <code>ValidTo</code>
 (exclusive), the half-open model that profiles, terms and graph edges use. It is
 set when a rule is recorded or kept. A rule outside its window does not apply,
@@ -194,9 +194,9 @@ resolves at the run&#x27;s governance instant (<code>App.GovernanceInstant</code
 instant is the as-declared view, in which every window holds. Keeping writes the
 window onto the term, so a check, the by-location answer and drafting stop using
 the rule at the same moment.</p>
-<p>A window describes the rule and never the operation. No surface accepts a
-recorded time: the log&#x27;s clock stamps every operation.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-log-can-be-read-as-of-an-instant">The log can be read as of an instant<a href="#the-log-can-be-read-as-of-an-instant" class="hash-link" aria-label="Direct link to The log can be read as of an instant" title="Direct link to The log can be read as of an instant" translate="no">​</a></h3>
+<p>Ạ ẉịṇḍọẉ ḍẹṣçṛịḅẹṣ ṭḥẹ ṛụḷẹ ạṇḍ ṇẹṿẹṛ ṭḥẹ ọp̣ẹṛạṭịọṇ. Ṇọ ṣụṛf̣ạçẹ ạççẹp̣ṭṣ ạ
+ṛẹçọṛḍẹḍ ṭịṃẹ: ṭḥẹ ḷọg̣&#x27;ṣ çḷọçḳ ṣṭạṃp̣ṣ ẹṿẹṛỵ ọp̣ẹṛạṭịọṇ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-log-can-be-read-as-of-an-instant">Ṭḥẹ ḷọg̣ çạṇ ḅẹ ṛẹạḍ ạṣ ọf̣ ạṇ ịṇṣṭạṇṭ<a href="#the-log-can-be-read-as-of-an-instant" class="hash-link" aria-label="Direct link to Ṭḥẹ ḷọg̣ çạṇ ḅẹ ṛẹạḍ ạṣ ọf̣ ạṇ ịṇṣṭạṇṭ" title="Direct link to Ṭḥẹ ḷọg̣ çạṇ ḅẹ ṛẹạḍ ạṣ ọf̣ ạṇ ịṇṣṭạṇṭ" translate="no">​</a></h3>
 <p><code>Ledger.RecordsAsOf</code> folds only the operations the log had accepted at an
 instant, with resets computed over that prefix, and returns each subject&#x27;s
 status as it stood then. <code>Ledger.Histories</code> reports each subject&#x27;s status
@@ -204,94 +204,94 @@ changes over the log, bounded so the cost stays small
 (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#reading-the-log-as-of-an-instant">details</a>).
 Navigation reconstructs a decision&#x27;s context from these folds
 (<a class="" href="/next/qpa/contribute/architecture/context/block-state-and-decisions#decision-context">Block state and the decision record</a>).</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-atlas-reads-the-whole-context-at-once">The atlas reads the whole context at once<a href="#the-atlas-reads-the-whole-context-at-once" class="hash-link" aria-label="Direct link to The atlas reads the whole context at once" title="Direct link to The atlas reads the whole context at once" translate="no">​</a></h3>
-<p><code>host.App.ContextAtlas</code> (<code>kapi context atlas</code>, the desktop&#x27;s Explore view)
-returns a project&#x27;s whole context in one document: each rule, note and
-content-memory pair with its history, each concept in the terms store, and on
-request the units counted by collection, language and state. Every record
-carries its point&#x27;s coordinates and derived axes. Operations are events on the
-recorded clock, and window boundaries are events on the effective clock. The
-document is a contract with the views that draw it, specified in
-<a class="" href="/next/qpa/contribute/implementation/context/context-atlas">Context atlas</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-policy-function">One policy function<a href="#one-policy-function" class="hash-link" aria-label="Direct link to One policy function" title="Direct link to One policy function" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="the-atlas-reads-the-whole-context-at-once">Ṭḥẹ ạṭḷạṣ ṛẹạḍṣ ṭḥẹ ẉḥọḷẹ çọṇṭẹx̣ṭ ạṭ ọṇçẹ<a href="#the-atlas-reads-the-whole-context-at-once" class="hash-link" aria-label="Direct link to Ṭḥẹ ạṭḷạṣ ṛẹạḍṣ ṭḥẹ ẉḥọḷẹ çọṇṭẹx̣ṭ ạṭ ọṇçẹ" title="Direct link to Ṭḥẹ ạṭḷạṣ ṛẹạḍṣ ṭḥẹ ẉḥọḷẹ çọṇṭẹx̣ṭ ạṭ ọṇçẹ" translate="no">​</a></h3>
+<p><code>ḥọṣṭ.Ạp̣p̣.Çọṇṭẹx̣ṭẠṭḷạṣ</code> (<code>kapi çọṇṭẹx̣ṭ ạṭḷạṣ</code>, ṭḥẹ ḍẹṣḳṭọp̣&#x27;ṣ Ẹx̣p̣ḷọṛẹ ṿịẹẉ)
+ṛẹṭụṛṇṣ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ẉḥọḷẹ çọṇṭẹx̣ṭ ịṇ ọṇẹ ḍọçụṃẹṇṭ: ẹạçḥ ṛụḷẹ, ṇọṭẹ ạṇḍ
+çọṇṭẹṇṭ-ṃẹṃọṛỵ p̣ạịṛ ẉịṭḥ ịṭṣ ḥịṣṭọṛỵ, ẹạçḥ çọṇçẹp̣ṭ ịṇ ṭḥẹ ṭẹṛṃṣ ṣṭọṛẹ, ạṇḍ ọṇ
+ṛẹq̣ụẹṣṭ ṭḥẹ ụṇịṭṣ çọụṇṭẹḍ ḅỵ çọḷḷẹçṭịọṇ, ḷạṇg̣ụạg̣ẹ ạṇḍ ṣṭạṭẹ. Ẹṿẹṛỵ ṛẹçọṛḍ
+çạṛṛịẹṣ ịṭṣ p̣ọịṇṭ&#x27;ṣ çọọṛḍịṇạṭẹṣ ạṇḍ ḍẹṛịṿẹḍ ạx̣ẹṣ. Ọp̣ẹṛạṭịọṇṣ ạṛẹ ẹṿẹṇṭṣ ọṇ ṭḥẹ
+ṛẹçọṛḍẹḍ çḷọçḳ, ạṇḍ ẉịṇḍọẉ ḅọụṇḍạṛịẹṣ ạṛẹ ẹṿẹṇṭṣ ọṇ ṭḥẹ ẹf̣f̣ẹçṭịṿẹ çḷọçḳ. Ṭḥẹ
+ḍọçụṃẹṇṭ ịṣ ạ çọṇṭṛạçṭ ẉịṭḥ ṭḥẹ ṿịẹẉṣ ṭḥạṭ ḍṛạẉ ịṭ, ṣp̣ẹçịf̣ịẹḍ ịṇ
+<a class="" href="/next/qpa/contribute/implementation/context/context-atlas">Çọṇṭẹx̣ṭ ạṭḷạṣ</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-policy-function">Ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ<a href="#one-policy-function" class="hash-link" aria-label="Direct link to Ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ" title="Direct link to Ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ" translate="no">​</a></h3>
 <div class="language-go codeBlockContainer_fPqQ theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_cq56"><pre tabindex="0" class="prism-code language-go codeBlock_hKWo thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_g9RQ"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> Policy </span><span class="token keyword" style="color:#00009f">func</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">Transition</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token builtin">error</span><br></div></code></pre></div></div>
-<p><code>PersonDecides</code> is the policy in force. An agent or a tool may observe and
-record a correction, each a suggestion, and may withdraw its own suggestion in
-the session that recorded it. Only a tool records evidence and establishments,
-because an agent&#x27;s statement is a suggestion and never evidence for one. Any
-actor may record a check run. Everything else belongs to a person.</p>
-<p>Widening is a property of the <code>Transition</code> rather than of the verb, so an
-agent&#x27;s <code>keep</code> naming the workspace is a suggestion, as its <code>widen</code> is. Two sessions of one
-agent are two parties. Every writer goes through the function, a hosted venue&#x27;s
-ledger included, so a wider agent role is a change here rather than at each call
-site.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-registry-of-kinds">One registry of kinds<a href="#one-registry-of-kinds" class="hash-link" aria-label="Direct link to One registry of kinds" title="Direct link to One registry of kinds" translate="no">​</a></h3>
-<p>Every operation kind a project&#x27;s log can hold has one entry in the kind
-registry (<code>contextop.RuleOf</code>). Each entry declares:</p>
+<p><code>P̣ẹṛṣọṇḌẹçịḍẹṣ</code> ịṣ ṭḥẹ p̣ọḷịçỵ ịṇ f̣ọṛçẹ. Ạṇ ạg̣ẹṇṭ ọṛ ạ ṭọọḷ ṃạỵ ọḅṣẹṛṿẹ ạṇḍ
+ṛẹçọṛḍ ạ çọṛṛẹçṭịọṇ, ẹạçḥ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṇḍ ṃạỵ ẉịṭḥḍṛạẉ ịṭṣ ọẉṇ ṣụg̣g̣ẹṣṭịọṇ ịṇ
+ṭḥẹ ṣẹṣṣịọṇ ṭḥạṭ ṛẹçọṛḍẹḍ ịṭ. Ọṇḷỵ ạ ṭọọḷ ṛẹçọṛḍṣ ẹṿịḍẹṇçẹ ạṇḍ ẹṣṭạḅḷịṣḥṃẹṇṭṣ,
+ḅẹçạụṣẹ ạṇ ạg̣ẹṇṭ&#x27;ṣ ṣṭạṭẹṃẹṇṭ ịṣ ạ ṣụg̣g̣ẹṣṭịọṇ ạṇḍ ṇẹṿẹṛ ẹṿịḍẹṇçẹ f̣ọṛ ọṇẹ. Ạṇỵ
+ạçṭọṛ ṃạỵ ṛẹçọṛḍ ạ çḥẹçḳ ṛụṇ. Ẹṿẹṛỵṭḥịṇg̣ ẹḷṣẹ ḅẹḷọṇg̣ṣ ṭọ ạ p̣ẹṛṣọṇ.</p>
+<p>Ẉịḍẹṇịṇg̣ ịṣ ạ p̣ṛọp̣ẹṛṭỵ ọf̣ ṭḥẹ <code>Ṭṛạṇṣịṭịọṇ</code> ṛạṭḥẹṛ ṭḥạṇ ọf̣ ṭḥẹ ṿẹṛḅ, ṣọ ạṇ
+ạg̣ẹṇṭ&#x27;ṣ <code>ḳẹẹp̣</code> ṇạṃịṇg̣ ṭḥẹ ẉọṛḳṣp̣ạçẹ ịṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṣ ịṭṣ <code>ẉịḍẹṇ</code> ịṣ. Ṭẉọ ṣẹṣṣịọṇṣ ọf̣ ọṇẹ
+ạg̣ẹṇṭ ạṛẹ ṭẉọ p̣ạṛṭịẹṣ. Ẹṿẹṛỵ ẉṛịṭẹṛ g̣ọẹṣ ṭḥṛọụg̣ḥ ṭḥẹ f̣ụṇçṭịọṇ, ạ ḥọṣṭẹḍ ṿẹṇụẹ&#x27;ṣ
+ḷẹḍg̣ẹṛ ịṇçḷụḍẹḍ, ṣọ ạ ẉịḍẹṛ ạg̣ẹṇṭ ṛọḷẹ ịṣ ạ çḥạṇg̣ẹ ḥẹṛẹ ṛạṭḥẹṛ ṭḥạṇ ạṭ ẹạçḥ çạḷḷ
+ṣịṭẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="one-registry-of-kinds">Ọṇẹ ṛẹg̣ịṣṭṛỵ ọf̣ ḳịṇḍṣ<a href="#one-registry-of-kinds" class="hash-link" aria-label="Direct link to Ọṇẹ ṛẹg̣ịṣṭṛỵ ọf̣ ḳịṇḍṣ" title="Direct link to Ọṇẹ ṛẹg̣ịṣṭṛỵ ọf̣ ḳịṇḍṣ" translate="no">​</a></h3>
+<p>Ẹṿẹṛỵ ọp̣ẹṛạṭịọṇ ḳịṇḍ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ḷọg̣ çạṇ ḥọḷḍ ḥạṣ ọṇẹ ẹṇṭṛỵ ịṇ ṭḥẹ ḳịṇḍ
+ṛẹg̣ịṣṭṛỵ (<code>çọṇṭẹx̣ṭọp̣.ṚụḷẹỌf̣</code>). Ẹạçḥ ẹṇṭṛỵ ḍẹçḷạṛẹṣ:</p>
 <ul>
-<li class="">its effect: <code>none</code> (a run, evidence, working state), <code>suggestion</code> (stands as
-one whoever records it) or <code>governs</code> (establishes, changes or sets aside a
-rule, so <code>PersonDecides</code> applies);</li>
-<li class="">the need of its author: a store&#x27;s custodian, the project&#x27;s manager, the
-subject&#x27;s custodian read through the operation it acts on (<code>NeedOf</code>), or each
-setting name&#x27;s rule (<code>SettingRuleOf</code>);</li>
-<li class="">how far its effect reaches: the project, every project holding a shared
-concept, or the workspace;</li>
-<li class="">whether a refused write stands as a suggestion, and whether only the venue
-records it.</li>
+<li class="">ịṭṣ ẹf̣f̣ẹçṭ: <code>ṇọṇẹ</code> (ạ ṛụṇ, ẹṿịḍẹṇçẹ, ẉọṛḳịṇg̣ ṣṭạṭẹ), <code>ṣụg̣g̣ẹṣṭịọṇ</code> (ṣṭạṇḍṣ ạṣ
+ọṇẹ ẉḥọẹṿẹṛ ṛẹçọṛḍṣ ịṭ) ọṛ <code>g̣ọṿẹṛṇṣ</code> (ẹṣṭạḅḷịṣḥẹṣ, çḥạṇg̣ẹṣ ọṛ ṣẹṭṣ ạṣịḍẹ ạ
+ṛụḷẹ, ṣọ <code>P̣ẹṛṣọṇḌẹçịḍẹṣ</code> ạp̣p̣ḷịẹṣ);</li>
+<li class="">ṭḥẹ ṇẹẹḍ ọf̣ ịṭṣ ạụṭḥọṛ: ạ ṣṭọṛẹ&#x27;ṣ çụṣṭọḍịạṇ, ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṃạṇạg̣ẹṛ, ṭḥẹ
+ṣụḅj̣ẹçṭ&#x27;ṣ çụṣṭọḍịạṇ ṛẹạḍ ṭḥṛọụg̣ḥ ṭḥẹ ọp̣ẹṛạṭịọṇ ịṭ ạçṭṣ ọṇ (<code>ṆẹẹḍỌf̣</code>), ọṛ ẹạçḥ
+ṣẹṭṭịṇg̣ ṇạṃẹ&#x27;ṣ ṛụḷẹ (<code>Ṣẹṭṭịṇg̣ṚụḷẹỌf̣</code>);</li>
+<li class="">ḥọẉ f̣ạṛ ịṭṣ ẹf̣f̣ẹçṭ ṛẹạçḥẹṣ: ṭḥẹ p̣ṛọj̣ẹçṭ, ẹṿẹṛỵ p̣ṛọj̣ẹçṭ ḥọḷḍịṇg̣ ạ ṣḥạṛẹḍ
+çọṇçẹp̣ṭ, ọṛ ṭḥẹ ẉọṛḳṣp̣ạçẹ;</li>
+<li class="">ẉḥẹṭḥẹṛ ạ ṛẹf̣ụṣẹḍ ẉṛịṭẹ ṣṭạṇḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṇḍ ẉḥẹṭḥẹṛ ọṇḷỵ ṭḥẹ ṿẹṇụẹ
+ṛẹçọṛḍṣ ịṭ.</li>
 </ul>
-<p>A kind the registry does not list is refused, and so is an operation whose
-subject cannot be read: a target the log does not hold, an undecodable
-payload, or a subject kind nobody declares. Needs are framework words; a venue
-maps each to a permission of its own, so kapi and a hosted venue read one
-table.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="admission">Admission<a href="#admission" class="hash-link" aria-label="Direct link to Admission" title="Direct link to Admission" translate="no">​</a></h3>
-<p><code>contextop.Admit</code> judges an append to a project&#x27;s log once, at admission, by
-the effective principal at the place where the effect lands. Readers apply
-what it recorded and never judge. For each operation it:</p>
+<p>Ạ ḳịṇḍ ṭḥẹ ṛẹg̣ịṣṭṛỵ ḍọẹṣ ṇọṭ ḷịṣṭ ịṣ ṛẹf̣ụṣẹḍ, ạṇḍ ṣọ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ẉḥọṣẹ
+ṣụḅj̣ẹçṭ çạṇṇọṭ ḅẹ ṛẹạḍ: ạ ṭạṛg̣ẹṭ ṭḥẹ ḷọg̣ ḍọẹṣ ṇọṭ ḥọḷḍ, ạṇ ụṇḍẹçọḍạḅḷẹ
+p̣ạỵḷọạḍ, ọṛ ạ ṣụḅj̣ẹçṭ ḳịṇḍ ṇọḅọḍỵ ḍẹçḷạṛẹṣ. Ṇẹẹḍṣ ạṛẹ f̣ṛạṃẹẉọṛḳ ẉọṛḍṣ; ạ ṿẹṇụẹ
+ṃạp̣ṣ ẹạçḥ ṭọ ạ p̣ẹṛṃịṣṣịọṇ ọf̣ ịṭṣ ọẉṇ, ṣọ kapi ạṇḍ ạ ḥọṣṭẹḍ ṿẹṇụẹ ṛẹạḍ ọṇẹ
+ṭạḅḷẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="admission">Ạḍṃịṣṣịọṇ<a href="#admission" class="hash-link" aria-label="Direct link to Ạḍṃịṣṣịọṇ" title="Direct link to Ạḍṃịṣṣịọṇ" translate="no">​</a></h3>
+<p><code>çọṇṭẹx̣ṭọp̣.Ạḍṃịṭ</code> j̣ụḍg̣ẹṣ ạṇ ạp̣p̣ẹṇḍ ṭọ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ḷọg̣ ọṇçẹ, ạṭ ạḍṃịṣṣịọṇ, ḅỵ
+ṭḥẹ ẹf̣f̣ẹçṭịṿẹ p̣ṛịṇçịp̣ạḷ ạṭ ṭḥẹ p̣ḷạçẹ ẉḥẹṛẹ ṭḥẹ ẹf̣f̣ẹçṭ ḷạṇḍṣ. Ṛẹạḍẹṛṣ ạp̣p̣ḷỵ
+ẉḥạṭ ịṭ ṛẹçọṛḍẹḍ ạṇḍ ṇẹṿẹṛ j̣ụḍg̣ẹ. F̣ọṛ ẹạçḥ ọp̣ẹṛạṭịọṇ ịṭ:</p>
 <ol>
-<li class="">looks up the kind in the registry, and refuses a kind the registry does not
-list or one that only the venue records;</li>
-<li class="">works out where the effect lands;</li>
-<li class="">applies <code>PersonDecides</code> with the principal&#x27;s actor, then checks the need at
-every project and coordinate the effect reaches.</li>
+<li class="">ḷọọḳṣ ụp̣ ṭḥẹ ḳịṇḍ ịṇ ṭḥẹ ṛẹg̣ịṣṭṛỵ, ạṇḍ ṛẹf̣ụṣẹṣ ạ ḳịṇḍ ṭḥẹ ṛẹg̣ịṣṭṛỵ ḍọẹṣ ṇọṭ
+ḷịṣṭ ọṛ ọṇẹ ṭḥạṭ ọṇḷỵ ṭḥẹ ṿẹṇụẹ ṛẹçọṛḍṣ;</li>
+<li class="">ẉọṛḳṣ ọụṭ ẉḥẹṛẹ ṭḥẹ ẹf̣f̣ẹçṭ ḷạṇḍṣ;</li>
+<li class="">ạp̣p̣ḷịẹṣ <code>P̣ẹṛṣọṇḌẹçịḍẹṣ</code> ẉịṭḥ ṭḥẹ p̣ṛịṇçịp̣ạḷ&#x27;ṣ ạçṭọṛ, ṭḥẹṇ çḥẹçḳṣ ṭḥẹ ṇẹẹḍ ạṭ
+ẹṿẹṛỵ p̣ṛọj̣ẹçṭ ạṇḍ çọọṛḍịṇạṭẹ ṭḥẹ ẹf̣f̣ẹçṭ ṛẹạçḥẹṣ.</li>
 </ol>
-<p>A payload that names an agent or a tool narrows a person who pushed it, and
-never widens anyone. A governed write its author may not make is a
-suggestion, whoever the author is and on every path. Admission refuses a
-viewer, unattributed input, unreadable input, and a write nothing governs
-whose author lacks its need. A refused append writes nothing.</p>
+<p>Ạ p̣ạỵḷọạḍ ṭḥạṭ ṇạṃẹṣ ạṇ ạg̣ẹṇṭ ọṛ ạ ṭọọḷ ṇạṛṛọẉṣ ạ p̣ẹṛṣọṇ ẉḥọ p̣ụṣḥẹḍ ịṭ, ạṇḍ
+ṇẹṿẹṛ ẉịḍẹṇṣ ạṇỵọṇẹ. Ạ g̣ọṿẹṛṇẹḍ ẉṛịṭẹ ịṭṣ ạụṭḥọṛ ṃạỵ ṇọṭ ṃạḳẹ ịṣ ạ
+ṣụg̣g̣ẹṣṭịọṇ, ẉḥọẹṿẹṛ ṭḥẹ ạụṭḥọṛ ịṣ ạṇḍ ọṇ ẹṿẹṛỵ p̣ạṭḥ. Ạḍṃịṣṣịọṇ ṛẹf̣ụṣẹṣ ạ
+ṿịẹẉẹṛ, ụṇạṭṭṛịḅụṭẹḍ ịṇp̣ụṭ, ụṇṛẹạḍạḅḷẹ ịṇp̣ụṭ, ạṇḍ ạ ẉṛịṭẹ ṇọṭḥịṇg̣ g̣ọṿẹṛṇṣ
+ẉḥọṣẹ ạụṭḥọṛ ḷạçḳṣ ịṭṣ ṇẹẹḍ. Ạ ṛẹf̣ụṣẹḍ ạp̣p̣ẹṇḍ ẉṛịṭẹṣ ṇọṭḥịṇg̣.</p>
 <p>Admission is the venue&#x27;s only writer of a project&#x27;s log, and a test fails on
 any write path that goes around it
 (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#the-log-transaction">the guard</a>).</p>
-<p>A pushed operation is its pusher&#x27;s work or a delegate&#x27;s. A venue that knows
-its accounts refuses a fresh pushed operation whose person actor names
-another account, or whose agent or tool ran for one
-(<code>AdmitProject.Recorded</code>, <code>contextop.RefusedActor</code>). A name no account answers
-to, such as the git identity a checkout records, passes, and so does an
-agent&#x27;s or a tool&#x27;s own name. An operation the log holds already is not
-checked again. A venue that cannot read its accounts accepts no recorded
-name but the pusher&#x27;s.</p>
-<p>A recorded person&#x27;s name is free text, so the venue never shows it as a
-member. Whoever reads the venue&#x27;s log reads a person actor under the name of
-the member stamped on the segment&#x27;s push, and a tool token&#x27;s push as the
-tool&#x27;s, on behalf of the member who issued the token. The log keeps each
-operation as it was pushed.</p>
-<p>A judgement is upgraded and never downgraded. An operation the log holds as
-a suggestion, sent again with the same bytes by a principal who may make it,
-takes effect: the venue records a verdict that reinstates it
-(<code>workspace.GateVerdictBy</code>) and an admitted marker. The verdict names the
-member who reinstated it, and the ledger shows that member as the one who
-decided the operation and the first pusher as the one who recorded it
-(<code>Record.RecordedBy</code>). An operation in effect stays in effect whoever sends
-it again, and other bytes under a held id are refused.</p>
-<p>An answer stands or falls together. The operations of one decision, such as
-keeping one side of a disagreement and dropping the other, and one write the
-venue records in several projects&#x27; logs, are one answer
-(<code>AdmitProject.Answer</code>, <code>admission.AdmitAnswer</code>). When any of them is beyond
-its principal&#x27;s reach, every governed operation of the answer is a
-suggestion (<code>contextop.AsSuggestions</code>). A push carries many answers, and its
-operations are judged one by one.</p>
+<p>Ạ p̣ụṣḥẹḍ ọp̣ẹṛạṭịọṇ ịṣ ịṭṣ p̣ụṣḥẹṛ&#x27;ṣ ẉọṛḳ ọṛ ạ ḍẹḷẹg̣ạṭẹ&#x27;ṣ. Ạ ṿẹṇụẹ ṭḥạṭ ḳṇọẉṣ
+ịṭṣ ạççọụṇṭṣ ṛẹf̣ụṣẹṣ ạ f̣ṛẹṣḥ p̣ụṣḥẹḍ ọp̣ẹṛạṭịọṇ ẉḥọṣẹ p̣ẹṛṣọṇ ạçṭọṛ ṇạṃẹṣ
+ạṇọṭḥẹṛ ạççọụṇṭ, ọṛ ẉḥọṣẹ ạg̣ẹṇṭ ọṛ ṭọọḷ ṛạṇ f̣ọṛ ọṇẹ
+(<code>ẠḍṃịṭP̣ṛọj̣ẹçṭ.Ṛẹçọṛḍẹḍ</code>, <code>çọṇṭẹx̣ṭọp̣.Ṛẹf̣ụṣẹḍẠçṭọṛ</code>). Ạ ṇạṃẹ ṇọ ạççọụṇṭ ạṇṣẉẹṛṣ
+ṭọ, ṣụçḥ ạṣ ṭḥẹ g̣ịṭ ịḍẹṇṭịṭỵ ạ çḥẹçḳọụṭ ṛẹçọṛḍṣ, p̣ạṣṣẹṣ, ạṇḍ ṣọ ḍọẹṣ ạṇ
+ạg̣ẹṇṭ&#x27;ṣ ọṛ ạ ṭọọḷ&#x27;ṣ ọẉṇ ṇạṃẹ. Ạṇ ọp̣ẹṛạṭịọṇ ṭḥẹ ḷọg̣ ḥọḷḍṣ ạḷṛẹạḍỵ ịṣ ṇọṭ
+çḥẹçḳẹḍ ạg̣ạịṇ. Ạ ṿẹṇụẹ ṭḥạṭ çạṇṇọṭ ṛẹạḍ ịṭṣ ạççọụṇṭṣ ạççẹp̣ṭṣ ṇọ ṛẹçọṛḍẹḍ
+ṇạṃẹ ḅụṭ ṭḥẹ p̣ụṣḥẹṛ&#x27;ṣ.</p>
+<p>Ạ ṛẹçọṛḍẹḍ p̣ẹṛṣọṇ&#x27;ṣ ṇạṃẹ ịṣ f̣ṛẹẹ ṭẹx̣ṭ, ṣọ ṭḥẹ ṿẹṇụẹ ṇẹṿẹṛ ṣḥọẉṣ ịṭ ạṣ ạ
+ṃẹṃḅẹṛ. Ẉḥọẹṿẹṛ ṛẹạḍṣ ṭḥẹ ṿẹṇụẹ&#x27;ṣ ḷọg̣ ṛẹạḍṣ ạ p̣ẹṛṣọṇ ạçṭọṛ ụṇḍẹṛ ṭḥẹ ṇạṃẹ ọf̣
+ṭḥẹ ṃẹṃḅẹṛ ṣṭạṃp̣ẹḍ ọṇ ṭḥẹ ṣẹg̣ṃẹṇṭ&#x27;ṣ p̣ụṣḥ, ạṇḍ ạ ṭọọḷ ṭọḳẹṇ&#x27;ṣ p̣ụṣḥ ạṣ ṭḥẹ
+ṭọọḷ&#x27;ṣ, ọṇ ḅẹḥạḷf̣ ọf̣ ṭḥẹ ṃẹṃḅẹṛ ẉḥọ ịṣṣụẹḍ ṭḥẹ ṭọḳẹṇ. Ṭḥẹ ḷọg̣ ḳẹẹp̣ṣ ẹạçḥ
+ọp̣ẹṛạṭịọṇ ạṣ ịṭ ẉạṣ p̣ụṣḥẹḍ.</p>
+<p>Ạ j̣ụḍg̣ẹṃẹṇṭ ịṣ ụp̣g̣ṛạḍẹḍ ạṇḍ ṇẹṿẹṛ ḍọẉṇg̣ṛạḍẹḍ. Ạṇ ọp̣ẹṛạṭịọṇ ṭḥẹ ḷọg̣ ḥọḷḍṣ ạṣ
+ạ ṣụg̣g̣ẹṣṭịọṇ, ṣẹṇṭ ạg̣ạịṇ ẉịṭḥ ṭḥẹ ṣạṃẹ ḅỵṭẹṣ ḅỵ ạ p̣ṛịṇçịp̣ạḷ ẉḥọ ṃạỵ ṃạḳẹ ịṭ,
+ṭạḳẹṣ ẹf̣f̣ẹçṭ: ṭḥẹ ṿẹṇụẹ ṛẹçọṛḍṣ ạ ṿẹṛḍịçṭ ṭḥạṭ ṛẹịṇṣṭạṭẹṣ ịṭ
+(<code>ẉọṛḳṣp̣ạçẹ.ĢạṭẹṾẹṛḍịçṭḄỵ</code>) ạṇḍ ạṇ ạḍṃịṭṭẹḍ ṃạṛḳẹṛ. Ṭḥẹ ṿẹṛḍịçṭ ṇạṃẹṣ ṭḥẹ
+ṃẹṃḅẹṛ ẉḥọ ṛẹịṇṣṭạṭẹḍ ịṭ, ạṇḍ ṭḥẹ ḷẹḍg̣ẹṛ ṣḥọẉṣ ṭḥạṭ ṃẹṃḅẹṛ ạṣ ṭḥẹ ọṇẹ ẉḥọ
+ḍẹçịḍẹḍ ṭḥẹ ọp̣ẹṛạṭịọṇ ạṇḍ ṭḥẹ f̣ịṛṣṭ p̣ụṣḥẹṛ ạṣ ṭḥẹ ọṇẹ ẉḥọ ṛẹçọṛḍẹḍ ịṭ
+(<code>Ṛẹçọṛḍ.ṚẹçọṛḍẹḍḄỵ</code>). Ạṇ ọp̣ẹṛạṭịọṇ ịṇ ẹf̣f̣ẹçṭ ṣṭạỵṣ ịṇ ẹf̣f̣ẹçṭ ẉḥọẹṿẹṛ ṣẹṇḍṣ
+ịṭ ạg̣ạịṇ, ạṇḍ ọṭḥẹṛ ḅỵṭẹṣ ụṇḍẹṛ ạ ḥẹḷḍ ịḍ ạṛẹ ṛẹf̣ụṣẹḍ.</p>
+<p>Ạṇ ạṇṣẉẹṛ ṣṭạṇḍṣ ọṛ f̣ạḷḷṣ ṭọg̣ẹṭḥẹṛ. Ṭḥẹ ọp̣ẹṛạṭịọṇṣ ọf̣ ọṇẹ ḍẹçịṣịọṇ, ṣụçḥ ạṣ
+ḳẹẹp̣ịṇg̣ ọṇẹ ṣịḍẹ ọf̣ ạ ḍịṣạg̣ṛẹẹṃẹṇṭ ạṇḍ ḍṛọp̣p̣ịṇg̣ ṭḥẹ ọṭḥẹṛ, ạṇḍ ọṇẹ ẉṛịṭẹ ṭḥẹ
+ṿẹṇụẹ ṛẹçọṛḍṣ ịṇ ṣẹṿẹṛạḷ p̣ṛọj̣ẹçṭṣ&#x27; ḷọg̣ṣ, ạṛẹ ọṇẹ ạṇṣẉẹṛ
+(<code>ẠḍṃịṭP̣ṛọj̣ẹçṭ.Ạṇṣẉẹṛ</code>, <code>ạḍṃịṣṣịọṇ.ẠḍṃịṭẠṇṣẉẹṛ</code>). Ẉḥẹṇ ạṇỵ ọf̣ ṭḥẹṃ ịṣ ḅẹỵọṇḍ
+ịṭṣ p̣ṛịṇçịp̣ạḷ&#x27;ṣ ṛẹạçḥ, ẹṿẹṛỵ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ ọf̣ ṭḥẹ ạṇṣẉẹṛ ịṣ ạ
+ṣụg̣g̣ẹṣṭịọṇ (<code>çọṇṭẹx̣ṭọp̣.ẠṣṢụg̣g̣ẹṣṭịọṇṣ</code>). Ạ p̣ụṣḥ çạṛṛịẹṣ ṃạṇỵ ạṇṣẉẹṛṣ, ạṇḍ ịṭṣ
+ọp̣ẹṛạṭịọṇṣ ạṛẹ j̣ụḍg̣ẹḍ ọṇẹ ḅỵ ọṇẹ.</p>
 <p>A venue runs admission in one transaction with what it judges: the segment, a
 verdict for each suggestion and a judgement for each admitted governed
 operation. Every append takes the workspace&#x27;s lock before any narrower one, so
@@ -301,53 +301,53 @@ are not yet folded from its projects&#x27; logs takes effect as it stands or not
 at all, so only a person who holds the store&#x27;s permission makes one there. A
 settings write its author may not make is a suggestion as well; a pinned
 collection, which governs nothing, belongs to the members who pin.</p>
-<p>A checkout runs the same <code>Admit</code> on its own log (<code>host.AdmittedLog</code>). Every
-append the context ledger or the projector makes is judged by the actor the
-surface names: the actor a context operation carries, else the one the call
-names (<code>contextop.WithActor</code>), else the command&#x27;s actor. A checkout has no
-member roles, so the principal holds every permission there
-(<code>contextop.LocalAuthority</code>) and the judgement comes down to <code>PersonDecides</code>.
-A person&#x27;s write takes effect. An agent&#x27;s or a tool&#x27;s governed write stands
-as a suggestion, named by a verdict the checkout records beside it, which
-never leaves the machine (<code>projector.LocalKinds</code>). A write that names nobody,
-an actor with no kind or a person with no name, is refused; a command names
-its person by their version-control identity, or by their account on the
-machine. The store writes that carry out a decision the log already judged,
-landing a kept rule or taking out one that no longer binds, follow from that
-decision and are recorded without a second judgement. The write is
-conditional on the project&#x27;s log not having moved since admission read it,
-and is judged again when it has. Each store write records the actor it was
-admitted as (<code>projector.Attribute</code>), as a context operation records its
-author.</p>
-<p>A checkout that shares its context through a remote that does not govern
-what it holds (a directory, a git ref, a bucket, an imported bundle) pushes
-its writes without its verdicts, and merges no verdict it pulls from one. It
-judges what it pulls instead (<code>workspace.SyncOptions.Judge</code>,
-<code>projector.JudgePulled</code>): each operation it does not yet hold, by the actor
-the operation records, through <code>contextop.Judge</code> with the checkout&#x27;s own
-principal (<code>contextop.LocalPrincipal</code>). A person&#x27;s write takes effect. An
-agent&#x27;s or a tool&#x27;s governed write stands as a suggestion, as it did where it
-was recorded, and so does a governed write that names nobody, one that
-admission would refuse, and one of a kind the registry does not list. A store
-write that carries out a decision is judged by its actor too: the cause it
-names and the id it carries are what its writer declared, so only a person&#x27;s
-such write takes effect, and a rule an agent&#x27;s session settled stands
-established in the pulling checkout&#x27;s log without reaching its stores until a
-person keeps it. Every operation
-whose id the log does not hold is judged, including one that would replace a
-held operation at the same content address. The checkout records a verdict
-naming the suggestions in the same append as the merge, and it stays on the
-machine. A first pull from such a remote replays the log and installs none of
-its checkpoints, which hold stores no judgement read. A sync with such a
-remote and no judge pulls nothing.</p>
-<p>Such a remote authenticates nobody. The actor an operation records is what
-its writer declared, so anyone who can write to the remote can record
-operations as a person, and they take effect on every checkout that pulls
-them. The judgement keeps an honest checkout&#x27;s agent and tool writes as
-suggestions on its peers; governance against a writer who misstates the
-actor holds only on a governed remote, which judges each push by the
-member who made it.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="governance-writes">Governance writes<a href="#governance-writes" class="hash-link" aria-label="Direct link to Governance writes" title="Direct link to Governance writes" translate="no">​</a></h3>
+<p>Ạ çḥẹçḳọụṭ ṛụṇṣ ṭḥẹ ṣạṃẹ <code>Ạḍṃịṭ</code> ọṇ ịṭṣ ọẉṇ ḷọg̣ (<code>ḥọṣṭ.ẠḍṃịṭṭẹḍḶọg̣</code>). Ẹṿẹṛỵ
+ạp̣p̣ẹṇḍ ṭḥẹ çọṇṭẹx̣ṭ ḷẹḍg̣ẹṛ ọṛ ṭḥẹ p̣ṛọj̣ẹçṭọṛ ṃạḳẹṣ ịṣ j̣ụḍg̣ẹḍ ḅỵ ṭḥẹ ạçṭọṛ ṭḥẹ
+ṣụṛf̣ạçẹ ṇạṃẹṣ: ṭḥẹ ạçṭọṛ ạ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇ çạṛṛịẹṣ, ẹḷṣẹ ṭḥẹ ọṇẹ ṭḥẹ çạḷḷ
+ṇạṃẹṣ (<code>çọṇṭẹx̣ṭọp̣.ẈịṭḥẠçṭọṛ</code>), ẹḷṣẹ ṭḥẹ çọṃṃạṇḍ&#x27;ṣ ạçṭọṛ. Ạ çḥẹçḳọụṭ ḥạṣ ṇọ
+ṃẹṃḅẹṛ ṛọḷẹṣ, ṣọ ṭḥẹ p̣ṛịṇçịp̣ạḷ ḥọḷḍṣ ẹṿẹṛỵ p̣ẹṛṃịṣṣịọṇ ṭḥẹṛẹ
+(<code>çọṇṭẹx̣ṭọp̣.ḶọçạḷẠụṭḥọṛịṭỵ</code>) ạṇḍ ṭḥẹ j̣ụḍg̣ẹṃẹṇṭ çọṃẹṣ ḍọẉṇ ṭọ <code>P̣ẹṛṣọṇḌẹçịḍẹṣ</code>.
+Ạ p̣ẹṛṣọṇ&#x27;ṣ ẉṛịṭẹ ṭạḳẹṣ ẹf̣f̣ẹçṭ. Ạṇ ạg̣ẹṇṭ&#x27;ṣ ọṛ ạ ṭọọḷ&#x27;ṣ g̣ọṿẹṛṇẹḍ ẉṛịṭẹ ṣṭạṇḍṣ
+ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ṇạṃẹḍ ḅỵ ạ ṿẹṛḍịçṭ ṭḥẹ çḥẹçḳọụṭ ṛẹçọṛḍṣ ḅẹṣịḍẹ ịṭ, ẉḥịçḥ
+ṇẹṿẹṛ ḷẹạṿẹṣ ṭḥẹ ṃạçḥịṇẹ (<code>p̣ṛọj̣ẹçṭọṛ.ḶọçạḷḲịṇḍṣ</code>). Ạ ẉṛịṭẹ ṭḥạṭ ṇạṃẹṣ ṇọḅọḍỵ,
+ạṇ ạçṭọṛ ẉịṭḥ ṇọ ḳịṇḍ ọṛ ạ p̣ẹṛṣọṇ ẉịṭḥ ṇọ ṇạṃẹ, ịṣ ṛẹf̣ụṣẹḍ; ạ çọṃṃạṇḍ ṇạṃẹṣ
+ịṭṣ p̣ẹṛṣọṇ ḅỵ ṭḥẹịṛ ṿẹṛṣịọṇ-çọṇṭṛọḷ ịḍẹṇṭịṭỵ, ọṛ ḅỵ ṭḥẹịṛ ạççọụṇṭ ọṇ ṭḥẹ
+ṃạçḥịṇẹ. Ṭḥẹ ṣṭọṛẹ ẉṛịṭẹṣ ṭḥạṭ çạṛṛỵ ọụṭ ạ ḍẹçịṣịọṇ ṭḥẹ ḷọg̣ ạḷṛẹạḍỵ j̣ụḍg̣ẹḍ,
+ḷạṇḍịṇg̣ ạ ḳẹp̣ṭ ṛụḷẹ ọṛ ṭạḳịṇg̣ ọụṭ ọṇẹ ṭḥạṭ ṇọ ḷọṇg̣ẹṛ ḅịṇḍṣ, f̣ọḷḷọẉ f̣ṛọṃ ṭḥạṭ
+ḍẹçịṣịọṇ ạṇḍ ạṛẹ ṛẹçọṛḍẹḍ ẉịṭḥọụṭ ạ ṣẹçọṇḍ j̣ụḍg̣ẹṃẹṇṭ. Ṭḥẹ ẉṛịṭẹ ịṣ
+çọṇḍịṭịọṇạḷ ọṇ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ḷọg̣ ṇọṭ ḥạṿịṇg̣ ṃọṿẹḍ ṣịṇçẹ ạḍṃịṣṣịọṇ ṛẹạḍ ịṭ,
+ạṇḍ ịṣ j̣ụḍg̣ẹḍ ạg̣ạịṇ ẉḥẹṇ ịṭ ḥạṣ. Ẹạçḥ ṣṭọṛẹ ẉṛịṭẹ ṛẹçọṛḍṣ ṭḥẹ ạçṭọṛ ịṭ ẉạṣ
+ạḍṃịṭṭẹḍ ạṣ (<code>p̣ṛọj̣ẹçṭọṛ.Ạṭṭṛịḅụṭẹ</code>), ạṣ ạ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍṣ ịṭṣ
+ạụṭḥọṛ.</p>
+<p>Ạ çḥẹçḳọụṭ ṭḥạṭ ṣḥạṛẹṣ ịṭṣ çọṇṭẹx̣ṭ ṭḥṛọụg̣ḥ ạ ṛẹṃọṭẹ ṭḥạṭ ḍọẹṣ ṇọṭ g̣ọṿẹṛṇ
+ẉḥạṭ ịṭ ḥọḷḍṣ (ạ ḍịṛẹçṭọṛỵ, ạ g̣ịṭ ṛẹf̣, ạ ḅụçḳẹṭ, ạṇ ịṃp̣ọṛṭẹḍ ḅụṇḍḷẹ) p̣ụṣḥẹṣ
+ịṭṣ ẉṛịṭẹṣ ẉịṭḥọụṭ ịṭṣ ṿẹṛḍịçṭṣ, ạṇḍ ṃẹṛg̣ẹṣ ṇọ ṿẹṛḍịçṭ ịṭ p̣ụḷḷṣ f̣ṛọṃ ọṇẹ. Ịṭ
+j̣ụḍg̣ẹṣ ẉḥạṭ ịṭ p̣ụḷḷṣ ịṇṣṭẹạḍ (<code>ẉọṛḳṣp̣ạçẹ.ṢỵṇçỌp̣ṭịọṇṣ.J̣ụḍg̣ẹ</code>,
+<code>p̣ṛọj̣ẹçṭọṛ.J̣ụḍg̣ẹP̣ụḷḷẹḍ</code>): ẹạçḥ ọp̣ẹṛạṭịọṇ ịṭ ḍọẹṣ ṇọṭ ỵẹṭ ḥọḷḍ, ḅỵ ṭḥẹ ạçṭọṛ
+ṭḥẹ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍṣ, ṭḥṛọụg̣ḥ <code>çọṇṭẹx̣ṭọp̣.J̣ụḍg̣ẹ</code> ẉịṭḥ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ọẉṇ
+p̣ṛịṇçịp̣ạḷ (<code>çọṇṭẹx̣ṭọp̣.ḶọçạḷP̣ṛịṇçịp̣ạḷ</code>). Ạ p̣ẹṛṣọṇ&#x27;ṣ ẉṛịṭẹ ṭạḳẹṣ ẹf̣f̣ẹçṭ. Ạṇ
+ạg̣ẹṇṭ&#x27;ṣ ọṛ ạ ṭọọḷ&#x27;ṣ g̣ọṿẹṛṇẹḍ ẉṛịṭẹ ṣṭạṇḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṣ ịṭ ḍịḍ ẉḥẹṛẹ ịṭ
+ẉạṣ ṛẹçọṛḍẹḍ, ạṇḍ ṣọ ḍọẹṣ ạ g̣ọṿẹṛṇẹḍ ẉṛịṭẹ ṭḥạṭ ṇạṃẹṣ ṇọḅọḍỵ, ọṇẹ ṭḥạṭ
+ạḍṃịṣṣịọṇ ẉọụḷḍ ṛẹf̣ụṣẹ, ạṇḍ ọṇẹ ọf̣ ạ ḳịṇḍ ṭḥẹ ṛẹg̣ịṣṭṛỵ ḍọẹṣ ṇọṭ ḷịṣṭ. Ạ ṣṭọṛẹ
+ẉṛịṭẹ ṭḥạṭ çạṛṛịẹṣ ọụṭ ạ ḍẹçịṣịọṇ ịṣ j̣ụḍg̣ẹḍ ḅỵ ịṭṣ ạçṭọṛ ṭọọ: ṭḥẹ çạụṣẹ ịṭ
+ṇạṃẹṣ ạṇḍ ṭḥẹ ịḍ ịṭ çạṛṛịẹṣ ạṛẹ ẉḥạṭ ịṭṣ ẉṛịṭẹṛ ḍẹçḷạṛẹḍ, ṣọ ọṇḷỵ ạ p̣ẹṛṣọṇ&#x27;ṣ
+ṣụçḥ ẉṛịṭẹ ṭạḳẹṣ ẹf̣f̣ẹçṭ, ạṇḍ ạ ṛụḷẹ ạṇ ạg̣ẹṇṭ&#x27;ṣ ṣẹṣṣịọṇ ṣẹṭṭḷẹḍ ṣṭạṇḍṣ
+ẹṣṭạḅḷịṣḥẹḍ ịṇ ṭḥẹ p̣ụḷḷịṇg̣ çḥẹçḳọụṭ&#x27;ṣ ḷọg̣ ẉịṭḥọụṭ ṛẹạçḥịṇg̣ ịṭṣ ṣṭọṛẹṣ ụṇṭịḷ ạ
+p̣ẹṛṣọṇ ḳẹẹp̣ṣ ịṭ. Ẹṿẹṛỵ ọp̣ẹṛạṭịọṇ
+ẉḥọṣẹ ịḍ ṭḥẹ ḷọg̣ ḍọẹṣ ṇọṭ ḥọḷḍ ịṣ j̣ụḍg̣ẹḍ, ịṇçḷụḍịṇg̣ ọṇẹ ṭḥạṭ ẉọụḷḍ ṛẹp̣ḷạçẹ ạ
+ḥẹḷḍ ọp̣ẹṛạṭịọṇ ạṭ ṭḥẹ ṣạṃẹ çọṇṭẹṇṭ ạḍḍṛẹṣṣ. Ṭḥẹ çḥẹçḳọụṭ ṛẹçọṛḍṣ ạ ṿẹṛḍịçṭ
+ṇạṃịṇg̣ ṭḥẹ ṣụg̣g̣ẹṣṭịọṇṣ ịṇ ṭḥẹ ṣạṃẹ ạp̣p̣ẹṇḍ ạṣ ṭḥẹ ṃẹṛg̣ẹ, ạṇḍ ịṭ ṣṭạỵṣ ọṇ ṭḥẹ
+ṃạçḥịṇẹ. Ạ f̣ịṛṣṭ p̣ụḷḷ f̣ṛọṃ ṣụçḥ ạ ṛẹṃọṭẹ ṛẹp̣ḷạỵṣ ṭḥẹ ḷọg̣ ạṇḍ ịṇṣṭạḷḷṣ ṇọṇẹ ọf̣
+ịṭṣ çḥẹçḳp̣ọịṇṭṣ, ẉḥịçḥ ḥọḷḍ ṣṭọṛẹṣ ṇọ j̣ụḍg̣ẹṃẹṇṭ ṛẹạḍ. Ạ ṣỵṇç ẉịṭḥ ṣụçḥ ạ
+ṛẹṃọṭẹ ạṇḍ ṇọ j̣ụḍg̣ẹ p̣ụḷḷṣ ṇọṭḥịṇg̣.</p>
+<p>Ṣụçḥ ạ ṛẹṃọṭẹ ạụṭḥẹṇṭịçạṭẹṣ ṇọḅọḍỵ. Ṭḥẹ ạçṭọṛ ạṇ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍṣ ịṣ ẉḥạṭ
+ịṭṣ ẉṛịṭẹṛ ḍẹçḷạṛẹḍ, ṣọ ạṇỵọṇẹ ẉḥọ çạṇ ẉṛịṭẹ ṭọ ṭḥẹ ṛẹṃọṭẹ çạṇ ṛẹçọṛḍ
+ọp̣ẹṛạṭịọṇṣ ạṣ ạ p̣ẹṛṣọṇ, ạṇḍ ṭḥẹỵ ṭạḳẹ ẹf̣f̣ẹçṭ ọṇ ẹṿẹṛỵ çḥẹçḳọụṭ ṭḥạṭ p̣ụḷḷṣ
+ṭḥẹṃ. Ṭḥẹ j̣ụḍg̣ẹṃẹṇṭ ḳẹẹp̣ṣ ạṇ ḥọṇẹṣṭ çḥẹçḳọụṭ&#x27;ṣ ạg̣ẹṇṭ ạṇḍ ṭọọḷ ẉṛịṭẹṣ ạṣ
+ṣụg̣g̣ẹṣṭịọṇṣ ọṇ ịṭṣ p̣ẹẹṛṣ; g̣ọṿẹṛṇạṇçẹ ạg̣ạịṇṣṭ ạ ẉṛịṭẹṛ ẉḥọ ṃịṣṣṭạṭẹṣ ṭḥẹ
+ạçṭọṛ ḥọḷḍṣ ọṇḷỵ ọṇ ạ g̣ọṿẹṛṇẹḍ ṛẹṃọṭẹ, ẉḥịçḥ j̣ụḍg̣ẹṣ ẹạçḥ p̣ụṣḥ ḅỵ ṭḥẹ
+ṃẹṃḅẹṛ ẉḥọ ṃạḍẹ ịṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="governance-writes">Ģọṿẹṛṇạṇçẹ ẉṛịṭẹṣ<a href="#governance-writes" class="hash-link" aria-label="Direct link to Ģọṿẹṛṇạṇçẹ ẉṛịṭẹṣ" title="Direct link to Ģọṿẹṛṇạṇçẹ ẉṛịṭẹṣ" translate="no">​</a></h3>
 <p>A project&#x27;s governance is a chain of <code>governance.write</code> operations in its
 log. Each carries the recipe&#x27;s governance document and its recipe-owned
 settings (<a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph#hosted-venue-governance">the context store and graph</a>),
@@ -360,96 +360,96 @@ must sort after its base, and may name an instant only a bounded interval
 past the venue&#x27;s clock (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#governance-write-ids">the bound</a>), so the ids of a chain rise in
 the order the venue admitted it. The registry lists the kind with
 project reach and <code>manage_project</code> as its need (<code>contextop.NeedProject</code>).</p>
-<p>Admission refuses a governance write whose <code>Base</code> is not the head
-(<code>contextop.RefusedStale</code>), so two edits made over the same head do not both
-land: the second is refused at append with the head it missed, and a person
-reconciles the two. A write its author may not make, a narrowed token&#x27;s, a
-tool&#x27;s or a claim&#x27;s included, is stored as a suggestion: it moves no head and
-changes no projection until a person who manages the project keeps it. A
-suggestion sent again by such a person is reinstated only while its base is
-still the head; one written over governance replaced since stays a
-suggestion. The
-venue&#x27;s governance document and the project&#x27;s converge policy,
-<code>translate_after</code> level and term rules are written from the head, in the
-transaction that admits it, and from nothing else. No rule ranks one value
-of a setting as stricter than another: every change of governance needs the
-same permission.</p>
-<p>A checkout keeps the governance it last agreed with the venue: its digest
-and the governance write that holds it (<code>host.GovernanceAgreement</code>). At a
-push, kapi compares the recipe with that agreement and with the head its log
-holds, pulling the project&#x27;s context first whenever the answer would send or
-withhold anything (<code>host.StageGovernanceWrite</code>):</p>
+<p>Ạḍṃịṣṣịọṇ ṛẹf̣ụṣẹṣ ạ g̣ọṿẹṛṇạṇçẹ ẉṛịṭẹ ẉḥọṣẹ <code>Ḅạṣẹ</code> ịṣ ṇọṭ ṭḥẹ ḥẹạḍ
+(<code>çọṇṭẹx̣ṭọp̣.Ṛẹf̣ụṣẹḍṢṭạḷẹ</code>), ṣọ ṭẉọ ẹḍịṭṣ ṃạḍẹ ọṿẹṛ ṭḥẹ ṣạṃẹ ḥẹạḍ ḍọ ṇọṭ ḅọṭḥ
+ḷạṇḍ: ṭḥẹ ṣẹçọṇḍ ịṣ ṛẹf̣ụṣẹḍ ạṭ ạp̣p̣ẹṇḍ ẉịṭḥ ṭḥẹ ḥẹạḍ ịṭ ṃịṣṣẹḍ, ạṇḍ ạ p̣ẹṛṣọṇ
+ṛẹçọṇçịḷẹṣ ṭḥẹ ṭẉọ. Ạ ẉṛịṭẹ ịṭṣ ạụṭḥọṛ ṃạỵ ṇọṭ ṃạḳẹ, ạ ṇạṛṛọẉẹḍ ṭọḳẹṇ&#x27;ṣ, ạ
+ṭọọḷ&#x27;ṣ ọṛ ạ çḷạịṃ&#x27;ṣ ịṇçḷụḍẹḍ, ịṣ ṣṭọṛẹḍ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ: ịṭ ṃọṿẹṣ ṇọ ḥẹạḍ ạṇḍ
+çḥạṇg̣ẹṣ ṇọ p̣ṛọj̣ẹçṭịọṇ ụṇṭịḷ ạ p̣ẹṛṣọṇ ẉḥọ ṃạṇạg̣ẹṣ ṭḥẹ p̣ṛọj̣ẹçṭ ḳẹẹp̣ṣ ịṭ. Ạ
+ṣụg̣g̣ẹṣṭịọṇ ṣẹṇṭ ạg̣ạịṇ ḅỵ ṣụçḥ ạ p̣ẹṛṣọṇ ịṣ ṛẹịṇṣṭạṭẹḍ ọṇḷỵ ẉḥịḷẹ ịṭṣ ḅạṣẹ ịṣ
+ṣṭịḷḷ ṭḥẹ ḥẹạḍ; ọṇẹ ẉṛịṭṭẹṇ ọṿẹṛ g̣ọṿẹṛṇạṇçẹ ṛẹp̣ḷạçẹḍ ṣịṇçẹ ṣṭạỵṣ ạ
+ṣụg̣g̣ẹṣṭịọṇ. Ṭḥẹ
+ṿẹṇụẹ&#x27;ṣ g̣ọṿẹṛṇạṇçẹ ḍọçụṃẹṇṭ ạṇḍ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṿẹṛg̣ẹ p̣ọḷịçỵ,
+<code>ṭṛạṇṣḷạṭẹ_ạf̣ṭẹṛ</code> ḷẹṿẹḷ ạṇḍ ṭẹṛṃ ṛụḷẹṣ ạṛẹ ẉṛịṭṭẹṇ f̣ṛọṃ ṭḥẹ ḥẹạḍ, ịṇ ṭḥẹ
+ṭṛạṇṣạçṭịọṇ ṭḥạṭ ạḍṃịṭṣ ịṭ, ạṇḍ f̣ṛọṃ ṇọṭḥịṇg̣ ẹḷṣẹ. Ṇọ ṛụḷẹ ṛạṇḳṣ ọṇẹ ṿạḷụẹ
+ọf̣ ạ ṣẹṭṭịṇg̣ ạṣ ṣṭṛịçṭẹṛ ṭḥạṇ ạṇọṭḥẹṛ: ẹṿẹṛỵ çḥạṇg̣ẹ ọf̣ g̣ọṿẹṛṇạṇçẹ ṇẹẹḍṣ ṭḥẹ
+ṣạṃẹ p̣ẹṛṃịṣṣịọṇ.</p>
+<p>Ạ çḥẹçḳọụṭ ḳẹẹp̣ṣ ṭḥẹ g̣ọṿẹṛṇạṇçẹ ịṭ ḷạṣṭ ạg̣ṛẹẹḍ ẉịṭḥ ṭḥẹ ṿẹṇụẹ: ịṭṣ ḍịg̣ẹṣṭ
+ạṇḍ ṭḥẹ g̣ọṿẹṛṇạṇçẹ ẉṛịṭẹ ṭḥạṭ ḥọḷḍṣ ịṭ (<code>ḥọṣṭ.ĢọṿẹṛṇạṇçẹẠg̣ṛẹẹṃẹṇṭ</code>). Ạṭ ạ
+p̣ụṣḥ, kapi çọṃp̣ạṛẹṣ ṭḥẹ ṛẹçịp̣ẹ ẉịṭḥ ṭḥạṭ ạg̣ṛẹẹṃẹṇṭ ạṇḍ ẉịṭḥ ṭḥẹ ḥẹạḍ ịṭṣ ḷọg̣
+ḥọḷḍṣ, p̣ụḷḷịṇg̣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ f̣ịṛṣṭ ẉḥẹṇẹṿẹṛ ṭḥẹ ạṇṣẉẹṛ ẉọụḷḍ ṣẹṇḍ ọṛ
+ẉịṭḥḥọḷḍ ạṇỵṭḥịṇg̣ (<code>ḥọṣṭ.Ṣṭạg̣ẹĢọṿẹṛṇạṇçẹẈṛịṭẹ</code>):</p>
 <ul>
-<li class="">the head is the recipe&#x27;s governance: the two agree;</li>
-<li class="">only the recipe moved since the agreement, or the venue holds no
-governance yet: the push carries a governance write over the head;</li>
-<li class="">only the head moved, or the checkout never agreed with a head it holds:
-the recipe is behind, and nothing is sent, because the venue is the
-project&#x27;s governance source once it holds any;</li>
-<li class="">both moved: the push is refused with both digests, and a person decides.</li>
+<li class="">ṭḥẹ ḥẹạḍ ịṣ ṭḥẹ ṛẹçịp̣ẹ&#x27;ṣ g̣ọṿẹṛṇạṇçẹ: ṭḥẹ ṭẉọ ạg̣ṛẹẹ;</li>
+<li class="">ọṇḷỵ ṭḥẹ ṛẹçịp̣ẹ ṃọṿẹḍ ṣịṇçẹ ṭḥẹ ạg̣ṛẹẹṃẹṇṭ, ọṛ ṭḥẹ ṿẹṇụẹ ḥọḷḍṣ ṇọ
+g̣ọṿẹṛṇạṇçẹ ỵẹṭ: ṭḥẹ p̣ụṣḥ çạṛṛịẹṣ ạ g̣ọṿẹṛṇạṇçẹ ẉṛịṭẹ ọṿẹṛ ṭḥẹ ḥẹạḍ;</li>
+<li class="">ọṇḷỵ ṭḥẹ ḥẹạḍ ṃọṿẹḍ, ọṛ ṭḥẹ çḥẹçḳọụṭ ṇẹṿẹṛ ạg̣ṛẹẹḍ ẉịṭḥ ạ ḥẹạḍ ịṭ ḥọḷḍṣ:
+ṭḥẹ ṛẹçịp̣ẹ ịṣ ḅẹḥịṇḍ, ạṇḍ ṇọṭḥịṇg̣ ịṣ ṣẹṇṭ, ḅẹçạụṣẹ ṭḥẹ ṿẹṇụẹ ịṣ ṭḥẹ
+p̣ṛọj̣ẹçṭ&#x27;ṣ g̣ọṿẹṛṇạṇçẹ ṣọụṛçẹ ọṇçẹ ịṭ ḥọḷḍṣ ạṇỵ;</li>
+<li class="">ḅọṭḥ ṃọṿẹḍ: ṭḥẹ p̣ụṣḥ ịṣ ṛẹf̣ụṣẹḍ ẉịṭḥ ḅọṭḥ ḍịg̣ẹṣṭṣ, ạṇḍ ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ.</li>
 </ul>
-<p>The write travels as objects of the push&#x27;s ledger part and is never recorded
-in the checkout&#x27;s log, so a refused write leaves nothing behind. The checkout
-records the new agreement once the venue reports it applied the push.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="system-writes">System writes<a href="#system-writes" class="hash-link" aria-label="Direct link to System writes" title="Direct link to System writes" translate="no">​</a></h3>
-<p>The venue writes on its own account only a closed set of operations, each
-with its provenance (<code>platstore.SystemOpKind</code>):</p>
+<p>Ṭḥẹ ẉṛịṭẹ ṭṛạṿẹḷṣ ạṣ ọḅj̣ẹçṭṣ ọf̣ ṭḥẹ p̣ụṣḥ&#x27;ṣ ḷẹḍg̣ẹṛ p̣ạṛṭ ạṇḍ ịṣ ṇẹṿẹṛ ṛẹçọṛḍẹḍ
+ịṇ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ḷọg̣, ṣọ ạ ṛẹf̣ụṣẹḍ ẉṛịṭẹ ḷẹạṿẹṣ ṇọṭḥịṇg̣ ḅẹḥịṇḍ. Ṭḥẹ çḥẹçḳọụṭ
+ṛẹçọṛḍṣ ṭḥẹ ṇẹẉ ạg̣ṛẹẹṃẹṇṭ ọṇçẹ ṭḥẹ ṿẹṇụẹ ṛẹp̣ọṛṭṣ ịṭ ạp̣p̣ḷịẹḍ ṭḥẹ p̣ụṣḥ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="system-writes">Ṣỵṣṭẹṃ ẉṛịṭẹṣ<a href="#system-writes" class="hash-link" aria-label="Direct link to Ṣỵṣṭẹṃ ẉṛịṭẹṣ" title="Direct link to Ṣỵṣṭẹṃ ẉṛịṭẹṣ" translate="no">​</a></h3>
+<p>Ṭḥẹ ṿẹṇụẹ ẉṛịṭẹṣ ọṇ ịṭṣ ọẉṇ ạççọụṇṭ ọṇḷỵ ạ çḷọṣẹḍ ṣẹṭ ọf̣ ọp̣ẹṛạṭịọṇṣ, ẹạçḥ
+ẉịṭḥ ịṭṣ p̣ṛọṿẹṇạṇçẹ (<code>p̣ḷạṭṣṭọṛẹ.ṢỵṣṭẹṃỌp̣Ḳịṇḍ</code>):</p>
 <ul>
-<li class="">a verdict (<code>workspace.OpGateVerdict</code>), which names the operations it
-judged;</li>
-<li class="">a project&#x27;s first operation (<code>workspace.OpCreateProject</code>), which opens its
-log;</li>
-<li class="">a settling (<code>context.establish</code>), which Settle records over the operations
-the log holds and which carries their content address
-(<code>contextop.FollowsFromLog</code>);</li>
-<li class="">a scan filing (<code>terms.write</code>), which puts only the context scan&#x27;s
-candidates, each term proposed, the scan named as proposer and the
-candidate limited to one project, and removes nothing
-(<code>platstore.IsScanFiling</code>).</li>
+<li class="">ạ ṿẹṛḍịçṭ (<code>ẉọṛḳṣp̣ạçẹ.Ọp̣ĢạṭẹṾẹṛḍịçṭ</code>), ẉḥịçḥ ṇạṃẹṣ ṭḥẹ ọp̣ẹṛạṭịọṇṣ ịṭ
+j̣ụḍg̣ẹḍ;</li>
+<li class="">ạ p̣ṛọj̣ẹçṭ&#x27;ṣ f̣ịṛṣṭ ọp̣ẹṛạṭịọṇ (<code>ẉọṛḳṣp̣ạçẹ.Ọp̣ÇṛẹạṭẹP̣ṛọj̣ẹçṭ</code>), ẉḥịçḥ ọp̣ẹṇṣ ịṭṣ
+ḷọg̣;</li>
+<li class="">ạ ṣẹṭṭḷịṇg̣ (<code>çọṇṭẹx̣ṭ.ẹṣṭạḅḷịṣḥ</code>), ẉḥịçḥ Ṣẹṭṭḷẹ ṛẹçọṛḍṣ ọṿẹṛ ṭḥẹ ọp̣ẹṛạṭịọṇṣ
+ṭḥẹ ḷọg̣ ḥọḷḍṣ ạṇḍ ẉḥịçḥ çạṛṛịẹṣ ṭḥẹịṛ çọṇṭẹṇṭ ạḍḍṛẹṣṣ
+(<code>çọṇṭẹx̣ṭọp̣.F̣ọḷḷọẉṣF̣ṛọṃḶọg̣</code>);</li>
+<li class="">ạ ṣçạṇ f̣ịḷịṇg̣ (<code>ṭẹṛṃṣ.ẉṛịṭẹ</code>), ẉḥịçḥ p̣ụṭṣ ọṇḷỵ ṭḥẹ çọṇṭẹx̣ṭ ṣçạṇ&#x27;ṣ
+çạṇḍịḍạṭẹṣ, ẹạçḥ ṭẹṛṃ p̣ṛọp̣ọṣẹḍ, ṭḥẹ ṣçạṇ ṇạṃẹḍ ạṣ p̣ṛọp̣ọṣẹṛ ạṇḍ ṭḥẹ
+çạṇḍịḍạṭẹ ḷịṃịṭẹḍ ṭọ ọṇẹ p̣ṛọj̣ẹçṭ, ạṇḍ ṛẹṃọṿẹṣ ṇọṭḥịṇg̣
+(<code>p̣ḷạṭṣṭọṛẹ.ỊṣṢçạṇF̣ịḷịṇg̣</code>).</li>
 </ul>
-<p>Verdicts and judgements are written by admission itself, and the first
-operation by the store that creates the project. A settling is appended
-through admission as the system principal (<code>principal.SystemOf</code>), which holds
-no permission: admission admits the batch only when every operation is a
-settling that follows from the log, byte for byte, or a scan filing, and
-records a judgement for it like any governed operation. The principal writes
-only in the log of the project it names, a filing&#x27;s candidates are limited to
-that project, and a filing puts no concept that a write other than the scan&#x27;s
-has put or removed (<code>admission.ScanWork</code>). No person decides a
-scan filing: the system principal&#x27;s authority vouches for it
-(<code>contextop.SystemAuthority</code>), so the candidates it files are rows, each a
-proposal a member keeps or rejects. Each of these carries the server&#x27;s mark
-(<code>platstore.ServerPusher</code>), and a store refuses that mark on any object outside
-the server&#x27;s segments and judgements and on a segment holding any other
-kind, or a terms write that is no scan filing. A reader counts an operation
-as a system write only under the mark, in the server&#x27;s segment, and of a
-system kind (<code>admission.SystemWrite</code>). A terms write counts only when it is a
-scan filing. The review deck reads a scan candidate as the scan&#x27;s work only
-when system writes alone put its concept in the log. The member whose request
-started the scan, taken from the request&#x27;s authenticated principal, directs
-that work. A scan nobody requested leaves its candidates with no director, so
-under the block policy nobody keeps them on its behalf.</p>
-<p>Agent and tool work is kept on the <code>agent_authored</code> basis under every
-separation-of-duties policy (<code>contextDeckCard.judge</code>). The member who directed
-it is the member who pushed it, the person who recorded it, or the member who
-requested the scan. With the policy off, or where that member is the
-workspace&#x27;s only member, their keep decides the item.</p>
-<p>In a team under the warn or block policy, the directing member reviews the
-work first. Their keep records an attestation on the <code>self_review</code> basis
-(<code>contextop.BasisSelfReview</code>), which puts nothing in force and covers no
-revision: <code>contextop.Reviews</code> leaves it out, and <code>contextop.SelfReviews</code> reads
-it. The card leaves that member&#x27;s deck and sessions. Another member sees it
-with <code>self_review</code> naming who self-reviewed it and when, and their keep on the
-<code>agent_authored</code> basis decides it. A self-review never counts as the peer
-step, and the self-review keeps the wording as it stands.</p>
-<p>Co-authorship is the pushing client&#x27;s declaration, as a commit&#x27;s
-Co-Authored-By trailer is in git: an agent actor, the agent host a person
-recorded from, and a file&#x27;s git history all come from the client. It serves
-attribution and filtering. What keeps a member&#x27;s keep of their own
-co-authored work visible is the audit log: every such keep, under every
-policy, is recorded as a <code>context.self_review</code> event naming the member, the
-item and its revision, the basis and the policy it was made under
-(<code>Server.recordSelfReview</code>). A warn policy records no violation for it.</p>
+<p>Ṿẹṛḍịçṭṣ ạṇḍ j̣ụḍg̣ẹṃẹṇṭṣ ạṛẹ ẉṛịṭṭẹṇ ḅỵ ạḍṃịṣṣịọṇ ịṭṣẹḷf̣, ạṇḍ ṭḥẹ f̣ịṛṣṭ
+ọp̣ẹṛạṭịọṇ ḅỵ ṭḥẹ ṣṭọṛẹ ṭḥạṭ çṛẹạṭẹṣ ṭḥẹ p̣ṛọj̣ẹçṭ. Ạ ṣẹṭṭḷịṇg̣ ịṣ ạp̣p̣ẹṇḍẹḍ
+ṭḥṛọụg̣ḥ ạḍṃịṣṣịọṇ ạṣ ṭḥẹ ṣỵṣṭẹṃ p̣ṛịṇçịp̣ạḷ (<code>p̣ṛịṇçịp̣ạḷ.ṢỵṣṭẹṃỌf̣</code>), ẉḥịçḥ ḥọḷḍṣ
+ṇọ p̣ẹṛṃịṣṣịọṇ: ạḍṃịṣṣịọṇ ạḍṃịṭṣ ṭḥẹ ḅạṭçḥ ọṇḷỵ ẉḥẹṇ ẹṿẹṛỵ ọp̣ẹṛạṭịọṇ ịṣ ạ
+ṣẹṭṭḷịṇg̣ ṭḥạṭ f̣ọḷḷọẉṣ f̣ṛọṃ ṭḥẹ ḷọg̣, ḅỵṭẹ f̣ọṛ ḅỵṭẹ, ọṛ ạ ṣçạṇ f̣ịḷịṇg̣, ạṇḍ
+ṛẹçọṛḍṣ ạ j̣ụḍg̣ẹṃẹṇṭ f̣ọṛ ịṭ ḷịḳẹ ạṇỵ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ. Ṭḥẹ p̣ṛịṇçịp̣ạḷ ẉṛịṭẹṣ
+ọṇḷỵ ịṇ ṭḥẹ ḷọg̣ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ ịṭ ṇạṃẹṣ, ạ f̣ịḷịṇg̣&#x27;ṣ çạṇḍịḍạṭẹṣ ạṛẹ ḷịṃịṭẹḍ ṭọ
+ṭḥạṭ p̣ṛọj̣ẹçṭ, ạṇḍ ạ f̣ịḷịṇg̣ p̣ụṭṣ ṇọ çọṇçẹp̣ṭ ṭḥạṭ ạ ẉṛịṭẹ ọṭḥẹṛ ṭḥạṇ ṭḥẹ ṣçạṇ&#x27;ṣ
+ḥạṣ p̣ụṭ ọṛ ṛẹṃọṿẹḍ (<code>ạḍṃịṣṣịọṇ.ṢçạṇẈọṛḳ</code>). Ṇọ p̣ẹṛṣọṇ ḍẹçịḍẹṣ ạ
+ṣçạṇ f̣ịḷịṇg̣: ṭḥẹ ṣỵṣṭẹṃ p̣ṛịṇçịp̣ạḷ&#x27;ṣ ạụṭḥọṛịṭỵ ṿọụçḥẹṣ f̣ọṛ ịṭ
+(<code>çọṇṭẹx̣ṭọp̣.ṢỵṣṭẹṃẠụṭḥọṛịṭỵ</code>), ṣọ ṭḥẹ çạṇḍịḍạṭẹṣ ịṭ f̣ịḷẹṣ ạṛẹ ṛọẉṣ, ẹạçḥ ạ
+p̣ṛọp̣ọṣạḷ ạ ṃẹṃḅẹṛ ḳẹẹp̣ṣ ọṛ ṛẹj̣ẹçṭṣ. Ẹạçḥ ọf̣ ṭḥẹṣẹ çạṛṛịẹṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṃạṛḳ
+(<code>p̣ḷạṭṣṭọṛẹ.ṢẹṛṿẹṛP̣ụṣḥẹṛ</code>), ạṇḍ ạ ṣṭọṛẹ ṛẹf̣ụṣẹṣ ṭḥạṭ ṃạṛḳ ọṇ ạṇỵ ọḅj̣ẹçṭ ọụṭṣịḍẹ
+ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṣẹg̣ṃẹṇṭṣ ạṇḍ j̣ụḍg̣ẹṃẹṇṭṣ ạṇḍ ọṇ ạ ṣẹg̣ṃẹṇṭ ḥọḷḍịṇg̣ ạṇỵ ọṭḥẹṛ
+ḳịṇḍ, ọṛ ạ ṭẹṛṃṣ ẉṛịṭẹ ṭḥạṭ ịṣ ṇọ ṣçạṇ f̣ịḷịṇg̣. Ạ ṛẹạḍẹṛ çọụṇṭṣ ạṇ ọp̣ẹṛạṭịọṇ
+ạṣ ạ ṣỵṣṭẹṃ ẉṛịṭẹ ọṇḷỵ ụṇḍẹṛ ṭḥẹ ṃạṛḳ, ịṇ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṣẹg̣ṃẹṇṭ, ạṇḍ ọf̣ ạ
+ṣỵṣṭẹṃ ḳịṇḍ (<code>ạḍṃịṣṣịọṇ.ṢỵṣṭẹṃẈṛịṭẹ</code>). Ạ ṭẹṛṃṣ ẉṛịṭẹ çọụṇṭṣ ọṇḷỵ ẉḥẹṇ ịṭ ịṣ ạ
+ṣçạṇ f̣ịḷịṇg̣. Ṭḥẹ ṛẹṿịẹẉ ḍẹçḳ ṛẹạḍṣ ạ ṣçạṇ çạṇḍịḍạṭẹ ạṣ ṭḥẹ ṣçạṇ&#x27;ṣ ẉọṛḳ ọṇḷỵ
+ẉḥẹṇ ṣỵṣṭẹṃ ẉṛịṭẹṣ ạḷọṇẹ p̣ụṭ ịṭṣ çọṇçẹp̣ṭ ịṇ ṭḥẹ ḷọg̣. Ṭḥẹ ṃẹṃḅẹṛ ẉḥọṣẹ ṛẹq̣ụẹṣṭ
+ṣṭạṛṭẹḍ ṭḥẹ ṣçạṇ, ṭạḳẹṇ f̣ṛọṃ ṭḥẹ ṛẹq̣ụẹṣṭ&#x27;ṣ ạụṭḥẹṇṭịçạṭẹḍ p̣ṛịṇçịp̣ạḷ, ḍịṛẹçṭṣ
+ṭḥạṭ ẉọṛḳ. Ạ ṣçạṇ ṇọḅọḍỵ ṛẹq̣ụẹṣṭẹḍ ḷẹạṿẹṣ ịṭṣ çạṇḍịḍạṭẹṣ ẉịṭḥ ṇọ ḍịṛẹçṭọṛ, ṣọ
+ụṇḍẹṛ ṭḥẹ ḅḷọçḳ p̣ọḷịçỵ ṇọḅọḍỵ ḳẹẹp̣ṣ ṭḥẹṃ ọṇ ịṭṣ ḅẹḥạḷf̣.</p>
+<p>Ạg̣ẹṇṭ ạṇḍ ṭọọḷ ẉọṛḳ ịṣ ḳẹp̣ṭ ọṇ ṭḥẹ <code>ạg̣ẹṇṭ_ạụṭḥọṛẹḍ</code> ḅạṣịṣ ụṇḍẹṛ ẹṿẹṛỵ
+ṣẹp̣ạṛạṭịọṇ-ọf̣-ḍụṭịẹṣ p̣ọḷịçỵ (<code>çọṇṭẹx̣ṭḌẹçḳÇạṛḍ.j̣ụḍg̣ẹ</code>). Ṭḥẹ ṃẹṃḅẹṛ ẉḥọ ḍịṛẹçṭẹḍ
+ịṭ ịṣ ṭḥẹ ṃẹṃḅẹṛ ẉḥọ p̣ụṣḥẹḍ ịṭ, ṭḥẹ p̣ẹṛṣọṇ ẉḥọ ṛẹçọṛḍẹḍ ịṭ, ọṛ ṭḥẹ ṃẹṃḅẹṛ ẉḥọ
+ṛẹq̣ụẹṣṭẹḍ ṭḥẹ ṣçạṇ. Ẉịṭḥ ṭḥẹ p̣ọḷịçỵ ọf̣f̣, ọṛ ẉḥẹṛẹ ṭḥạṭ ṃẹṃḅẹṛ ịṣ ṭḥẹ
+ẉọṛḳṣp̣ạçẹ&#x27;ṣ ọṇḷỵ ṃẹṃḅẹṛ, ṭḥẹịṛ ḳẹẹp̣ ḍẹçịḍẹṣ ṭḥẹ ịṭẹṃ.</p>
+<p>Ịṇ ạ ṭẹạṃ ụṇḍẹṛ ṭḥẹ ẉạṛṇ ọṛ ḅḷọçḳ p̣ọḷịçỵ, ṭḥẹ ḍịṛẹçṭịṇg̣ ṃẹṃḅẹṛ ṛẹṿịẹẉṣ ṭḥẹ
+ẉọṛḳ f̣ịṛṣṭ. Ṭḥẹịṛ ḳẹẹp̣ ṛẹçọṛḍṣ ạṇ ạṭṭẹṣṭạṭịọṇ ọṇ ṭḥẹ <code>ṣẹḷf̣_ṛẹṿịẹẉ</code> ḅạṣịṣ
+(<code>çọṇṭẹx̣ṭọp̣.ḄạṣịṣṢẹḷf̣Ṛẹṿịẹẉ</code>), ẉḥịçḥ p̣ụṭṣ ṇọṭḥịṇg̣ ịṇ f̣ọṛçẹ ạṇḍ çọṿẹṛṣ ṇọ
+ṛẹṿịṣịọṇ: <code>çọṇṭẹx̣ṭọp̣.Ṛẹṿịẹẉṣ</code> ḷẹạṿẹṣ ịṭ ọụṭ, ạṇḍ <code>çọṇṭẹx̣ṭọp̣.Ṣẹḷf̣Ṛẹṿịẹẉṣ</code> ṛẹạḍṣ
+ịṭ. Ṭḥẹ çạṛḍ ḷẹạṿẹṣ ṭḥạṭ ṃẹṃḅẹṛ&#x27;ṣ ḍẹçḳ ạṇḍ ṣẹṣṣịọṇṣ. Ạṇọṭḥẹṛ ṃẹṃḅẹṛ ṣẹẹṣ ịṭ
+ẉịṭḥ <code>ṣẹḷf̣_ṛẹṿịẹẉ</code> ṇạṃịṇg̣ ẉḥọ ṣẹḷf̣-ṛẹṿịẹẉẹḍ ịṭ ạṇḍ ẉḥẹṇ, ạṇḍ ṭḥẹịṛ ḳẹẹp̣ ọṇ ṭḥẹ
+<code>ạg̣ẹṇṭ_ạụṭḥọṛẹḍ</code> ḅạṣịṣ ḍẹçịḍẹṣ ịṭ. Ạ ṣẹḷf̣-ṛẹṿịẹẉ ṇẹṿẹṛ çọụṇṭṣ ạṣ ṭḥẹ p̣ẹẹṛ
+ṣṭẹp̣, ạṇḍ ṭḥẹ ṣẹḷf̣-ṛẹṿịẹẉ ḳẹẹp̣ṣ ṭḥẹ ẉọṛḍịṇg̣ ạṣ ịṭ ṣṭạṇḍṣ.</p>
+<p>Çọ-ạụṭḥọṛṣḥịp̣ ịṣ ṭḥẹ p̣ụṣḥịṇg̣ çḷịẹṇṭ&#x27;ṣ ḍẹçḷạṛạṭịọṇ, ạṣ ạ çọṃṃịṭ&#x27;ṣ
+Çọ-Ạụṭḥọṛẹḍ-Ḅỵ ṭṛạịḷẹṛ ịṣ ịṇ g̣ịṭ: ạṇ ạg̣ẹṇṭ ạçṭọṛ, ṭḥẹ ạg̣ẹṇṭ ḥọṣṭ ạ p̣ẹṛṣọṇ
+ṛẹçọṛḍẹḍ f̣ṛọṃ, ạṇḍ ạ f̣ịḷẹ&#x27;ṣ g̣ịṭ ḥịṣṭọṛỵ ạḷḷ çọṃẹ f̣ṛọṃ ṭḥẹ çḷịẹṇṭ. Ịṭ ṣẹṛṿẹṣ
+ạṭṭṛịḅụṭịọṇ ạṇḍ f̣ịḷṭẹṛịṇg̣. Ẉḥạṭ ḳẹẹp̣ṣ ạ ṃẹṃḅẹṛ&#x27;ṣ ḳẹẹp̣ ọf̣ ṭḥẹịṛ ọẉṇ
+çọ-ạụṭḥọṛẹḍ ẉọṛḳ ṿịṣịḅḷẹ ịṣ ṭḥẹ ạụḍịṭ ḷọg̣: ẹṿẹṛỵ ṣụçḥ ḳẹẹp̣, ụṇḍẹṛ ẹṿẹṛỵ
+p̣ọḷịçỵ, ịṣ ṛẹçọṛḍẹḍ ạṣ ạ <code>çọṇṭẹx̣ṭ.ṣẹḷf̣_ṛẹṿịẹẉ</code> ẹṿẹṇṭ ṇạṃịṇg̣ ṭḥẹ ṃẹṃḅẹṛ, ṭḥẹ
+ịṭẹṃ ạṇḍ ịṭṣ ṛẹṿịṣịọṇ, ṭḥẹ ḅạṣịṣ ạṇḍ ṭḥẹ p̣ọḷịçỵ ịṭ ẉạṣ ṃạḍẹ ụṇḍẹṛ
+(<code>Ṣẹṛṿẹṛ.ṛẹçọṛḍṢẹḷf̣Ṛẹṿịẹẉ</code>). Ạ ẉạṛṇ p̣ọḷịçỵ ṛẹçọṛḍṣ ṇọ ṿịọḷạṭịọṇ f̣ọṛ ịṭ.</p>
 <p>An agent a file&#x27;s git history names, through a Co-Authored-By trailer for
 example, was directed by the member who pushed the import, as an agent a
 person ran or a token a member issued is. The deck and a review session
@@ -457,94 +457,94 @@ can narrow to co-authored work, and to the part of it the reader directed
 (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#co-authorship-filters">the filters</a>). Under block, agent work that no record
 links to a member has no keep basis. A person&#x27;s own hand-written work is
 refused under every policy unless they are the workspace&#x27;s only member.</p>
-<p>An item an import brought in is credited to the member the server stamped on
-the write that first put it, when that write names the import as its cause
-and the same member pushed both. A write from before imports named their
-operation is credited to the member stamped on it. The git history a later
-record of the same file by the same member carries (an import record that
-<code>Attributes</code> the file, written once by <code>kapi store import</code> for an unchanged
-file) is shown on the card: an agent it names co-authored the item, directed
-by that member. Any
-other operation under the mark takes no effect and suggests nothing, and
-every governed operation, the settling included, takes effect only through
-its judgement. No push may write under the server&#x27;s writer name, and a store
-refuses a context object that names nobody.</p>
-<p>A claim token acts as the claim principal (<code>principal.ClaimOf</code>). It names no
-member, writes only to the project it claims, and holds what bringing that
-project&#x27;s content needs (<code>principal.ClaimPermissions</code>): nothing that governs
-terms, voice profiles, content memory, the project&#x27;s settings or its
-governance. What it would govern stands as a suggestion until a member
-decides it.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="effect-reach">Effect reach<a href="#effect-reach" class="hash-link" aria-label="Direct link to Effect reach" title="Direct link to Effect reach" translate="no">​</a></h3>
-<p>An operation of a project-reach kind lands in its project. A terms write lands
-in its project and in every project that holds a concept it touches: a put, a
-delete, either end of a relation it puts, and the ends of a relation it
-deletes. A widened concept lands in every bound project. A voice profile or a
-widening lands in the workspace and in every bound project. Admission reads
-the landing from the logs of the workspace, counting every operation they
-hold, so it never finds fewer projects than the write reaches. A touched
-concept or relation that no project holds, and that the write cannot create,
-refuses the write. The server records a terms write in the log of each bound
-project it reaches, and a removal only in the logs that hold what it removes.
-The workspace&#x27;s lock holds while admission reads and writes.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-reset-goes-back-to-an-earlier-point">A reset goes back to an earlier point<a href="#a-reset-goes-back-to-an-earlier-point" class="hash-link" aria-label="Direct link to A reset goes back to an earlier point" title="Direct link to A reset goes back to an earlier point" translate="no">​</a></h3>
-<p><code>host.App.ResetContext</code> (<code>kapi context reset --before &lt;point&gt;</code>) rewinds a
-project&#x27;s context to how it stood before an agent session&#x27;s first operation, a
-date or instant, or one operation. <code>--dry-run</code> answers through
-<code>ContextResetScope</code> without recording.</p>
-<p><code>workspace.SetAside</code>, which both readers of the log call, sets aside every
-<code>context.*</code> operation and store write of the project from the named operation to
-the reset. A reset inside a later reset&#x27;s range is itself set aside. A
-document&#x27;s edits and review decisions are content, and a reset leaves them
-alone.</p>
-<p>Nothing is erased. The ledger folds a set-aside operation to <code>reset</code>, and a
-projector rebuild skips it, starting from a checkpoint older than the reset or
-from an empty store. A reset to before a reset takes it back, and a set-aside
-suggestion keeps its evidence, so it is recognisable when it is made again.</p>
-<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="operation-ids">Operation ids<a href="#operation-ids" class="hash-link" aria-label="Direct link to Operation ids" title="Direct link to Operation ids" translate="no">​</a></h3>
-<p>An operation id (<code>workspace.NewOpID</code>) leads with its time, so ids sort in the
-order operations were accepted, and a log never mints one that sorts before an
-id it holds. The id is the same in every log, so logs merge by union
-(<code>workspace.Merge</code>) into one order on every machine
-(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#operation-ids">details</a>).</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
+<p>Ạṇ ịṭẹṃ ạṇ ịṃp̣ọṛṭ ḅṛọụg̣ḥṭ ịṇ ịṣ çṛẹḍịṭẹḍ ṭọ ṭḥẹ ṃẹṃḅẹṛ ṭḥẹ ṣẹṛṿẹṛ ṣṭạṃp̣ẹḍ ọṇ
+ṭḥẹ ẉṛịṭẹ ṭḥạṭ f̣ịṛṣṭ p̣ụṭ ịṭ, ẉḥẹṇ ṭḥạṭ ẉṛịṭẹ ṇạṃẹṣ ṭḥẹ ịṃp̣ọṛṭ ạṣ ịṭṣ çạụṣẹ
+ạṇḍ ṭḥẹ ṣạṃẹ ṃẹṃḅẹṛ p̣ụṣḥẹḍ ḅọṭḥ. Ạ ẉṛịṭẹ f̣ṛọṃ ḅẹf̣ọṛẹ ịṃp̣ọṛṭṣ ṇạṃẹḍ ṭḥẹịṛ
+ọp̣ẹṛạṭịọṇ ịṣ çṛẹḍịṭẹḍ ṭọ ṭḥẹ ṃẹṃḅẹṛ ṣṭạṃp̣ẹḍ ọṇ ịṭ. Ṭḥẹ g̣ịṭ ḥịṣṭọṛỵ ạ ḷạṭẹṛ
+ṛẹçọṛḍ ọf̣ ṭḥẹ ṣạṃẹ f̣ịḷẹ ḅỵ ṭḥẹ ṣạṃẹ ṃẹṃḅẹṛ çạṛṛịẹṣ (ạṇ ịṃp̣ọṛṭ ṛẹçọṛḍ ṭḥạṭ
+<code>Ạṭṭṛịḅụṭẹṣ</code> ṭḥẹ f̣ịḷẹ, ẉṛịṭṭẹṇ ọṇçẹ ḅỵ <code>kapi ṣṭọṛẹ ịṃp̣ọṛṭ</code> f̣ọṛ ạṇ ụṇçḥạṇg̣ẹḍ
+f̣ịḷẹ) ịṣ ṣḥọẉṇ ọṇ ṭḥẹ çạṛḍ: ạṇ ạg̣ẹṇṭ ịṭ ṇạṃẹṣ çọ-ạụṭḥọṛẹḍ ṭḥẹ ịṭẹṃ, ḍịṛẹçṭẹḍ
+ḅỵ ṭḥạṭ ṃẹṃḅẹṛ. Ạṇỵ
+ọṭḥẹṛ ọp̣ẹṛạṭịọṇ ụṇḍẹṛ ṭḥẹ ṃạṛḳ ṭạḳẹṣ ṇọ ẹf̣f̣ẹçṭ ạṇḍ ṣụg̣g̣ẹṣṭṣ ṇọṭḥịṇg̣, ạṇḍ
+ẹṿẹṛỵ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ, ṭḥẹ ṣẹṭṭḷịṇg̣ ịṇçḷụḍẹḍ, ṭạḳẹṣ ẹf̣f̣ẹçṭ ọṇḷỵ ṭḥṛọụg̣ḥ
+ịṭṣ j̣ụḍg̣ẹṃẹṇṭ. Ṇọ p̣ụṣḥ ṃạỵ ẉṛịṭẹ ụṇḍẹṛ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ẉṛịṭẹṛ ṇạṃẹ, ạṇḍ ạ ṣṭọṛẹ
+ṛẹf̣ụṣẹṣ ạ çọṇṭẹx̣ṭ ọḅj̣ẹçṭ ṭḥạṭ ṇạṃẹṣ ṇọḅọḍỵ.</p>
+<p>Ạ çḷạịṃ ṭọḳẹṇ ạçṭṣ ạṣ ṭḥẹ çḷạịṃ p̣ṛịṇçịp̣ạḷ (<code>p̣ṛịṇçịp̣ạḷ.ÇḷạịṃỌf̣</code>). Ịṭ ṇạṃẹṣ ṇọ
+ṃẹṃḅẹṛ, ẉṛịṭẹṣ ọṇḷỵ ṭọ ṭḥẹ p̣ṛọj̣ẹçṭ ịṭ çḷạịṃṣ, ạṇḍ ḥọḷḍṣ ẉḥạṭ ḅṛịṇg̣ịṇg̣ ṭḥạṭ
+p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹṇṭ ṇẹẹḍṣ (<code>p̣ṛịṇçịp̣ạḷ.ÇḷạịṃP̣ẹṛṃịṣṣịọṇṣ</code>): ṇọṭḥịṇg̣ ṭḥạṭ g̣ọṿẹṛṇṣ
+ṭẹṛṃṣ, ṿọịçẹ p̣ṛọf̣ịḷẹṣ, çọṇṭẹṇṭ ṃẹṃọṛỵ, ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣẹṭṭịṇg̣ṣ ọṛ ịṭṣ
+g̣ọṿẹṛṇạṇçẹ. Ẉḥạṭ ịṭ ẉọụḷḍ g̣ọṿẹṛṇ ṣṭạṇḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ ụṇṭịḷ ạ ṃẹṃḅẹṛ
+ḍẹçịḍẹṣ ịṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="effect-reach">Ẹf̣f̣ẹçṭ ṛẹạçḥ<a href="#effect-reach" class="hash-link" aria-label="Direct link to Ẹf̣f̣ẹçṭ ṛẹạçḥ" title="Direct link to Ẹf̣f̣ẹçṭ ṛẹạçḥ" translate="no">​</a></h3>
+<p>Ạṇ ọp̣ẹṛạṭịọṇ ọf̣ ạ p̣ṛọj̣ẹçṭ-ṛẹạçḥ ḳịṇḍ ḷạṇḍṣ ịṇ ịṭṣ p̣ṛọj̣ẹçṭ. Ạ ṭẹṛṃṣ ẉṛịṭẹ ḷạṇḍṣ
+ịṇ ịṭṣ p̣ṛọj̣ẹçṭ ạṇḍ ịṇ ẹṿẹṛỵ p̣ṛọj̣ẹçṭ ṭḥạṭ ḥọḷḍṣ ạ çọṇçẹp̣ṭ ịṭ ṭọụçḥẹṣ: ạ p̣ụṭ, ạ
+ḍẹḷẹṭẹ, ẹịṭḥẹṛ ẹṇḍ ọf̣ ạ ṛẹḷạṭịọṇ ịṭ p̣ụṭṣ, ạṇḍ ṭḥẹ ẹṇḍṣ ọf̣ ạ ṛẹḷạṭịọṇ ịṭ
+ḍẹḷẹṭẹṣ. Ạ ẉịḍẹṇẹḍ çọṇçẹp̣ṭ ḷạṇḍṣ ịṇ ẹṿẹṛỵ ḅọụṇḍ p̣ṛọj̣ẹçṭ. Ạ ṿọịçẹ p̣ṛọf̣ịḷẹ ọṛ ạ
+ẉịḍẹṇịṇg̣ ḷạṇḍṣ ịṇ ṭḥẹ ẉọṛḳṣp̣ạçẹ ạṇḍ ịṇ ẹṿẹṛỵ ḅọụṇḍ p̣ṛọj̣ẹçṭ. Ạḍṃịṣṣịọṇ ṛẹạḍṣ
+ṭḥẹ ḷạṇḍịṇg̣ f̣ṛọṃ ṭḥẹ ḷọg̣ṣ ọf̣ ṭḥẹ ẉọṛḳṣp̣ạçẹ, çọụṇṭịṇg̣ ẹṿẹṛỵ ọp̣ẹṛạṭịọṇ ṭḥẹỵ
+ḥọḷḍ, ṣọ ịṭ ṇẹṿẹṛ f̣ịṇḍṣ f̣ẹẉẹṛ p̣ṛọj̣ẹçṭṣ ṭḥạṇ ṭḥẹ ẉṛịṭẹ ṛẹạçḥẹṣ. Ạ ṭọụçḥẹḍ
+çọṇçẹp̣ṭ ọṛ ṛẹḷạṭịọṇ ṭḥạṭ ṇọ p̣ṛọj̣ẹçṭ ḥọḷḍṣ, ạṇḍ ṭḥạṭ ṭḥẹ ẉṛịṭẹ çạṇṇọṭ çṛẹạṭẹ,
+ṛẹf̣ụṣẹṣ ṭḥẹ ẉṛịṭẹ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ạ ṭẹṛṃṣ ẉṛịṭẹ ịṇ ṭḥẹ ḷọg̣ ọf̣ ẹạçḥ ḅọụṇḍ
+p̣ṛọj̣ẹçṭ ịṭ ṛẹạçḥẹṣ, ạṇḍ ạ ṛẹṃọṿạḷ ọṇḷỵ ịṇ ṭḥẹ ḷọg̣ṣ ṭḥạṭ ḥọḷḍ ẉḥạṭ ịṭ ṛẹṃọṿẹṣ.
+Ṭḥẹ ẉọṛḳṣp̣ạçẹ&#x27;ṣ ḷọçḳ ḥọḷḍṣ ẉḥịḷẹ ạḍṃịṣṣịọṇ ṛẹạḍṣ ạṇḍ ẉṛịṭẹṣ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="a-reset-goes-back-to-an-earlier-point">Ạ ṛẹṣẹṭ g̣ọẹṣ ḅạçḳ ṭọ ạṇ ẹạṛḷịẹṛ p̣ọịṇṭ<a href="#a-reset-goes-back-to-an-earlier-point" class="hash-link" aria-label="Direct link to Ạ ṛẹṣẹṭ g̣ọẹṣ ḅạçḳ ṭọ ạṇ ẹạṛḷịẹṛ p̣ọịṇṭ" title="Direct link to Ạ ṛẹṣẹṭ g̣ọẹṣ ḅạçḳ ṭọ ạṇ ẹạṛḷịẹṛ p̣ọịṇṭ" translate="no">​</a></h3>
+<p><code>ḥọṣṭ.Ạp̣p̣.ṚẹṣẹṭÇọṇṭẹx̣ṭ</code> (<code>kapi çọṇṭẹx̣ṭ ṛẹṣẹṭ --ḅẹf̣ọṛẹ &lt;point&gt;</code>) ṛẹẉịṇḍṣ ạ
+p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ ṭọ ḥọẉ ịṭ ṣṭọọḍ ḅẹf̣ọṛẹ ạṇ ạg̣ẹṇṭ ṣẹṣṣịọṇ&#x27;ṣ f̣ịṛṣṭ ọp̣ẹṛạṭịọṇ, ạ
+ḍạṭẹ ọṛ ịṇṣṭạṇṭ, ọṛ ọṇẹ ọp̣ẹṛạṭịọṇ. <code>--ḍṛỵ-ṛụṇ</code> ạṇṣẉẹṛṣ ṭḥṛọụg̣ḥ
+<code>Çọṇṭẹx̣ṭṚẹṣẹṭṢçọp̣ẹ</code> ẉịṭḥọụṭ ṛẹçọṛḍịṇg̣.</p>
+<p><code>ẉọṛḳṣp̣ạçẹ.ṢẹṭẠṣịḍẹ</code>, ẉḥịçḥ ḅọṭḥ ṛẹạḍẹṛṣ ọf̣ ṭḥẹ ḷọg̣ çạḷḷ, ṣẹṭṣ ạṣịḍẹ ẹṿẹṛỵ
+<code>çọṇṭẹx̣ṭ.*</code> ọp̣ẹṛạṭịọṇ ạṇḍ ṣṭọṛẹ ẉṛịṭẹ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ f̣ṛọṃ ṭḥẹ ṇạṃẹḍ ọp̣ẹṛạṭịọṇ ṭọ
+ṭḥẹ ṛẹṣẹṭ. Ạ ṛẹṣẹṭ ịṇṣịḍẹ ạ ḷạṭẹṛ ṛẹṣẹṭ&#x27;ṣ ṛạṇg̣ẹ ịṣ ịṭṣẹḷf̣ ṣẹṭ ạṣịḍẹ. Ạ
+ḍọçụṃẹṇṭ&#x27;ṣ ẹḍịṭṣ ạṇḍ ṛẹṿịẹẉ ḍẹçịṣịọṇṣ ạṛẹ çọṇṭẹṇṭ, ạṇḍ ạ ṛẹṣẹṭ ḷẹạṿẹṣ ṭḥẹṃ
+ạḷọṇẹ.</p>
+<p>Ṇọṭḥịṇg̣ ịṣ ẹṛạṣẹḍ. Ṭḥẹ ḷẹḍg̣ẹṛ f̣ọḷḍṣ ạ ṣẹṭ-ạṣịḍẹ ọp̣ẹṛạṭịọṇ ṭọ <code>ṛẹṣẹṭ</code>, ạṇḍ ạ
+p̣ṛọj̣ẹçṭọṛ ṛẹḅụịḷḍ ṣḳịp̣ṣ ịṭ, ṣṭạṛṭịṇg̣ f̣ṛọṃ ạ çḥẹçḳp̣ọịṇṭ ọḷḍẹṛ ṭḥạṇ ṭḥẹ ṛẹṣẹṭ ọṛ
+f̣ṛọṃ ạṇ ẹṃp̣ṭỵ ṣṭọṛẹ. Ạ ṛẹṣẹṭ ṭọ ḅẹf̣ọṛẹ ạ ṛẹṣẹṭ ṭạḳẹṣ ịṭ ḅạçḳ, ạṇḍ ạ ṣẹṭ-ạṣịḍẹ
+ṣụg̣g̣ẹṣṭịọṇ ḳẹẹp̣ṣ ịṭṣ ẹṿịḍẹṇçẹ, ṣọ ịṭ ịṣ ṛẹçọg̣ṇịṣạḅḷẹ ẉḥẹṇ ịṭ ịṣ ṃạḍẹ ạg̣ạịṇ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_W3yo" id="operation-ids">Ọp̣ẹṛạṭịọṇ ịḍṣ<a href="#operation-ids" class="hash-link" aria-label="Direct link to Ọp̣ẹṛạṭịọṇ ịḍṣ" title="Direct link to Ọp̣ẹṛạṭịọṇ ịḍṣ" translate="no">​</a></h3>
+<p>Ạṇ ọp̣ẹṛạṭịọṇ ịḍ (<code>ẉọṛḳṣp̣ạçẹ.ṆẹẉỌp̣ỊḌ</code>) ḷẹạḍṣ ẉịṭḥ ịṭṣ ṭịṃẹ, ṣọ ịḍṣ ṣọṛṭ ịṇ ṭḥẹ
+ọṛḍẹṛ ọp̣ẹṛạṭịọṇṣ ẉẹṛẹ ạççẹp̣ṭẹḍ, ạṇḍ ạ ḷọg̣ ṇẹṿẹṛ ṃịṇṭṣ ọṇẹ ṭḥạṭ ṣọṛṭṣ ḅẹf̣ọṛẹ ạṇ
+ịḍ ịṭ ḥọḷḍṣ. Ṭḥẹ ịḍ ịṣ ṭḥẹ ṣạṃẹ ịṇ ẹṿẹṛỵ ḷọg̣, ṣọ ḷọg̣ṣ ṃẹṛg̣ẹ ḅỵ ụṇịọṇ
+(<code>ẉọṛḳṣp̣ạçẹ.Ṃẹṛg̣ẹ</code>) ịṇṭọ ọṇẹ ọṛḍẹṛ ọṇ ẹṿẹṛỵ ṃạçḥịṇẹ
+(<a class="" href="/next/qpa/contribute/implementation/context/context-operations#operation-ids">ḍẹṭạịḷṣ</a>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="consequences">Çọṇṣẹq̣ụẹṇçẹṣ<a href="#consequences" class="hash-link" aria-label="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" title="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" translate="no">​</a></h2>
 <ul>
-<li class="">Agents record suggestions during ordinary work without changing a build&#x27;s
-result. People review them together, keep them by session, and reset the
-context to before a session when necessary.</li>
-<li class="">Every machine holding the same operations computes the same statuses, since
-settling and contest detection are functions of the log.</li>
-<li class="">The log is folded on every read rather than indexed. The ledger selects the
-<code>context.*</code> operations alone, so whatever else shares the log costs a fold
-nothing. An implementation that needs more adds an index behind <code>Ledger</code>
-without moving the model.</li>
+<li class="">Ạg̣ẹṇṭṣ ṛẹçọṛḍ ṣụg̣g̣ẹṣṭịọṇṣ ḍụṛịṇg̣ ọṛḍịṇạṛỵ ẉọṛḳ ẉịṭḥọụṭ çḥạṇg̣ịṇg̣ ạ ḅụịḷḍ&#x27;ṣ
+ṛẹṣụḷṭ. P̣ẹọp̣ḷẹ ṛẹṿịẹẉ ṭḥẹṃ ṭọg̣ẹṭḥẹṛ, ḳẹẹp̣ ṭḥẹṃ ḅỵ ṣẹṣṣịọṇ, ạṇḍ ṛẹṣẹṭ ṭḥẹ
+çọṇṭẹx̣ṭ ṭọ ḅẹf̣ọṛẹ ạ ṣẹṣṣịọṇ ẉḥẹṇ ṇẹçẹṣṣạṛỵ.</li>
+<li class="">Ẹṿẹṛỵ ṃạçḥịṇẹ ḥọḷḍịṇg̣ ṭḥẹ ṣạṃẹ ọp̣ẹṛạṭịọṇṣ çọṃp̣ụṭẹṣ ṭḥẹ ṣạṃẹ ṣṭạṭụṣẹṣ, ṣịṇçẹ
+ṣẹṭṭḷịṇg̣ ạṇḍ çọṇṭẹṣṭ ḍẹṭẹçṭịọṇ ạṛẹ f̣ụṇçṭịọṇṣ ọf̣ ṭḥẹ ḷọg̣.</li>
+<li class="">Ṭḥẹ ḷọg̣ ịṣ f̣ọḷḍẹḍ ọṇ ẹṿẹṛỵ ṛẹạḍ ṛạṭḥẹṛ ṭḥạṇ ịṇḍẹx̣ẹḍ. Ṭḥẹ ḷẹḍg̣ẹṛ ṣẹḷẹçṭṣ ṭḥẹ
+<code>çọṇṭẹx̣ṭ.*</code> ọp̣ẹṛạṭịọṇṣ ạḷọṇẹ, ṣọ ẉḥạṭẹṿẹṛ ẹḷṣẹ ṣḥạṛẹṣ ṭḥẹ ḷọg̣ çọṣṭṣ ạ f̣ọḷḍ
+ṇọṭḥịṇg̣. Ạṇ ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṭḥạṭ ṇẹẹḍṣ ṃọṛẹ ạḍḍṣ ạṇ ịṇḍẹx̣ ḅẹḥịṇḍ <code>Ḷẹḍg̣ẹṛ</code>
+ẉịṭḥọụṭ ṃọṿịṇg̣ ṭḥẹ ṃọḍẹḷ.</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="surfaces">Surfaces<a href="#surfaces" class="hash-link" aria-label="Direct link to Surfaces" title="Direct link to Surfaces" translate="no">​</a></h2>
-<p>The command line divides by audience:</p>
-<table><thead><tr><th>Audience</th><th>Commands</th><th>What they do</th></tr></thead><tbody><tr><td>A person</td><td><code>kapi context &lt;path&gt;</code>, <code>search</code></td><td>read what applies</td></tr><tr><td>A person</td><td><code>kapi rules</code>, <code>kapi context review</code></td><td>keep, drop, choose a side, narrow, apply more widely</td></tr><tr><td>A person</td><td><code>kapi context atlas</code></td><td>lay out the whole context, over time and across its axes</td></tr><tr><td>A person</td><td><code>kapi context suggest</code></td><td>file what the files show as suggestions</td></tr><tr><td>A person</td><td><code>kapi context reset --before &lt;point&gt;</code></td><td>go back to an earlier point</td></tr><tr><td>A person</td><td><code>kapi context sync</code></td><td>pull, settle a merge, push</td></tr><tr><td>An assistant</td><td><code>kapi context note</code>, <code>log</code></td><td>record, and read back</td></tr><tr><td>Maintenance</td><td><code>kapi store import</code>, <code>export</code>, <code>rebuild</code>, <code>locales</code></td><td>the store itself</td></tr></tbody></table>
-<p>Flags and tools are catalogued in
-<a class="" href="/next/qpa/contribute/implementation/context/context-operations#command-and-agent-surfaces">Command and agent surfaces</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="surfaces">Ṣụṛf̣ạçẹṣ<a href="#surfaces" class="hash-link" aria-label="Direct link to Ṣụṛf̣ạçẹṣ" title="Direct link to Ṣụṛf̣ạçẹṣ" translate="no">​</a></h2>
+<p>Ṭḥẹ çọṃṃạṇḍ ḷịṇẹ ḍịṿịḍẹṣ ḅỵ ạụḍịẹṇçẹ:</p>
+<table><thead><tr><th>Ạụḍịẹṇçẹ</th><th>Çọṃṃạṇḍṣ</th><th>Ẉḥạṭ ṭḥẹỵ ḍọ</th></tr></thead><tbody><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi çọṇṭẹx̣ṭ &lt;path&gt;</code>, <code>ṣẹạṛçḥ</code></td><td>ṛẹạḍ ẉḥạṭ ạp̣p̣ḷịẹṣ</td></tr><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi ṛụḷẹṣ</code>, <code>kapi çọṇṭẹx̣ṭ ṛẹṿịẹẉ</code></td><td>ḳẹẹp̣, ḍṛọp̣, çḥọọṣẹ ạ ṣịḍẹ, ṇạṛṛọẉ, ạp̣p̣ḷỵ ṃọṛẹ ẉịḍẹḷỵ</td></tr><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi çọṇṭẹx̣ṭ ạṭḷạṣ</code></td><td>ḷạỵ ọụṭ ṭḥẹ ẉḥọḷẹ çọṇṭẹx̣ṭ, ọṿẹṛ ṭịṃẹ ạṇḍ ạçṛọṣṣ ịṭṣ ạx̣ẹṣ</td></tr><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi çọṇṭẹx̣ṭ ṣụg̣g̣ẹṣṭ</code></td><td>f̣ịḷẹ ẉḥạṭ ṭḥẹ f̣ịḷẹṣ ṣḥọẉ ạṣ ṣụg̣g̣ẹṣṭịọṇṣ</td></tr><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi çọṇṭẹx̣ṭ ṛẹṣẹṭ --ḅẹf̣ọṛẹ &lt;point&gt;</code></td><td>g̣ọ ḅạçḳ ṭọ ạṇ ẹạṛḷịẹṛ p̣ọịṇṭ</td></tr><tr><td>Ạ p̣ẹṛṣọṇ</td><td><code>kapi çọṇṭẹx̣ṭ ṣỵṇç</code></td><td>p̣ụḷḷ, ṣẹṭṭḷẹ ạ ṃẹṛg̣ẹ, p̣ụṣḥ</td></tr><tr><td>Ạṇ ạṣṣịṣṭạṇṭ</td><td><code>kapi çọṇṭẹx̣ṭ ṇọṭẹ</code>, <code>ḷọg̣</code></td><td>ṛẹçọṛḍ, ạṇḍ ṛẹạḍ ḅạçḳ</td></tr><tr><td>Ṃạịṇṭẹṇạṇçẹ</td><td><code>kapi ṣṭọṛẹ ịṃp̣ọṛṭ</code>, <code>ẹx̣p̣ọṛṭ</code>, <code>ṛẹḅụịḷḍ</code>, <code>ḷọçạḷẹṣ</code></td><td>ṭḥẹ ṣṭọṛẹ ịṭṣẹḷf̣</td></tr></tbody></table>
+<p>F̣ḷạg̣ṣ ạṇḍ ṭọọḷṣ ạṛẹ çạṭạḷọg̣ụẹḍ ịṇ
+<a class="" href="/next/qpa/contribute/implementation/context/context-operations#command-and-agent-surfaces">Çọṃṃạṇḍ ạṇḍ ạg̣ẹṇṭ ṣụṛf̣ạçẹṣ</a>.</p>
 <p>Operations are what moves between machines. <code>host.App.SyncProjectContext</code>
 (<code>kapi context sync</code>) pulls from the backend that <code>context.backend</code> in
 <code>kapi.yaml</code> declares (a hosted venue; <code>local</code> has nothing to sync with), merges by
 id, settles a merge when <code>--merged</code> names one, and pushes unless <code>--no-push</code> is
 given. <code>kapi store export</code> and <code>import</code> carry the operations as one file
 (<a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph">the context store and graph</a>).</p>
-<p>A hosted venue holds the log a project&#x27;s machines push, as the segments of
-the remote layout, and records its own operations through one ledger writer.
-It reconstructs the project&#x27;s context by folding that log
-(<code>projector.ConceptsAsOf</code>, <code>projector.VoiceProfilesAsOf</code>), as a checkout reads
-its own. Every write to the venue&#x27;s terms and voice profiles appends the
-operation a checkout records for the same write (<code>projector.TermsWrite</code>,
-<code>projector.VoiceWrite</code>) to the log of each project it reaches, in the write&#x27;s
-transaction. An approval made at the venue records the fingerprint folded from
-the log, so the decision context reconstructs it as a checkout&#x27;s.</p>
-<p>The venue&#x27;s terms store is a projection of its projects&#x27; logs, as a
-checkout&#x27;s is of its own. A
-write to it is checked against the rows, recorded, and then folded
-(<code>projector.FoldTerms</code>); <code>termslog.Log</code> is the one writer of the rows. A concept
-applies in the projects whose logs hold it, and across the workspace once a
-person widens it (<code>projector.WidenConcept</code>).</p>
+<p>Ạ ḥọṣṭẹḍ ṿẹṇụẹ ḥọḷḍṣ ṭḥẹ ḷọg̣ ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ṃạçḥịṇẹṣ p̣ụṣḥ, ạṣ ṭḥẹ ṣẹg̣ṃẹṇṭṣ ọf̣
+ṭḥẹ ṛẹṃọṭẹ ḷạỵọụṭ, ạṇḍ ṛẹçọṛḍṣ ịṭṣ ọẉṇ ọp̣ẹṛạṭịọṇṣ ṭḥṛọụg̣ḥ ọṇẹ ḷẹḍg̣ẹṛ ẉṛịṭẹṛ.
+Ịṭ ṛẹçọṇṣṭṛụçṭṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹx̣ṭ ḅỵ f̣ọḷḍịṇg̣ ṭḥạṭ ḷọg̣
+(<code>p̣ṛọj̣ẹçṭọṛ.Çọṇçẹp̣ṭṣẠṣỌf̣</code>, <code>p̣ṛọj̣ẹçṭọṛ.ṾọịçẹP̣ṛọf̣ịḷẹṣẠṣỌf̣</code>), ạṣ ạ çḥẹçḳọụṭ ṛẹạḍṣ
+ịṭṣ ọẉṇ. Ẹṿẹṛỵ ẉṛịṭẹ ṭọ ṭḥẹ ṿẹṇụẹ&#x27;ṣ ṭẹṛṃṣ ạṇḍ ṿọịçẹ p̣ṛọf̣ịḷẹṣ ạp̣p̣ẹṇḍṣ ṭḥẹ
+ọp̣ẹṛạṭịọṇ ạ çḥẹçḳọụṭ ṛẹçọṛḍṣ f̣ọṛ ṭḥẹ ṣạṃẹ ẉṛịṭẹ (<code>p̣ṛọj̣ẹçṭọṛ.ṬẹṛṃṣẈṛịṭẹ</code>,
+<code>p̣ṛọj̣ẹçṭọṛ.ṾọịçẹẈṛịṭẹ</code>) ṭọ ṭḥẹ ḷọg̣ ọf̣ ẹạçḥ p̣ṛọj̣ẹçṭ ịṭ ṛẹạçḥẹṣ, ịṇ ṭḥẹ ẉṛịṭẹ&#x27;ṣ
+ṭṛạṇṣạçṭịọṇ. Ạṇ ạp̣p̣ṛọṿạḷ ṃạḍẹ ạṭ ṭḥẹ ṿẹṇụẹ ṛẹçọṛḍṣ ṭḥẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ f̣ọḷḍẹḍ f̣ṛọṃ
+ṭḥẹ ḷọg̣, ṣọ ṭḥẹ ḍẹçịṣịọṇ çọṇṭẹx̣ṭ ṛẹçọṇṣṭṛụçṭṣ ịṭ ạṣ ạ çḥẹçḳọụṭ&#x27;ṣ.</p>
+<p>Ṭḥẹ ṿẹṇụẹ&#x27;ṣ ṭẹṛṃṣ ṣṭọṛẹ ịṣ ạ p̣ṛọj̣ẹçṭịọṇ ọf̣ ịṭṣ p̣ṛọj̣ẹçṭṣ&#x27; ḷọg̣ṣ, ạṣ ạ
+çḥẹçḳọụṭ&#x27;ṣ ịṣ ọf̣ ịṭṣ ọẉṇ. Ạ
+ẉṛịṭẹ ṭọ ịṭ ịṣ çḥẹçḳẹḍ ạg̣ạịṇṣṭ ṭḥẹ ṛọẉṣ, ṛẹçọṛḍẹḍ, ạṇḍ ṭḥẹṇ f̣ọḷḍẹḍ
+(<code>p̣ṛọj̣ẹçṭọṛ.F̣ọḷḍṬẹṛṃṣ</code>); <code>ṭẹṛṃṣḷọg̣.Ḷọg̣</code> ịṣ ṭḥẹ ọṇẹ ẉṛịṭẹṛ ọf̣ ṭḥẹ ṛọẉṣ. Ạ çọṇçẹp̣ṭ
+ạp̣p̣ḷịẹṣ ịṇ ṭḥẹ p̣ṛọj̣ẹçṭṣ ẉḥọṣẹ ḷọg̣ṣ ḥọḷḍ ịṭ, ạṇḍ ạçṛọṣṣ ṭḥẹ ẉọṛḳṣp̣ạçẹ ọṇçẹ ạ
+p̣ẹṛṣọṇ ẉịḍẹṇṣ ịṭ (<code>p̣ṛọj̣ẹçṭọṛ.ẈịḍẹṇÇọṇçẹp̣ṭ</code>).</p>
 <p>A project has a log from the moment the venue creates it, opened by an
 operation the venue writes under its own mark in the transaction that creates
 the project. A terms or voice write that reaches no project with a log is
@@ -556,92 +556,92 @@ nothing more. A row no admitted operation accounts for is dropped when the rows
 are brought to the logs, and the venue records nothing on its own account to
 keep it: a person brings it back with a write that admission judges
 (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#unaccounted-rows">unaccounted rows</a>).</p>
-<p>Each operation passes the one policy function once, when the venue accepts
-it, under its recorded actor and its principal&#x27;s permission where the write lands:
-the project for a term, every project a concept applies in for a put of a
-shared concept, every bound project for a voice profile, and the workspace
-for a widening. A person who may make the write writes with effect. Any
-other write, a pushed one included, is a suggestion until a person keeps or
-drops it (<code>projector.KeepSuggestion</code>, <code>projector.DropSuggestion</code>). In the
-same transaction the venue records an admitted marker naming each governed
-operation it admitted, in a judgement object beside the log, and a verdict
-naming each suggestion (see <a href="#admission" class="">Admission</a>). Every reader of the
-venue&#x27;s log reads it through the gate (<code>termslog.ReadGated</code>): the terms rows,
-the governing context, the decision context, impact and navigation. The gate
-(<code>termslog.Gate</code>) applies the recorded markers and verdicts. It judges
-nothing and resolves no permission, so a role changed later changes nothing
-an earlier write did. It fails closed: a governed operation no marker names
-is a suggestion, and one whose change cannot be read is refused. The
-server&#x27;s mark admits only the system writes (<a href="#system-writes" class="">above</a>), and a
-claim token&#x27;s push is stamped with the claim, so a governed operation in it
-is a suggestion.</p>
+<p>Ẹạçḥ ọp̣ẹṛạṭịọṇ p̣ạṣṣẹṣ ṭḥẹ ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ ọṇçẹ, ẉḥẹṇ ṭḥẹ ṿẹṇụẹ ạççẹp̣ṭṣ
+ịṭ, ụṇḍẹṛ ịṭṣ ṛẹçọṛḍẹḍ ạçṭọṛ ạṇḍ ịṭṣ p̣ṛịṇçịp̣ạḷ&#x27;ṣ p̣ẹṛṃịṣṣịọṇ ẉḥẹṛẹ ṭḥẹ ẉṛịṭẹ ḷạṇḍṣ:
+ṭḥẹ p̣ṛọj̣ẹçṭ f̣ọṛ ạ ṭẹṛṃ, ẹṿẹṛỵ p̣ṛọj̣ẹçṭ ạ çọṇçẹp̣ṭ ạp̣p̣ḷịẹṣ ịṇ f̣ọṛ ạ p̣ụṭ ọf̣ ạ
+ṣḥạṛẹḍ çọṇçẹp̣ṭ, ẹṿẹṛỵ ḅọụṇḍ p̣ṛọj̣ẹçṭ f̣ọṛ ạ ṿọịçẹ p̣ṛọf̣ịḷẹ, ạṇḍ ṭḥẹ ẉọṛḳṣp̣ạçẹ
+f̣ọṛ ạ ẉịḍẹṇịṇg̣. Ạ p̣ẹṛṣọṇ ẉḥọ ṃạỵ ṃạḳẹ ṭḥẹ ẉṛịṭẹ ẉṛịṭẹṣ ẉịṭḥ ẹf̣f̣ẹçṭ. Ạṇỵ
+ọṭḥẹṛ ẉṛịṭẹ, ạ p̣ụṣḥẹḍ ọṇẹ ịṇçḷụḍẹḍ, ịṣ ạ ṣụg̣g̣ẹṣṭịọṇ ụṇṭịḷ ạ p̣ẹṛṣọṇ ḳẹẹp̣ṣ ọṛ
+ḍṛọp̣ṣ ịṭ (<code>p̣ṛọj̣ẹçṭọṛ.Ḳẹẹp̣Ṣụg̣g̣ẹṣṭịọṇ</code>, <code>p̣ṛọj̣ẹçṭọṛ.Ḍṛọp̣Ṣụg̣g̣ẹṣṭịọṇ</code>). Ịṇ ṭḥẹ
+ṣạṃẹ ṭṛạṇṣạçṭịọṇ ṭḥẹ ṿẹṇụẹ ṛẹçọṛḍṣ ạṇ ạḍṃịṭṭẹḍ ṃạṛḳẹṛ ṇạṃịṇg̣ ẹạçḥ g̣ọṿẹṛṇẹḍ
+ọp̣ẹṛạṭịọṇ ịṭ ạḍṃịṭṭẹḍ, ịṇ ạ j̣ụḍg̣ẹṃẹṇṭ ọḅj̣ẹçṭ ḅẹṣịḍẹ ṭḥẹ ḷọg̣, ạṇḍ ạ ṿẹṛḍịçṭ
+ṇạṃịṇg̣ ẹạçḥ ṣụg̣g̣ẹṣṭịọṇ (ṣẹẹ <a href="#admission" class="">Ạḍṃịṣṣịọṇ</a>). Ẹṿẹṛỵ ṛẹạḍẹṛ ọf̣ ṭḥẹ
+ṿẹṇụẹ&#x27;ṣ ḷọg̣ ṛẹạḍṣ ịṭ ṭḥṛọụg̣ḥ ṭḥẹ g̣ạṭẹ (<code>ṭẹṛṃṣḷọg̣.ṚẹạḍĢạṭẹḍ</code>): ṭḥẹ ṭẹṛṃṣ ṛọẉṣ,
+ṭḥẹ g̣ọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ, ṭḥẹ ḍẹçịṣịọṇ çọṇṭẹx̣ṭ, ịṃp̣ạçṭ ạṇḍ ṇạṿịg̣ạṭịọṇ. Ṭḥẹ g̣ạṭẹ
+(<code>ṭẹṛṃṣḷọg̣.Ģạṭẹ</code>) ạp̣p̣ḷịẹṣ ṭḥẹ ṛẹçọṛḍẹḍ ṃạṛḳẹṛṣ ạṇḍ ṿẹṛḍịçṭṣ. Ịṭ j̣ụḍg̣ẹṣ
+ṇọṭḥịṇg̣ ạṇḍ ṛẹṣọḷṿẹṣ ṇọ p̣ẹṛṃịṣṣịọṇ, ṣọ ạ ṛọḷẹ çḥạṇg̣ẹḍ ḷạṭẹṛ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣
+ạṇ ẹạṛḷịẹṛ ẉṛịṭẹ ḍịḍ. Ịṭ f̣ạịḷṣ çḷọṣẹḍ: ạ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ ṇọ ṃạṛḳẹṛ ṇạṃẹṣ
+ịṣ ạ ṣụg̣g̣ẹṣṭịọṇ, ạṇḍ ọṇẹ ẉḥọṣẹ çḥạṇg̣ẹ çạṇṇọṭ ḅẹ ṛẹạḍ ịṣ ṛẹf̣ụṣẹḍ. Ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ṃạṛḳ ạḍṃịṭṣ ọṇḷỵ ṭḥẹ ṣỵṣṭẹṃ ẉṛịṭẹṣ (<a href="#system-writes" class="">ạḅọṿẹ</a>), ạṇḍ ạ
+çḷạịṃ ṭọḳẹṇ&#x27;ṣ p̣ụṣḥ ịṣ ṣṭạṃp̣ẹḍ ẉịṭḥ ṭḥẹ çḷạịṃ, ṣọ ạ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ ịṇ ịṭ
+ịṣ ạ ṣụg̣g̣ẹṣṭịọṇ.</p>
 <p>A checkout reads the same records. A governed operation pulled from a
 governing remote takes effect only when a marker names it. For one no marker
 names, the checkout keeps a verdict of its own, which never travels
 (<a class="" href="/next/qpa/contribute/implementation/context/context-operations#judgement-objects-on-a-remote">judgement objects on a remote</a>).</p>
-<p>Admission also decides a governing context operation (a keep, a drop, an
-edit, an import, a widening, a reset) by the same function, with the
-permission its subject needs. The venue accepts a pushed operation its pusher
-may not make, and in the transaction that stores it records a verdict
-(<code>workspace.OpGateVerdict</code>) in its own segment, naming each operation
-admission refused. Every reader of the log treats an operation a verdict names as a
-suggestion: <code>projector.FoldTerms</code>, <code>ConceptsAsOf</code>, <code>VoiceProfilesAsOf</code> and
-the ledger, which marks it <code>Demoted</code>. A checkout pulls the verdict with the
-log, and its projector folds again when a verdict names a write it had
-applied, so a refused keep reads as a suggestion on the checkout that made
-it. A push carrying a verdict is refused, the venue reads one only from its
-own segment, and a workspace merges one only from a remote that reports itself
-<code>Governed</code>. A checkout that shares its context any other way judges what it
-pulls itself (see above).</p>
-<p>An operation is attributed to the member who pushed the copy the venue
-accepted first, and a governed operation with no member behind it takes
-effect only through the marker admission recorded for it. Versions of a concept in two projects are ordered by when
-the venue accepted them, never by the ids a client chose. Pushing needs a
-permission that writes to the project; a member who can only view it pushes
-nothing. Admission judges a write by the principal that made it, so an
-operation a narrowed token pushes is demoted by the token&#x27;s scopes as the
-request was judged.</p>
-<p>The principal (<code>principal.Principal</code>) is the one answer to who acts and what
-they may do. It names a kind (person, tool, agent, claim or system), the
-member, the tool and API token, and the agent session, and it holds the
-effective permissions on the project the request names and in the workspace.
-Each is the member&#x27;s role where the effect lands, from a project membership or
-the workspace role with the workspace&#x27;s override, minus the deny rules and any
-custody the plan suspends, intersected with the token&#x27;s scopes and the
-session&#x27;s grant. A tool never holds review. A token whose scopes do not parse
-is refused, never resolved to its role. A write that lands in another project
-than the one the principal was resolved on is judged by the narrower of its
-project and workspace permissions, and a write that lands in several projects
-by the intersection over them. The venue resolves the principal once per
-request, and the push worker reads the one the commit recorded in its manifest.
-The review gate resolves the principal a stored write&#x27;s stamp names, with the
-same resolver. The kinds of operation, their effects and <code>PersonDecides</code> stay
-in <code>core/contextop</code>.</p>
-<p>The venue&#x27;s voice profiles are a projection in the same way. A profile is
-keyed by its name slug within the workspace, as a checkout keys it, and applies
-across the workspace. A write is checked against the rows, recorded
-(<code>voicewrite.Apply</code>), and folded (<code>projector.FoldVoice</code>) through the same gate.
-<code>voicelog.Log</code> writes the rows and their versions. A profile&#x27;s row is the
-newest version, in accepted order, that the gate admitted; a write by someone
-who may not manage voice in every bound project stands as a suggestion. A
-profile the rows hold that no admitted operation records, such as one kept
-from before profile ids were slugs, is dropped when the rows are brought to
-the logs.</p>
-<p>Project settings (<code>settings.write</code>) have no store at the venue: it folds them
-from the log (<code>projector.SettingsAsOf</code>). The recipe-owned settings travel in
-the governance write instead (<a href="#governance-writes" class="">above</a>). Pinned collections are settings, and
-every one is shared with the project&#x27;s team; there is no private collection to
-share. The venue writes the <code>pinned.</code> namespace only through its own routes,
-which record the signed-in member as the author, and refuses a push that
-writes it. A collection&#x27;s creator is the author of the write that created it
-(<code>projector.SettingsFirstWritten</code>), and the creator or a member who manages
-the project renames or deletes it.</p>
+<p>Ạḍṃịṣṣịọṇ ạḷṣọ ḍẹçịḍẹṣ ạ g̣ọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇ (ạ ḳẹẹp̣, ạ ḍṛọp̣, ạṇ
+ẹḍịṭ, ạṇ ịṃp̣ọṛṭ, ạ ẉịḍẹṇịṇg̣, ạ ṛẹṣẹṭ) ḅỵ ṭḥẹ ṣạṃẹ f̣ụṇçṭịọṇ, ẉịṭḥ ṭḥẹ
+p̣ẹṛṃịṣṣịọṇ ịṭṣ ṣụḅj̣ẹçṭ ṇẹẹḍṣ. Ṭḥẹ ṿẹṇụẹ ạççẹp̣ṭṣ ạ p̣ụṣḥẹḍ ọp̣ẹṛạṭịọṇ ịṭṣ p̣ụṣḥẹṛ
+ṃạỵ ṇọṭ ṃạḳẹ, ạṇḍ ịṇ ṭḥẹ ṭṛạṇṣạçṭịọṇ ṭḥạṭ ṣṭọṛẹṣ ịṭ ṛẹçọṛḍṣ ạ ṿẹṛḍịçṭ
+(<code>ẉọṛḳṣp̣ạçẹ.Ọp̣ĢạṭẹṾẹṛḍịçṭ</code>) ịṇ ịṭṣ ọẉṇ ṣẹg̣ṃẹṇṭ, ṇạṃịṇg̣ ẹạçḥ ọp̣ẹṛạṭịọṇ
+ạḍṃịṣṣịọṇ ṛẹf̣ụṣẹḍ. Ẹṿẹṛỵ ṛẹạḍẹṛ ọf̣ ṭḥẹ ḷọg̣ ṭṛẹạṭṣ ạṇ ọp̣ẹṛạṭịọṇ ạ ṿẹṛḍịçṭ ṇạṃẹṣ ạṣ ạ
+ṣụg̣g̣ẹṣṭịọṇ: <code>p̣ṛọj̣ẹçṭọṛ.F̣ọḷḍṬẹṛṃṣ</code>, <code>Çọṇçẹp̣ṭṣẠṣỌf̣</code>, <code>ṾọịçẹP̣ṛọf̣ịḷẹṣẠṣỌf̣</code> ạṇḍ
+ṭḥẹ ḷẹḍg̣ẹṛ, ẉḥịçḥ ṃạṛḳṣ ịṭ <code>Ḍẹṃọṭẹḍ</code>. Ạ çḥẹçḳọụṭ p̣ụḷḷṣ ṭḥẹ ṿẹṛḍịçṭ ẉịṭḥ ṭḥẹ
+ḷọg̣, ạṇḍ ịṭṣ p̣ṛọj̣ẹçṭọṛ f̣ọḷḍṣ ạg̣ạịṇ ẉḥẹṇ ạ ṿẹṛḍịçṭ ṇạṃẹṣ ạ ẉṛịṭẹ ịṭ ḥạḍ
+ạp̣p̣ḷịẹḍ, ṣọ ạ ṛẹf̣ụṣẹḍ ḳẹẹp̣ ṛẹạḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ ọṇ ṭḥẹ çḥẹçḳọụṭ ṭḥạṭ ṃạḍẹ
+ịṭ. Ạ p̣ụṣḥ çạṛṛỵịṇg̣ ạ ṿẹṛḍịçṭ ịṣ ṛẹf̣ụṣẹḍ, ṭḥẹ ṿẹṇụẹ ṛẹạḍṣ ọṇẹ ọṇḷỵ f̣ṛọṃ ịṭṣ
+ọẉṇ ṣẹg̣ṃẹṇṭ, ạṇḍ ạ ẉọṛḳṣp̣ạçẹ ṃẹṛg̣ẹṣ ọṇẹ ọṇḷỵ f̣ṛọṃ ạ ṛẹṃọṭẹ ṭḥạṭ ṛẹp̣ọṛṭṣ ịṭṣẹḷf̣
+<code>Ģọṿẹṛṇẹḍ</code>. Ạ çḥẹçḳọụṭ ṭḥạṭ ṣḥạṛẹṣ ịṭṣ çọṇṭẹx̣ṭ ạṇỵ ọṭḥẹṛ ẉạỵ j̣ụḍg̣ẹṣ ẉḥạṭ ịṭ
+p̣ụḷḷṣ ịṭṣẹḷf̣ (ṣẹẹ ạḅọṿẹ).</p>
+<p>Ạṇ ọp̣ẹṛạṭịọṇ ịṣ ạṭṭṛịḅụṭẹḍ ṭọ ṭḥẹ ṃẹṃḅẹṛ ẉḥọ p̣ụṣḥẹḍ ṭḥẹ çọp̣ỵ ṭḥẹ ṿẹṇụẹ
+ạççẹp̣ṭẹḍ f̣ịṛṣṭ, ạṇḍ ạ g̣ọṿẹṛṇẹḍ ọp̣ẹṛạṭịọṇ ẉịṭḥ ṇọ ṃẹṃḅẹṛ ḅẹḥịṇḍ ịṭ ṭạḳẹṣ
+ẹf̣f̣ẹçṭ ọṇḷỵ ṭḥṛọụg̣ḥ ṭḥẹ ṃạṛḳẹṛ ạḍṃịṣṣịọṇ ṛẹçọṛḍẹḍ f̣ọṛ ịṭ. Ṿẹṛṣịọṇṣ ọf̣ ạ çọṇçẹp̣ṭ ịṇ ṭẉọ p̣ṛọj̣ẹçṭṣ ạṛẹ ọṛḍẹṛẹḍ ḅỵ ẉḥẹṇ
+ṭḥẹ ṿẹṇụẹ ạççẹp̣ṭẹḍ ṭḥẹṃ, ṇẹṿẹṛ ḅỵ ṭḥẹ ịḍṣ ạ çḷịẹṇṭ çḥọṣẹ. P̣ụṣḥịṇg̣ ṇẹẹḍṣ ạ
+p̣ẹṛṃịṣṣịọṇ ṭḥạṭ ẉṛịṭẹṣ ṭọ ṭḥẹ p̣ṛọj̣ẹçṭ; ạ ṃẹṃḅẹṛ ẉḥọ çạṇ ọṇḷỵ ṿịẹẉ ịṭ p̣ụṣḥẹṣ
+ṇọṭḥịṇg̣. Ạḍṃịṣṣịọṇ j̣ụḍg̣ẹṣ ạ ẉṛịṭẹ ḅỵ ṭḥẹ p̣ṛịṇçịp̣ạḷ ṭḥạṭ ṃạḍẹ ịṭ, ṣọ ạṇ
+ọp̣ẹṛạṭịọṇ ạ ṇạṛṛọẉẹḍ ṭọḳẹṇ p̣ụṣḥẹṣ ịṣ ḍẹṃọṭẹḍ ḅỵ ṭḥẹ ṭọḳẹṇ&#x27;ṣ ṣçọp̣ẹṣ ạṣ ṭḥẹ
+ṛẹq̣ụẹṣṭ ẉạṣ j̣ụḍg̣ẹḍ.</p>
+<p>Ṭḥẹ p̣ṛịṇçịp̣ạḷ (<code>p̣ṛịṇçịp̣ạḷ.P̣ṛịṇçịp̣ạḷ</code>) ịṣ ṭḥẹ ọṇẹ ạṇṣẉẹṛ ṭọ ẉḥọ ạçṭṣ ạṇḍ ẉḥạṭ
+ṭḥẹỵ ṃạỵ ḍọ. Ịṭ ṇạṃẹṣ ạ ḳịṇḍ (p̣ẹṛṣọṇ, ṭọọḷ, ạg̣ẹṇṭ, çḷạịṃ ọṛ ṣỵṣṭẹṃ), ṭḥẹ
+ṃẹṃḅẹṛ, ṭḥẹ ṭọọḷ ạṇḍ ẠP̣Ị ṭọḳẹṇ, ạṇḍ ṭḥẹ ạg̣ẹṇṭ ṣẹṣṣịọṇ, ạṇḍ ịṭ ḥọḷḍṣ ṭḥẹ
+ẹf̣f̣ẹçṭịṿẹ p̣ẹṛṃịṣṣịọṇṣ ọṇ ṭḥẹ p̣ṛọj̣ẹçṭ ṭḥẹ ṛẹq̣ụẹṣṭ ṇạṃẹṣ ạṇḍ ịṇ ṭḥẹ ẉọṛḳṣp̣ạçẹ.
+Ẹạçḥ ịṣ ṭḥẹ ṃẹṃḅẹṛ&#x27;ṣ ṛọḷẹ ẉḥẹṛẹ ṭḥẹ ẹf̣f̣ẹçṭ ḷạṇḍṣ, f̣ṛọṃ ạ p̣ṛọj̣ẹçṭ ṃẹṃḅẹṛṣḥịp̣ ọṛ
+ṭḥẹ ẉọṛḳṣp̣ạçẹ ṛọḷẹ ẉịṭḥ ṭḥẹ ẉọṛḳṣp̣ạçẹ&#x27;ṣ ọṿẹṛṛịḍẹ, ṃịṇụṣ ṭḥẹ ḍẹṇỵ ṛụḷẹṣ ạṇḍ ạṇỵ
+çụṣṭọḍỵ ṭḥẹ p̣ḷạṇ ṣụṣp̣ẹṇḍṣ, ịṇṭẹṛṣẹçṭẹḍ ẉịṭḥ ṭḥẹ ṭọḳẹṇ&#x27;ṣ ṣçọp̣ẹṣ ạṇḍ ṭḥẹ
+ṣẹṣṣịọṇ&#x27;ṣ g̣ṛạṇṭ. Ạ ṭọọḷ ṇẹṿẹṛ ḥọḷḍṣ ṛẹṿịẹẉ. Ạ ṭọḳẹṇ ẉḥọṣẹ ṣçọp̣ẹṣ ḍọ ṇọṭ p̣ạṛṣẹ
+ịṣ ṛẹf̣ụṣẹḍ, ṇẹṿẹṛ ṛẹṣọḷṿẹḍ ṭọ ịṭṣ ṛọḷẹ. Ạ ẉṛịṭẹ ṭḥạṭ ḷạṇḍṣ ịṇ ạṇọṭḥẹṛ p̣ṛọj̣ẹçṭ
+ṭḥạṇ ṭḥẹ ọṇẹ ṭḥẹ p̣ṛịṇçịp̣ạḷ ẉạṣ ṛẹṣọḷṿẹḍ ọṇ ịṣ j̣ụḍg̣ẹḍ ḅỵ ṭḥẹ ṇạṛṛọẉẹṛ ọf̣ ịṭṣ
+p̣ṛọj̣ẹçṭ ạṇḍ ẉọṛḳṣp̣ạçẹ p̣ẹṛṃịṣṣịọṇṣ, ạṇḍ ạ ẉṛịṭẹ ṭḥạṭ ḷạṇḍṣ ịṇ ṣẹṿẹṛạḷ p̣ṛọj̣ẹçṭṣ
+ḅỵ ṭḥẹ ịṇṭẹṛṣẹçṭịọṇ ọṿẹṛ ṭḥẹṃ. Ṭḥẹ ṿẹṇụẹ ṛẹṣọḷṿẹṣ ṭḥẹ p̣ṛịṇçịp̣ạḷ ọṇçẹ p̣ẹṛ
+ṛẹq̣ụẹṣṭ, ạṇḍ ṭḥẹ p̣ụṣḥ ẉọṛḳẹṛ ṛẹạḍṣ ṭḥẹ ọṇẹ ṭḥẹ çọṃṃịṭ ṛẹçọṛḍẹḍ ịṇ ịṭṣ ṃạṇịf̣ẹṣṭ.
+Ṭḥẹ ṛẹṿịẹẉ g̣ạṭẹ ṛẹṣọḷṿẹṣ ṭḥẹ p̣ṛịṇçịp̣ạḷ ạ ṣṭọṛẹḍ ẉṛịṭẹ&#x27;ṣ ṣṭạṃp̣ ṇạṃẹṣ, ẉịṭḥ ṭḥẹ
+ṣạṃẹ ṛẹṣọḷṿẹṛ. Ṭḥẹ ḳịṇḍṣ ọf̣ ọp̣ẹṛạṭịọṇ, ṭḥẹịṛ ẹf̣f̣ẹçṭṣ ạṇḍ <code>P̣ẹṛṣọṇḌẹçịḍẹṣ</code> ṣṭạỵ
+ịṇ <code>çọṛẹ/çọṇṭẹx̣ṭọp̣</code>.</p>
+<p>Ṭḥẹ ṿẹṇụẹ&#x27;ṣ ṿọịçẹ p̣ṛọf̣ịḷẹṣ ạṛẹ ạ p̣ṛọj̣ẹçṭịọṇ ịṇ ṭḥẹ ṣạṃẹ ẉạỵ. Ạ p̣ṛọf̣ịḷẹ ịṣ
+ḳẹỵẹḍ ḅỵ ịṭṣ ṇạṃẹ ṣḷụg̣ ẉịṭḥịṇ ṭḥẹ ẉọṛḳṣp̣ạçẹ, ạṣ ạ çḥẹçḳọụṭ ḳẹỵṣ ịṭ, ạṇḍ ạp̣p̣ḷịẹṣ
+ạçṛọṣṣ ṭḥẹ ẉọṛḳṣp̣ạçẹ. Ạ ẉṛịṭẹ ịṣ çḥẹçḳẹḍ ạg̣ạịṇṣṭ ṭḥẹ ṛọẉṣ, ṛẹçọṛḍẹḍ
+(<code>ṿọịçẹẉṛịṭẹ.Ạp̣p̣ḷỵ</code>), ạṇḍ f̣ọḷḍẹḍ (<code>p̣ṛọj̣ẹçṭọṛ.F̣ọḷḍṾọịçẹ</code>) ṭḥṛọụg̣ḥ ṭḥẹ ṣạṃẹ g̣ạṭẹ.
+<code>ṿọịçẹḷọg̣.Ḷọg̣</code> ẉṛịṭẹṣ ṭḥẹ ṛọẉṣ ạṇḍ ṭḥẹịṛ ṿẹṛṣịọṇṣ. Ạ p̣ṛọf̣ịḷẹ&#x27;ṣ ṛọẉ ịṣ ṭḥẹ
+ṇẹẉẹṣṭ ṿẹṛṣịọṇ, ịṇ ạççẹp̣ṭẹḍ ọṛḍẹṛ, ṭḥạṭ ṭḥẹ g̣ạṭẹ ạḍṃịṭṭẹḍ; ạ ẉṛịṭẹ ḅỵ ṣọṃẹọṇẹ
+ẉḥọ ṃạỵ ṇọṭ ṃạṇạg̣ẹ ṿọịçẹ ịṇ ẹṿẹṛỵ ḅọụṇḍ p̣ṛọj̣ẹçṭ ṣṭạṇḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ. Ạ
+p̣ṛọf̣ịḷẹ ṭḥẹ ṛọẉṣ ḥọḷḍ ṭḥạṭ ṇọ ạḍṃịṭṭẹḍ ọp̣ẹṛạṭịọṇ ṛẹçọṛḍṣ, ṣụçḥ ạṣ ọṇẹ ḳẹp̣ṭ
+f̣ṛọṃ ḅẹf̣ọṛẹ p̣ṛọf̣ịḷẹ ịḍṣ ẉẹṛẹ ṣḷụg̣ṣ, ịṣ ḍṛọp̣p̣ẹḍ ẉḥẹṇ ṭḥẹ ṛọẉṣ ạṛẹ ḅṛọụg̣ḥṭ ṭọ
+ṭḥẹ ḷọg̣ṣ.</p>
+<p>P̣ṛọj̣ẹçṭ ṣẹṭṭịṇg̣ṣ (<code>ṣẹṭṭịṇg̣ṣ.ẉṛịṭẹ</code>) ḥạṿẹ ṇọ ṣṭọṛẹ ạṭ ṭḥẹ ṿẹṇụẹ: ịṭ f̣ọḷḍṣ ṭḥẹṃ
+f̣ṛọṃ ṭḥẹ ḷọg̣ (<code>p̣ṛọj̣ẹçṭọṛ.Ṣẹṭṭịṇg̣ṣẠṣỌf̣</code>). Ṭḥẹ ṛẹçịp̣ẹ-ọẉṇẹḍ ṣẹṭṭịṇg̣ṣ ṭṛạṿẹḷ ịṇ
+ṭḥẹ g̣ọṿẹṛṇạṇçẹ ẉṛịṭẹ ịṇṣṭẹạḍ (<a href="#governance-writes" class="">ạḅọṿẹ</a>). P̣ịṇṇẹḍ çọḷḷẹçṭịọṇṣ ạṛẹ ṣẹṭṭịṇg̣ṣ, ạṇḍ
+ẹṿẹṛỵ ọṇẹ ịṣ ṣḥạṛẹḍ ẉịṭḥ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṭẹạṃ; ṭḥẹṛẹ ịṣ ṇọ p̣ṛịṿạṭẹ çọḷḷẹçṭịọṇ ṭọ
+ṣḥạṛẹ. Ṭḥẹ ṿẹṇụẹ ẉṛịṭẹṣ ṭḥẹ <code>p̣ịṇṇẹḍ.</code> ṇạṃẹṣp̣ạçẹ ọṇḷỵ ṭḥṛọụg̣ḥ ịṭṣ ọẉṇ ṛọụṭẹṣ,
+ẉḥịçḥ ṛẹçọṛḍ ṭḥẹ ṣịg̣ṇẹḍ-ịṇ ṃẹṃḅẹṛ ạṣ ṭḥẹ ạụṭḥọṛ, ạṇḍ ṛẹf̣ụṣẹṣ ạ p̣ụṣḥ ṭḥạṭ
+ẉṛịṭẹṣ ịṭ. Ạ çọḷḷẹçṭịọṇ&#x27;ṣ çṛẹạṭọṛ ịṣ ṭḥẹ ạụṭḥọṛ ọf̣ ṭḥẹ ẉṛịṭẹ ṭḥạṭ çṛẹạṭẹḍ ịṭ
+(<code>p̣ṛọj̣ẹçṭọṛ.Ṣẹṭṭịṇg̣ṣF̣ịṛṣṭẈṛịṭṭẹṇ</code>), ạṇḍ ṭḥẹ çṛẹạṭọṛ ọṛ ạ ṃẹṃḅẹṛ ẉḥọ ṃạṇạg̣ẹṣ
+ṭḥẹ p̣ṛọj̣ẹçṭ ṛẹṇạṃẹṣ ọṛ ḍẹḷẹṭẹṣ ịṭ.</p>
 <p>The agent tools <code>context_note</code> and <code>context_session_summary</code> wrap host calls
 and add no rule. Keeping, dropping, widening and resetting are left out of the
 agent tool set (<a class="" href="/next/qpa/contribute/architecture/surfaces/agent-surfaces">Agent surfaces: MCP and skills</a>). The MCP server
 assigns the actor. Shell commands name a person by their git identity, so two
 people on one team are two actors.</p>
-<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="see-also">See also<a href="#see-also" class="hash-link" aria-label="Direct link to See also" title="Direct link to See also" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_W3yo" id="see-also">Ṣẹẹ ạḷṣọ<a href="#see-also" class="hash-link" aria-label="Direct link to Ṣẹẹ ạḷṣọ" title="Direct link to Ṣẹẹ ạḷṣọ" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph">Context store and graph</a>: the
 operation log and the projector that replays it into the stores.</li>
@@ -657,6 +657,6 @@ the digest that reads these operations.</li>
 <ul>
 <li class=""><a class="" href="/next/qpa/contribute/implementation/context/context-operations">Context operations</a>: the record, settling, scope rules, ids, admission at a venue and the command surfaces.</li>
 <li class=""><a class="" href="/next/qpa/contribute/implementation/context/context-atlas">Context atlas</a>: the atlas document, field by field.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/context/redaction"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Redaction and clearance</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/context/places"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Places</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">An operation is the unit</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Suggestions report; kept rules fail checks</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Suggestions settle by evidence</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Disagreements are contested until a person chooses</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Review is where a person decides</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Keeping writes through the existing appliers</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Reading a checkout&#39;s context files is an operation too</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Scope is set by evidence, and widened deliberately</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Coverage reads the project&#39;s typed axes</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">A rule holds for a window of time</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">The log can be read as of an instant</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">The atlas reads the whole context at once</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">One policy function</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">One registry of kinds</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Admission</a></li><li><a href="#governance-writes" class="table-of-contents__link toc-highlight">Governance writes</a></li><li><a href="#system-writes" class="table-of-contents__link toc-highlight">System writes</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Effect reach</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">A reset goes back to an earlier point</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Operation ids</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Surfaces</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 11:43 UTC · 65f1611</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_Z75j"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_x8ju" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_Suzq"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/context/redaction"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Redaction and clearance</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/context/places"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Places</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_fhG1 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Ṣụṃṃạṛỵ</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Çọṇṭẹx̣ṭ</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Ḍẹçịṣịọṇ</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">Ạṇ ọp̣ẹṛạṭịọṇ ịṣ ṭḥẹ ụṇịṭ</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Ṣụg̣g̣ẹṣṭịọṇṣ ṛẹp̣ọṛṭ; ḳẹp̣ṭ ṛụḷẹṣ f̣ạịḷ çḥẹçḳṣ</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Ṣụg̣g̣ẹṣṭịọṇṣ ṣẹṭṭḷẹ ḅỵ ẹṿịḍẹṇçẹ</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Ḍịṣạg̣ṛẹẹṃẹṇṭṣ ạṛẹ çọṇṭẹṣṭẹḍ ụṇṭịḷ ạ p̣ẹṛṣọṇ çḥọọṣẹṣ</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Ṛẹṿịẹẉ ịṣ ẉḥẹṛẹ ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Ḳẹẹp̣ịṇg̣ ẉṛịṭẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ẹx̣ịṣṭịṇg̣ ạp̣p̣ḷịẹṛṣ</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Ṛẹạḍịṇg̣ ạ çḥẹçḳọụṭ&#39;ṣ çọṇṭẹx̣ṭ f̣ịḷẹṣ ịṣ ạṇ ọp̣ẹṛạṭịọṇ ṭọọ</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Ṣçọp̣ẹ ịṣ ṣẹṭ ḅỵ ẹṿịḍẹṇçẹ, ạṇḍ ẉịḍẹṇẹḍ ḍẹḷịḅẹṛạṭẹḷỵ</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Çọṿẹṛạg̣ẹ ṛẹạḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#39;ṣ ṭỵp̣ẹḍ ạx̣ẹṣ</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">Ạ ṛụḷẹ ḥọḷḍṣ f̣ọṛ ạ ẉịṇḍọẉ ọf̣ ṭịṃẹ</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">Ṭḥẹ ḷọg̣ çạṇ ḅẹ ṛẹạḍ ạṣ ọf̣ ạṇ ịṇṣṭạṇṭ</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">Ṭḥẹ ạṭḷạṣ ṛẹạḍṣ ṭḥẹ ẉḥọḷẹ çọṇṭẹx̣ṭ ạṭ ọṇçẹ</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">Ọṇẹ p̣ọḷịçỵ f̣ụṇçṭịọṇ</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">Ọṇẹ ṛẹg̣ịṣṭṛỵ ọf̣ ḳịṇḍṣ</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Ạḍṃịṣṣịọṇ</a></li><li><a href="#governance-writes" class="table-of-contents__link toc-highlight">Ģọṿẹṛṇạṇçẹ ẉṛịṭẹṣ</a></li><li><a href="#system-writes" class="table-of-contents__link toc-highlight">Ṣỵṣṭẹṃ ẉṛịṭẹṣ</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Ẹf̣f̣ẹçṭ ṛẹạçḥ</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">Ạ ṛẹṣẹṭ g̣ọẹṣ ḅạçḳ ṭọ ạṇ ẹạṛḷịẹṛ p̣ọịṇṭ</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Ọp̣ẹṛạṭịọṇ ịḍṣ</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Çọṇṣẹq̣ụẹṇçẹṣ</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Ṣụṛf̣ạçẹṣ</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">Ṣẹẹ ạḷṣọ</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_H8J4"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-16 14:27 UTC · c231f96</div></div></div></footer></div>
 </body>
 </html>
