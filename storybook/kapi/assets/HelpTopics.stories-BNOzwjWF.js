@@ -1,9 +1,0 @@
-import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{Dn as t,_u as n,hu as r,jn as i,s as a}from"./iframe-DFKEEx2h.js";import{t as o}from"./react-DhWBMtWe.js";import{t as s}from"./jsx-runtime-IuMkZvhw.js";import{i as c,n as l,r as u,t as d}from"./DesktopGuide-CPmneCKb.js";function f({topic:e}){let t=i();return(0,p.useEffect)(()=>{t.openHelp(e)},[e]),null}var p,m,h,g,_,v,y,b;function x(){return(x=e((()=>{n(),p=o(),a(),l(),c(),m=s(),{fn:h}=__STORYBOOK_MODULE_TEST__,g={title:`Components/HelpTopics`,parameters:{layout:`fullscreen`},args:{topic:u.decide},render:({topic:e})=>(0,m.jsxs)(d,{navigate:h(),hasProject:!0,onOpenUrl:h(),children:[(0,m.jsx)(`div`,{className:`p-6`,children:(0,m.jsx)(t,{title:r(`bfgdKMDyV7g`,`Decide`),help:u.decide})}),(0,m.jsx)(f,{topic:e})]})},_={},v={args:{topic:u.overview}},y={args:{topic:void 0}},b=[`Decide`,`Overview`,`List`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{}`,..._.parameters?.docs?.source},description:{story:`The Decide section of the Kapi Desktop overview, read in the app.`,..._.parameters?.docs?.description}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
-  args: {
-    topic: TOPIC_IDS.overview
-  }
-}`,...v.parameters?.docs?.source},description:{story:`The Overview section, whose links open the Decide, Reader and checks topics.`,...v.parameters?.docs?.description}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
-  args: {
-    topic: undefined
-  }
-}`,...y.parameters?.docs?.source},description:{story:`The list of guides and topics, with the info button beside the title.`,...y.parameters?.docs?.description}}}})))()}x();export{_ as Decide,y as List,v as Overview,b as __namedExportsOrder,g as default};

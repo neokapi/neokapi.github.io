@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B_fHUp6B.js";import{n as r,t as i}from"./StreamCreateDialog-ClJGPvk6.js";import{b as a,o}from"./fixtures-DEsRSFsz.js";var s,c,l,u;function d(){return(d=e((()=>{n(),r(),o(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Streams/StreamCreateDialog`,component:i,tags:[`autodocs`]},l={args:{streams:a,onSubmit:s(),onClose:s(),open:!0}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: { streams: sampleStreams, onSubmit: fn(), onClose: fn(), open: true },
+}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};
