@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gd as t,Kd as n,pd as r,qd as i}from"./iframe-CB6hGZgO.js";import{n as a,t as o}from"./ConceptDashboard-BjlEc5J9.js";import{n as s,t as c}from"./fixtures-LF173Vyi.js";function l({source:e,start:t=`checkout`}){let[n,r]=(0,u.useState)(t);return(0,d.jsx)(`div`,{className:`mx-auto max-w-5xl p-6`,children:(0,d.jsx)(o,{conceptId:n,source:e,onNavigate:r,onBack:f(),onEdit:f()})})}var u,d,f,p,m,h,g,_,v;function y(){return(y=e((()=>{n(),u=t(),a(),c(),d=r(),i(),{fn:f}=__STORYBOOK_MODULE_TEST__,p=s(),m=s({rich:!1,editable:!1}),h={title:`Concept UI/ConceptDashboard`,component:o,parameters:{layout:`fullscreen`}},g={render:()=>(0,d.jsx)(l,{source:p})},_={render:()=>(0,d.jsx)(l,{source:m})},v=[`Full`,`CoreOnly`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: () => <Harness source={richSource} />,
+}`,...g.parameters?.docs?.source},description:{story:`Platform path: rich data source (markets, observations, comments, timeline).`,...g.parameters?.docs?.description}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  render: () => <Harness source={coreSource} />,
+}`,..._.parameters?.docs?.source},description:{story:`Framework path: a local terms only — core concept, terms, relations,
+ tag-derived geography, constraints, and a synthesized timeline. Observations
+ and discussion are absent and simply do not render.`,..._.parameters?.docs?.description}}}})))()}y();export{_ as CoreOnly,g as Full,v as __namedExportsOrder,h as default};
