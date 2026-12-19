@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B_fHUp6B.js";import{t as r}from"./jsx-runtime-CGQs7z0l.js";import{n as i,t as a}from"./FlowTemplateLibrary-u9N9wMMF.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=r(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Flow Editor/FlowTemplateLibrary`,component:a,tags:[`autodocs`],args:{onSelect:s(),onDismiss:s()},decorators:[e=>(0,o.jsx)(`div`,{style:{height:600,overflow:`auto`},children:(0,o.jsx)(e,{})})]},l={},u={args:{onDismiss:void 0}},d=[`Default`,`WithoutDismiss`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
-  args: {
-    onDismiss: undefined,
-  },
-}`,...u.parameters?.docs?.source}}}})))()}f();export{l as Default,u as WithoutDismiss,d as __namedExportsOrder,c as default};

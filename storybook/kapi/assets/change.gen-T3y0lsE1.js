@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n;function r(){return(r=e((()=>{t=`kapi.change-result/v1`,n={invalid:400,not_found:404,ambiguous:409,stale:409,doc_changed:409,guard:422,gate_failed:422,unsupported:422,not_permitted:403,budget_exceeded:413,unreachable:503,busy:503}})))()}export{t as n,r,n as t};
