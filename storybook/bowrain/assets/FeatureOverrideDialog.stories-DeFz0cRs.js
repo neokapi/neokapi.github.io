@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-BSx5m971.js";import{n as r,t as i}from"./FeatureOverrideDialog-RfubxyJY.js";var a,o,s,c;function l(){return(l=e((()=>{n(),r(),t(),{fn:a}=__STORYBOOK_MODULE_TEST__,o={title:`Ctrl/FeatureOverrideDialog`,component:i,parameters:{layout:`fullscreen`},args:{onOpenChange:a(),workspaceId:`ws_acme`}},s={args:{open:!0}},c=[`Open`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
-  args: { open: true },
-}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Open,c as __namedExportsOrder,o as default};
