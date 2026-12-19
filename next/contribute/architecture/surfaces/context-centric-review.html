@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">The review model | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/surfaces/context-centric-review"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The review model | neokapi"><meta data-rh="true" name="description" content="A reviewer makes each decision at a point. Host builds one review model per block, from the retrieval primitives that every other surface uses, and every review client renders it: the desktop queue, the CLI, the MCP tools, and any host that records a decision with an identity."><meta data-rh="true" property="og:description" content="A reviewer makes each decision at a point. Host builds one review model per block, from the retrieval primitives that every other surface uses, and every review client renders it: the desktop queue, the CLI, the MCP tools, and any host that records a decision with an identity."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,review,context,coordinates,voice profile,terms,neighbourhood,prior version,provenance,review queue,MCP"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/surfaces/context-centric-review"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/context-centric-review" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/context-centric-review" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/context-centric-review" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/context-centric-review" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/context-centric-review" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Surfaces","item":"https://neokapi.github.io/next/contribute/architecture/surfaces"},{"@type":"ListItem","position":3,"name":"The review model","item":"https://neokapi.github.io/next/contribute/architecture/surfaces/context-centric-review"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9c9091a8.css">
-<script src="/next/assets/js/runtime~main.33e9b913.js" defer="defer"></script>
-<script src="/next/assets/js/main.cb45e6b8.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.e6d55ce3.js" defer="defer"></script>
+<script src="/next/assets/js/main.e15888b3.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -114,16 +114,16 @@ through the MCP tools, a flow, a pull, a merge, and an edit made outside kapi.
 kapi records an outside edit as observed on the next read, with no author. The
 author of a translation is the writer of the change that left it in its current
 state (<code>history.Store.Wrote</code>). So after a branch switch, the author is again the
-author of the branch&#x27;s content. On the venue, the policy reads the venue&#x27;s own
-block history. There, the venue&#x27;s editor and change route record the person who
+author of the branch&#x27;s content. On the server, the policy reads the server&#x27;s own
+block history. There, the server&#x27;s editor and change route record the person who
 sends each change, and an agent&#x27;s change belongs to its person. Content written
-on a checkout reaches the venue through a push, which records the writer of
+on a checkout reaches the server through a push, which records the writer of
 each translation. A translation that a person or an agent wrote by hand on the
 checkout belongs to the pusher. This excludes translations that a pull or a
-merge brought in, and observed ones. The venue keeps that author for the
+merge brought in, and observed ones. The server keeps that author for the
 translation&#x27;s revision, whether or not it stores the translation
 (<code>edition_writers</code>). It records the author in the block history row that a
-push writes for a translation the venue stores. It treats an approval of that
+push writes for a translation the server stores. It treats an approval of that
 translation, in the same push or a later one, as an approval by the author.
 The first pusher of a revision stays its author when another checkout that
 pulled the record sends the same write. A write of another revision by anyone
@@ -141,10 +141,10 @@ point is resolved once per queue, and its blocks share it.</p>
 it. The platform&#x27;s REST review context embeds the same struct whole. Beside it
 are the rows that only the platform stores: the block&#x27;s own address there, the
 positioned term hits that its document surface marks, the block&#x27;s notes, and
-the block&#x27;s voice score against its profile&#x27;s bar. Where both venues store the
+the block&#x27;s voice score against its profile&#x27;s bar. Where the checkout and the server store the
 same fact, they use one spelling and one scale for it. The memory match is an
 integer percent on both, a neighbour includes its rung on both, and the current
-decision includes its rung on both. The conversions that both venues use are
+decision includes its rung on both. The conversions that both sides use are
 functions in <code>core/review</code>: the match percent, the prior version judged against
 the fingerprint of the context under which the current target was produced, and
 the term rules with the ones relevant to the wording first. A test in the server
@@ -318,9 +318,9 @@ wording is still on disk. Only a decision moves an edition on its ladder. If a
 target has a different revision from the one the flow left, a person has taken
 it over. The next read records that change as observed, with no author and no
 basis. The block is graded as basis unknown, left alone, and reported. No host
-clears targets to force the loop to act. A venue&#x27;s own worker records the basis
+clears targets to force the loop to act. A server&#x27;s own worker records the basis
 of the drafts it writes. A push includes the basis that a run on a checkout
-recorded (see below), so the venue grades both the same way. The server venue
+recorded (see below), so the server grades both the same way. The server
 also grades by the revision of the source, taken under the project&#x27;s source
 language. So a changed link shows as stale there, as it does in coverage on a
 checkout
@@ -336,42 +336,42 @@ counts the block as awaiting review, and not as work
 <p>A working copy stores its own decision record, and <code>kapi push</code> sends it with
 the content it applies to. A decision refers by revision to the translation and
 the source that it approved, as the project&#x27;s record does. A block whose source
-changed only in an inline code is sent as a changed block, so the venue grades
+changed only in an inline code is sent as a changed block, so the server grades
 the decision against the source on the checkout. The checkout records a basis
 under the key that its reader filed the source under. For a file that declares
-its own language, that key is that language. The venue stores every revision
+its own language, that key is that language. The server stores every revision
 under the project&#x27;s source language. So the push sends each basis as the
-venue&#x27;s revision of the same source (<code>venue.Basis</code>).</p>
+server&#x27;s revision of the same source (<code>venue.Basis</code>).</p>
 <p>Beside the decisions, the push sends how each translation in the documents it
 reads was created (<code>venue.EditionWrite</code>). This is the write that the block
 history records as having left the translation on the checkout. It includes the
 revision, the source it was made from (sent the same way), the writer (person,
 agent, tool, or external) and the surface. A pulled translation&#x27;s write has no
-source, because the venue&#x27;s own record has it. kapi sends each write until the
-venue has applied a push that included it, and again when it changes. The venue
+source, because the server&#x27;s own record has it. kapi sends each write until the
+server has applied a push that included it, and again when it changes. The server
 records the writes after the decisions, and reads each item&#x27;s blocks,
 translations and ledger rows once:</p>
 <ul>
 <li class="">The basis is stored on the translation&#x27;s edition (<code>Edition.Derived</code>) and on
 the block history row that the push wrote for it, in the same way as the
-basis of one of the venue&#x27;s own drafts. So a translation produced by a run on
+basis of one of the server&#x27;s own drafts. So a translation produced by a run on
 the checkout is graded stale once its source moves.</li>
 <li class="">A write by hand, or one made outside kapi, clears the basis that the edition
 had.</li>
 <li class="">A tool&#x27;s write from a recorded source marks a block that has a ledger row as
 drafted against that source.</li>
-<li class="">A write about a different translation from the one the venue stores leaves
+<li class="">A write about a different translation from the one the server stores leaves
 the basis and the draft mark unchanged.</li>
 <li class="">A write by hand records its author.</li>
 </ul>
-<p>The venue is authoritative for what has been approved in it. So every rung
+<p>The server is authoritative for what has been approved in it. So every rung
 above translated, and every approval in a push, must pass the same gate as the
-venue&#x27;s own review surfaces: the pusher&#x27;s review permission for that language
+server&#x27;s own review surfaces: the pusher&#x27;s review permission for that language
 in that project, and the workspace separation-of-duties policy with the pusher
 as the decider. One function serves every caller, so the review endpoint, the
 bulk routes and the ingest worker cannot drift apart.</p>
-<p>A verdict made in the venue records what governed it, as a verdict made in a
-project does. It records the voice profile that the venue&#x27;s own ladder resolves
+<p>A verdict made on the server records what governed it, as a verdict made in a
+project does. It records the voice profile that the server&#x27;s own ladder resolves
 for the block&#x27;s collection and locale, and the term rules in its workspace,
 combined by the same function that every producer uses
 (<a class="" href="/next/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>).
@@ -379,7 +379,7 @@ It writes to the ledger, to the content memory that the approval promotes to,
 and to the project&#x27;s record on the next pull. So a decision made in either
 place is checked for staleness against one definition of the context that
 applies.</p>
-<p>When a verdict fails the gate, the venue withholds the verdict and keeps the
+<p>When a verdict fails the gate, the server withholds the verdict and keeps the
 content. The translation is stored at translated, and the verdict is kept as
 its basis. The rejection is counted per language and reason, and reported back
 on the push status. For a verdict that passes, the pusher is recorded as the
@@ -387,18 +387,18 @@ decider, whatever decider the payload stated. The project&#x27;s own record then
 moves the rejected verdicts to the same basis. This stops the next push from
 sending them again.</p>
 <p>Before the gate runs, a rejection is checked against the translation it refers
-to. If the venue has replaced that translation since, the rejection is dropped:
+to. If the server has replaced that translation since, the rejection is dropped:
 the block keeps its rung, its ledger record and its draft mark. The rejection
-is counted as a demotion that the venue did not apply, and the venue&#x27;s record
+is counted as a demotion that the server did not apply, and the server&#x27;s record
 is sent back for the project to take. A rejection of the translation that the
-venue stores is applied. It clears the platform&#x27;s mark that it has drafted the
+server stores is applied. It clears the platform&#x27;s mark that it has drafted the
 block, so the next run drafts it again.</p>
-<p>In the other direction, one rule applies. A push that lowers a target the venue
+<p>In the other direction, one rule applies. A push that lowers a target the server
 stores at <code>established</code>, while keeping the translation and the source that the
 decision approved, withdraws the decision. The review surfaces allow an
 un-review or a rejection to do this only for a caller with review permission for
 the language. The ingest worker applies the same check. If the pusher lacks
-that permission, the venue keeps its rung and ledger record, counts a demotion
+that permission, the server keeps its rung and ledger record, counts a demotion
 that it did not apply, and sends back the record it kept. The project&#x27;s own
 record is restored to that record. The separation-of-duties policy is not
 checked, because a withdrawal approves nothing. A pushed target that changes the
@@ -478,6 +478,6 @@ smallest screen has the same facts as the client with the largest.</p>
 <h2 class="anchor anchorTargetStickyNavbar_urwU" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/surfaces/review-model">Review model: shared rendering</a>: the review cards and the queue package</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/context-centric-review.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/surfaces/visual-editor"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The visual editor data model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/surfaces/in-app-help"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">In-app help</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#one-model-assembled-in-host" class="table-of-contents__link toc-highlight">One model, built in host</a></li><li><a href="#one-queue-and-every-block-in-it-belongs-to-a-language" class="table-of-contents__link toc-highlight">One queue with a language per block</a></li><li><a href="#the-decision-set-is-the-same-on-every-client" class="table-of-contents__link toc-highlight">Same decisions on every client</a></li><li><a href="#every-client-renders-the-same-object" class="table-of-contents__link toc-highlight">Same object on every client</a></li><li><a href="#review-follows-reach" class="table-of-contents__link toc-highlight">Review order by reach</a></li><li><a href="#a-block-is-reviewed-inside-its-container" class="table-of-contents__link toc-highlight">Review inside the container</a></li><li><a href="#codes-are-shown-by-name-never-by-their-native-form" class="table-of-contents__link toc-highlight">Codes shown by name</a></li><li><a href="#a-surface-draws-the-positions-the-engine-recorded" class="table-of-contents__link toc-highlight">Positions from the engine</a></li><li><a href="#the-ai-actions-inherit-the-point" class="table-of-contents__link toc-highlight">Context for AI actions</a></li><li><a href="#source-review-is-review-in-the-source-language" class="table-of-contents__link toc-highlight">Source review</a></li><li><a href="#what-a-source-change-does-to-an-undecided-target" class="table-of-contents__link toc-highlight">Source changes under undecided targets</a></li><li><a href="#a-push-carries-decisions-the-venue-settles-them" class="table-of-contents__link toc-highlight">Decisions in a push</a></li><li><a href="#context-is-reviewed-as-discovery-in-a-digest" class="table-of-contents__link toc-highlight">Context review in a digest</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-19 04:39 UTC · 6813960</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/context-centric-review.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/surfaces/visual-editor"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">The visual editor data model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/surfaces/in-app-help"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">In-app help</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#one-model-assembled-in-host" class="table-of-contents__link toc-highlight">One model, built in host</a></li><li><a href="#one-queue-and-every-block-in-it-belongs-to-a-language" class="table-of-contents__link toc-highlight">One queue with a language per block</a></li><li><a href="#the-decision-set-is-the-same-on-every-client" class="table-of-contents__link toc-highlight">Same decisions on every client</a></li><li><a href="#every-client-renders-the-same-object" class="table-of-contents__link toc-highlight">Same object on every client</a></li><li><a href="#review-follows-reach" class="table-of-contents__link toc-highlight">Review order by reach</a></li><li><a href="#a-block-is-reviewed-inside-its-container" class="table-of-contents__link toc-highlight">Review inside the container</a></li><li><a href="#codes-are-shown-by-name-never-by-their-native-form" class="table-of-contents__link toc-highlight">Codes shown by name</a></li><li><a href="#a-surface-draws-the-positions-the-engine-recorded" class="table-of-contents__link toc-highlight">Positions from the engine</a></li><li><a href="#the-ai-actions-inherit-the-point" class="table-of-contents__link toc-highlight">Context for AI actions</a></li><li><a href="#source-review-is-review-in-the-source-language" class="table-of-contents__link toc-highlight">Source review</a></li><li><a href="#what-a-source-change-does-to-an-undecided-target" class="table-of-contents__link toc-highlight">Source changes under undecided targets</a></li><li><a href="#a-push-carries-decisions-the-venue-settles-them" class="table-of-contents__link toc-highlight">Decisions in a push</a></li><li><a href="#context-is-reviewed-as-discovery-in-a-digest" class="table-of-contents__link toc-highlight">Context review in a digest</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-19 07:02 UTC · 46de084</div></div></div></footer></div>
 </body>
 </html>

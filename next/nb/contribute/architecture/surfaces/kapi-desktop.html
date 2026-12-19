@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Kapi Desktop | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Kapi Desktop | neokapi"><meta data-rh="true" name="description" content="Kapi Desktop uses the shared host runtime for project management, context review and content processing, with a Wails v3 backend and a React frontend."><meta data-rh="true" property="og:description" content="Kapi Desktop uses the shared host runtime for project management, context review and content processing, with a Wails v3 backend and a React frontend."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,Kapi Desktop,Wails,desktop app,module isolation,workspace,context hub,context operations,sharing,context backend,agent wiring,rules files,point map,governance,review,credential vault"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/kapi-desktop" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/nb/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Surfaces","item":"https://neokapi.github.io/next/nb/contribute/architecture/surfaces"},{"@type":"ListItem","position":3,"name":"Kapi Desktop","item":"https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9c9091a8.css">
-<script src="/next/nb/assets/js/runtime~main.deaf6edb.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.308473ff.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.61e484e2.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.2f144695.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -44,8 +44,8 @@ coordinate points</li>
 </ul>
 <p>The app also has a checks panel, which the Overview&#x27;s findings count opens,
 a review queue, a runner, a tool reference and an OS-keychain credential
-vault. The runner brings the project up to date through the same venue the
-CLI uses.</p>
+vault. The runner brings the project up to date in the same place the
+CLI does, locally or on the server.</p>
 <p>The app depends only on the framework and <code>host</code>. It links neither Cobra nor
 the <code>cli</code> module, and no package from the platform layer. <code>make audit-modules</code>
 verifies this by inspecting the transitive package list of the entire desktop
@@ -95,7 +95,7 @@ service splits its concerns across files:</p>
 <li class="">the project&#x27;s coordinate points</li>
 <li class="">the context graph and the voice profile per point</li>
 <li class="">governance edits on the recipe</li>
-<li class="">flow CRUD, the runner, and the catch-up loop and its venue</li>
+<li class="">flow CRUD, the runner, and the catch-up loop, local or remote</li>
 <li class="">checks, the review queue and inspection</li>
 <li class="">content memory, terms, media and outputs</li>
 <li class="">the sample project</li>
@@ -110,7 +110,7 @@ recipe, project context and resolved stores. Closing a tab releases them. A
 file watcher refreshes the tab when the recipe changes, including edits made
 through the CLI or git.</p>
 <p>The desktop host owns the project database handles and closes them when the
-service shuts down. Each convergence run, plan and review queue request
+service shuts down. Each run, plan and review queue request
 borrows those handles and the desktop registries. Each operation has its own
 source locale, encoding and parse cache. So two open tabs can derive reports
 at the same time with different recipe settings.</p>
@@ -285,7 +285,7 @@ overview in the sense of the page patterns guide. Its header, counts,
 suggestions and files come from the <code>OverviewView</code> of
 <code>@neokapi/project-screens</code>. <code>OverviewView</code> leaves a slot under the counts.
 The desktop draws the plugin and sample notices there and, on a project with
-a target language, the convergence hero. The page renders from one bound call,
+a target language, a panel that shows how far each language has caught up. The page renders from one bound call,
 <code>OverviewSummary</code>. It returns data that the app already has, and reads no
 file that the store sync has not read.</p>
 <p>Its regions are:</p>
@@ -309,7 +309,7 @@ panel match until the person runs the panel&#x27;s own checks.</p>
 <h3 class="anchor anchorTargetStickyNavbar_urwU" id="content-and-the-point-map">Content and the point map<a href="#content-and-the-point-map" class="hash-link" aria-label="Direkte lenke til Content and the point map" title="Direkte lenke til Content and the point map" translate="no">​</a></h3>
 <p>The <strong>Content</strong> tab of Project Settings shows the project&#x27;s <strong>standing</strong>, in
 the two-axis shape that <code>kapi status</code> prints. Content is on one row and
-governance on the other. The venue and stream are on the identity line. Below
+governance on the other. The server and stream are on the identity line. Below
 it, the point map lists every coordinate point the recipe declares
 (<a class="" href="/next/nb/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>), the
 collections at each point, and the voice profile that governs there. A row
@@ -536,7 +536,7 @@ theme, the established rules and the drift, without the decisions. Rules
 already established are dropped and widened from Sessions.</p>
 <h3 class="anchor anchorTargetStickyNavbar_urwU" id="sharing-and-the-ladder-of-reach">Sharing and the ladder of reach<a href="#sharing-and-the-ladder-of-reach" class="hash-link" aria-label="Direkte lenke til Sharing and the ladder of reach" title="Direkte lenke til Sharing and the ladder of reach" translate="no">​</a></h3>
 <p><strong>Share</strong> shows how widely a project&#x27;s context is shared, as two rungs: on
-this machine, and a managed venue. The current rung is marked. The project
+this machine, and a managed server. The current rung is marked. The project
 rows on the home show the same value as one word.</p>
 <p><code>ShareView</code> reads the page through the host&#x27;s <code>kapi share --status</code>. It
 returns:</p>
@@ -544,14 +544,14 @@ returns:</p>
 <li class="">the rung</li>
 <li class="">the context backend the recipe resolves to</li>
 <li class="">the rule count</li>
-<li class="">whether the venue&#x27;s plugin is installed</li>
-<li class="">whether a sign-in on this machine refers to the venue&#x27;s server</li>
+<li class="">whether the server&#x27;s plugin is installed</li>
+<li class="">whether a sign-in on this machine refers to that server</li>
 </ul>
 <p>The backend comes from <code>host.ResolveContextBackend</code>. It returns the kind
-(<code>local</code>, or the venue&#x27;s own kind), where it keeps the context, and whether
-the recipe declared it, the venue implied it, or neither did.
-<code>ContextSyncStatus</code> returns how far apart this machine and the venue were at
-the last sync, without contacting the venue. A tab with no readable checkout
+(<code>local</code>, or the server&#x27;s own kind), where it keeps the context, and whether
+the recipe declared it, the server binding implied it, or neither did.
+<code>ContextSyncStatus</code> returns how far apart this machine and the server were at
+the last sync, without contacting the server. A tab with no readable checkout
 on this machine is on the first rung. So is a recipe whose <code>context:</code> block
 the recipe check rejects, and the rung shows that message beside it.</p>
 <p>The first rung is the workspace itself
@@ -559,16 +559,16 @@ the recipe check rejects, and the rung shows that message beside it.</p>
 clone and worktree of the project on this machine reads the same context
 store. The second rung is the server project connected by <code>server.url</code>.
 Until the recipe declares one, the rung shows the command that connects the
-project, which needs the venue&#x27;s plugin. The desktop writes no <code>context:</code>
-block itself. Once the recipe declares a venue, the rung shows where it
+project, which needs the server&#x27;s plugin. The desktop writes no <code>context:</code>
+block itself. Once the recipe declares a server, the rung shows where it
 points. The host rejects an explicit local backend on a connected project
 (<a class="" href="/next/nb/contribute/architecture/context/project-model#converging-somewhere-else">the project model</a>).
 For a shared project, the rung also shows the rule count, the last sync,
 the counts to push and to pull, and <strong>Sync now</strong>.</p>
 <p><strong>Sync now</strong> makes one <code>host.App.SyncProjectContext</code> call, the same call
 <code>kapi context sync</code> makes: pull and merge, push, and rewrite the rules files.
-Credentials stay out of the recipe. The venue reads the sign-in stored on the
-machine. When the venue cannot be reached, the app shows the host&#x27;s error
+Credentials stay out of the recipe. The host reads the sign-in stored on the
+machine. When the server cannot be reached, the app shows the host&#x27;s error
 unchanged, and nothing changes on this machine. A sync that merged anything
 emits <code>workspace:changed</code>, so the home fetches again.</p>
 <h3 class="anchor anchorTargetStickyNavbar_urwU" id="connecting-an-assistant">Connecting an assistant<a href="#connecting-an-assistant" class="hash-link" aria-label="Direkte lenke til Connecting an assistant" title="Direkte lenke til Connecting an assistant" translate="no">​</a></h3>
@@ -646,17 +646,17 @@ work from a person&#x27;s work:</p>
 wording, a failing check, an unchecked term)</li>
 </ul>
 <p>A manual read of every file stays under the collections&#x27; Advanced actions.</p>
-<h3 class="anchor anchorTargetStickyNavbar_urwU" id="runs-go-through-the-up-venue">Runs through the up venue<a href="#runs-go-through-the-up-venue" class="hash-link" aria-label="Direkte lenke til Runs through the up venue" title="Direkte lenke til Runs through the up venue" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_urwU" id="runs-go-through-the-up-venue">Local or remote runs<a href="#runs-go-through-the-up-venue" class="hash-link" aria-label="Direkte lenke til Local or remote runs" title="Direkte lenke til Local or remote runs" translate="no">​</a></h3>
 <p>&quot;Bring up to date&quot; calls <code>host.App.RunUpDispatch</code>. It uses
-<code>host.App.ResolveUpVenue</code> to resolve where the run executes: locally, or at
-the convergence venue that the recipe binds. The CLI and the MCP <code>up</code> tool
-take the same route. So a project bound to a venue converges there from every
+<code>host.App.ResolveUpVenue</code> to resolve where the run executes: locally, or on
+the server that the recipe binds. The CLI and the MCP <code>up</code> tool
+take the same route. So a project bound to a server runs there from every
 surface, and the server keeps the state that a team reviews.</p>
-<p>Live progress still works through the dispatch. The venue route reads the
+<p>Live progress still works through the dispatch. The remote route reads the
 plumbing&#x27;s NDJSON line by line as it arrives. It folds framing records into
 the result and passes the run&#x27;s own events to the run view. The same fold
 reads a buffered document and a streamed one. The shared engine discovers
-plugins once. A run resolves its venue through the same plugin host as the
+plugins once. A run resolves where it runs through the same plugin host as the
 tab. The host resolves target languages from the recipe defaults, collections
 and content items. A project with no target languages reconciles its source.
 The desktop and CLI use the same host check to determine whether a flow needs
@@ -800,7 +800,7 @@ record detects differences in the results themselves.</li>
 cross-compilable and small.</li>
 <li class="">The cobra-free and platform-free checks are automatic. A reintroduced <code>cli</code>
 or platform import fails <code>make audit-modules</code> without depending on review.</li>
-<li class="">A project bound to a convergence venue converges there from the desktop, as
+<li class="">A project bound to a server runs there from the desktop, as
 it does from the CLI. The team&#x27;s state therefore has one home.</li>
 <li class="">The desktop writes the recipe&#x27;s <code>context:</code> block, the agent wiring and the
 rules files through the same host calls as the CLI. A project shared or
@@ -847,6 +847,6 @@ overwrites it.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/surfaces/kapi-desktop">Kapi Desktop: implementation</a>: module layout, home counts, view ids, the Overview and hub tables, the map, the sample seed</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/repo/docs-palette">Brand tokens and the documentation palette</a>: the palette the desktop imports</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/repo/markdown-in-ui">Markdown in the UI</a>: the typeset primitive for markdown-bearing metadata</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/kapi-desktop.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/surfaces/kapi-cli"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">The kapi CLI</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/surfaces/agent-surfaces"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Agent surfaces: MCP and skills</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#stack-and-module-boundary" class="table-of-contents__link toc-highlight">Stack and module boundary</a></li><li><a href="#one-bound-service-many-open-projects" class="table-of-contents__link toc-highlight">One bound service for many open projects</a></li><li><a href="#every-edit-is-a-change-set" class="table-of-contents__link toc-highlight">Edits as change sets</a></li><li><a href="#the-app-opens-on-the-workspace" class="table-of-contents__link toc-highlight">Workspace home</a></li><li><a href="#the-rail-and-the-overview" class="table-of-contents__link toc-highlight">Rail and Overview</a></li><li><a href="#content-and-the-point-map" class="table-of-contents__link toc-highlight">Content and the point map</a></li><li><a href="#the-context-hub" class="table-of-contents__link toc-highlight">Context hub</a></li><li><a href="#exploring-the-context" class="table-of-contents__link toc-highlight">Exploring the context</a></li><li><a href="#the-feed-of-recorded-context-operations" class="table-of-contents__link toc-highlight">Feed of recorded context operations</a></li><li><a href="#decide" class="table-of-contents__link toc-highlight">Decide</a></li><li><a href="#sharing-and-the-ladder-of-reach" class="table-of-contents__link toc-highlight">Sharing and the ladder of reach</a></li><li><a href="#connecting-an-assistant" class="table-of-contents__link toc-highlight">Connecting an assistant</a></li><li><a href="#governance-editing" class="table-of-contents__link toc-highlight">Governance editing</a></li><li><a href="#the-block-cache-follows-the-files" class="table-of-contents__link toc-highlight">Block cache sync</a></li><li><a href="#runs-go-through-the-up-venue" class="table-of-contents__link toc-highlight">Runs through the up venue</a></li><li><a href="#tools-are-described-in-the-flow-editor-flows-run-through-the-runner" class="table-of-contents__link toc-highlight">Tools in the flow editor and flows in the runner</a></li><li><a href="#the-sample-project" class="table-of-contents__link toc-highlight">Sample project</a></li><li><a href="#three-faces-one-record" class="table-of-contents__link toc-highlight">Face parity record</a></li><li><a href="#the-frontend-consumes-the-workspace-packages" class="table-of-contents__link toc-highlight">Shared frontend packages</a></li><li><a href="#configuration-lives-in-two-roots" class="table-of-contents__link toc-highlight">Configuration roots</a></li><li><a href="#it-reuses-framework-primitives-rather-than-re-deriving-them" class="table-of-contents__link toc-highlight">Reuse of framework primitives</a></li><li><a href="#distribution" class="table-of-contents__link toc-highlight">Distribution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-19 04:43 UTC · 6813960</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/kapi-desktop.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/surfaces/kapi-cli"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">The kapi CLI</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/surfaces/agent-surfaces"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Agent surfaces: MCP and skills</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#stack-and-module-boundary" class="table-of-contents__link toc-highlight">Stack and module boundary</a></li><li><a href="#one-bound-service-many-open-projects" class="table-of-contents__link toc-highlight">One bound service for many open projects</a></li><li><a href="#every-edit-is-a-change-set" class="table-of-contents__link toc-highlight">Edits as change sets</a></li><li><a href="#the-app-opens-on-the-workspace" class="table-of-contents__link toc-highlight">Workspace home</a></li><li><a href="#the-rail-and-the-overview" class="table-of-contents__link toc-highlight">Rail and Overview</a></li><li><a href="#content-and-the-point-map" class="table-of-contents__link toc-highlight">Content and the point map</a></li><li><a href="#the-context-hub" class="table-of-contents__link toc-highlight">Context hub</a></li><li><a href="#exploring-the-context" class="table-of-contents__link toc-highlight">Exploring the context</a></li><li><a href="#the-feed-of-recorded-context-operations" class="table-of-contents__link toc-highlight">Feed of recorded context operations</a></li><li><a href="#decide" class="table-of-contents__link toc-highlight">Decide</a></li><li><a href="#sharing-and-the-ladder-of-reach" class="table-of-contents__link toc-highlight">Sharing and the ladder of reach</a></li><li><a href="#connecting-an-assistant" class="table-of-contents__link toc-highlight">Connecting an assistant</a></li><li><a href="#governance-editing" class="table-of-contents__link toc-highlight">Governance editing</a></li><li><a href="#the-block-cache-follows-the-files" class="table-of-contents__link toc-highlight">Block cache sync</a></li><li><a href="#runs-go-through-the-up-venue" class="table-of-contents__link toc-highlight">Local or remote runs</a></li><li><a href="#tools-are-described-in-the-flow-editor-flows-run-through-the-runner" class="table-of-contents__link toc-highlight">Tools in the flow editor and flows in the runner</a></li><li><a href="#the-sample-project" class="table-of-contents__link toc-highlight">Sample project</a></li><li><a href="#three-faces-one-record" class="table-of-contents__link toc-highlight">Face parity record</a></li><li><a href="#the-frontend-consumes-the-workspace-packages" class="table-of-contents__link toc-highlight">Shared frontend packages</a></li><li><a href="#configuration-lives-in-two-roots" class="table-of-contents__link toc-highlight">Configuration roots</a></li><li><a href="#it-reuses-framework-primitives-rather-than-re-deriving-them" class="table-of-contents__link toc-highlight">Reuse of framework primitives</a></li><li><a href="#distribution" class="table-of-contents__link toc-highlight">Distribution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-19 07:04 UTC · 46de084</div></div></div></footer></div>
 </body>
 </html>
