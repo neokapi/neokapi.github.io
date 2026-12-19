@@ -3,384 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ | neokapi"><meta data-rh="true" name="description" content="A typed builder renders every prompt kapi sends from attributed sections. Batch size comes from how much a model can emit, with no fixed number to configure. The reply is JSON keyed by id, and a truncated reply is reported as a signal and never saved as a translation."><meta data-rh="true" property="og:description" content="A typed builder renders every prompt kapi sends from attributed sections. Batch size comes from how much a model can emit, with no fixed number to configure. The reply is JSON keyed by id, and a truncated reply is reported as a signal and never saved as a translation."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,prompts,batching,output tokens,truncation,prompt injection,structured output"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/multilingual/prompts-and-batching" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Multilingual","item":"https://neokapi.github.io/next/qpa/contribute/architecture/multilingual"},{"@type":"ListItem","position":3,"name":"P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣","item":"https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.34d113d4.css">
-<script src="/next/qpa/assets/js/runtime~main.2959f82b.js" defer="defer"></script>
-<script src="/next/qpa/assets/js/main.7e8d4c85.js" defer="defer"></script>
+<title data-rh="true">P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ | neokapi"><meta data-rh="true" name="description" content="Ạ ṭỵp̣ẹḍ ḅụịḷḍẹṛ ṛẹṇḍẹṛṣ ẹṿẹṛỵ p̣ṛọṃp̣ṭ kapi ṣẹṇḍṣ f̣ṛọṃ ạṭṭṛịḅụṭẹḍ ṣẹçṭịọṇṣ. Ḅạṭçḥ ṣịẓẹ çọṃẹṣ f̣ṛọṃ ḥọẉ ṃụçḥ ạ ṃọḍẹḷ çạṇ ẹṃịṭ, ẉịṭḥ ṇọ f̣ịx̣ẹḍ ṇụṃḅẹṛ ṭọ çọṇf̣ịg̣ụṛẹ. Ṭḥẹ ṛẹp̣ḷỵ ịṣ J̣ṢỌṆ ḳẹỵẹḍ ḅỵ ịḍ, ạṇḍ ạ ṭṛụṇçạṭẹḍ ṛẹp̣ḷỵ ịṣ ṛẹp̣ọṛṭẹḍ ạṣ ạ ṣịg̣ṇạḷ ạṇḍ ṇẹṿẹṛ ṣạṿẹḍ ạṣ ạ ṭṛạṇṣḷạṭịọṇ."><meta data-rh="true" property="og:description" content="Ạ ṭỵp̣ẹḍ ḅụịḷḍẹṛ ṛẹṇḍẹṛṣ ẹṿẹṛỵ p̣ṛọṃp̣ṭ kapi ṣẹṇḍṣ f̣ṛọṃ ạṭṭṛịḅụṭẹḍ ṣẹçṭịọṇṣ. Ḅạṭçḥ ṣịẓẹ çọṃẹṣ f̣ṛọṃ ḥọẉ ṃụçḥ ạ ṃọḍẹḷ çạṇ ẹṃịṭ, ẉịṭḥ ṇọ f̣ịx̣ẹḍ ṇụṃḅẹṛ ṭọ çọṇf̣ịg̣ụṛẹ. Ṭḥẹ ṛẹp̣ḷỵ ịṣ J̣ṢỌṆ ḳẹỵẹḍ ḅỵ ịḍ, ạṇḍ ạ ṭṛụṇçạṭẹḍ ṛẹp̣ḷỵ ịṣ ṛẹp̣ọṛṭẹḍ ạṣ ạ ṣịg̣ṇạḷ ạṇḍ ṇẹṿẹṛ ṣạṿẹḍ ạṣ ạ ṭṛạṇṣḷạṭịọṇ."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,prompts,batching,output tokens,truncation,prompt injection,structured output"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/multilingual/prompts-and-batching" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/qpa/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Multilingual","item":"https://neokapi.github.io/next/qpa/contribute/architecture/multilingual"},{"@type":"ListItem","position":3,"name":"P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣","item":"https://neokapi.github.io/next/qpa/contribute/architecture/multilingual/prompts-and-batching"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.34d113d4.css">
+<script src="/next/qpa/assets/js/runtime~main.76c3ae0c.js" defer="defer"></script>
+<script src="/next/qpa/assets/js/main.30d7e829.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/next/qpa/img/logo.png"><div class="banner_EhJA" role="note"><span> These pages describe kapi <!-- -->1.5.0-rc9<!-- -->, the release in progress. <a href="/next/qpa/kapi/get-started/installation#beta-channel">Install the beta</a> to follow them, or read the<!-- --> <a href="https://neokapi.github.io/">documentation for <!-- -->1.4.0</a>. </span></div><div role="region" aria-label="Skip to main content"><a class="skipToContent_saRQ" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/next/qpa/"><div class="navbar__logo"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_KZyV themedComponent--light_NdW1"><img src="/next/qpa/img/logo.png" alt="neokapi" class="themedComponent_KZyV themedComponent--dark_CM56"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/next/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/next/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/next/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/next/qpa/learn/mart-formats">The content engine</a></li><li class=""><hr class="dropdown-separator"></li><li><a class="dropdown__link" href="/next/qpa/learn/flow-workspace">Flow workspace</a></li><li><a class="dropdown__link" href="/next/qpa/learn/segmentation">Segmentation</a></li><li><a class="dropdown__link" href="/next/qpa/learn/conversion">File conversion</a></li><li><a class="dropdown__link" href="/next/qpa/learn/structure">Structure and layout</a></li><li><a class="dropdown__link" href="/next/qpa/learn/vision">Vision</a></li><li><a class="dropdown__link" href="/next/qpa/learn/media">Audio and video</a></li><li><a class="dropdown__link" href="/next/qpa/learn/kbf-anatomy">Bundle anatomy</a></li><li><a class="dropdown__link" href="/next/qpa/learn/free-terminal">Free terminal</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/next/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/next/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/next/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/next/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/next/qpa/reference/project-file">Project file</a></li><li><a class="dropdown__link" href="/next/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/next/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/next/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/next/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/next/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/next/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/next/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/tool-authoring">Extending the framework</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/architecture/index">Architecture decisions</a></li><li><a class="dropdown__link" href="/next/qpa/contribute/implementation/index">Implementation notes</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Next</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="https://neokapi.github.io/contribute/architecture/multilingual/prompts-and-batching">Stable <!-- -->1.4.0</a></li><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_S1sb"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/next/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/next/nb/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/next/qps/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/next/qpa/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_ttkz colorModeToggle_BXTw"><button class="clean-btn toggleButton_Mg0g toggleButtonDisabled_G6B_" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ax7O lightToggleIcon_a66p"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ax7O darkToggleIcon_faNn"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_Ax7O systemToggleIcon_D4Ry"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_uCmx"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_U5l1"><div class="docsWrapper_LFyj"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_xpMd" type="button"></button><div class="docRoot_ksZa"><aside class="theme-doc-sidebar-container docSidebarContainer_JrSz"><div class="sidebarViewport_yxLW"><div class="sidebar_ezJA"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_NH3e"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link"><span class="categoryLinkLabel_WKAX">Concepts</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/architecture"><span class="linkLabel_jR2S">Ạṛçḥịṭẹçṭụṛẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/concepts"><span class="linkLabel_jR2S">Çọṇçẹp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-model"><span class="linkLabel_jR2S">Çọṇṭẹṇṭ Ṃọḍẹḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/inline-formatting"><span class="linkLabel_jR2S">Ịṇḷịṇẹ F̣ọṛṃạṭṭịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/vocabularies"><span class="linkLabel_jR2S">Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/formats"><span class="linkLabel_jR2S">F̣ọṛṃạṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/format-maturity"><span class="categoryLinkLabel_WKAX">Format support &amp; maturity</span></a><button aria-label="Expand sidebar category &#x27;Format support &amp; maturity&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/tools"><span class="linkLabel_jR2S">Ṭọọḷṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/flows"><span class="linkLabel_jR2S">F̣ḷọẉṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/pipeline"><span class="linkLabel_jR2S">P̣ịp̣ẹḷịṇẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-memory"><span class="linkLabel_jR2S">Çọṇṭẹṇṭ ṃẹṃọṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/terminology"><span class="linkLabel_jR2S">Ṭẹṛṃịṇọḷọg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/content-preparation"><span class="linkLabel_jR2S">Çọṇṭẹṇṭ p̣ṛẹp̣ạṛạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/segmentation"><span class="linkLabel_jR2S">Ṣẹg̣ṃẹṇṭạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/translation"><span class="linkLabel_jR2S">Ṭṛạṇṣḷạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/prompts"><span class="linkLabel_jR2S">P̣ṛọṃp̣ṭṣ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/framework/checks"><span class="categoryLinkLabel_WKAX">Checks</span></a><button aria-label="Expand sidebar category &#x27;Checks&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/framework/redaction"><span class="linkLabel_jR2S">Ṛẹḍạçṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/next/qpa/framework/go-quickstart"><span class="categoryLinkLabel_WKAX">Integration &amp; migration</span></a></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item sidebar-section-heading"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link"><span class="categoryLinkLabel_WKAX">Extending the Framework</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tool-authoring"><span class="linkLabel_jR2S">Ṭọọḷ Ạụṭḥọṛịṇg̣ ẉịṭḥ P̣ạṛạṃẹṭẹṛ Ṣçḥẹṃạṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/flow-authoring"><span class="linkLabel_jR2S">ỴẠṂḶ F̣ḷọẉ Ạụṭḥọṛịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/script-step"><span class="linkLabel_jR2S">J̣ạṿạṢçṛịp̣ṭ Ṣçṛịp̣ṭ Ṣṭẹp̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/formats"><span class="linkLabel_jR2S">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ F̣ọṛṃạṭ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/tools"><span class="linkLabel_jR2S">Ịṃp̣ḷẹṃẹṇṭịṇg̣ ạ Ṭọọḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/plugins"><span class="linkLabel_jR2S">P̣ḷụg̣ịṇ Ṣỵṣṭẹṃ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/testing"><span class="linkLabel_jR2S">Ṭẹṣṭịṇg̣ Ṣṭṛạṭẹg̣ỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/graph"><span class="linkLabel_jR2S">Ģṛạp̣ḥ Ṣṭọṛẹ Ḷịḅṛạṛỵ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/vocabularies"><span class="linkLabel_jR2S">Ạụṭḥọṛịṇg̣ Ṿọçạḅụḷạṛịẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/interfaces"><span class="linkLabel_jR2S">Ịṇṭẹṛf̣ạçẹ Ṛẹf̣ẹṛẹṇçẹ</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist menu__link--active" href="/next/qpa/contribute/architecture/index"><span class="categoryLinkLabel_WKAX">Architecture Decisions</span></a><button aria-label="Collapse sidebar category &#x27;Architecture Decisions&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/index"><span class="linkLabel_jR2S">Ạṛçḥịṭẹçṭụṛẹ Ḍẹçịṣịọṇṣ Ọṿẹṛṿịẹẉ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/foundations"><span class="categoryLinkLabel_WKAX">Foundations</span></a><button aria-label="Expand sidebar category &#x27;Foundations&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/engine"><span class="categoryLinkLabel_WKAX">Engine</span></a><button aria-label="Expand sidebar category &#x27;Engine&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/context"><span class="categoryLinkLabel_WKAX">Context</span></a><button aria-label="Expand sidebar category &#x27;Context&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/surfaces"><span class="categoryLinkLabel_WKAX">Surfaces</span></a><button aria-label="Expand sidebar category &#x27;Surfaces&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist menu__link--active" tabindex="0" href="/next/qpa/contribute/architecture/multilingual"><span class="categoryLinkLabel_WKAX">Multilingual</span></a><button aria-label="Collapse sidebar category &#x27;Multilingual&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/bilingual-interop"><span class="linkLabel_jR2S">Ḅịḷịṇg̣ụạḷ f̣ọṛṃạṭ ịṇṭẹṛọp̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/segmentation"><span class="linkLabel_jR2S">Ṣẹg̣ṃẹṇṭạṭịọṇ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/multimodal-content"><span class="linkLabel_jR2S">Ṃụḷṭịṃọḍạḷ çọṇṭẹṇṭ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/math-and-equations"><span class="linkLabel_jR2S">Ṃạṭḥ ạṇḍ ẹq̣ụạṭịọṇṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/prompts-and-batching"><span class="linkLabel_jR2S">P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/content-packages"><span class="linkLabel_jR2S">Çọṇṭẹṇṭ p̣ạçḳạg̣ẹṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/next/qpa/contribute/architecture/multilingual/metadata-i18n"><span class="linkLabel_jR2S">Ṃẹṭạḍạṭạ ịṇ ọṭḥẹṛ ḷạṇg̣ụạg̣ẹṣ</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/assurance"><span class="categoryLinkLabel_WKAX">Assurance</span></a><button aria-label="Expand sidebar category &#x27;Assurance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" tabindex="0" href="/next/qpa/contribute/architecture/server"><span class="categoryLinkLabel_WKAX">Server</span></a><button aria-label="Expand sidebar category &#x27;Server&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_fvuh menu__link menu__link--sublist" href="/next/qpa/contribute/implementation/index"><span class="categoryLinkLabel_WKAX">Implementation Notes</span></a><button aria-label="Expand sidebar category &#x27;Implementation Notes&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></nav></div></div></aside><main class="docMainContainer_INz1"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_Bk3x"><div class="docItemContainer_EyPB"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_rDKe" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/next/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_r_sU"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/index"><span>Architecture Decisions</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/next/qpa/contribute/architecture/multilingual"><span>Multilingual</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣</span></li></ul></nav><div class="tocCollapsible_Y9BQ theme-doc-toc-mobile tocMobile_RUn8"><button type="button" class="clean-btn tocCollapsibleButton_ncrG">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣</h1></header>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-three-questions">Design questions<a href="#the-three-questions" class="hash-link" aria-label="Direct link to Design questions" title="Direct link to Design questions" translate="no">​</a></h2>
-<p>kapi sends a user&#x27;s content to a language model for them. This raises three
-design questions. If each place in the code handles them separately, the same
-defect appears in three places:</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-three-questions">Ḍẹṣịg̣ṇ q̣ụẹṣṭịọṇṣ<a href="#the-three-questions" class="hash-link" aria-label="Direct link to Ḍẹṣịg̣ṇ q̣ụẹṣṭịọṇṣ" title="Direct link to Ḍẹṣịg̣ṇ q̣ụẹṣṭịọṇṣ" translate="no">​</a></h2>
+<p>kapi ṣẹṇḍṣ ạ ụṣẹṛ&#x27;ṣ çọṇṭẹṇṭ ṭọ ạ ḷạṇg̣ụạg̣ẹ ṃọḍẹḷ f̣ọṛ ṭḥẹṃ. Ṭḥịṣ ṛạịṣẹṣ ṭḥṛẹẹ
+ḍẹṣịg̣ṇ q̣ụẹṣṭịọṇṣ. Ịf̣ ẹạçḥ p̣ḷạçẹ ịṇ ṭḥẹ çọḍẹ ḥạṇḍḷẹṣ ṭḥẹṃ ṣẹp̣ạṛạṭẹḷỵ, ṭḥẹ ṣạṃẹ
+ḍẹf̣ẹçṭ ạp̣p̣ẹạṛṣ ịṇ ṭḥṛẹẹ p̣ḷạçẹṣ:</p>
 <ol>
-<li class=""><strong>What is in a prompt, and who owns each part of it?</strong> If a prompt is written
-inline where it is called, the user, the docs and the tests cannot see it.</li>
-<li class=""><strong>How much content goes into one call?</strong> A batch size shown as a form field
-asks the user a question that nobody has the information to answer.</li>
-<li class=""><strong>What happens when the content is hostile, or only looks hostile?</strong> If kapi
-sends a numbered block of text and maps the reply back by position, the
-content can imitate the numbering.</li>
+<li class=""><strong>Ẉḥạṭ ịṣ ịṇ ạ p̣ṛọṃp̣ṭ, ạṇḍ ẉḥọ ọẉṇṣ ẹạçḥ p̣ạṛṭ ọf̣ ịṭ?</strong> Ịf̣ ạ p̣ṛọṃp̣ṭ ịṣ ẉṛịṭṭẹṇ
+ịṇḷịṇẹ ẉḥẹṛẹ ịṭ ịṣ çạḷḷẹḍ, ṭḥẹ ụṣẹṛ, ṭḥẹ ḍọçṣ ạṇḍ ṭḥẹ ṭẹṣṭṣ çạṇṇọṭ ṣẹẹ ịṭ.</li>
+<li class=""><strong>Ḥọẉ ṃụçḥ çọṇṭẹṇṭ g̣ọẹṣ ịṇṭọ ọṇẹ çạḷḷ?</strong> Ạ ḅạṭçḥ ṣịẓẹ ṣḥọẉṇ ạṣ ạ f̣ọṛṃ f̣ịẹḷḍ
+ạṣḳṣ ṭḥẹ ụṣẹṛ ạ q̣ụẹṣṭịọṇ ṭḥạṭ ṇọḅọḍỵ ḥạṣ ṭḥẹ ịṇf̣ọṛṃạṭịọṇ ṭọ ạṇṣẉẹṛ.</li>
+<li class=""><strong>Ẉḥạṭ ḥạp̣p̣ẹṇṣ ẉḥẹṇ ṭḥẹ çọṇṭẹṇṭ ịṣ ḥọṣṭịḷẹ, ọṛ ọṇḷỵ ḷọọḳṣ ḥọṣṭịḷẹ?</strong> Ịf̣ kapi
+ṣẹṇḍṣ ạ ṇụṃḅẹṛẹḍ ḅḷọçḳ ọf̣ ṭẹx̣ṭ ạṇḍ ṃạp̣ṣ ṭḥẹ ṛẹp̣ḷỵ ḅạçḳ ḅỵ p̣ọṣịṭịọṇ, ṭḥẹ
+çọṇṭẹṇṭ çạṇ ịṃịṭạṭẹ ṭḥẹ ṇụṃḅẹṛịṇg̣.</li>
 </ol>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="prompts-are-rendered-by-a-typed-builder">The prompt builder<a href="#prompts-are-rendered-by-a-typed-builder" class="hash-link" aria-label="Direct link to The prompt builder" title="Direct link to The prompt builder" translate="no">​</a></h2>
-<p>A typed builder in <code>core/ai/prompt</code> renders every prompt kapi sends from
-<strong>attributed sections</strong>. Each section has a kind (task, constraint,
-instruction, voice, terminology from the terms store, context, and the content
-itself) and an origin that records what produced it. Every call also has a
-<strong>prompt id</strong>, so kapi cannot use someone&#x27;s content without a label.</p>
-<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:795px"><svg viewBox="0 0 795 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: typed builder then one rendering then config fingerprint"><defs><marker id="kdx-arrow-_R_1mhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="45" width="228" height="58" rx="9" class="kdx-box"></rect><text x="128" y="68" text-anchor="middle" font-size="12.5" class="kdx-label">typed builder</text><text x="128" y="82" text-anchor="middle" font-size="9" class="kdx-sub">core/ai/prompt</text><text x="128" y="94" text-anchor="middle" font-size="8" class="kdx-chan">attributed sections + origin</text><line x1="242" y1="74" x2="280" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1mhralaqkd_)"></line></g><g><g><text x="405" y="19" text-anchor="middle" font-size="8.5" class="kdx-note">three consumers, one source</text><rect x="303" y="20" width="204" height="108" rx="10" class="kdx-bracket"></rect><g><path d="M284,74 L310,39" class="kdx-thin kdx-thin--t"></path><path d="M500,39 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="26" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="38" text-anchor="middle" font-size="10.5" class="kdx-label">the call</text><text x="405" y="49" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">provider-neutral turns</text></g><g><path d="M284,74 L310,74" class="kdx-thin kdx-thin--t"></path><path d="M500,74 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="61" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="73" text-anchor="middle" font-size="10.5" class="kdx-label">--explain-prompts</text><text x="405" y="84" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">attributed, per run</text></g><g><path d="M284,74 L310,109" class="kdx-thin kdx-thin--t"></path><path d="M500,109 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="96" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="108" text-anchor="middle" font-size="10.5" class="kdx-label">/reference/prompts</text><text x="405" y="119" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">generated + drift-gated</text></g></g><line x1="526" y1="74" x2="564" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1mhralaqkd_)"></line></g><g><rect x="568" y="45" width="213" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="674.5" y="73" text-anchor="middle" font-size="12.5" class="kdx-label">config fingerprint</text><text x="674.5" y="87" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">invalidates cached targets</text></g></svg></div></div><p class="kdx-caption">The prompt the binary sends, the prompt the user sees, and the prompt the docs describe are the same object.</p></div>
-<p>This gives three benefits:</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="prompts-are-rendered-by-a-typed-builder">Ṭḥẹ p̣ṛọṃp̣ṭ ḅụịḷḍẹṛ<a href="#prompts-are-rendered-by-a-typed-builder" class="hash-link" aria-label="Direct link to Ṭḥẹ p̣ṛọṃp̣ṭ ḅụịḷḍẹṛ" title="Direct link to Ṭḥẹ p̣ṛọṃp̣ṭ ḅụịḷḍẹṛ" translate="no">​</a></h2>
+<p>Ạ ṭỵp̣ẹḍ ḅụịḷḍẹṛ ịṇ <code>çọṛẹ/ạị/p̣ṛọṃp̣ṭ</code> ṛẹṇḍẹṛṣ ẹṿẹṛỵ p̣ṛọṃp̣ṭ kapi ṣẹṇḍṣ f̣ṛọṃ
+<strong>ạṭṭṛịḅụṭẹḍ ṣẹçṭịọṇṣ</strong>. Ẹạçḥ ṣẹçṭịọṇ ḥạṣ ạ ḳịṇḍ (ṭạṣḳ, çọṇṣṭṛạịṇṭ,
+ịṇṣṭṛụçṭịọṇ, ṿọịçẹ, ṭẹṛṃịṇọḷọg̣ỵ f̣ṛọṃ ṭḥẹ ṭẹṛṃṣ ṣṭọṛẹ, çọṇṭẹx̣ṭ, ạṇḍ ṭḥẹ çọṇṭẹṇṭ
+ịṭṣẹḷf̣) ạṇḍ ạṇ ọṛịg̣ịṇ ṭḥạṭ ṛẹçọṛḍṣ ẉḥạṭ p̣ṛọḍụçẹḍ ịṭ. Ẹṿẹṛỵ çạḷḷ ạḷṣọ ḥạṣ ạ
+<strong>p̣ṛọṃp̣ṭ ịḍ</strong>, ṣọ kapi çạṇṇọṭ ụṣẹ ṣọṃẹọṇẹ&#x27;ṣ çọṇṭẹṇṭ ẉịṭḥọụṭ ạ ḷạḅẹḷ.</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:795px"><svg viewBox="0 0 795 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: typed builder then one rendering then config fingerprint"><defs><marker id="kdx-arrow-_R_1mhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="45" width="228" height="58" rx="9" class="kdx-box"></rect><text x="128" y="68" text-anchor="middle" font-size="12.5" class="kdx-label">typed builder</text><text x="128" y="82" text-anchor="middle" font-size="9" class="kdx-sub">core/ai/prompt</text><text x="128" y="94" text-anchor="middle" font-size="8" class="kdx-chan">attributed sections + origin</text><line x1="242" y1="74" x2="280" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1mhralaqkd_)"></line></g><g><g><text x="405" y="19" text-anchor="middle" font-size="8.5" class="kdx-note">three consumers, one source</text><rect x="303" y="20" width="204" height="108" rx="10" class="kdx-bracket"></rect><g><path d="M284,74 L310,39" class="kdx-thin kdx-thin--t"></path><path d="M500,39 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="26" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="38" text-anchor="middle" font-size="10.5" class="kdx-label">the call</text><text x="405" y="49" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">provider-neutral turns</text></g><g><path d="M284,74 L310,74" class="kdx-thin kdx-thin--t"></path><path d="M500,74 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="61" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="73" text-anchor="middle" font-size="10.5" class="kdx-label">--explain-prompts</text><text x="405" y="84" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">attributed, per run</text></g><g><path d="M284,74 L310,109" class="kdx-thin kdx-thin--t"></path><path d="M500,109 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="96" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="108" text-anchor="middle" font-size="10.5" class="kdx-label">/reference/prompts</text><text x="405" y="119" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">generated + drift-gated</text></g></g><line x1="526" y1="74" x2="564" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1mhralaqkd_)"></line></g><g><rect x="568" y="45" width="213" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="674.5" y="73" text-anchor="middle" font-size="12.5" class="kdx-label">config fingerprint</text><text x="674.5" y="87" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">invalidates cached targets</text></g></svg></div></div><p class="kdx-caption">Ṭḥẹ p̣ṛọṃp̣ṭ ṭḥẹ ḅịṇạṛỵ ṣẹṇḍṣ, ṭḥẹ p̣ṛọṃp̣ṭ ṭḥẹ ụṣẹṛ ṣẹẹṣ, ạṇḍ ṭḥẹ p̣ṛọṃp̣ṭ ṭḥẹ ḍọçṣ ḍẹṣçṛịḅẹ ạṛẹ ṭḥẹ ṣạṃẹ ọḅj̣ẹçṭ.</p></div>
+<p>Ṭḥịṣ g̣ịṿẹṣ ṭḥṛẹẹ ḅẹṇẹf̣ịṭṣ:</p>
 <ul>
-<li class=""><strong><code>--explain-prompts</code></strong> shows the exact prompt of a real run. Each section is
-attributed to what produced it. The bare flag prints to stderr. With a path,
-it writes the exchanges as JSON.</li>
-<li class=""><strong>The <a class="" href="/next/qpa/reference/prompts">prompt reference</a> is generated</strong> from the same
-builders the binary uses. A CI drift check fails the build when the committed
-reference does not match. The docs therefore cannot describe a prompt kapi
-does not send. A hand-written page could, and a reader would not see the
-errors. For example, it could claim that a prompt includes surrounding blocks
-or memory matches when it does not.</li>
-<li class=""><strong>The prompt&#x27;s contract is fingerprinted</strong> into the translate config. kapi
-reuses a stored translation only while the prompt still asks the model for
-the same thing (<a href="#the-reuse-key-is-the-contract-not-the-wording" class="">The reuse key</a>).</li>
+<li class=""><strong><code>--ẹx̣p̣ḷạịṇ-p̣ṛọṃp̣ṭṣ</code></strong> ṣḥọẉṣ ṭḥẹ ẹx̣ạçṭ p̣ṛọṃp̣ṭ ọf̣ ạ ṛẹạḷ ṛụṇ. Ẹạçḥ ṣẹçṭịọṇ ịṣ
+ạṭṭṛịḅụṭẹḍ ṭọ ẉḥạṭ p̣ṛọḍụçẹḍ ịṭ. Ṭḥẹ ḅạṛẹ f̣ḷạg̣ p̣ṛịṇṭṣ ṭọ ṣṭḍẹṛṛ. Ẉịṭḥ ạ p̣ạṭḥ,
+ịṭ ẉṛịṭẹṣ ṭḥẹ ẹx̣çḥạṇg̣ẹṣ ạṣ J̣ṢỌṆ.</li>
+<li class=""><strong>Ṭḥẹ <a class="" href="/next/qpa/reference/prompts">p̣ṛọṃp̣ṭ ṛẹf̣ẹṛẹṇçẹ</a> ịṣ g̣ẹṇẹṛạṭẹḍ</strong> f̣ṛọṃ ṭḥẹ ṣạṃẹ
+ḅụịḷḍẹṛṣ ṭḥẹ ḅịṇạṛỵ ụṣẹṣ. Ạ ÇỊ ḍṛịf̣ṭ çḥẹçḳ f̣ạịḷṣ ṭḥẹ ḅụịḷḍ ẉḥẹṇ ṭḥẹ çọṃṃịṭṭẹḍ
+ṛẹf̣ẹṛẹṇçẹ ḍọẹṣ ṇọṭ ṃạṭçḥ. Ṭḥẹ ḍọçṣ ṭḥẹṛẹf̣ọṛẹ çạṇṇọṭ ḍẹṣçṛịḅẹ ạ p̣ṛọṃp̣ṭ kapi
+ḍọẹṣ ṇọṭ ṣẹṇḍ. Ạ ḥạṇḍ-ẉṛịṭṭẹṇ p̣ạg̣ẹ çọụḷḍ, ạṇḍ ạ ṛẹạḍẹṛ ẉọụḷḍ ṇọṭ ṣẹẹ ṭḥẹ
+ẹṛṛọṛṣ. F̣ọṛ ẹx̣ạṃp̣ḷẹ, ịṭ çọụḷḍ çḷạịṃ ṭḥạṭ ạ p̣ṛọṃp̣ṭ ịṇçḷụḍẹṣ ṣụṛṛọụṇḍịṇg̣ ḅḷọçḳṣ
+ọṛ ṃẹṃọṛỵ ṃạṭçḥẹṣ ẉḥẹṇ ịṭ ḍọẹṣ ṇọṭ.</li>
+<li class=""><strong>Ṭḥẹ p̣ṛọṃp̣ṭ&#x27;ṣ çọṇṭṛạçṭ ịṣ f̣ịṇg̣ẹṛp̣ṛịṇṭẹḍ</strong> ịṇṭọ ṭḥẹ ṭṛạṇṣḷạṭẹ çọṇf̣ịg̣. kapi
+ṛẹụṣẹṣ ạ ṣṭọṛẹḍ ṭṛạṇṣḷạṭịọṇ ọṇḷỵ ẉḥịḷẹ ṭḥẹ p̣ṛọṃp̣ṭ ṣṭịḷḷ ạṣḳṣ ṭḥẹ ṃọḍẹḷ f̣ọṛ
+ṭḥẹ ṣạṃẹ ṭḥịṇg̣ (<a href="#the-reuse-key-is-the-contract-not-the-wording" class="">Ṭḥẹ ṛẹụṣẹ ḳẹỵ</a>).</li>
 </ul>
-<p>It follows that <strong>prompts never differ by provider</strong>. Providers differ in
-<em>mechanism</em> (one constrains output with a grammar, another with a
-response-format parameter) and in <em>capability</em> (schema subsets, output
-ceilings). The structured-chat interface and a declared limits record handle
-these differences (<a class="" href="/next/qpa/contribute/architecture/engine/model-providers">Model and translation providers</a>).
-kapi never rewords a prompt to handle them. A prompt for one provider would
-bypass the drift check, the reference and the fingerprint together. One
-provider could then send a different translate prompt from all the others, and
-nothing would report it.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-reuse-key-is-the-contract-not-the-wording">The reuse key<a href="#the-reuse-key-is-the-contract-not-the-wording" class="hash-link" aria-label="Direct link to The reuse key" title="Direct link to The reuse key" translate="no">​</a></h2>
-<p>kapi reuses a stored AI translation when its reuse key matches the key the run
-computes. The key hashes the inputs that affect the translation. It leaves out
-the wording of the prompt:</p>
-<table><thead><tr><th>Changes the key, so the translation is drafted again</th><th>Leaves the key unchanged, so the translation is reused</th></tr></thead><tbody><tr><td>the source text (the block&#x27;s own content key)</td><td>a rewording of the prompt&#x27;s instructions</td></tr><tr><td>the locales and the recipe&#x27;s instruction</td><td>a rewording of the voice section</td></tr><tr><td>the voice profile&#x27;s content (<code>profile.VoiceKey</code>)</td><td>a provider-neutral change to how turns are laid out</td></tr><tr><td>the term rules and the terms kept verbatim</td><td></td></tr><tr><td>the provider and the model</td><td></td></tr><tr><td>the neighbour context and reuse switches</td><td></td></tr><tr><td>the prompt contract (<code>prompt.TranslateContract</code>)</td><td></td></tr></tbody></table>
-<p>The <strong>prompt contract</strong> is the version of what the translate prompt asks of the
-model: the task, the constraints, and the shape of the reply. A golden test
-stores the rendered prompt. It fails on any change to it until the author
-records the change either as wording (the contract stays the same) or as a
-contract change (after raising the version). The contract therefore never
-changes, or stays the same, by accident.</p>
-<p>The voice section has its own pair of functions.
-<code>profile.RenderVoiceGuideCompact</code> produces the prompt&#x27;s wording of a voice
-profile. <code>profile.VoiceKey</code> renders the same fields in a frozen form, fixed by
-a golden test. The reuse key and the context fingerprint read
-<code>profile.VoiceKey</code> (<a class="" href="/next/qpa/contribute/architecture/context/freshness">Freshness</a>). If you reword the voice
-section, kapi still reuses every stored translation and marks none as stale. A
-new profile field that reaches the prompt must also reach the key. A test
-checks this one field at a time.</p>
-<p>When a translation was made under an older contract, a person decides what to
-do. kapi never drafts it again automatically:</p>
+<p>Ịṭ f̣ọḷḷọẉṣ ṭḥạṭ <strong>p̣ṛọṃp̣ṭṣ ṇẹṿẹṛ ḍịf̣f̣ẹṛ ḅỵ p̣ṛọṿịḍẹṛ</strong>. P̣ṛọṿịḍẹṛṣ ḍịf̣f̣ẹṛ ịṇ
+<em>ṃẹçḥạṇịṣṃ</em> (ọṇẹ çọṇṣṭṛạịṇṣ ọụṭp̣ụṭ ẉịṭḥ ạ g̣ṛạṃṃạṛ, ạṇọṭḥẹṛ ẉịṭḥ ạ
+ṛẹṣp̣ọṇṣẹ-f̣ọṛṃạṭ p̣ạṛạṃẹṭẹṛ) ạṇḍ ịṇ <em>çạp̣ạḅịḷịṭỵ</em> (ṣçḥẹṃạ ṣụḅṣẹṭṣ, ọụṭp̣ụṭ
+çẹịḷịṇg̣ṣ). Ṭḥẹ ṣṭṛụçṭụṛẹḍ-çḥạṭ ịṇṭẹṛf̣ạçẹ ạṇḍ ạ ḍẹçḷạṛẹḍ ḷịṃịṭṣ ṛẹçọṛḍ ḥạṇḍḷẹ
+ṭḥẹṣẹ ḍịf̣f̣ẹṛẹṇçẹṣ (<a class="" href="/next/qpa/contribute/architecture/engine/model-providers">Ṃọḍẹḷ ạṇḍ ṭṛạṇṣḷạṭịọṇ p̣ṛọṿịḍẹṛṣ</a>).
+kapi ṇẹṿẹṛ ṛẹẉọṛḍṣ ạ p̣ṛọṃp̣ṭ ṭọ ḥạṇḍḷẹ ṭḥẹṃ. Ạ p̣ṛọṃp̣ṭ f̣ọṛ ọṇẹ p̣ṛọṿịḍẹṛ ẉọụḷḍ
+ḅỵp̣ạṣṣ ṭḥẹ ḍṛịf̣ṭ çḥẹçḳ, ṭḥẹ ṛẹf̣ẹṛẹṇçẹ ạṇḍ ṭḥẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ ṭọg̣ẹṭḥẹṛ. Ọṇẹ
+p̣ṛọṿịḍẹṛ çọụḷḍ ṭḥẹṇ ṣẹṇḍ ạ ḍịf̣f̣ẹṛẹṇṭ ṭṛạṇṣḷạṭẹ p̣ṛọṃp̣ṭ f̣ṛọṃ ạḷḷ ṭḥẹ ọṭḥẹṛṣ, ạṇḍ
+ṇọṭḥịṇg̣ ẉọụḷḍ ṛẹp̣ọṛṭ ịṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-reuse-key-is-the-contract-not-the-wording">Ṭḥẹ ṛẹụṣẹ ḳẹỵ<a href="#the-reuse-key-is-the-contract-not-the-wording" class="hash-link" aria-label="Direct link to Ṭḥẹ ṛẹụṣẹ ḳẹỵ" title="Direct link to Ṭḥẹ ṛẹụṣẹ ḳẹỵ" translate="no">​</a></h2>
+<p>kapi ṛẹụṣẹṣ ạ ṣṭọṛẹḍ ẠỊ ṭṛạṇṣḷạṭịọṇ ẉḥẹṇ ịṭṣ ṛẹụṣẹ ḳẹỵ ṃạṭçḥẹṣ ṭḥẹ ḳẹỵ ṭḥẹ ṛụṇ
+çọṃp̣ụṭẹṣ. Ṭḥẹ ḳẹỵ ḥạṣḥẹṣ ṭḥẹ ịṇp̣ụṭṣ ṭḥạṭ ạf̣f̣ẹçṭ ṭḥẹ ṭṛạṇṣḷạṭịọṇ. Ịṭ ḷẹạṿẹṣ ọụṭ
+ṭḥẹ ẉọṛḍịṇg̣ ọf̣ ṭḥẹ p̣ṛọṃp̣ṭ:</p>
+<table><thead><tr><th>Çḥạṇg̣ẹṣ ṭḥẹ ḳẹỵ, ṣọ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ịṣ ḍṛạf̣ṭẹḍ ạg̣ạịṇ</th><th>Ḷẹạṿẹṣ ṭḥẹ ḳẹỵ ụṇçḥạṇg̣ẹḍ, ṣọ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ịṣ ṛẹụṣẹḍ</th></tr></thead><tbody><tr><td>ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ (ṭḥẹ ḅḷọçḳ&#x27;ṣ ọẉṇ çọṇṭẹṇṭ ḳẹỵ)</td><td>ạ ṛẹẉọṛḍịṇg̣ ọf̣ ṭḥẹ p̣ṛọṃp̣ṭ&#x27;ṣ ịṇṣṭṛụçṭịọṇṣ</td></tr><tr><td>ṭḥẹ ḷọçạḷẹṣ ạṇḍ ṭḥẹ ṛẹçịp̣ẹ&#x27;ṣ ịṇṣṭṛụçṭịọṇ</td><td>ạ ṛẹẉọṛḍịṇg̣ ọf̣ ṭḥẹ ṿọịçẹ ṣẹçṭịọṇ</td></tr><tr><td>ṭḥẹ ṿọịçẹ p̣ṛọf̣ịḷẹ&#x27;ṣ çọṇṭẹṇṭ (<code>p̣ṛọf̣ịḷẹ.ṾọịçẹḲẹỵ</code>)</td><td>ạ p̣ṛọṿịḍẹṛ-ṇẹụṭṛạḷ çḥạṇg̣ẹ ṭọ ḥọẉ ṭụṛṇṣ ạṛẹ ḷạịḍ ọụṭ</td></tr><tr><td>ṭḥẹ ṭẹṛṃ ṛụḷẹṣ ạṇḍ ṭḥẹ ṭẹṛṃṣ ḳẹp̣ṭ ṿẹṛḅạṭịṃ</td><td></td></tr><tr><td>ṭḥẹ p̣ṛọṿịḍẹṛ ạṇḍ ṭḥẹ ṃọḍẹḷ</td><td></td></tr><tr><td>ṭḥẹ ṇẹịg̣ḥḅọụṛ çọṇṭẹx̣ṭ ạṇḍ ṛẹụṣẹ ṣẉịṭçḥẹṣ</td><td></td></tr><tr><td>ṭḥẹ p̣ṛọṃp̣ṭ çọṇṭṛạçṭ (<code>p̣ṛọṃp̣ṭ.ṬṛạṇṣḷạṭẹÇọṇṭṛạçṭ</code>)</td><td></td></tr></tbody></table>
+<p>Ṭḥẹ <strong>p̣ṛọṃp̣ṭ çọṇṭṛạçṭ</strong> ịṣ ṭḥẹ ṿẹṛṣịọṇ ọf̣ ẉḥạṭ ṭḥẹ ṭṛạṇṣḷạṭẹ p̣ṛọṃp̣ṭ ạṣḳṣ ọf̣ ṭḥẹ
+ṃọḍẹḷ: ṭḥẹ ṭạṣḳ, ṭḥẹ çọṇṣṭṛạịṇṭṣ, ạṇḍ ṭḥẹ ṣḥạp̣ẹ ọf̣ ṭḥẹ ṛẹp̣ḷỵ. Ạ g̣ọḷḍẹṇ ṭẹṣṭ
+ṣṭọṛẹṣ ṭḥẹ ṛẹṇḍẹṛẹḍ p̣ṛọṃp̣ṭ. Ịṭ f̣ạịḷṣ ọṇ ạṇỵ çḥạṇg̣ẹ ṭọ ịṭ ụṇṭịḷ ṭḥẹ ạụṭḥọṛ
+ṛẹçọṛḍṣ ṭḥẹ çḥạṇg̣ẹ ẹịṭḥẹṛ ạṣ ẉọṛḍịṇg̣ (ṭḥẹ çọṇṭṛạçṭ ṣṭạỵṣ ṭḥẹ ṣạṃẹ) ọṛ ạṣ ạ
+çọṇṭṛạçṭ çḥạṇg̣ẹ (ạf̣ṭẹṛ ṛạịṣịṇg̣ ṭḥẹ ṿẹṛṣịọṇ). Ṭḥẹ çọṇṭṛạçṭ ṭḥẹṛẹf̣ọṛẹ ṇẹṿẹṛ
+çḥạṇg̣ẹṣ, ọṛ ṣṭạỵṣ ṭḥẹ ṣạṃẹ, ḅỵ ạççịḍẹṇṭ.</p>
+<p>Ṭḥẹ ṿọịçẹ ṣẹçṭịọṇ ḥạṣ ịṭṣ ọẉṇ p̣ạịṛ ọf̣ f̣ụṇçṭịọṇṣ.
+<code>p̣ṛọf̣ịḷẹ.ṚẹṇḍẹṛṾọịçẹĢụịḍẹÇọṃp̣ạçṭ</code> p̣ṛọḍụçẹṣ ṭḥẹ p̣ṛọṃp̣ṭ&#x27;ṣ ẉọṛḍịṇg̣ ọf̣ ạ ṿọịçẹ
+p̣ṛọf̣ịḷẹ. <code>p̣ṛọf̣ịḷẹ.ṾọịçẹḲẹỵ</code> ṛẹṇḍẹṛṣ ṭḥẹ ṣạṃẹ f̣ịẹḷḍṣ ịṇ ạ f̣ṛọẓẹṇ f̣ọṛṃ, f̣ịx̣ẹḍ ḅỵ
+ạ g̣ọḷḍẹṇ ṭẹṣṭ. Ṭḥẹ ṛẹụṣẹ ḳẹỵ ạṇḍ ṭḥẹ çọṇṭẹx̣ṭ f̣ịṇg̣ẹṛp̣ṛịṇṭ ṛẹạḍ
+<code>p̣ṛọf̣ịḷẹ.ṾọịçẹḲẹỵ</code> (<a class="" href="/next/qpa/contribute/architecture/context/freshness">F̣ṛẹṣḥṇẹṣṣ</a>). Ịf̣ ỵọụ ṛẹẉọṛḍ ṭḥẹ ṿọịçẹ
+ṣẹçṭịọṇ, kapi ṣṭịḷḷ ṛẹụṣẹṣ ẹṿẹṛỵ ṣṭọṛẹḍ ṭṛạṇṣḷạṭịọṇ ạṇḍ ṃạṛḳṣ ṇọṇẹ ạṣ ṣṭạḷẹ. Ạ
+ṇẹẉ p̣ṛọf̣ịḷẹ f̣ịẹḷḍ ṭḥạṭ ṛẹạçḥẹṣ ṭḥẹ p̣ṛọṃp̣ṭ ṃụṣṭ ạḷṣọ ṛẹạçḥ ṭḥẹ ḳẹỵ. Ạ ṭẹṣṭ
+çḥẹçḳṣ ṭḥịṣ ọṇẹ f̣ịẹḷḍ ạṭ ạ ṭịṃẹ.</p>
+<p>Ẉḥẹṇ ạ ṭṛạṇṣḷạṭịọṇ ẉạṣ ṃạḍẹ ụṇḍẹṛ ạṇ ọḷḍẹṛ çọṇṭṛạçṭ, ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ ẉḥạṭ ṭọ
+ḍọ. kapi ṇẹṿẹṛ ḍṛạf̣ṭṣ ịṭ ạg̣ạịṇ ạụṭọṃạṭịçạḷḷỵ:</p>
 <ul>
-<li class=""><strong>On this machine</strong>, <code>kapi up</code> prompts at a terminal and otherwise keeps the
-translation. <code>--redraft=keep</code> reuses it and stamps it with the current
-contract. <code>--redraft=redraft</code> drafts it again. <code>kapi up --plan</code> reports the
-count and the cost of drafting them again.</li>
-<li class=""><strong>On a server</strong>, the project setting <code>redraft_on_contract_change</code> controls
-the outcome. <code>ask</code> (the default) waits for a person to choose Keep or
-Translate again. <code>never</code> keeps the translation. <code>always</code> drafts it again at
-the item&#x27;s next job or recheck. On the server venue, <code>kapi up --redraft</code> makes
-the same choice for the project before its run and requires the
-manage-project permission. A connected <code>kapi up --local</code> reads the setting.</li>
+<li class=""><strong>Ọṇ ṭḥịṣ ṃạçḥịṇẹ</strong>, <code>kapi ụp̣</code> p̣ṛọṃp̣ṭṣ ạṭ ạ ṭẹṛṃịṇạḷ ạṇḍ ọṭḥẹṛẉịṣẹ ḳẹẹp̣ṣ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ. <code>--ṛẹḍṛạf̣ṭ=ḳẹẹp̣</code> ṛẹụṣẹṣ ịṭ ạṇḍ ṣṭạṃp̣ṣ ịṭ ẉịṭḥ ṭḥẹ çụṛṛẹṇṭ
+çọṇṭṛạçṭ. <code>--ṛẹḍṛạf̣ṭ=ṛẹḍṛạf̣ṭ</code> ḍṛạf̣ṭṣ ịṭ ạg̣ạịṇ. <code>kapi ụp̣ --p̣ḷạṇ</code> ṛẹp̣ọṛṭṣ ṭḥẹ
+çọụṇṭ ạṇḍ ṭḥẹ çọṣṭ ọf̣ ḍṛạf̣ṭịṇg̣ ṭḥẹṃ ạg̣ạịṇ.</li>
+<li class=""><strong>Ọṇ ạ ṣẹṛṿẹṛ</strong>, ṭḥẹ p̣ṛọj̣ẹçṭ ṣẹṭṭịṇg̣ <code>ṛẹḍṛạf̣ṭ_ọṇ_çọṇṭṛạçṭ_çḥạṇg̣ẹ</code> çọṇṭṛọḷṣ
+ṭḥẹ ọụṭçọṃẹ. <code>ạṣḳ</code> (ṭḥẹ ḍẹf̣ạụḷṭ) ẉạịṭṣ f̣ọṛ ạ p̣ẹṛṣọṇ ṭọ çḥọọṣẹ Ḳẹẹp̣ ọṛ
+Ṭṛạṇṣḷạṭẹ ạg̣ạịṇ. <code>ṇẹṿẹṛ</code> ḳẹẹp̣ṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ. <code>ạḷẉạỵṣ</code> ḍṛạf̣ṭṣ ịṭ ạg̣ạịṇ ạṭ
+ṭḥẹ ịṭẹṃ&#x27;ṣ ṇẹx̣ṭ j̣ọḅ ọṛ ṛẹçḥẹçḳ. Ọṇ ṭḥẹ ṣẹṛṿẹṛ ṿẹṇụẹ, <code>kapi ụp̣ --ṛẹḍṛạf̣ṭ</code> ṃạḳẹṣ
+ṭḥẹ ṣạṃẹ çḥọịçẹ f̣ọṛ ṭḥẹ p̣ṛọj̣ẹçṭ ḅẹf̣ọṛẹ ịṭṣ ṛụṇ ạṇḍ ṛẹq̣ụịṛẹṣ ṭḥẹ
+ṃạṇạg̣ẹ-p̣ṛọj̣ẹçṭ p̣ẹṛṃịṣṣịọṇ. Ạ çọṇṇẹçṭẹḍ <code>kapi ụp̣ --ḷọçạḷ</code> ṛẹạḍṣ ṭḥẹ ṣẹṭṭịṇg̣.</li>
 </ul>
-<p>A release that only rewords the prompt therefore drafts nothing again. A
-release that raises the contract drafts again only in projects that opted in.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="batch-size-is-derived-from-the-output-ceiling">Batch size<a href="#batch-size-is-derived-from-the-output-ceiling" class="hash-link" aria-label="Direct link to Batch size" title="Direct link to Batch size" translate="no">​</a></h2>
-<p><strong>Output tokens limit a batch more than the context window does.</strong> For
-translation, output follows input: translating N tokens produces about N
-tokens. Current frontier models can read an order of magnitude more than they can
-emit. The limit on how much kapi can translate in one call is therefore how
-much the model can <em>write</em>. If you fill a large context with source text that
-the model cannot translate in one reply, the reply is truncated.</p>
-<p><strong>A fixed block count is the wrong unit.</strong> The same hundred blocks can be a few
-hundred tokens of interface strings or hundreds of thousands of tokens of
-prose. kapi fills each call up to a token budget derived from the model&#x27;s
-declared output limit. A limit on the number of blocks acts as a backstop. The
-backstop is a safety limit. For anything longer than an interface string, the
-token budget takes effect first.</p>
-<p><strong>A user cannot choose the right number.</strong> The right count depends on the
-model&#x27;s ceiling, on the length of <em>their</em> segments, and on how quality changes
-with N. Nobody has published that curve for segment translation. A form field
-with a default number gives users no real control. It only gives them a way to
-break their run. The user-facing choice is therefore <code>batching: auto | single</code>,
-which a user can answer. A hidden numeric override exists for a recipe that
-must reproduce a past run, and for the eval sweep.</p>
-<p>One case overrides the setting in the other direction. On-device models
-translate much better one block at a time than in one long structured
-generation. A small local model often ignores the &quot;return JSON&quot; instruction
-and emits plain numbered text. kapi therefore sends one block per call to a
-local provider, unless the user explicitly asked for something smaller.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="a-truncated-reply-is-carried-as-a-signal">Truncated replies<a href="#a-truncated-reply-is-carried-as-a-signal" class="hash-link" aria-label="Direct link to Truncated replies" title="Direct link to Truncated replies" translate="no">​</a></h2>
-<p>When a model stops at its output limit, it has produced only the <em>start</em> of an
-answer. Under a JSON schema, the result is invalid JSON and fails visibly. In
-free text, which the single-block path of a local provider uses, the result is
-a shorter translation. It looks like any other translation. Saving it would
-corrupt the document, and nothing would notice.</p>
-<p>kapi therefore <strong>reports truncation explicitly and never guesses it</strong>. Every
-provider reads its API&#x27;s finish signal in every method it implements (blocking
-and streaming, free text and structured). It reports the signal as a field on
-the response. Where the reply has nothing to return, it reports a separate
-error instead. The translate response has the same field, because the
-translate path never reads the chat response.</p>
-<p>There are two cases, and kapi handles them differently:</p>
+<p>Ạ ṛẹḷẹạṣẹ ṭḥạṭ ọṇḷỵ ṛẹẉọṛḍṣ ṭḥẹ p̣ṛọṃp̣ṭ ṭḥẹṛẹf̣ọṛẹ ḍṛạf̣ṭṣ ṇọṭḥịṇg̣ ạg̣ạịṇ. Ạ
+ṛẹḷẹạṣẹ ṭḥạṭ ṛạịṣẹṣ ṭḥẹ çọṇṭṛạçṭ ḍṛạf̣ṭṣ ạg̣ạịṇ ọṇḷỵ ịṇ p̣ṛọj̣ẹçṭṣ ṭḥạṭ ọp̣ṭẹḍ ịṇ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="batch-size-is-derived-from-the-output-ceiling">Ḅạṭçḥ ṣịẓẹ<a href="#batch-size-is-derived-from-the-output-ceiling" class="hash-link" aria-label="Direct link to Ḅạṭçḥ ṣịẓẹ" title="Direct link to Ḅạṭçḥ ṣịẓẹ" translate="no">​</a></h2>
+<p><strong>Ọụṭp̣ụṭ ṭọḳẹṇṣ ḷịṃịṭ ạ ḅạṭçḥ ṃọṛẹ ṭḥạṇ ṭḥẹ çọṇṭẹx̣ṭ ẉịṇḍọẉ ḍọẹṣ.</strong> F̣ọṛ
+ṭṛạṇṣḷạṭịọṇ, ọụṭp̣ụṭ f̣ọḷḷọẉṣ ịṇp̣ụṭ: ṭṛạṇṣḷạṭịṇg̣ Ṇ ṭọḳẹṇṣ p̣ṛọḍụçẹṣ ạḅọụṭ Ṇ
+ṭọḳẹṇṣ. Çụṛṛẹṇṭ f̣ṛọṇṭịẹṛ ṃọḍẹḷṣ çạṇ ṛẹạḍ ạṇ ọṛḍẹṛ ọf̣ ṃạg̣ṇịṭụḍẹ ṃọṛẹ ṭḥạṇ ṭḥẹỵ çạṇ
+ẹṃịṭ. Ṭḥẹ ḷịṃịṭ ọṇ ḥọẉ ṃụçḥ kapi çạṇ ṭṛạṇṣḷạṭẹ ịṇ ọṇẹ çạḷḷ ịṣ ṭḥẹṛẹf̣ọṛẹ ḥọẉ
+ṃụçḥ ṭḥẹ ṃọḍẹḷ çạṇ <em>ẉṛịṭẹ</em>. Ịf̣ ỵọụ f̣ịḷḷ ạ ḷạṛg̣ẹ çọṇṭẹx̣ṭ ẉịṭḥ ṣọụṛçẹ ṭẹx̣ṭ ṭḥạṭ
+ṭḥẹ ṃọḍẹḷ çạṇṇọṭ ṭṛạṇṣḷạṭẹ ịṇ ọṇẹ ṛẹp̣ḷỵ, ṭḥẹ ṛẹp̣ḷỵ ịṣ ṭṛụṇçạṭẹḍ.</p>
+<p><strong>Ạ f̣ịx̣ẹḍ ḅḷọçḳ çọụṇṭ ịṣ ṭḥẹ ẉṛọṇg̣ ụṇịṭ.</strong> Ṭḥẹ ṣạṃẹ ḥụṇḍṛẹḍ ḅḷọçḳṣ çạṇ ḅẹ ạ f̣ẹẉ
+ḥụṇḍṛẹḍ ṭọḳẹṇṣ ọf̣ ịṇṭẹṛf̣ạçẹ ṣṭṛịṇg̣ṣ ọṛ ḥụṇḍṛẹḍṣ ọf̣ ṭḥọụṣạṇḍṣ ọf̣ ṭọḳẹṇṣ ọf̣
+p̣ṛọṣẹ. kapi f̣ịḷḷṣ ẹạçḥ çạḷḷ ụp̣ ṭọ ạ ṭọḳẹṇ ḅụḍg̣ẹṭ ḍẹṛịṿẹḍ f̣ṛọṃ ṭḥẹ ṃọḍẹḷ&#x27;ṣ
+ḍẹçḷạṛẹḍ ọụṭp̣ụṭ ḷịṃịṭ. Ạ ḷịṃịṭ ọṇ ṭḥẹ ṇụṃḅẹṛ ọf̣ ḅḷọçḳṣ ạçṭṣ ạṣ ạ ḅạçḳṣṭọp̣. Ṭḥẹ
+ḅạçḳṣṭọp̣ ịṣ ạ ṣạf̣ẹṭỵ ḷịṃịṭ. F̣ọṛ ạṇỵṭḥịṇg̣ ḷọṇg̣ẹṛ ṭḥạṇ ạṇ ịṇṭẹṛf̣ạçẹ ṣṭṛịṇg̣, ṭḥẹ
+ṭọḳẹṇ ḅụḍg̣ẹṭ ṭạḳẹṣ ẹf̣f̣ẹçṭ f̣ịṛṣṭ.</p>
+<p><strong>Ạ ụṣẹṛ çạṇṇọṭ çḥọọṣẹ ṭḥẹ ṛịg̣ḥṭ ṇụṃḅẹṛ.</strong> Ṭḥẹ ṛịg̣ḥṭ çọụṇṭ ḍẹp̣ẹṇḍṣ ọṇ ṭḥẹ
+ṃọḍẹḷ&#x27;ṣ çẹịḷịṇg̣, ọṇ ṭḥẹ ḷẹṇg̣ṭḥ ọf̣ <em>ṭḥẹịṛ</em> ṣẹg̣ṃẹṇṭṣ, ạṇḍ ọṇ ḥọẉ q̣ụạḷịṭỵ çḥạṇg̣ẹṣ
+ẉịṭḥ Ṇ. Ṇọḅọḍỵ ḥạṣ p̣ụḅḷịṣḥẹḍ ṭḥạṭ çụṛṿẹ f̣ọṛ ṣẹg̣ṃẹṇṭ ṭṛạṇṣḷạṭịọṇ. Ạ f̣ọṛṃ f̣ịẹḷḍ
+ẉịṭḥ ạ ḍẹf̣ạụḷṭ ṇụṃḅẹṛ g̣ịṿẹṣ ụṣẹṛṣ ṇọ ṛẹạḷ çọṇṭṛọḷ. Ịṭ ọṇḷỵ g̣ịṿẹṣ ṭḥẹṃ ạ ẉạỵ ṭọ
+ḅṛẹạḳ ṭḥẹịṛ ṛụṇ. Ṭḥẹ ụṣẹṛ-f̣ạçịṇg̣ çḥọịçẹ ịṣ ṭḥẹṛẹf̣ọṛẹ <code>ḅạṭçḥịṇg̣: ạụṭọ | ṣịṇg̣ḷẹ</code>,
+ẉḥịçḥ ạ ụṣẹṛ çạṇ ạṇṣẉẹṛ. Ạ ḥịḍḍẹṇ ṇụṃẹṛịç ọṿẹṛṛịḍẹ ẹx̣ịṣṭṣ f̣ọṛ ạ ṛẹçịp̣ẹ ṭḥạṭ
+ṃụṣṭ ṛẹp̣ṛọḍụçẹ ạ p̣ạṣṭ ṛụṇ, ạṇḍ f̣ọṛ ṭḥẹ ẹṿạḷ ṣẉẹẹp̣.</p>
+<p>Ọṇẹ çạṣẹ ọṿẹṛṛịḍẹṣ ṭḥẹ ṣẹṭṭịṇg̣ ịṇ ṭḥẹ ọṭḥẹṛ ḍịṛẹçṭịọṇ. Ọṇ-ḍẹṿịçẹ ṃọḍẹḷṣ
+ṭṛạṇṣḷạṭẹ ṃụçḥ ḅẹṭṭẹṛ ọṇẹ ḅḷọçḳ ạṭ ạ ṭịṃẹ ṭḥạṇ ịṇ ọṇẹ ḷọṇg̣ ṣṭṛụçṭụṛẹḍ
+g̣ẹṇẹṛạṭịọṇ. Ạ ṣṃạḷḷ ḷọçạḷ ṃọḍẹḷ ọf̣ṭẹṇ ịg̣ṇọṛẹṣ ṭḥẹ &quot;ṛẹṭụṛṇ J̣ṢỌṆ&quot; ịṇṣṭṛụçṭịọṇ
+ạṇḍ ẹṃịṭṣ p̣ḷạịṇ ṇụṃḅẹṛẹḍ ṭẹx̣ṭ. kapi ṭḥẹṛẹf̣ọṛẹ ṣẹṇḍṣ ọṇẹ ḅḷọçḳ p̣ẹṛ çạḷḷ ṭọ ạ
+ḷọçạḷ p̣ṛọṿịḍẹṛ, ụṇḷẹṣṣ ṭḥẹ ụṣẹṛ ẹx̣p̣ḷịçịṭḷỵ ạṣḳẹḍ f̣ọṛ ṣọṃẹṭḥịṇg̣ ṣṃạḷḷẹṛ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="a-truncated-reply-is-carried-as-a-signal">Ṭṛụṇçạṭẹḍ ṛẹp̣ḷịẹṣ<a href="#a-truncated-reply-is-carried-as-a-signal" class="hash-link" aria-label="Direct link to Ṭṛụṇçạṭẹḍ ṛẹp̣ḷịẹṣ" title="Direct link to Ṭṛụṇçạṭẹḍ ṛẹp̣ḷịẹṣ" translate="no">​</a></h2>
+<p>Ẉḥẹṇ ạ ṃọḍẹḷ ṣṭọp̣ṣ ạṭ ịṭṣ ọụṭp̣ụṭ ḷịṃịṭ, ịṭ ḥạṣ p̣ṛọḍụçẹḍ ọṇḷỵ ṭḥẹ <em>ṣṭạṛṭ</em> ọf̣ ạṇ
+ạṇṣẉẹṛ. Ụṇḍẹṛ ạ J̣ṢỌṆ ṣçḥẹṃạ, ṭḥẹ ṛẹṣụḷṭ ịṣ ịṇṿạḷịḍ J̣ṢỌṆ ạṇḍ f̣ạịḷṣ ṿịṣịḅḷỵ. Ịṇ
+f̣ṛẹẹ ṭẹx̣ṭ, ẉḥịçḥ ṭḥẹ ṣịṇg̣ḷẹ-ḅḷọçḳ p̣ạṭḥ ọf̣ ạ ḷọçạḷ p̣ṛọṿịḍẹṛ ụṣẹṣ, ṭḥẹ ṛẹṣụḷṭ ịṣ
+ạ ṣḥọṛṭẹṛ ṭṛạṇṣḷạṭịọṇ. Ịṭ ḷọọḳṣ ḷịḳẹ ạṇỵ ọṭḥẹṛ ṭṛạṇṣḷạṭịọṇ. Ṣạṿịṇg̣ ịṭ ẉọụḷḍ
+çọṛṛụp̣ṭ ṭḥẹ ḍọçụṃẹṇṭ, ạṇḍ ṇọṭḥịṇg̣ ẉọụḷḍ ṇọṭịçẹ.</p>
+<p>kapi ṭḥẹṛẹf̣ọṛẹ <strong>ṛẹp̣ọṛṭṣ ṭṛụṇçạṭịọṇ ẹx̣p̣ḷịçịṭḷỵ ạṇḍ ṇẹṿẹṛ g̣ụẹṣṣẹṣ ịṭ</strong>. Ẹṿẹṛỵ
+p̣ṛọṿịḍẹṛ ṛẹạḍṣ ịṭṣ ẠP̣Ị&#x27;ṣ f̣ịṇịṣḥ ṣịg̣ṇạḷ ịṇ ẹṿẹṛỵ ṃẹṭḥọḍ ịṭ ịṃp̣ḷẹṃẹṇṭṣ (ḅḷọçḳịṇg̣
+ạṇḍ ṣṭṛẹạṃịṇg̣, f̣ṛẹẹ ṭẹx̣ṭ ạṇḍ ṣṭṛụçṭụṛẹḍ). Ịṭ ṛẹp̣ọṛṭṣ ṭḥẹ ṣịg̣ṇạḷ ạṣ ạ f̣ịẹḷḍ ọṇ
+ṭḥẹ ṛẹṣp̣ọṇṣẹ. Ẉḥẹṛẹ ṭḥẹ ṛẹp̣ḷỵ ḥạṣ ṇọṭḥịṇg̣ ṭọ ṛẹṭụṛṇ, ịṭ ṛẹp̣ọṛṭṣ ạ ṣẹp̣ạṛạṭẹ
+ẹṛṛọṛ ịṇṣṭẹạḍ. Ṭḥẹ ṭṛạṇṣḷạṭẹ ṛẹṣp̣ọṇṣẹ ḥạṣ ṭḥẹ ṣạṃẹ f̣ịẹḷḍ, ḅẹçạụṣẹ ṭḥẹ
+ṭṛạṇṣḷạṭẹ p̣ạṭḥ ṇẹṿẹṛ ṛẹạḍṣ ṭḥẹ çḥạṭ ṛẹṣp̣ọṇṣẹ.</p>
+<p>Ṭḥẹṛẹ ạṛẹ ṭẉọ çạṣẹṣ, ạṇḍ kapi ḥạṇḍḷẹṣ ṭḥẹṃ ḍịf̣f̣ẹṛẹṇṭḷỵ:</p>
 <ul>
-<li class=""><strong>A batch</strong> was kapi&#x27;s choice, so kapi handles the result. It halves the
-batch and sends the request again, down to a single block.</li>
-<li class=""><strong>A single block</strong> already has a call of its own and a budget sized for it.
-No smaller request is possible, so the run stops and reports the reason. A
-failed run can be recovered. A half-translation that looks plausible and is
-saved as a draft cannot.</li>
+<li class=""><strong>Ạ ḅạṭçḥ</strong> ẉạṣ kapi&#x27;ṣ çḥọịçẹ, ṣọ kapi ḥạṇḍḷẹṣ ṭḥẹ ṛẹṣụḷṭ. Ịṭ ḥạḷṿẹṣ ṭḥẹ
+ḅạṭçḥ ạṇḍ ṣẹṇḍṣ ṭḥẹ ṛẹq̣ụẹṣṭ ạg̣ạịṇ, ḍọẉṇ ṭọ ạ ṣịṇg̣ḷẹ ḅḷọçḳ.</li>
+<li class=""><strong>Ạ ṣịṇg̣ḷẹ ḅḷọçḳ</strong> ạḷṛẹạḍỵ ḥạṣ ạ çạḷḷ ọf̣ ịṭṣ ọẉṇ ạṇḍ ạ ḅụḍg̣ẹṭ ṣịẓẹḍ f̣ọṛ ịṭ.
+Ṇọ ṣṃạḷḷẹṛ ṛẹq̣ụẹṣṭ ịṣ p̣ọṣṣịḅḷẹ, ṣọ ṭḥẹ ṛụṇ ṣṭọp̣ṣ ạṇḍ ṛẹp̣ọṛṭṣ ṭḥẹ ṛẹạṣọṇ. Ạ
+f̣ạịḷẹḍ ṛụṇ çạṇ ḅẹ ṛẹçọṿẹṛẹḍ. Ạ ḥạḷf̣-ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ḷọọḳṣ p̣ḷạụṣịḅḷẹ ạṇḍ ịṣ
+ṣạṿẹḍ ạṣ ạ ḍṛạf̣ṭ çạṇṇọṭ.</li>
 </ul>
-<p>The budget follows the packer. A block goes into a batch of its own exactly
-when its estimated output alone exceeds the call budget. The blocks that reach
-the single-block path are therefore the ones already known to be large. That
-path computes its own output limit the same way a batch does and does not fall
-back to a provider&#x27;s constructor default. The computation only ever <em>raises</em>
-the limit. A reasoning model uses the same allowance for its thinking and its
-answer, so reducing a short block&#x27;s limit to what its words need would cause a
-new kind of truncation.</p>
-<p>The output budget also accounts for the <strong>shape</strong> of the reply as well as its
-words. The JSON structure that the schema adds around each item costs tokens
-per <em>item</em>, not per word. In a batch of many short interface strings, it is
-most of the reply. A budget that counts only the translated words would set a
-limit smaller than the reply it requested. It would truncate itself on the
-catalogs kapi processes most often.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-payload-is-id-keyed-json">Payload format<a href="#the-payload-is-id-keyed-json" class="hash-link" aria-label="Direct link to Payload format" title="Direct link to Payload format" translate="no">​</a></h2>
-<p>kapi maps the reply back by <strong>segment id</strong>, not by position, and accepts only
-the ids it sent. A missing segment is therefore a detectable gap that kapi
-retries on its own. It cannot become an off-by-one error that shifts every
-later translation without warning.</p>
-<p>The payload is <strong>JSON</strong>. It does not use numbered lines or XML tags, for two
-reasons. First, in a payload framed by delimiters, content that contains a
-bracketed number or a closing tag could imitate a boundary. This needs no
-attacker. A numbered list in the content is enough. Second, the text contains
-inline markup as literal placeholder tags that the model must reproduce
-exactly. XML-escaping the payload would change exactly the tags the
-tag-fidelity constraint requires to stay intact. JSON escaping is lossless, and
-content inside a JSON string cannot break out of it.</p>
-<p>For the same reason, kapi writes the payload <strong>without HTML escaping</strong>. By
-default, the standard encoder escapes angle brackets and ampersands. That
-protects JSON embedded in a script tag and has no use in a prompt. With
-escaping on, every placeholder tag would reach the model in escaped form. Some
-models decode it, and some copy the escapes back. The second group would
-corrupt the markup of every tagged segment they translate. The model must
-reproduce a tag, so kapi shows it a tag.</p>
-<p>Ids are local to the batch (<code>s1</code>, <code>s2</code>, …) instead of the block&#x27;s content key.
-Content keys are derived from content, so two blocks with the same source text
-share one. In a batch, that is a collision and cannot serve as an identifier
-(<a class="" href="/next/qpa/contribute/architecture/foundations/identity">Identity</a>).</p>
-<p>A single block also uses a schema. On a hosted provider (OpenAI, Azure OpenAI,
-Anthropic, Gemini), its reply is one object with one <code>translation</code> field, and
-the whole reply must be that object. A free-text reply leaves room for the
-model&#x27;s remarks, a second attempt or a line of reasoning next to the
-translation, and every caller saves what comes back. Local and command-line
-providers keep the free-text reply, for the reason given under batch size.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="a-draft-is-validated-before-it-is-kept">Draft validation<a href="#a-draft-is-validated-before-it-is-kept" class="hash-link" aria-label="Direct link to Draft validation" title="Direct link to Draft validation" translate="no">​</a></h2>
-<p>A schema fixes where the translation goes, but the model still chooses what
-goes in the field. Before kapi writes any reply, batched or single, it runs the
-checks that a stored translation would fail anyway: placeholders and inline
-codes present exactly once, no added line breaks, a limited length, and no
-trace of the model reasoning aloud. The exact checks and their limits are in
-<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#draft-validation">the prompts and batching note</a>.</p>
-<p>If a segment in a batch fails, kapi drafts it on its own. If a single reply
-fails, kapi requests it once more and includes the rejected reply and the
-reason as a rejected draft. If the second attempt also fails, the unit gets no
-new draft and kapi reports the reason. The run continues, and the unit stays
-pending. A redraft follows the same path.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="what-the-model-is-told-besides-the-block">Context sent with a block<a href="#what-the-model-is-told-besides-the-block" class="hash-link" aria-label="Direct link to Context sent with a block" title="Direct link to Context sent with a block" translate="no">​</a></h2>
-<p>A translation prompt can contain two very different kinds of material. Mixing
-them up produces a worse translation at a higher cost:</p>
+<p>Ṭḥẹ ḅụḍg̣ẹṭ f̣ọḷḷọẉṣ ṭḥẹ p̣ạçḳẹṛ. Ạ ḅḷọçḳ g̣ọẹṣ ịṇṭọ ạ ḅạṭçḥ ọf̣ ịṭṣ ọẉṇ ẹx̣ạçṭḷỵ
+ẉḥẹṇ ịṭṣ ẹṣṭịṃạṭẹḍ ọụṭp̣ụṭ ạḷọṇẹ ẹx̣çẹẹḍṣ ṭḥẹ çạḷḷ ḅụḍg̣ẹṭ. Ṭḥẹ ḅḷọçḳṣ ṭḥạṭ ṛẹạçḥ
+ṭḥẹ ṣịṇg̣ḷẹ-ḅḷọçḳ p̣ạṭḥ ạṛẹ ṭḥẹṛẹf̣ọṛẹ ṭḥẹ ọṇẹṣ ạḷṛẹạḍỵ ḳṇọẉṇ ṭọ ḅẹ ḷạṛg̣ẹ. Ṭḥạṭ
+p̣ạṭḥ çọṃp̣ụṭẹṣ ịṭṣ ọẉṇ ọụṭp̣ụṭ ḷịṃịṭ ṭḥẹ ṣạṃẹ ẉạỵ ạ ḅạṭçḥ ḍọẹṣ ạṇḍ ḍọẹṣ ṇọṭ f̣ạḷḷ
+ḅạçḳ ṭọ ạ p̣ṛọṿịḍẹṛ&#x27;ṣ çọṇṣṭṛụçṭọṛ ḍẹf̣ạụḷṭ. Ṭḥẹ çọṃp̣ụṭạṭịọṇ ọṇḷỵ ẹṿẹṛ <em>ṛạịṣẹṣ</em>
+ṭḥẹ ḷịṃịṭ. Ạ ṛẹạṣọṇịṇg̣ ṃọḍẹḷ ụṣẹṣ ṭḥẹ ṣạṃẹ ạḷḷọẉạṇçẹ f̣ọṛ ịṭṣ ṭḥịṇḳịṇg̣ ạṇḍ ịṭṣ
+ạṇṣẉẹṛ, ṣọ ṛẹḍụçịṇg̣ ạ ṣḥọṛṭ ḅḷọçḳ&#x27;ṣ ḷịṃịṭ ṭọ ẉḥạṭ ịṭṣ ẉọṛḍṣ ṇẹẹḍ ẉọụḷḍ çạụṣẹ ạ
+ṇẹẉ ḳịṇḍ ọf̣ ṭṛụṇçạṭịọṇ.</p>
+<p>Ṭḥẹ ọụṭp̣ụṭ ḅụḍg̣ẹṭ ạḷṣọ ạççọụṇṭṣ f̣ọṛ ṭḥẹ <strong>ṣḥạp̣ẹ</strong> ọf̣ ṭḥẹ ṛẹp̣ḷỵ ạṣ ẉẹḷḷ ạṣ ịṭṣ
+ẉọṛḍṣ. Ṭḥẹ J̣ṢỌṆ ṣṭṛụçṭụṛẹ ṭḥạṭ ṭḥẹ ṣçḥẹṃạ ạḍḍṣ ạṛọụṇḍ ẹạçḥ ịṭẹṃ çọṣṭṣ ṭọḳẹṇṣ
+p̣ẹṛ <em>ịṭẹṃ</em>, ṇọṭ p̣ẹṛ ẉọṛḍ. Ịṇ ạ ḅạṭçḥ ọf̣ ṃạṇỵ ṣḥọṛṭ ịṇṭẹṛf̣ạçẹ ṣṭṛịṇg̣ṣ, ịṭ ịṣ
+ṃọṣṭ ọf̣ ṭḥẹ ṛẹp̣ḷỵ. Ạ ḅụḍg̣ẹṭ ṭḥạṭ çọụṇṭṣ ọṇḷỵ ṭḥẹ ṭṛạṇṣḷạṭẹḍ ẉọṛḍṣ ẉọụḷḍ ṣẹṭ ạ
+ḷịṃịṭ ṣṃạḷḷẹṛ ṭḥạṇ ṭḥẹ ṛẹp̣ḷỵ ịṭ ṛẹq̣ụẹṣṭẹḍ. Ịṭ ẉọụḷḍ ṭṛụṇçạṭẹ ịṭṣẹḷf̣ ọṇ ṭḥẹ
+çạṭạḷọg̣ṣ kapi p̣ṛọçẹṣṣẹṣ ṃọṣṭ ọf̣ṭẹṇ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="the-payload-is-id-keyed-json">P̣ạỵḷọạḍ f̣ọṛṃạṭ<a href="#the-payload-is-id-keyed-json" class="hash-link" aria-label="Direct link to P̣ạỵḷọạḍ f̣ọṛṃạṭ" title="Direct link to P̣ạỵḷọạḍ f̣ọṛṃạṭ" translate="no">​</a></h2>
+<p>kapi ṃạp̣ṣ ṭḥẹ ṛẹp̣ḷỵ ḅạçḳ ḅỵ <strong>ṣẹg̣ṃẹṇṭ ịḍ</strong>, ṇọṭ ḅỵ p̣ọṣịṭịọṇ, ạṇḍ ạççẹp̣ṭṣ ọṇḷỵ
+ṭḥẹ ịḍṣ ịṭ ṣẹṇṭ. Ạ ṃịṣṣịṇg̣ ṣẹg̣ṃẹṇṭ ịṣ ṭḥẹṛẹf̣ọṛẹ ạ ḍẹṭẹçṭạḅḷẹ g̣ạp̣ ṭḥạṭ kapi
+ṛẹṭṛịẹṣ ọṇ ịṭṣ ọẉṇ. Ịṭ çạṇṇọṭ ḅẹçọṃẹ ạṇ ọf̣f̣-ḅỵ-ọṇẹ ẹṛṛọṛ ṭḥạṭ ṣḥịf̣ṭṣ ẹṿẹṛỵ
+ḷạṭẹṛ ṭṛạṇṣḷạṭịọṇ ẉịṭḥọụṭ ẉạṛṇịṇg̣.</p>
+<p>Ṭḥẹ p̣ạỵḷọạḍ ịṣ <strong>J̣ṢỌṆ</strong>. Ịṭ ḍọẹṣ ṇọṭ ụṣẹ ṇụṃḅẹṛẹḍ ḷịṇẹṣ ọṛ X̣ṂḶ ṭạg̣ṣ, f̣ọṛ ṭẉọ
+ṛẹạṣọṇṣ. F̣ịṛṣṭ, ịṇ ạ p̣ạỵḷọạḍ f̣ṛạṃẹḍ ḅỵ ḍẹḷịṃịṭẹṛṣ, çọṇṭẹṇṭ ṭḥạṭ çọṇṭạịṇṣ ạ
+ḅṛạçḳẹṭẹḍ ṇụṃḅẹṛ ọṛ ạ çḷọṣịṇg̣ ṭạg̣ çọụḷḍ ịṃịṭạṭẹ ạ ḅọụṇḍạṛỵ. Ṭḥịṣ ṇẹẹḍṣ ṇọ
+ạṭṭạçḳẹṛ. Ạ ṇụṃḅẹṛẹḍ ḷịṣṭ ịṇ ṭḥẹ çọṇṭẹṇṭ ịṣ ẹṇọụg̣ḥ. Ṣẹçọṇḍ, ṭḥẹ ṭẹx̣ṭ çọṇṭạịṇṣ
+ịṇḷịṇẹ ṃạṛḳụp̣ ạṣ ḷịṭẹṛạḷ p̣ḷạçẹḥọḷḍẹṛ ṭạg̣ṣ ṭḥạṭ ṭḥẹ ṃọḍẹḷ ṃụṣṭ ṛẹp̣ṛọḍụçẹ
+ẹx̣ạçṭḷỵ. X̣ṂḶ-ẹṣçạp̣ịṇg̣ ṭḥẹ p̣ạỵḷọạḍ ẉọụḷḍ çḥạṇg̣ẹ ẹx̣ạçṭḷỵ ṭḥẹ ṭạg̣ṣ ṭḥẹ
+ṭạg̣-f̣ịḍẹḷịṭỵ çọṇṣṭṛạịṇṭ ṛẹq̣ụịṛẹṣ ṭọ ṣṭạỵ ịṇṭạçṭ. J̣ṢỌṆ ẹṣçạp̣ịṇg̣ ịṣ ḷọṣṣḷẹṣṣ, ạṇḍ
+çọṇṭẹṇṭ ịṇṣịḍẹ ạ J̣ṢỌṆ ṣṭṛịṇg̣ çạṇṇọṭ ḅṛẹạḳ ọụṭ ọf̣ ịṭ.</p>
+<p>F̣ọṛ ṭḥẹ ṣạṃẹ ṛẹạṣọṇ, kapi ẉṛịṭẹṣ ṭḥẹ p̣ạỵḷọạḍ <strong>ẉịṭḥọụṭ ḤṬṂḶ ẹṣçạp̣ịṇg̣</strong>. Ḅỵ
+ḍẹf̣ạụḷṭ, ṭḥẹ ṣṭạṇḍạṛḍ ẹṇçọḍẹṛ ẹṣçạp̣ẹṣ ạṇg̣ḷẹ ḅṛạçḳẹṭṣ ạṇḍ ạṃp̣ẹṛṣạṇḍṣ. Ṭḥạṭ
+p̣ṛọṭẹçṭṣ J̣ṢỌṆ ẹṃḅẹḍḍẹḍ ịṇ ạ ṣçṛịp̣ṭ ṭạg̣ ạṇḍ ḥạṣ ṇọ ụṣẹ ịṇ ạ p̣ṛọṃp̣ṭ. Ẉịṭḥ
+ẹṣçạp̣ịṇg̣ ọṇ, ẹṿẹṛỵ p̣ḷạçẹḥọḷḍẹṛ ṭạg̣ ẉọụḷḍ ṛẹạçḥ ṭḥẹ ṃọḍẹḷ ịṇ ẹṣçạp̣ẹḍ f̣ọṛṃ. Ṣọṃẹ
+ṃọḍẹḷṣ ḍẹçọḍẹ ịṭ, ạṇḍ ṣọṃẹ çọp̣ỵ ṭḥẹ ẹṣçạp̣ẹṣ ḅạçḳ. Ṭḥẹ ṣẹçọṇḍ g̣ṛọụp̣ ẉọụḷḍ
+çọṛṛụp̣ṭ ṭḥẹ ṃạṛḳụp̣ ọf̣ ẹṿẹṛỵ ṭạg̣g̣ẹḍ ṣẹg̣ṃẹṇṭ ṭḥẹỵ ṭṛạṇṣḷạṭẹ. Ṭḥẹ ṃọḍẹḷ ṃụṣṭ
+ṛẹp̣ṛọḍụçẹ ạ ṭạg̣, ṣọ kapi ṣḥọẉṣ ịṭ ạ ṭạg̣.</p>
+<p>Ịḍṣ ạṛẹ ḷọçạḷ ṭọ ṭḥẹ ḅạṭçḥ (<code>ṣ1</code>, <code>ṣ2</code>, …) ịṇṣṭẹạḍ ọf̣ ṭḥẹ ḅḷọçḳ&#x27;ṣ çọṇṭẹṇṭ ḳẹỵ.
+Çọṇṭẹṇṭ ḳẹỵṣ ạṛẹ ḍẹṛịṿẹḍ f̣ṛọṃ çọṇṭẹṇṭ, ṣọ ṭẉọ ḅḷọçḳṣ ẉịṭḥ ṭḥẹ ṣạṃẹ ṣọụṛçẹ ṭẹx̣ṭ
+ṣḥạṛẹ ọṇẹ. Ịṇ ạ ḅạṭçḥ, ṭḥạṭ ịṣ ạ çọḷḷịṣịọṇ ạṇḍ çạṇṇọṭ ṣẹṛṿẹ ạṣ ạṇ ịḍẹṇṭịf̣ịẹṛ
+(<a class="" href="/next/qpa/contribute/architecture/foundations/identity">Ịḍẹṇṭịṭỵ</a>).</p>
+<p>Ạ ṣịṇg̣ḷẹ ḅḷọçḳ ạḷṣọ ụṣẹṣ ạ ṣçḥẹṃạ. Ọṇ ạ ḥọṣṭẹḍ p̣ṛọṿịḍẹṛ (Ọp̣ẹṇẠỊ, Ạẓụṛẹ Ọp̣ẹṇẠỊ,
+Ạṇṭḥṛọp̣ịç, Ģẹṃịṇị), ịṭṣ ṛẹp̣ḷỵ ịṣ ọṇẹ ọḅj̣ẹçṭ ẉịṭḥ ọṇẹ <code>ṭṛạṇṣḷạṭịọṇ</code> f̣ịẹḷḍ, ạṇḍ
+ṭḥẹ ẉḥọḷẹ ṛẹp̣ḷỵ ṃụṣṭ ḅẹ ṭḥạṭ ọḅj̣ẹçṭ. Ạ f̣ṛẹẹ-ṭẹx̣ṭ ṛẹp̣ḷỵ ḷẹạṿẹṣ ṛọọṃ f̣ọṛ ṭḥẹ
+ṃọḍẹḷ&#x27;ṣ ṛẹṃạṛḳṣ, ạ ṣẹçọṇḍ ạṭṭẹṃp̣ṭ ọṛ ạ ḷịṇẹ ọf̣ ṛẹạṣọṇịṇg̣ ṇẹx̣ṭ ṭọ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ, ạṇḍ ẹṿẹṛỵ çạḷḷẹṛ ṣạṿẹṣ ẉḥạṭ çọṃẹṣ ḅạçḳ. Ḷọçạḷ ạṇḍ çọṃṃạṇḍ-ḷịṇẹ
+p̣ṛọṿịḍẹṛṣ ḳẹẹp̣ ṭḥẹ f̣ṛẹẹ-ṭẹx̣ṭ ṛẹp̣ḷỵ, f̣ọṛ ṭḥẹ ṛẹạṣọṇ g̣ịṿẹṇ ụṇḍẹṛ ḅạṭçḥ ṣịẓẹ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="a-draft-is-validated-before-it-is-kept">Ḍṛạf̣ṭ ṿạḷịḍạṭịọṇ<a href="#a-draft-is-validated-before-it-is-kept" class="hash-link" aria-label="Direct link to Ḍṛạf̣ṭ ṿạḷịḍạṭịọṇ" title="Direct link to Ḍṛạf̣ṭ ṿạḷịḍạṭịọṇ" translate="no">​</a></h2>
+<p>Ạ ṣçḥẹṃạ f̣ịx̣ẹṣ ẉḥẹṛẹ ṭḥẹ ṭṛạṇṣḷạṭịọṇ g̣ọẹṣ, ḅụṭ ṭḥẹ ṃọḍẹḷ ṣṭịḷḷ çḥọọṣẹṣ ẉḥạṭ
+g̣ọẹṣ ịṇ ṭḥẹ f̣ịẹḷḍ. Ḅẹf̣ọṛẹ kapi ẉṛịṭẹṣ ạṇỵ ṛẹp̣ḷỵ, ḅạṭçḥẹḍ ọṛ ṣịṇg̣ḷẹ, ịṭ ṛụṇṣ ṭḥẹ
+çḥẹçḳṣ ṭḥạṭ ạ ṣṭọṛẹḍ ṭṛạṇṣḷạṭịọṇ ẉọụḷḍ f̣ạịḷ ạṇỵẉạỵ: p̣ḷạçẹḥọḷḍẹṛṣ ạṇḍ ịṇḷịṇẹ
+çọḍẹṣ p̣ṛẹṣẹṇṭ ẹx̣ạçṭḷỵ ọṇçẹ, ṇọ ạḍḍẹḍ ḷịṇẹ ḅṛẹạḳṣ, ạ ḷịṃịṭẹḍ ḷẹṇg̣ṭḥ, ạṇḍ ṇọ
+ṭṛạçẹ ọf̣ ṭḥẹ ṃọḍẹḷ ṛẹạṣọṇịṇg̣ ạḷọụḍ. Ṭḥẹ ẹx̣ạçṭ çḥẹçḳṣ ạṇḍ ṭḥẹịṛ ḷịṃịṭṣ ạṛẹ ịṇ
+<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#draft-validation">ṭḥẹ p̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ ṇọṭẹ</a>.</p>
+<p>Ịf̣ ạ ṣẹg̣ṃẹṇṭ ịṇ ạ ḅạṭçḥ f̣ạịḷṣ, kapi ḍṛạf̣ṭṣ ịṭ ọṇ ịṭṣ ọẉṇ. Ịf̣ ạ ṣịṇg̣ḷẹ ṛẹp̣ḷỵ
+f̣ạịḷṣ, kapi ṛẹq̣ụẹṣṭṣ ịṭ ọṇçẹ ṃọṛẹ ạṇḍ ịṇçḷụḍẹṣ ṭḥẹ ṛẹj̣ẹçṭẹḍ ṛẹp̣ḷỵ ạṇḍ ṭḥẹ
+ṛẹạṣọṇ ạṣ ạ ṛẹj̣ẹçṭẹḍ ḍṛạf̣ṭ. Ịf̣ ṭḥẹ ṣẹçọṇḍ ạṭṭẹṃp̣ṭ ạḷṣọ f̣ạịḷṣ, ṭḥẹ ụṇịṭ g̣ẹṭṣ ṇọ
+ṇẹẉ ḍṛạf̣ṭ ạṇḍ kapi ṛẹp̣ọṛṭṣ ṭḥẹ ṛẹạṣọṇ. Ṭḥẹ ṛụṇ çọṇṭịṇụẹṣ, ạṇḍ ṭḥẹ ụṇịṭ ṣṭạỵṣ
+p̣ẹṇḍịṇg̣. Ạ ṛẹḍṛạf̣ṭ f̣ọḷḷọẉṣ ṭḥẹ ṣạṃẹ p̣ạṭḥ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="what-the-model-is-told-besides-the-block">Çọṇṭẹx̣ṭ ṣẹṇṭ ẉịṭḥ ạ ḅḷọçḳ<a href="#what-the-model-is-told-besides-the-block" class="hash-link" aria-label="Direct link to Çọṇṭẹx̣ṭ ṣẹṇṭ ẉịṭḥ ạ ḅḷọçḳ" title="Direct link to Çọṇṭẹx̣ṭ ṣẹṇṭ ẉịṭḥ ạ ḅḷọçḳ" translate="no">​</a></h2>
+<p>Ạ ṭṛạṇṣḷạṭịọṇ p̣ṛọṃp̣ṭ çạṇ çọṇṭạịṇ ṭẉọ ṿẹṛỵ ḍịf̣f̣ẹṛẹṇṭ ḳịṇḍṣ ọf̣ ṃạṭẹṛịạḷ. Ṃịx̣ịṇg̣
+ṭḥẹṃ ụp̣ p̣ṛọḍụçẹṣ ạ ẉọṛṣẹ ṭṛạṇṣḷạṭịọṇ ạṭ ạ ḥịg̣ḥẹṛ çọṣṭ:</p>
 <ul>
-<li class=""><strong>Segments the model must emit.</strong> Each one is a task that competes for
-attention and distracts from every other. Adding more lowers quality. At
-large sizes, the failure is dropped or renumbered segments, which is worse
-than clumsy wording.</li>
-<li class=""><strong>Reference material the model must not translate.</strong> This costs little and
-helps a lot. It resolves ambiguity without adding work.</li>
+<li class=""><strong>Ṣẹg̣ṃẹṇṭṣ ṭḥẹ ṃọḍẹḷ ṃụṣṭ ẹṃịṭ.</strong> Ẹạçḥ ọṇẹ ịṣ ạ ṭạṣḳ ṭḥạṭ çọṃp̣ẹṭẹṣ f̣ọṛ
+ạṭṭẹṇṭịọṇ ạṇḍ ḍịṣṭṛạçṭṣ f̣ṛọṃ ẹṿẹṛỵ ọṭḥẹṛ. Ạḍḍịṇg̣ ṃọṛẹ ḷọẉẹṛṣ q̣ụạḷịṭỵ. Ạṭ
+ḷạṛg̣ẹ ṣịẓẹṣ, ṭḥẹ f̣ạịḷụṛẹ ịṣ ḍṛọp̣p̣ẹḍ ọṛ ṛẹṇụṃḅẹṛẹḍ ṣẹg̣ṃẹṇṭṣ, ẉḥịçḥ ịṣ ẉọṛṣẹ
+ṭḥạṇ çḷụṃṣỵ ẉọṛḍịṇg̣.</li>
+<li class=""><strong>Ṛẹf̣ẹṛẹṇçẹ ṃạṭẹṛịạḷ ṭḥẹ ṃọḍẹḷ ṃụṣṭ ṇọṭ ṭṛạṇṣḷạṭẹ.</strong> Ṭḥịṣ çọṣṭṣ ḷịṭṭḷẹ ạṇḍ
+ḥẹḷp̣ṣ ạ ḷọṭ. Ịṭ ṛẹṣọḷṿẹṣ ạṃḅịg̣ụịṭỵ ẉịṭḥọụṭ ạḍḍịṇg̣ ẉọṛḳ.</li>
 </ul>
-<p>Context is therefore a separate configuration setting, <code>none | key | neighbours</code>, with <code>key</code> as the default:</p>
+<p>Çọṇṭẹx̣ṭ ịṣ ṭḥẹṛẹf̣ọṛẹ ạ ṣẹp̣ạṛạṭẹ çọṇf̣ịg̣ụṛạṭịọṇ ṣẹṭṭịṇg̣, <code>ṇọṇẹ | ḳẹỵ | ṇẹịg̣ḥḅọụṛṣ</code>, ẉịṭḥ <code>ḳẹỵ</code> ạṣ ṭḥẹ ḍẹf̣ạụḷṭ:</p>
 <ul>
-<li class=""><strong><code>key</code></strong> sends the block&#x27;s key or path. It is the cheapest way to resolve
-ambiguity. It is already in the document, and it is <em>stable</em>: a block&#x27;s key
-depends only on the block, so sending it cannot make a cached translation
-wrong. A bare &quot;Save&quot; could be a verb or a noun, with equal odds.</li>
-<li class=""><strong><code>neighbours</code></strong> adds the surrounding source blocks as reference. It costs
-tokens. It also makes a block&#x27;s translation depend on text outside the block.
-Callers therefore add a digest of the neighbouring blocks to the cache key,
-and an edit to one string causes its neighbours to be translated again. That
-is correct, but it has a cost, so it is opt-in.</li>
+<li class=""><strong><code>ḳẹỵ</code></strong> ṣẹṇḍṣ ṭḥẹ ḅḷọçḳ&#x27;ṣ ḳẹỵ ọṛ p̣ạṭḥ. Ịṭ ịṣ ṭḥẹ çḥẹạp̣ẹṣṭ ẉạỵ ṭọ ṛẹṣọḷṿẹ
+ạṃḅịg̣ụịṭỵ. Ịṭ ịṣ ạḷṛẹạḍỵ ịṇ ṭḥẹ ḍọçụṃẹṇṭ, ạṇḍ ịṭ ịṣ <em>ṣṭạḅḷẹ</em>: ạ ḅḷọçḳ&#x27;ṣ ḳẹỵ
+ḍẹp̣ẹṇḍṣ ọṇḷỵ ọṇ ṭḥẹ ḅḷọçḳ, ṣọ ṣẹṇḍịṇg̣ ịṭ çạṇṇọṭ ṃạḳẹ ạ çạçḥẹḍ ṭṛạṇṣḷạṭịọṇ
+ẉṛọṇg̣. Ạ ḅạṛẹ &quot;Ṣạṿẹ&quot; çọụḷḍ ḅẹ ạ ṿẹṛḅ ọṛ ạ ṇọụṇ, ẉịṭḥ ẹq̣ụạḷ ọḍḍṣ.</li>
+<li class=""><strong><code>ṇẹịg̣ḥḅọụṛṣ</code></strong> ạḍḍṣ ṭḥẹ ṣụṛṛọụṇḍịṇg̣ ṣọụṛçẹ ḅḷọçḳṣ ạṣ ṛẹf̣ẹṛẹṇçẹ. Ịṭ çọṣṭṣ
+ṭọḳẹṇṣ. Ịṭ ạḷṣọ ṃạḳẹṣ ạ ḅḷọçḳ&#x27;ṣ ṭṛạṇṣḷạṭịọṇ ḍẹp̣ẹṇḍ ọṇ ṭẹx̣ṭ ọụṭṣịḍẹ ṭḥẹ ḅḷọçḳ.
+Çạḷḷẹṛṣ ṭḥẹṛẹf̣ọṛẹ ạḍḍ ạ ḍịg̣ẹṣṭ ọf̣ ṭḥẹ ṇẹịg̣ḥḅọụṛịṇg̣ ḅḷọçḳṣ ṭọ ṭḥẹ çạçḥẹ ḳẹỵ,
+ạṇḍ ạṇ ẹḍịṭ ṭọ ọṇẹ ṣṭṛịṇg̣ çạụṣẹṣ ịṭṣ ṇẹịg̣ḥḅọụṛṣ ṭọ ḅẹ ṭṛạṇṣḷạṭẹḍ ạg̣ạịṇ. Ṭḥạṭ
+ịṣ çọṛṛẹçṭ, ḅụṭ ịṭ ḥạṣ ạ çọṣṭ, ṣọ ịṭ ịṣ ọp̣ṭ-ịṇ.</li>
 </ul>
-<p>A segment can also include a <strong><code>prior</code></strong>: the block&#x27;s earlier text and the
-translation approved for it at that time, taken from the content memory&#x27;s
-version chain (<a class="" href="/next/qpa/contribute/architecture/context/content-memory#version-chains-and-governed-reuse">Content memory</a>).
-It is reference material of the second kind. The prompt states that the prior
-is history and not a segment to emit, and that its wording must not be reused
-where the source has changed. kapi includes it only when the memory&#x27;s
-governance gate confirms that the earlier translation was approved under rules
-that still apply. It is added to the fingerprint like every other section.</p>
-<p>A segment that a reviewer rejected includes <strong><code>rejected_drafts</code></strong>: the latest
-earlier drafts of that block that a reviewer rejected, each with its reasons
-and the reviewer&#x27;s note. The host supplies them from the decision history under
-one configuration key, <code>review_feedback</code>, which only the host can enable. The
-section states that the notes describe what was wrong with earlier drafts and
-do not change the voice and terms above it. kapi discards a new draft that
-repeats rejected wording. The feedback is added to the draft&#x27;s fingerprint, so
-a changed note makes that unit stale and no other. After a limited number of
-rejections of one source, the loop leaves the unit for a person. The limits,
-the ordering, the quoting and the fingerprint are described in
-<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#review-feedback">the prompts and batching note</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="prompt-injection-is-contained-structurally">Prompt injection<a href="#prompt-injection-is-contained-structurally" class="hash-link" aria-label="Direct link to Prompt injection" title="Direct link to Prompt injection" translate="no">​</a></h2>
-<p>The person running kapi often did not write the text kapi translates. The
-prompt states the boundary between data and instructions as an attributed
-constraint. You can see it in <code>--explain-prompts</code> and in the reference. It is
-only an <strong>extra layer of defence</strong>. No rule in a prompt reliably stops a model
-from following an instruction embedded in its input, and this design does not
-claim that it does.</p>
-<p>These measures limit the damage:</p>
+<p>Ạ ṣẹg̣ṃẹṇṭ çạṇ ạḷṣọ ịṇçḷụḍẹ ạ <strong><code>p̣ṛịọṛ</code></strong>: ṭḥẹ ḅḷọçḳ&#x27;ṣ ẹạṛḷịẹṛ ṭẹx̣ṭ ạṇḍ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ạp̣p̣ṛọṿẹḍ f̣ọṛ ịṭ ạṭ ṭḥạṭ ṭịṃẹ, ṭạḳẹṇ f̣ṛọṃ ṭḥẹ çọṇṭẹṇṭ ṃẹṃọṛỵ&#x27;ṣ
+ṿẹṛṣịọṇ çḥạịṇ (<a class="" href="/next/qpa/contribute/architecture/context/content-memory#version-chains-and-governed-reuse">Çọṇṭẹṇṭ ṃẹṃọṛỵ</a>).
+Ịṭ ịṣ ṛẹf̣ẹṛẹṇçẹ ṃạṭẹṛịạḷ ọf̣ ṭḥẹ ṣẹçọṇḍ ḳịṇḍ. Ṭḥẹ p̣ṛọṃp̣ṭ ṣṭạṭẹṣ ṭḥạṭ ṭḥẹ p̣ṛịọṛ
+ịṣ ḥịṣṭọṛỵ ạṇḍ ṇọṭ ạ ṣẹg̣ṃẹṇṭ ṭọ ẹṃịṭ, ạṇḍ ṭḥạṭ ịṭṣ ẉọṛḍịṇg̣ ṃụṣṭ ṇọṭ ḅẹ ṛẹụṣẹḍ
+ẉḥẹṛẹ ṭḥẹ ṣọụṛçẹ ḥạṣ çḥạṇg̣ẹḍ. kapi ịṇçḷụḍẹṣ ịṭ ọṇḷỵ ẉḥẹṇ ṭḥẹ ṃẹṃọṛỵ&#x27;ṣ
+g̣ọṿẹṛṇạṇçẹ g̣ạṭẹ çọṇf̣ịṛṃṣ ṭḥạṭ ṭḥẹ ẹạṛḷịẹṛ ṭṛạṇṣḷạṭịọṇ ẉạṣ ạp̣p̣ṛọṿẹḍ ụṇḍẹṛ ṛụḷẹṣ
+ṭḥạṭ ṣṭịḷḷ ạp̣p̣ḷỵ. Ịṭ ịṣ ạḍḍẹḍ ṭọ ṭḥẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ ḷịḳẹ ẹṿẹṛỵ ọṭḥẹṛ ṣẹçṭịọṇ.</p>
+<p>Ạ ṣẹg̣ṃẹṇṭ ṭḥạṭ ạ ṛẹṿịẹẉẹṛ ṛẹj̣ẹçṭẹḍ ịṇçḷụḍẹṣ <strong><code>ṛẹj̣ẹçṭẹḍ_ḍṛạf̣ṭṣ</code></strong>: ṭḥẹ ḷạṭẹṣṭ
+ẹạṛḷịẹṛ ḍṛạf̣ṭṣ ọf̣ ṭḥạṭ ḅḷọçḳ ṭḥạṭ ạ ṛẹṿịẹẉẹṛ ṛẹj̣ẹçṭẹḍ, ẹạçḥ ẉịṭḥ ịṭṣ ṛẹạṣọṇṣ
+ạṇḍ ṭḥẹ ṛẹṿịẹẉẹṛ&#x27;ṣ ṇọṭẹ. Ṭḥẹ ḥọṣṭ ṣụp̣p̣ḷịẹṣ ṭḥẹṃ f̣ṛọṃ ṭḥẹ ḍẹçịṣịọṇ ḥịṣṭọṛỵ ụṇḍẹṛ
+ọṇẹ çọṇf̣ịg̣ụṛạṭịọṇ ḳẹỵ, <code>ṛẹṿịẹẉ_f̣ẹẹḍḅạçḳ</code>, ẉḥịçḥ ọṇḷỵ ṭḥẹ ḥọṣṭ çạṇ ẹṇạḅḷẹ. Ṭḥẹ
+ṣẹçṭịọṇ ṣṭạṭẹṣ ṭḥạṭ ṭḥẹ ṇọṭẹṣ ḍẹṣçṛịḅẹ ẉḥạṭ ẉạṣ ẉṛọṇg̣ ẉịṭḥ ẹạṛḷịẹṛ ḍṛạf̣ṭṣ ạṇḍ
+ḍọ ṇọṭ çḥạṇg̣ẹ ṭḥẹ ṿọịçẹ ạṇḍ ṭẹṛṃṣ ạḅọṿẹ ịṭ. kapi ḍịṣçạṛḍṣ ạ ṇẹẉ ḍṛạf̣ṭ ṭḥạṭ
+ṛẹp̣ẹạṭṣ ṛẹj̣ẹçṭẹḍ ẉọṛḍịṇg̣. Ṭḥẹ f̣ẹẹḍḅạçḳ ịṣ ạḍḍẹḍ ṭọ ṭḥẹ ḍṛạf̣ṭ&#x27;ṣ f̣ịṇg̣ẹṛp̣ṛịṇṭ, ṣọ
+ạ çḥạṇg̣ẹḍ ṇọṭẹ ṃạḳẹṣ ṭḥạṭ ụṇịṭ ṣṭạḷẹ ạṇḍ ṇọ ọṭḥẹṛ. Ạf̣ṭẹṛ ạ ḷịṃịṭẹḍ ṇụṃḅẹṛ ọf̣
+ṛẹj̣ẹçṭịọṇṣ ọf̣ ọṇẹ ṣọụṛçẹ, ṭḥẹ ḷọọp̣ ḷẹạṿẹṣ ṭḥẹ ụṇịṭ f̣ọṛ ạ p̣ẹṛṣọṇ. Ṭḥẹ ḷịṃịṭṣ,
+ṭḥẹ ọṛḍẹṛịṇg̣, ṭḥẹ q̣ụọṭịṇg̣ ạṇḍ ṭḥẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ ạṛẹ ḍẹṣçṛịḅẹḍ ịṇ
+<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#review-feedback">ṭḥẹ p̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ ṇọṭẹ</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="prompt-injection-is-contained-structurally">P̣ṛọṃp̣ṭ ịṇj̣ẹçṭịọṇ<a href="#prompt-injection-is-contained-structurally" class="hash-link" aria-label="Direct link to P̣ṛọṃp̣ṭ ịṇj̣ẹçṭịọṇ" title="Direct link to P̣ṛọṃp̣ṭ ịṇj̣ẹçṭịọṇ" translate="no">​</a></h2>
+<p>Ṭḥẹ p̣ẹṛṣọṇ ṛụṇṇịṇg̣ kapi ọf̣ṭẹṇ ḍịḍ ṇọṭ ẉṛịṭẹ ṭḥẹ ṭẹx̣ṭ kapi ṭṛạṇṣḷạṭẹṣ. Ṭḥẹ
+p̣ṛọṃp̣ṭ ṣṭạṭẹṣ ṭḥẹ ḅọụṇḍạṛỵ ḅẹṭẉẹẹṇ ḍạṭạ ạṇḍ ịṇṣṭṛụçṭịọṇṣ ạṣ ạṇ ạṭṭṛịḅụṭẹḍ
+çọṇṣṭṛạịṇṭ. Ỵọụ çạṇ ṣẹẹ ịṭ ịṇ <code>--ẹx̣p̣ḷạịṇ-p̣ṛọṃp̣ṭṣ</code> ạṇḍ ịṇ ṭḥẹ ṛẹf̣ẹṛẹṇçẹ. Ịṭ ịṣ
+ọṇḷỵ ạṇ <strong>ẹx̣ṭṛạ ḷạỵẹṛ ọf̣ ḍẹf̣ẹṇçẹ</strong>. Ṇọ ṛụḷẹ ịṇ ạ p̣ṛọṃp̣ṭ ṛẹḷịạḅḷỵ ṣṭọp̣ṣ ạ ṃọḍẹḷ
+f̣ṛọṃ f̣ọḷḷọẉịṇg̣ ạṇ ịṇṣṭṛụçṭịọṇ ẹṃḅẹḍḍẹḍ ịṇ ịṭṣ ịṇp̣ụṭ, ạṇḍ ṭḥịṣ ḍẹṣịg̣ṇ ḍọẹṣ ṇọṭ
+çḷạịṃ ṭḥạṭ ịṭ ḍọẹṣ.</p>
+<p>Ṭḥẹṣẹ ṃẹạṣụṛẹṣ ḷịṃịṭ ṭḥẹ ḍạṃạg̣ẹ:</p>
 <ul>
-<li class=""><strong>No capability.</strong> The call has no tools, no filesystem and no network. An
-injected instruction cannot act. At worst it produces a wrong translation. The
-damage is limited to content and cannot extend to actions
-(<a class="" href="/next/qpa/contribute/architecture/engine/execution-trust">Execution trust</a>).</li>
-<li class=""><strong>Constrained decoding.</strong> The provider&#x27;s own mechanism constrains the reply to a
-JSON schema. The reply can fill the shape but cannot break out of it.</li>
-<li class=""><strong>Id validation.</strong> kapi detects an injected omission and does not accept it
-silently.</li>
-<li class=""><strong>A frame the content cannot imitate.</strong> See the payload section above.</li>
+<li class=""><strong>Ṇọ çạp̣ạḅịḷịṭỵ.</strong> Ṭḥẹ çạḷḷ ḥạṣ ṇọ ṭọọḷṣ, ṇọ f̣ịḷẹṣỵṣṭẹṃ ạṇḍ ṇọ ṇẹṭẉọṛḳ. Ạṇ
+ịṇj̣ẹçṭẹḍ ịṇṣṭṛụçṭịọṇ çạṇṇọṭ ạçṭ. Ạṭ ẉọṛṣṭ ịṭ p̣ṛọḍụçẹṣ ạ ẉṛọṇg̣ ṭṛạṇṣḷạṭịọṇ. Ṭḥẹ
+ḍạṃạg̣ẹ ịṣ ḷịṃịṭẹḍ ṭọ çọṇṭẹṇṭ ạṇḍ çạṇṇọṭ ẹx̣ṭẹṇḍ ṭọ ạçṭịọṇṣ
+(<a class="" href="/next/qpa/contribute/architecture/engine/execution-trust">Ẹx̣ẹçụṭịọṇ ṭṛụṣṭ</a>).</li>
+<li class=""><strong>Çọṇṣṭṛạịṇẹḍ ḍẹçọḍịṇg̣.</strong> Ṭḥẹ p̣ṛọṿịḍẹṛ&#x27;ṣ ọẉṇ ṃẹçḥạṇịṣṃ çọṇṣṭṛạịṇṣ ṭḥẹ ṛẹp̣ḷỵ ṭọ ạ
+J̣ṢỌṆ ṣçḥẹṃạ. Ṭḥẹ ṛẹp̣ḷỵ çạṇ f̣ịḷḷ ṭḥẹ ṣḥạp̣ẹ ḅụṭ çạṇṇọṭ ḅṛẹạḳ ọụṭ ọf̣ ịṭ.</li>
+<li class=""><strong>Ịḍ ṿạḷịḍạṭịọṇ.</strong> kapi ḍẹṭẹçṭṣ ạṇ ịṇj̣ẹçṭẹḍ ọṃịṣṣịọṇ ạṇḍ ḍọẹṣ ṇọṭ ạççẹp̣ṭ ịṭ
+ṣịḷẹṇṭḷỵ.</li>
+<li class=""><strong>Ạ f̣ṛạṃẹ ṭḥẹ çọṇṭẹṇṭ çạṇṇọṭ ịṃịṭạṭẹ.</strong> Ṣẹẹ ṭḥẹ p̣ạỵḷọạḍ ṣẹçṭịọṇ ạḅọṿẹ.</li>
 </ul>
-<p>The remaining risk is an injected instruction that corrupts the <em>text</em> of a
-translation. The checks and review passes are there to catch it.</p>
+<p>Ṭḥẹ ṛẹṃạịṇịṇg̣ ṛịṣḳ ịṣ ạṇ ịṇj̣ẹçṭẹḍ ịṇṣṭṛụçṭịọṇ ṭḥạṭ çọṛṛụp̣ṭṣ ṭḥẹ <em>ṭẹx̣ṭ</em> ọf̣ ạ
+ṭṛạṇṣḷạṭịọṇ. Ṭḥẹ çḥẹçḳṣ ạṇḍ ṛẹṿịẹẉ p̣ạṣṣẹṣ ạṛẹ ṭḥẹṛẹ ṭọ çạṭçḥ ịṭ.</p>
 <h2 class="anchor anchorTargetStickyNavbar_urwU" id="consequences">Çọṇṣẹq̣ụẹṇçẹṣ<a href="#consequences" class="hash-link" aria-label="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" title="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" translate="no">​</a></h2>
 <ul>
-<li class="">To add a prompt, you add it to the catalog. A guard test fails otherwise, so
-a prompt cannot ship without documentation.</li>
-<li class="">To add a provider, you declare its limits. kapi treats a provider without
-declared limits as unknown and packs its batches conservatively. The result
-is smaller batches and no truncated replies.</li>
-<li class="">Rewording a prompt keeps every reuse key and fails the reference drift check
-until the docs are regenerated. Changing what a prompt asks raises its
-contract. Each project then decides what happens to the translations made
-under the older contract.</li>
-<li class="">The block limit comes from a measurement of translation itself. It is
-measured again as models change, because a limit checked only once goes out
-of date.</li>
+<li class="">Ṭọ ạḍḍ ạ p̣ṛọṃp̣ṭ, ỵọụ ạḍḍ ịṭ ṭọ ṭḥẹ çạṭạḷọg̣. Ạ g̣ụạṛḍ ṭẹṣṭ f̣ạịḷṣ ọṭḥẹṛẉịṣẹ, ṣọ
+ạ p̣ṛọṃp̣ṭ çạṇṇọṭ ṣḥịp̣ ẉịṭḥọụṭ ḍọçụṃẹṇṭạṭịọṇ.</li>
+<li class="">Ṭọ ạḍḍ ạ p̣ṛọṿịḍẹṛ, ỵọụ ḍẹçḷạṛẹ ịṭṣ ḷịṃịṭṣ. kapi ṭṛẹạṭṣ ạ p̣ṛọṿịḍẹṛ ẉịṭḥọụṭ
+ḍẹçḷạṛẹḍ ḷịṃịṭṣ ạṣ ụṇḳṇọẉṇ ạṇḍ p̣ạçḳṣ ịṭṣ ḅạṭçḥẹṣ çọṇṣẹṛṿạṭịṿẹḷỵ. Ṭḥẹ ṛẹṣụḷṭ
+ịṣ ṣṃạḷḷẹṛ ḅạṭçḥẹṣ ạṇḍ ṇọ ṭṛụṇçạṭẹḍ ṛẹp̣ḷịẹṣ.</li>
+<li class="">Ṛẹẉọṛḍịṇg̣ ạ p̣ṛọṃp̣ṭ ḳẹẹp̣ṣ ẹṿẹṛỵ ṛẹụṣẹ ḳẹỵ ạṇḍ f̣ạịḷṣ ṭḥẹ ṛẹf̣ẹṛẹṇçẹ ḍṛịf̣ṭ çḥẹçḳ
+ụṇṭịḷ ṭḥẹ ḍọçṣ ạṛẹ ṛẹg̣ẹṇẹṛạṭẹḍ. Çḥạṇg̣ịṇg̣ ẉḥạṭ ạ p̣ṛọṃp̣ṭ ạṣḳṣ ṛạịṣẹṣ ịṭṣ
+çọṇṭṛạçṭ. Ẹạçḥ p̣ṛọj̣ẹçṭ ṭḥẹṇ ḍẹçịḍẹṣ ẉḥạṭ ḥạp̣p̣ẹṇṣ ṭọ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ṃạḍẹ
+ụṇḍẹṛ ṭḥẹ ọḷḍẹṛ çọṇṭṛạçṭ.</li>
+<li class="">Ṭḥẹ ḅḷọçḳ ḷịṃịṭ çọṃẹṣ f̣ṛọṃ ạ ṃẹạṣụṛẹṃẹṇṭ ọf̣ ṭṛạṇṣḷạṭịọṇ ịṭṣẹḷf̣. Ịṭ ịṣ
+ṃẹạṣụṛẹḍ ạg̣ạịṇ ạṣ ṃọḍẹḷṣ çḥạṇg̣ẹ, ḅẹçạụṣẹ ạ ḷịṃịṭ çḥẹçḳẹḍ ọṇḷỵ ọṇçẹ g̣ọẹṣ ọụṭ
+ọf̣ ḍạṭẹ.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_urwU" id="measuring-the-ceiling">Ṃẹạṣụṛịṇg̣ ṭḥẹ çẹịḷịṇg̣<a href="#measuring-the-ceiling" class="hash-link" aria-label="Direct link to Ṃẹạṣụṛịṇg̣ ṭḥẹ çẹịḷịṇg̣" title="Direct link to Ṃẹạṣụṛịṇg̣ ṭḥẹ çẹịḷịṇg̣" translate="no">​</a></h2>
-<p><code>make batch-eval</code> runs a sweep of blocks per call over a fixed corpus and
-scores each N. It scores <strong>structural integrity</strong>: does every segment come
-back, under the id it was sent with, with its placeholders and inline tags
-intact? It does not score wording, for two reasons. The research literature
-attributes this kind of failure to batching. In this pipeline it is also a
-correctness failure and not a matter of style. A translation missing its
-placeholder cannot be written back into the source file at all.</p>
-<p>Scoring structure needs no reference translations. You can therefore measure
-the curve on any corpus, in any language pair, for the cost of the calls.</p>
-<p><strong>The corpus is part of the experiment.</strong> A corpus smaller than the batch size
-tells you nothing about batching. With thirty blocks, N=32 is the whole
-document in one call and not a batch of thirty-two, and the sweep would report
-the <em>corpus&#x27;s</em> limit as the models&#x27; limit. The corpus therefore scales up. It
-keeps the mix of difficult cases about the same, and every generated block is
-distinct. Duplicate source text would let a model translate one segment and
-copy it into the next, which would cause the exact failure the eval is meant to
-detect. The corpus includes, on purpose, the cases batching is known to break:
-long prose, placeholders and inline markup, and the same source text under two
-different keys. Positional batch mapping corrupts the last case without any
-warning. The hand-written core of the corpus keeps a stable digest, so
-published runs stay comparable.</p>
-<p>A run against the demo stub tests the wiring and measures nothing about any
-model. Such runs are marked as simulated, and the dashboard leaves them out of
-every chart. Otherwise someone might quote a stub&#x27;s perfect curve.</p>
-<h3 class="anchor anchorTargetStickyNavbar_urwU" id="the-measurement-is-kept">The measurement record<a href="#the-measurement-is-kept" class="hash-link" aria-label="Direct link to The measurement record" title="Direct link to The measurement record" translate="no">​</a></h3>
-<p>The publishing target runs the sweep on the real models and appends the results
-to a committed history behind the <strong>/batch-eval</strong> dashboard. The history is
-keyed by the corpus digest, so runs on different corpora never appear as one
-line. The way the history is stored is described in
-<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#batch-eval-record">the prompts and batching note</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_urwU" id="what-the-sweep-found">Sweep results<a href="#what-the-sweep-found" class="hash-link" aria-label="Direct link to Sweep results" title="Direct link to Sweep results" translate="no">​</a></h3>
-<p><strong>There is no sudden drop in quality at large batch sizes.</strong> Structural
-integrity stays above 99% at every batch size tested. This includes six
-hundred segments answered in a single call, with nothing dropped, merged,
-renumbered or stripped of a placeholder. The decline with N that the
-batch-prompting literature reports does not apply to translation. The reason
-is simple: translating segment 300 does not depend on correct reasoning about
-segment 299. The items are independent. The literature measured its
-small-batch figures on classification and reasoning tasks, where items are not
-independent.</p>
-<p><strong>Errors do not increase with N.</strong> These are stochastic models, and a sweep of
-this size drops a segment somewhere. Measured as errors per 1,000 blocks, the
-trend goes the other way: the small batches are worse. The errors there are
-also the serious kind: broken placeholders at the smallest sizes, and none at
-any larger size. More calls give more chances to break a placeholder and less
-context to recognise one. A low block limit is meant to prevent the opposite
-effect.</p>
-<p><strong>Whether batching saves money depends on the provider and its pricing.</strong>
-Every call has a fixed overhead: the system prompt plus the JSON schema for the
-reply. This is paid once per call, however many blocks the call includes.
-Where the overhead is large, batching spreads it out, and the cost per thousand
-words drops steeply with N. Where the overhead is small, there is little to
-spread. The batched reply must also include an id and a JSON envelope for each
-segment, so output tokens grow, and output costs several times as much as
-input. The two effects cancel out, and the cost stays flat. On <em>every</em>
-provider, batching increases throughput.</p>
-<p><strong>The output limit constrains a batch in practice, and it raises cost instead
-of breaking output.</strong> A blocking call can emit at most our own non-streaming
-limit. This is not a model limit. It exists because a synchronous HTTP
-connection cannot stay open for minutes. A batch whose reply would exceed it
-comes back truncated. Under a JSON schema, a fragment is invalid JSON, so kapi
-halves the batch and does the work again. Nothing is corrupted, which is why
-the problem is hard to see: the integrity line stays at 100% while the cost
-doubles. An oversized batch is wasteful but not dangerous, and the waste is
-easy to miss.</p>
-<p>The dashboard&#x27;s main chart therefore shows <strong>cost per thousand source words
-against N</strong> on a log axis, instead of integrity against N. Every integrity
-point is near the top, so on a 0–100% axis it appears as a flat line. That
-would present a null result as if it were the main finding, and hide the small
-real variation. Cost is the value that changes. It slopes down on the left as
-the per-call overhead is spread out, has a broad shallow minimum, and rises
-sharply on the right where the output limit forces a split and the same words
-are paid for twice. The chart still plots integrity, because a model can get
-worse behind a stable alias without any notice. It shows integrity as <strong>errors
-per thousand blocks</strong>, an axis on which a regression would be visible, and
-presents it as a safety check and not as the main result.</p>
-<p>The record exists because model aliases are not stable: the same alias points
-to different weights over time. Run the sweep again when the models change.</p>
-<h2 class="anchor anchorTargetStickyNavbar_urwU" id="open">Open questions<a href="#open" class="hash-link" aria-label="Direct link to Open questions" title="Direct link to Open questions" translate="no">​</a></h2>
+<p><code>ṃạḳẹ ḅạṭçḥ-ẹṿạḷ</code> ṛụṇṣ ạ ṣẉẹẹp̣ ọf̣ ḅḷọçḳṣ p̣ẹṛ çạḷḷ ọṿẹṛ ạ f̣ịx̣ẹḍ çọṛp̣ụṣ ạṇḍ
+ṣçọṛẹṣ ẹạçḥ Ṇ. Ịṭ ṣçọṛẹṣ <strong>ṣṭṛụçṭụṛạḷ ịṇṭẹg̣ṛịṭỵ</strong>: ḍọẹṣ ẹṿẹṛỵ ṣẹg̣ṃẹṇṭ çọṃẹ
+ḅạçḳ, ụṇḍẹṛ ṭḥẹ ịḍ ịṭ ẉạṣ ṣẹṇṭ ẉịṭḥ, ẉịṭḥ ịṭṣ p̣ḷạçẹḥọḷḍẹṛṣ ạṇḍ ịṇḷịṇẹ ṭạg̣ṣ
+ịṇṭạçṭ? Ịṭ ḍọẹṣ ṇọṭ ṣçọṛẹ ẉọṛḍịṇg̣, f̣ọṛ ṭẉọ ṛẹạṣọṇṣ. Ṭḥẹ ṛẹṣẹạṛçḥ ḷịṭẹṛạṭụṛẹ
+ạṭṭṛịḅụṭẹṣ ṭḥịṣ ḳịṇḍ ọf̣ f̣ạịḷụṛẹ ṭọ ḅạṭçḥịṇg̣. Ịṇ ṭḥịṣ p̣ịp̣ẹḷịṇẹ ịṭ ịṣ ạḷṣọ ạ
+çọṛṛẹçṭṇẹṣṣ f̣ạịḷụṛẹ ạṇḍ ṇọṭ ạ ṃạṭṭẹṛ ọf̣ ṣṭỵḷẹ. Ạ ṭṛạṇṣḷạṭịọṇ ṃịṣṣịṇg̣ ịṭṣ
+p̣ḷạçẹḥọḷḍẹṛ çạṇṇọṭ ḅẹ ẉṛịṭṭẹṇ ḅạçḳ ịṇṭọ ṭḥẹ ṣọụṛçẹ f̣ịḷẹ ạṭ ạḷḷ.</p>
+<p>Ṣçọṛịṇg̣ ṣṭṛụçṭụṛẹ ṇẹẹḍṣ ṇọ ṛẹf̣ẹṛẹṇçẹ ṭṛạṇṣḷạṭịọṇṣ. Ỵọụ çạṇ ṭḥẹṛẹf̣ọṛẹ ṃẹạṣụṛẹ
+ṭḥẹ çụṛṿẹ ọṇ ạṇỵ çọṛp̣ụṣ, ịṇ ạṇỵ ḷạṇg̣ụạg̣ẹ p̣ạịṛ, f̣ọṛ ṭḥẹ çọṣṭ ọf̣ ṭḥẹ çạḷḷṣ.</p>
+<p><strong>Ṭḥẹ çọṛp̣ụṣ ịṣ p̣ạṛṭ ọf̣ ṭḥẹ ẹx̣p̣ẹṛịṃẹṇṭ.</strong> Ạ çọṛp̣ụṣ ṣṃạḷḷẹṛ ṭḥạṇ ṭḥẹ ḅạṭçḥ ṣịẓẹ
+ṭẹḷḷṣ ỵọụ ṇọṭḥịṇg̣ ạḅọụṭ ḅạṭçḥịṇg̣. Ẉịṭḥ ṭḥịṛṭỵ ḅḷọçḳṣ, Ṇ=32 ịṣ ṭḥẹ ẉḥọḷẹ
+ḍọçụṃẹṇṭ ịṇ ọṇẹ çạḷḷ ạṇḍ ṇọṭ ạ ḅạṭçḥ ọf̣ ṭḥịṛṭỵ-ṭẉọ, ạṇḍ ṭḥẹ ṣẉẹẹp̣ ẉọụḷḍ ṛẹp̣ọṛṭ
+ṭḥẹ <em>çọṛp̣ụṣ&#x27;ṣ</em> ḷịṃịṭ ạṣ ṭḥẹ ṃọḍẹḷṣ&#x27; ḷịṃịṭ. Ṭḥẹ çọṛp̣ụṣ ṭḥẹṛẹf̣ọṛẹ ṣçạḷẹṣ ụp̣. Ịṭ
+ḳẹẹp̣ṣ ṭḥẹ ṃịx̣ ọf̣ ḍịf̣f̣ịçụḷṭ çạṣẹṣ ạḅọụṭ ṭḥẹ ṣạṃẹ, ạṇḍ ẹṿẹṛỵ g̣ẹṇẹṛạṭẹḍ ḅḷọçḳ ịṣ
+ḍịṣṭịṇçṭ. Ḍụp̣ḷịçạṭẹ ṣọụṛçẹ ṭẹx̣ṭ ẉọụḷḍ ḷẹṭ ạ ṃọḍẹḷ ṭṛạṇṣḷạṭẹ ọṇẹ ṣẹg̣ṃẹṇṭ ạṇḍ
+çọp̣ỵ ịṭ ịṇṭọ ṭḥẹ ṇẹx̣ṭ, ẉḥịçḥ ẉọụḷḍ çạụṣẹ ṭḥẹ ẹx̣ạçṭ f̣ạịḷụṛẹ ṭḥẹ ẹṿạḷ ịṣ ṃẹạṇṭ ṭọ
+ḍẹṭẹçṭ. Ṭḥẹ çọṛp̣ụṣ ịṇçḷụḍẹṣ, ọṇ p̣ụṛp̣ọṣẹ, ṭḥẹ çạṣẹṣ ḅạṭçḥịṇg̣ ịṣ ḳṇọẉṇ ṭọ ḅṛẹạḳ:
+ḷọṇg̣ p̣ṛọṣẹ, p̣ḷạçẹḥọḷḍẹṛṣ ạṇḍ ịṇḷịṇẹ ṃạṛḳụp̣, ạṇḍ ṭḥẹ ṣạṃẹ ṣọụṛçẹ ṭẹx̣ṭ ụṇḍẹṛ ṭẉọ
+ḍịf̣f̣ẹṛẹṇṭ ḳẹỵṣ. P̣ọṣịṭịọṇạḷ ḅạṭçḥ ṃạp̣p̣ịṇg̣ çọṛṛụp̣ṭṣ ṭḥẹ ḷạṣṭ çạṣẹ ẉịṭḥọụṭ ạṇỵ
+ẉạṛṇịṇg̣. Ṭḥẹ ḥạṇḍ-ẉṛịṭṭẹṇ çọṛẹ ọf̣ ṭḥẹ çọṛp̣ụṣ ḳẹẹp̣ṣ ạ ṣṭạḅḷẹ ḍịg̣ẹṣṭ, ṣọ
+p̣ụḅḷịṣḥẹḍ ṛụṇṣ ṣṭạỵ çọṃp̣ạṛạḅḷẹ.</p>
+<p>Ạ ṛụṇ ạg̣ạịṇṣṭ ṭḥẹ ḍẹṃọ ṣṭụḅ ṭẹṣṭṣ ṭḥẹ ẉịṛịṇg̣ ạṇḍ ṃẹạṣụṛẹṣ ṇọṭḥịṇg̣ ạḅọụṭ ạṇỵ
+ṃọḍẹḷ. Ṣụçḥ ṛụṇṣ ạṛẹ ṃạṛḳẹḍ ạṣ ṣịṃụḷạṭẹḍ, ạṇḍ ṭḥẹ ḍạṣḥḅọạṛḍ ḷẹạṿẹṣ ṭḥẹṃ ọụṭ ọf̣
+ẹṿẹṛỵ çḥạṛṭ. Ọṭḥẹṛẉịṣẹ ṣọṃẹọṇẹ ṃịg̣ḥṭ q̣ụọṭẹ ạ ṣṭụḅ&#x27;ṣ p̣ẹṛf̣ẹçṭ çụṛṿẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_urwU" id="the-measurement-is-kept">Ṭḥẹ ṃẹạṣụṛẹṃẹṇṭ ṛẹçọṛḍ<a href="#the-measurement-is-kept" class="hash-link" aria-label="Direct link to Ṭḥẹ ṃẹạṣụṛẹṃẹṇṭ ṛẹçọṛḍ" title="Direct link to Ṭḥẹ ṃẹạṣụṛẹṃẹṇṭ ṛẹçọṛḍ" translate="no">​</a></h3>
+<p>Ṭḥẹ p̣ụḅḷịṣḥịṇg̣ ṭạṛg̣ẹṭ ṛụṇṣ ṭḥẹ ṣẉẹẹp̣ ọṇ ṭḥẹ ṛẹạḷ ṃọḍẹḷṣ ạṇḍ ạp̣p̣ẹṇḍṣ ṭḥẹ ṛẹṣụḷṭṣ
+ṭọ ạ çọṃṃịṭṭẹḍ ḥịṣṭọṛỵ ḅẹḥịṇḍ ṭḥẹ <strong>/ḅạṭçḥ-ẹṿạḷ</strong> ḍạṣḥḅọạṛḍ. Ṭḥẹ ḥịṣṭọṛỵ ịṣ
+ḳẹỵẹḍ ḅỵ ṭḥẹ çọṛp̣ụṣ ḍịg̣ẹṣṭ, ṣọ ṛụṇṣ ọṇ ḍịf̣f̣ẹṛẹṇṭ çọṛp̣ọṛạ ṇẹṿẹṛ ạp̣p̣ẹạṛ ạṣ ọṇẹ
+ḷịṇẹ. Ṭḥẹ ẉạỵ ṭḥẹ ḥịṣṭọṛỵ ịṣ ṣṭọṛẹḍ ịṣ ḍẹṣçṛịḅẹḍ ịṇ
+<a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching#batch-eval-record">ṭḥẹ p̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣ ṇọṭẹ</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_urwU" id="what-the-sweep-found">Ṣẉẹẹp̣ ṛẹṣụḷṭṣ<a href="#what-the-sweep-found" class="hash-link" aria-label="Direct link to Ṣẉẹẹp̣ ṛẹṣụḷṭṣ" title="Direct link to Ṣẉẹẹp̣ ṛẹṣụḷṭṣ" translate="no">​</a></h3>
+<p><strong>Ṭḥẹṛẹ ịṣ ṇọ ṣụḍḍẹṇ ḍṛọp̣ ịṇ q̣ụạḷịṭỵ ạṭ ḷạṛg̣ẹ ḅạṭçḥ ṣịẓẹṣ.</strong> Ṣṭṛụçṭụṛạḷ
+ịṇṭẹg̣ṛịṭỵ ṣṭạỵṣ ạḅọṿẹ 99% ạṭ ẹṿẹṛỵ ḅạṭçḥ ṣịẓẹ ṭẹṣṭẹḍ. Ṭḥịṣ ịṇçḷụḍẹṣ ṣịx̣
+ḥụṇḍṛẹḍ ṣẹg̣ṃẹṇṭṣ ạṇṣẉẹṛẹḍ ịṇ ạ ṣịṇg̣ḷẹ çạḷḷ, ẉịṭḥ ṇọṭḥịṇg̣ ḍṛọp̣p̣ẹḍ, ṃẹṛg̣ẹḍ,
+ṛẹṇụṃḅẹṛẹḍ ọṛ ṣṭṛịp̣p̣ẹḍ ọf̣ ạ p̣ḷạçẹḥọḷḍẹṛ. Ṭḥẹ ḍẹçḷịṇẹ ẉịṭḥ Ṇ ṭḥạṭ ṭḥẹ
+ḅạṭçḥ-p̣ṛọṃp̣ṭịṇg̣ ḷịṭẹṛạṭụṛẹ ṛẹp̣ọṛṭṣ ḍọẹṣ ṇọṭ ạp̣p̣ḷỵ ṭọ ṭṛạṇṣḷạṭịọṇ. Ṭḥẹ ṛẹạṣọṇ
+ịṣ ṣịṃp̣ḷẹ: ṭṛạṇṣḷạṭịṇg̣ ṣẹg̣ṃẹṇṭ 300 ḍọẹṣ ṇọṭ ḍẹp̣ẹṇḍ ọṇ çọṛṛẹçṭ ṛẹạṣọṇịṇg̣ ạḅọụṭ
+ṣẹg̣ṃẹṇṭ 299. Ṭḥẹ ịṭẹṃṣ ạṛẹ ịṇḍẹp̣ẹṇḍẹṇṭ. Ṭḥẹ ḷịṭẹṛạṭụṛẹ ṃẹạṣụṛẹḍ ịṭṣ
+ṣṃạḷḷ-ḅạṭçḥ f̣ịg̣ụṛẹṣ ọṇ çḷạṣṣịf̣ịçạṭịọṇ ạṇḍ ṛẹạṣọṇịṇg̣ ṭạṣḳṣ, ẉḥẹṛẹ ịṭẹṃṣ ạṛẹ ṇọṭ
+ịṇḍẹp̣ẹṇḍẹṇṭ.</p>
+<p><strong>Ẹṛṛọṛṣ ḍọ ṇọṭ ịṇçṛẹạṣẹ ẉịṭḥ Ṇ.</strong> Ṭḥẹṣẹ ạṛẹ ṣṭọçḥạṣṭịç ṃọḍẹḷṣ, ạṇḍ ạ ṣẉẹẹp̣ ọf̣
+ṭḥịṣ ṣịẓẹ ḍṛọp̣ṣ ạ ṣẹg̣ṃẹṇṭ ṣọṃẹẉḥẹṛẹ. Ṃẹạṣụṛẹḍ ạṣ ẹṛṛọṛṣ p̣ẹṛ 1,000 ḅḷọçḳṣ, ṭḥẹ
+ṭṛẹṇḍ g̣ọẹṣ ṭḥẹ ọṭḥẹṛ ẉạỵ: ṭḥẹ ṣṃạḷḷ ḅạṭçḥẹṣ ạṛẹ ẉọṛṣẹ. Ṭḥẹ ẹṛṛọṛṣ ṭḥẹṛẹ ạṛẹ
+ạḷṣọ ṭḥẹ ṣẹṛịọụṣ ḳịṇḍ: ḅṛọḳẹṇ p̣ḷạçẹḥọḷḍẹṛṣ ạṭ ṭḥẹ ṣṃạḷḷẹṣṭ ṣịẓẹṣ, ạṇḍ ṇọṇẹ ạṭ
+ạṇỵ ḷạṛg̣ẹṛ ṣịẓẹ. Ṃọṛẹ çạḷḷṣ g̣ịṿẹ ṃọṛẹ çḥạṇçẹṣ ṭọ ḅṛẹạḳ ạ p̣ḷạçẹḥọḷḍẹṛ ạṇḍ ḷẹṣṣ
+çọṇṭẹx̣ṭ ṭọ ṛẹçọg̣ṇịṣẹ ọṇẹ. Ạ ḷọẉ ḅḷọçḳ ḷịṃịṭ ịṣ ṃẹạṇṭ ṭọ p̣ṛẹṿẹṇṭ ṭḥẹ ọp̣p̣ọṣịṭẹ
+ẹf̣f̣ẹçṭ.</p>
+<p><strong>Ẉḥẹṭḥẹṛ ḅạṭçḥịṇg̣ ṣạṿẹṣ ṃọṇẹỵ ḍẹp̣ẹṇḍṣ ọṇ ṭḥẹ p̣ṛọṿịḍẹṛ ạṇḍ ịṭṣ p̣ṛịçịṇg̣.</strong>
+Ẹṿẹṛỵ çạḷḷ ḥạṣ ạ f̣ịx̣ẹḍ ọṿẹṛḥẹạḍ: ṭḥẹ ṣỵṣṭẹṃ p̣ṛọṃp̣ṭ p̣ḷụṣ ṭḥẹ J̣ṢỌṆ ṣçḥẹṃạ f̣ọṛ ṭḥẹ
+ṛẹp̣ḷỵ. Ṭḥịṣ ịṣ p̣ạịḍ ọṇçẹ p̣ẹṛ çạḷḷ, ḥọẉẹṿẹṛ ṃạṇỵ ḅḷọçḳṣ ṭḥẹ çạḷḷ ịṇçḷụḍẹṣ.
+Ẉḥẹṛẹ ṭḥẹ ọṿẹṛḥẹạḍ ịṣ ḷạṛg̣ẹ, ḅạṭçḥịṇg̣ ṣp̣ṛẹạḍṣ ịṭ ọụṭ, ạṇḍ ṭḥẹ çọṣṭ p̣ẹṛ ṭḥọụṣạṇḍ
+ẉọṛḍṣ ḍṛọp̣ṣ ṣṭẹẹp̣ḷỵ ẉịṭḥ Ṇ. Ẉḥẹṛẹ ṭḥẹ ọṿẹṛḥẹạḍ ịṣ ṣṃạḷḷ, ṭḥẹṛẹ ịṣ ḷịṭṭḷẹ ṭọ
+ṣp̣ṛẹạḍ. Ṭḥẹ ḅạṭçḥẹḍ ṛẹp̣ḷỵ ṃụṣṭ ạḷṣọ ịṇçḷụḍẹ ạṇ ịḍ ạṇḍ ạ J̣ṢỌṆ ẹṇṿẹḷọp̣ẹ f̣ọṛ ẹạçḥ
+ṣẹg̣ṃẹṇṭ, ṣọ ọụṭp̣ụṭ ṭọḳẹṇṣ g̣ṛọẉ, ạṇḍ ọụṭp̣ụṭ çọṣṭṣ ṣẹṿẹṛạḷ ṭịṃẹṣ ạṣ ṃụçḥ ạṣ
+ịṇp̣ụṭ. Ṭḥẹ ṭẉọ ẹf̣f̣ẹçṭṣ çạṇçẹḷ ọụṭ, ạṇḍ ṭḥẹ çọṣṭ ṣṭạỵṣ f̣ḷạṭ. Ọṇ <em>ẹṿẹṛỵ</em>
+p̣ṛọṿịḍẹṛ, ḅạṭçḥịṇg̣ ịṇçṛẹạṣẹṣ ṭḥṛọụg̣ḥp̣ụṭ.</p>
+<p><strong>Ṭḥẹ ọụṭp̣ụṭ ḷịṃịṭ çọṇṣṭṛạịṇṣ ạ ḅạṭçḥ ịṇ p̣ṛạçṭịçẹ, ạṇḍ ịṭ ṛạịṣẹṣ çọṣṭ ịṇṣṭẹạḍ
+ọf̣ ḅṛẹạḳịṇg̣ ọụṭp̣ụṭ.</strong> Ạ ḅḷọçḳịṇg̣ çạḷḷ çạṇ ẹṃịṭ ạṭ ṃọṣṭ ọụṛ ọẉṇ ṇọṇ-ṣṭṛẹạṃịṇg̣
+ḷịṃịṭ. Ṭḥịṣ ịṣ ṇọṭ ạ ṃọḍẹḷ ḷịṃịṭ. Ịṭ ẹx̣ịṣṭṣ ḅẹçạụṣẹ ạ ṣỵṇçḥṛọṇọụṣ ḤṬṬP̣
+çọṇṇẹçṭịọṇ çạṇṇọṭ ṣṭạỵ ọp̣ẹṇ f̣ọṛ ṃịṇụṭẹṣ. Ạ ḅạṭçḥ ẉḥọṣẹ ṛẹp̣ḷỵ ẉọụḷḍ ẹx̣çẹẹḍ ịṭ
+çọṃẹṣ ḅạçḳ ṭṛụṇçạṭẹḍ. Ụṇḍẹṛ ạ J̣ṢỌṆ ṣçḥẹṃạ, ạ f̣ṛạg̣ṃẹṇṭ ịṣ ịṇṿạḷịḍ J̣ṢỌṆ, ṣọ kapi
+ḥạḷṿẹṣ ṭḥẹ ḅạṭçḥ ạṇḍ ḍọẹṣ ṭḥẹ ẉọṛḳ ạg̣ạịṇ. Ṇọṭḥịṇg̣ ịṣ çọṛṛụp̣ṭẹḍ, ẉḥịçḥ ịṣ ẉḥỵ
+ṭḥẹ p̣ṛọḅḷẹṃ ịṣ ḥạṛḍ ṭọ ṣẹẹ: ṭḥẹ ịṇṭẹg̣ṛịṭỵ ḷịṇẹ ṣṭạỵṣ ạṭ 100% ẉḥịḷẹ ṭḥẹ çọṣṭ
+ḍọụḅḷẹṣ. Ạṇ ọṿẹṛṣịẓẹḍ ḅạṭçḥ ịṣ ẉạṣṭẹf̣ụḷ ḅụṭ ṇọṭ ḍạṇg̣ẹṛọụṣ, ạṇḍ ṭḥẹ ẉạṣṭẹ ịṣ
+ẹạṣỵ ṭọ ṃịṣṣ.</p>
+<p>Ṭḥẹ ḍạṣḥḅọạṛḍ&#x27;ṣ ṃạịṇ çḥạṛṭ ṭḥẹṛẹf̣ọṛẹ ṣḥọẉṣ <strong>çọṣṭ p̣ẹṛ ṭḥọụṣạṇḍ ṣọụṛçẹ ẉọṛḍṣ
+ạg̣ạịṇṣṭ Ṇ</strong> ọṇ ạ ḷọg̣ ạx̣ịṣ, ịṇṣṭẹạḍ ọf̣ ịṇṭẹg̣ṛịṭỵ ạg̣ạịṇṣṭ Ṇ. Ẹṿẹṛỵ ịṇṭẹg̣ṛịṭỵ
+p̣ọịṇṭ ịṣ ṇẹạṛ ṭḥẹ ṭọp̣, ṣọ ọṇ ạ 0–100% ạx̣ịṣ ịṭ ạp̣p̣ẹạṛṣ ạṣ ạ f̣ḷạṭ ḷịṇẹ. Ṭḥạṭ
+ẉọụḷḍ p̣ṛẹṣẹṇṭ ạ ṇụḷḷ ṛẹṣụḷṭ ạṣ ịf̣ ịṭ ẉẹṛẹ ṭḥẹ ṃạịṇ f̣ịṇḍịṇg̣, ạṇḍ ḥịḍẹ ṭḥẹ ṣṃạḷḷ
+ṛẹạḷ ṿạṛịạṭịọṇ. Çọṣṭ ịṣ ṭḥẹ ṿạḷụẹ ṭḥạṭ çḥạṇg̣ẹṣ. Ịṭ ṣḷọp̣ẹṣ ḍọẉṇ ọṇ ṭḥẹ ḷẹf̣ṭ ạṣ
+ṭḥẹ p̣ẹṛ-çạḷḷ ọṿẹṛḥẹạḍ ịṣ ṣp̣ṛẹạḍ ọụṭ, ḥạṣ ạ ḅṛọạḍ ṣḥạḷḷọẉ ṃịṇịṃụṃ, ạṇḍ ṛịṣẹṣ
+ṣḥạṛp̣ḷỵ ọṇ ṭḥẹ ṛịg̣ḥṭ ẉḥẹṛẹ ṭḥẹ ọụṭp̣ụṭ ḷịṃịṭ f̣ọṛçẹṣ ạ ṣp̣ḷịṭ ạṇḍ ṭḥẹ ṣạṃẹ ẉọṛḍṣ
+ạṛẹ p̣ạịḍ f̣ọṛ ṭẉịçẹ. Ṭḥẹ çḥạṛṭ ṣṭịḷḷ p̣ḷọṭṣ ịṇṭẹg̣ṛịṭỵ, ḅẹçạụṣẹ ạ ṃọḍẹḷ çạṇ g̣ẹṭ
+ẉọṛṣẹ ḅẹḥịṇḍ ạ ṣṭạḅḷẹ ạḷịạṣ ẉịṭḥọụṭ ạṇỵ ṇọṭịçẹ. Ịṭ ṣḥọẉṣ ịṇṭẹg̣ṛịṭỵ ạṣ <strong>ẹṛṛọṛṣ
+p̣ẹṛ ṭḥọụṣạṇḍ ḅḷọçḳṣ</strong>, ạṇ ạx̣ịṣ ọṇ ẉḥịçḥ ạ ṛẹg̣ṛẹṣṣịọṇ ẉọụḷḍ ḅẹ ṿịṣịḅḷẹ, ạṇḍ
+p̣ṛẹṣẹṇṭṣ ịṭ ạṣ ạ ṣạf̣ẹṭỵ çḥẹçḳ ạṇḍ ṇọṭ ạṣ ṭḥẹ ṃạịṇ ṛẹṣụḷṭ.</p>
+<p>Ṭḥẹ ṛẹçọṛḍ ẹx̣ịṣṭṣ ḅẹçạụṣẹ ṃọḍẹḷ ạḷịạṣẹṣ ạṛẹ ṇọṭ ṣṭạḅḷẹ: ṭḥẹ ṣạṃẹ ạḷịạṣ p̣ọịṇṭṣ
+ṭọ ḍịf̣f̣ẹṛẹṇṭ ẉẹịg̣ḥṭṣ ọṿẹṛ ṭịṃẹ. Ṛụṇ ṭḥẹ ṣẉẹẹp̣ ạg̣ạịṇ ẉḥẹṇ ṭḥẹ ṃọḍẹḷṣ çḥạṇg̣ẹ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_urwU" id="open">Ọp̣ẹṇ q̣ụẹṣṭịọṇṣ<a href="#open" class="hash-link" aria-label="Direct link to Ọp̣ẹṇ q̣ụẹṣṭịọṇṣ" title="Direct link to Ọp̣ẹṇ q̣ụẹṣṭịọṇṣ" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>No provider uses prompt caching.</strong> Caching targets exactly the fixed
-per-call overhead that dominates the cost of small batches, at a fraction of
-the input rate. It is the largest unused saving the eval has found. Using it
-would also reduce the cost advantage of batching.</li>
-<li class=""><strong>Routes billed by subscription have no cost figure.</strong> They are not billed
-per token, and their reported token counts do not describe an API call. To
-cost them, you would need a sweep against the metered API.</li>
-<li class=""><strong>Streaming could raise the output limit.</strong> The measured gains from batching
-level off before that limit, so these results do not show a benefit from
-raising it.</li>
-<li class=""><strong>The measurement uses one target language.</strong> German was chosen to test the
-output budget with relatively long translations. Other languages may have
-different length and tokenization costs. The harness accepts a target flag
-for more measurements.</li>
+<li class=""><strong>Ṇọ p̣ṛọṿịḍẹṛ ụṣẹṣ p̣ṛọṃp̣ṭ çạçḥịṇg̣.</strong> Çạçḥịṇg̣ ṭạṛg̣ẹṭṣ ẹx̣ạçṭḷỵ ṭḥẹ f̣ịx̣ẹḍ
+p̣ẹṛ-çạḷḷ ọṿẹṛḥẹạḍ ṭḥạṭ ḍọṃịṇạṭẹṣ ṭḥẹ çọṣṭ ọf̣ ṣṃạḷḷ ḅạṭçḥẹṣ, ạṭ ạ f̣ṛạçṭịọṇ ọf̣
+ṭḥẹ ịṇp̣ụṭ ṛạṭẹ. Ịṭ ịṣ ṭḥẹ ḷạṛg̣ẹṣṭ ụṇụṣẹḍ ṣạṿịṇg̣ ṭḥẹ ẹṿạḷ ḥạṣ f̣ọụṇḍ. Ụṣịṇg̣ ịṭ
+ẉọụḷḍ ạḷṣọ ṛẹḍụçẹ ṭḥẹ çọṣṭ ạḍṿạṇṭạg̣ẹ ọf̣ ḅạṭçḥịṇg̣.</li>
+<li class=""><strong>Ṛọụṭẹṣ ḅịḷḷẹḍ ḅỵ ṣụḅṣçṛịp̣ṭịọṇ ḥạṿẹ ṇọ çọṣṭ f̣ịg̣ụṛẹ.</strong> Ṭḥẹỵ ạṛẹ ṇọṭ ḅịḷḷẹḍ
+p̣ẹṛ ṭọḳẹṇ, ạṇḍ ṭḥẹịṛ ṛẹp̣ọṛṭẹḍ ṭọḳẹṇ çọụṇṭṣ ḍọ ṇọṭ ḍẹṣçṛịḅẹ ạṇ ẠP̣Ị çạḷḷ. Ṭọ
+çọṣṭ ṭḥẹṃ, ỵọụ ẉọụḷḍ ṇẹẹḍ ạ ṣẉẹẹp̣ ạg̣ạịṇṣṭ ṭḥẹ ṃẹṭẹṛẹḍ ẠP̣Ị.</li>
+<li class=""><strong>Ṣṭṛẹạṃịṇg̣ çọụḷḍ ṛạịṣẹ ṭḥẹ ọụṭp̣ụṭ ḷịṃịṭ.</strong> Ṭḥẹ ṃẹạṣụṛẹḍ g̣ạịṇṣ f̣ṛọṃ ḅạṭçḥịṇg̣
+ḷẹṿẹḷ ọf̣f̣ ḅẹf̣ọṛẹ ṭḥạṭ ḷịṃịṭ, ṣọ ṭḥẹṣẹ ṛẹṣụḷṭṣ ḍọ ṇọṭ ṣḥọẉ ạ ḅẹṇẹf̣ịṭ f̣ṛọṃ
+ṛạịṣịṇg̣ ịṭ.</li>
+<li class=""><strong>Ṭḥẹ ṃẹạṣụṛẹṃẹṇṭ ụṣẹṣ ọṇẹ ṭạṛg̣ẹṭ ḷạṇg̣ụạg̣ẹ.</strong> Ģẹṛṃạṇ ẉạṣ çḥọṣẹṇ ṭọ ṭẹṣṭ ṭḥẹ
+ọụṭp̣ụṭ ḅụḍg̣ẹṭ ẉịṭḥ ṛẹḷạṭịṿẹḷỵ ḷọṇg̣ ṭṛạṇṣḷạṭịọṇṣ. Ọṭḥẹṛ ḷạṇg̣ụạg̣ẹṣ ṃạỵ ḥạṿẹ
+ḍịf̣f̣ẹṛẹṇṭ ḷẹṇg̣ṭḥ ạṇḍ ṭọḳẹṇịẓạṭịọṇ çọṣṭṣ. Ṭḥẹ ḥạṛṇẹṣṣ ạççẹp̣ṭṣ ạ ṭạṛg̣ẹṭ f̣ḷạg̣
+f̣ọṛ ṃọṛẹ ṃẹạṣụṛẹṃẹṇṭṣ.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_urwU" id="related">Ṛẹḷạṭẹḍ<a href="#related" class="hash-link" aria-label="Direct link to Ṛẹḷạṭẹḍ" title="Direct link to Ṛẹḷạṭẹḍ" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/foundations/identity">Ịḍẹṇṭịṭỵ</a>: ẉḥỵ ạ çọṇṭẹṇṭ ḳẹỵ çạṇṇọṭ ṣẹṛṿẹ ạṣ ạ ḅạṭçḥ-ḷọçạḷ ịḍ</li>
-<li class=""><a class="" href="/next/qpa/contribute/architecture/engine/execution-trust">Execution trust</a>: the capability boundary that limits the damage an injection can do</li>
-<li class=""><a class="" href="/next/qpa/contribute/architecture/engine/model-providers">Model and translation providers</a>: the structured-chat interface, declared limits, and finish signals</li>
-<li class=""><a class="" href="/next/qpa/contribute/architecture/multilingual/multimodal-content">Multimodal content</a>: the refinement prompts for each modality, built the same way</li>
+<li class=""><a class="" href="/next/qpa/contribute/architecture/engine/execution-trust">Ẹx̣ẹçụṭịọṇ ṭṛụṣṭ</a>: ṭḥẹ çạp̣ạḅịḷịṭỵ ḅọụṇḍạṛỵ ṭḥạṭ ḷịṃịṭṣ ṭḥẹ ḍạṃạg̣ẹ ạṇ ịṇj̣ẹçṭịọṇ çạṇ ḍọ</li>
+<li class=""><a class="" href="/next/qpa/contribute/architecture/engine/model-providers">Ṃọḍẹḷ ạṇḍ ṭṛạṇṣḷạṭịọṇ p̣ṛọṿịḍẹṛṣ</a>: ṭḥẹ ṣṭṛụçṭụṛẹḍ-çḥạṭ ịṇṭẹṛf̣ạçẹ, ḍẹçḷạṛẹḍ ḷịṃịṭṣ, ạṇḍ f̣ịṇịṣḥ ṣịg̣ṇạḷṣ</li>
+<li class=""><a class="" href="/next/qpa/contribute/architecture/multilingual/multimodal-content">Ṃụḷṭịṃọḍạḷ çọṇṭẹṇṭ</a>: ṭḥẹ ṛẹf̣ịṇẹṃẹṇṭ p̣ṛọṃp̣ṭṣ f̣ọṛ ẹạçḥ ṃọḍạḷịṭỵ, ḅụịḷṭ ṭḥẹ ṣạṃẹ ẉạỵ</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/context/voice-profiles">Ṿọịçẹ p̣ṛọf̣ịḷẹṣ</a>: ṭḥẹ ṿọịçẹ ṣẹçṭịọṇ ọf̣ ạ p̣ṛọṃp̣ṭ</li>
 <li class=""><a class="" href="/next/qpa/contribute/architecture/context/terms">Ṭẹṛṃṣ</a>: ṭḥẹ ṭẹṛṃịṇọḷọg̣ỵ ṣẹçṭịọṇ ọf̣ ạ p̣ṛọṃp̣ṭ</li>
-<li class=""><a class="" href="/next/qpa/contribute/architecture/context/content-memory">Content memory</a>: the version chain that supplies a <code>prior</code> reference</li>
-<li class=""><a class="" href="/next/qpa/reference/prompts">Prompt reference</a>: the generated catalog of every prompt kapi sends, checked for drift</li>
+<li class=""><a class="" href="/next/qpa/contribute/architecture/context/content-memory">Çọṇṭẹṇṭ ṃẹṃọṛỵ</a>: ṭḥẹ ṿẹṛṣịọṇ çḥạịṇ ṭḥạṭ ṣụp̣p̣ḷịẹṣ ạ <code>p̣ṛịọṛ</code> ṛẹf̣ẹṛẹṇçẹ</li>
+<li class=""><a class="" href="/next/qpa/reference/prompts">P̣ṛọṃp̣ṭ ṛẹf̣ẹṛẹṇçẹ</a>: ṭḥẹ g̣ẹṇẹṛạṭẹḍ çạṭạḷọg̣ ọf̣ ẹṿẹṛỵ p̣ṛọṃp̣ṭ kapi ṣẹṇḍṣ, çḥẹçḳẹḍ f̣ọṛ ḍṛịf̣ṭ</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_urwU" id="implementation-notes">Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ" title="Direct link to Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/qpa/contribute/implementation/multilingual/prompts-and-batching">P̣ṛọṃp̣ṭṣ ạṇḍ ḅạṭçḥịṇg̣: çḥẹçḳṣ, f̣ẹẹḍḅạçḳ ạṇḍ ṭḥẹ ẹṿạḷ ṛẹçọṛḍ</a>: ḍṛạf̣ṭ çḥẹçḳṣ, ṛẹṿịẹẉẹṛ f̣ẹẹḍḅạçḳ ḷịṃịṭṣ ạṇḍ ṭḥẹ ḅạṭçḥ-ẹṿạḷ ḥịṣṭọṛỵ</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/multilingual/prompts-and-batching.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/multilingual/math-and-equations"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ṃạṭḥ ạṇḍ ẹq̣ụạṭịọṇṣ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/multilingual/content-packages"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Çọṇṭẹṇṭ p̣ạçḳạg̣ẹṣ</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-three-questions" class="table-of-contents__link toc-highlight">Design questions</a></li><li><a href="#prompts-are-rendered-by-a-typed-builder" class="table-of-contents__link toc-highlight">The prompt builder</a></li><li><a href="#the-reuse-key-is-the-contract-not-the-wording" class="table-of-contents__link toc-highlight">The reuse key</a></li><li><a href="#batch-size-is-derived-from-the-output-ceiling" class="table-of-contents__link toc-highlight">Batch size</a></li><li><a href="#a-truncated-reply-is-carried-as-a-signal" class="table-of-contents__link toc-highlight">Truncated replies</a></li><li><a href="#the-payload-is-id-keyed-json" class="table-of-contents__link toc-highlight">Payload format</a></li><li><a href="#a-draft-is-validated-before-it-is-kept" class="table-of-contents__link toc-highlight">Draft validation</a></li><li><a href="#what-the-model-is-told-besides-the-block" class="table-of-contents__link toc-highlight">Context sent with a block</a></li><li><a href="#prompt-injection-is-contained-structurally" class="table-of-contents__link toc-highlight">Prompt injection</a></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Çọṇṣẹq̣ụẹṇçẹṣ</a></li><li><a href="#measuring-the-ceiling" class="table-of-contents__link toc-highlight">Ṃẹạṣụṛịṇg̣ ṭḥẹ çẹịḷịṇg̣</a><ul><li><a href="#the-measurement-is-kept" class="table-of-contents__link toc-highlight">The measurement record</a></li><li><a href="#what-the-sweep-found" class="table-of-contents__link toc-highlight">Sweep results</a></li></ul></li><li><a href="#open" class="table-of-contents__link toc-highlight">Open questions</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Ṛẹḷạṭẹḍ</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-17 09:02 UTC · eeef294</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_LFAy"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/multilingual/prompts-and-batching.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_I8_v" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_XSAG"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/multilingual/math-and-equations"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ṃạṭḥ ạṇḍ ẹq̣ụạṭịọṇṣ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/multilingual/content-packages"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Çọṇṭẹṇṭ p̣ạçḳạg̣ẹṣ</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_wgaE thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-three-questions" class="table-of-contents__link toc-highlight">Ḍẹṣịg̣ṇ q̣ụẹṣṭịọṇṣ</a></li><li><a href="#prompts-are-rendered-by-a-typed-builder" class="table-of-contents__link toc-highlight">Ṭḥẹ p̣ṛọṃp̣ṭ ḅụịḷḍẹṛ</a></li><li><a href="#the-reuse-key-is-the-contract-not-the-wording" class="table-of-contents__link toc-highlight">Ṭḥẹ ṛẹụṣẹ ḳẹỵ</a></li><li><a href="#batch-size-is-derived-from-the-output-ceiling" class="table-of-contents__link toc-highlight">Ḅạṭçḥ ṣịẓẹ</a></li><li><a href="#a-truncated-reply-is-carried-as-a-signal" class="table-of-contents__link toc-highlight">Ṭṛụṇçạṭẹḍ ṛẹp̣ḷịẹṣ</a></li><li><a href="#the-payload-is-id-keyed-json" class="table-of-contents__link toc-highlight">P̣ạỵḷọạḍ f̣ọṛṃạṭ</a></li><li><a href="#a-draft-is-validated-before-it-is-kept" class="table-of-contents__link toc-highlight">Ḍṛạf̣ṭ ṿạḷịḍạṭịọṇ</a></li><li><a href="#what-the-model-is-told-besides-the-block" class="table-of-contents__link toc-highlight">Çọṇṭẹx̣ṭ ṣẹṇṭ ẉịṭḥ ạ ḅḷọçḳ</a></li><li><a href="#prompt-injection-is-contained-structurally" class="table-of-contents__link toc-highlight">P̣ṛọṃp̣ṭ ịṇj̣ẹçṭịọṇ</a></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Çọṇṣẹq̣ụẹṇçẹṣ</a></li><li><a href="#measuring-the-ceiling" class="table-of-contents__link toc-highlight">Ṃẹạṣụṛịṇg̣ ṭḥẹ çẹịḷịṇg̣</a><ul><li><a href="#the-measurement-is-kept" class="table-of-contents__link toc-highlight">Ṭḥẹ ṃẹạṣụṛẹṃẹṇṭ ṛẹçọṛḍ</a></li><li><a href="#what-the-sweep-found" class="table-of-contents__link toc-highlight">Ṣẉẹẹp̣ ṛẹṣụḷṭṣ</a></li></ul></li><li><a href="#open" class="table-of-contents__link toc-highlight">Ọp̣ẹṇ q̣ụẹṣṭịọṇṣ</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Ṛẹḷạṭẹḍ</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/evals">Tests &amp; Evals</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_LoqM"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-19 04:52 UTC · 6813960</div></div></div></footer></div>
 </body>
 </html>
