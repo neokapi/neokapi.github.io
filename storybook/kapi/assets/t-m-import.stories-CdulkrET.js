@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{pd as t}from"./iframe-BXrXMOkD.js";import{a as n,i as r}from"./schema-story-X0UbLnbs.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Translation/Content Memory Import`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>(0,i.jsx)(r,{schemaName:`t-m-import`,source:`bridge`})},s=[`OkapiConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Configuration",
+  render: () => <ToolConfig schemaName="t-m-import" source="bridge" />,
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as OkapiConfig,s as __namedExportsOrder,a as default};
