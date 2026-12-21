@@ -1,0 +1,14 @@
+{
+  "components": {
+    "ctrl-pages": {
+      "id": "ctrl-pages",
+      "path": "../apps/ctrl/src/routes/routes.stories.tsx",
+      "name": "Pages",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n../apps/ctrl/src/routes/routes.stories.tsx: (28:0)\n> 28 | const meta: Meta = {\n     | ^\n\n../apps/ctrl/src/routes/routes.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { withRouter } from \"@neokapi/storybook-config/preview\";\nimport { CtrlShell } from \"../components/CtrlShell\";\nimport { DashboardRoute } from \"./dashboard\";\nimport { WorkspacesRoute } from \"./workspaces\";\nimport { UsersRoute } from \"./users\";\nimport { EventsRoute } from \"./events\";\nimport { OverridesRoute } from \"./overrides\";\nimport { UpsellsRoute } from \"./upsells\";\nimport { SlugReservationsRoute } from \"./slug-reservations\";\nimport { WorkspaceDetailRoute } from \"./workspace-detail\";\n\n// The ctrl admin pages are thin data-fetching wrappers over the storied\n// tables/cards. These stories mount each page inside the real CtrlShell (which\n// supplies the SidebarProvider + BreadcrumbProvider the pages need) and the\n// shared withRouter decorator (for useNavigate/useSearch/useUrlFilters). No\n// admin backend is present, so the react-query fetches settle into the page's\n// empty/loading state — exactly the cold-start surface, rendered in context.\n\nfunction withCtrlShell(Story: React.ComponentType) {\n  return (\n    <CtrlShell>\n      <Story />\n    </CtrlShell>\n  );\n}\n\nconst meta: Meta = {\n  title: \"Ctrl/Pages\",\n  parameters: { layout: \"fullscreen\" },\n  // withRouter is outermost so the shell (and its router-aware sidebar) and the\n  // page both resolve router hooks; withCtrlShell wraps the page in the shell.\n  decorators: [withRouter, withCtrlShell],\n};\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const Dashboard: Story = { render: () => <DashboardRoute /> };\nexport const Workspaces: Story = { render: () => <WorkspacesRoute /> };\nexport const Users: Story = { render: () => <UsersRoute /> };\nexport const Events: Story = { render: () => <EventsRoute /> };\nexport const Overrides: Story = { render: () => <OverridesRoute /> };\nexport const Upsells: Story = { render: () => <UpsellsRoute /> };\nexport const SlugReservations: Story = { render: () => <SlugReservationsRoute /> };\nexport const WorkspaceDetail: Story = { render: () => <WorkspaceDetailRoute /> };\n"
+      }
+    }
+  }
+}

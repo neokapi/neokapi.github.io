@@ -1,0 +1,58 @@
+{
+  "components": {
+    "editor-changes-changeprompts": {
+      "id": "editor-changes-changeprompts",
+      "name": "ChangePrompts",
+      "path": "../../packages/editor/src/stories/ChangePrompts.stories.tsx",
+      "import": "import { GatePrompt, StalePrompt } from '@neokapi/editor';",
+      "stories": {
+        "editor-changes-changeprompts--save-over-a-changed-translation": {
+          "id": "editor-changes-changeprompts--save-over-a-changed-translation",
+          "name": "Save Over A Changed Translation",
+          "snippet": "const SaveOverAChangedTranslation = () => (\n  <StalePrompt\n    current={{\n      rev: \"r:3f2a9c0d41b7e5a8\",\n      text: 'Consultez le <x id=\"1\"/>guide<x id=\"/1\"/> avant de commencer.',\n    }}\n    locale=\"fr-FR\"\n    translation={{\n      action: \"save\",\n      language: \"French\",\n      mine: 'Lisez le <x id=\"1\"/>guide<x id=\"/1\"/> avant de commencer.',\n    }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);",
+          "template": [
+            "const SaveOverAChangedTranslation = () => (\n  <StalePrompt\n    current={{\n      rev: \"r:3f2a9c0d41b7e5a8\",\n      text: 'Consultez le <x id=\"1\"/>guide<x id=\"/1\"/> avant de commencer.',\n    }}\n    locale=\"fr-FR\"\n    translation={{\n      action: \"save\",\n      language: \"French\",\n      mine: 'Lisez le <x id=\"1\"/>guide<x id=\"/1\"/> avant de commencer.',\n    }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);"
+          ],
+          "description": "A save over a translation someone else saved, with a link in both versions."
+        },
+        "editor-changes-changeprompts--approve-a-changed-translation": {
+          "id": "editor-changes-changeprompts--approve-a-changed-translation",
+          "name": "Approve A Changed Translation",
+          "snippet": "const ApproveAChangedTranslation = () => (\n  <StalePrompt\n    current={{ rev: \"r:91c04be2a7d36f10\", text: \"Willkommen bei Neokapi!\" }}\n    locale=\"de-DE\"\n    translation={{ action: \"establish\", language: \"German\" }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);",
+          "template": [
+            "const ApproveAChangedTranslation = () => (\n  <StalePrompt\n    current={{ rev: \"r:91c04be2a7d36f10\", text: \"Willkommen bei Neokapi!\" }}\n    locale=\"de-DE\"\n    translation={{ action: \"establish\", language: \"German\" }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);"
+          ],
+          "description": "An approval of wording that changed after the reviewer read it."
+        },
+        "editor-changes-changeprompts--decide-on-a-removed-translation": {
+          "id": "editor-changes-changeprompts--decide-on-a-removed-translation",
+          "name": "Decide On A Removed Translation",
+          "snippet": "const DecideOnARemovedTranslation = () => (\n  <StalePrompt\n    current={{ rev: \"absent\" }}\n    locale=\"de-DE\"\n    translation={{ action: \"reject\", language: \"German\" }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);",
+          "template": [
+            "const DecideOnARemovedTranslation = () => (\n  <StalePrompt\n    current={{ rev: \"absent\" }}\n    locale=\"de-DE\"\n    translation={{ action: \"reject\", language: \"German\" }}\n    onReapply={fn()}\n    onDiscard={fn()}\n  />\n);"
+          ],
+          "description": "A decision on a translation someone removed: there is nothing to decide on."
+        },
+        "editor-changes-changeprompts--save-uses-a-ruled-out-term": {
+          "id": "editor-changes-changeprompts--save-uses-a-ruled-out-term",
+          "name": "Save Uses A Ruled Out Term",
+          "snippet": "const SaveUsesARuledOutTerm = () => (\n  <GatePrompt\n    findings={[\n      { rule: \"terms.vocabulary\", message: 'Use \"réglages\", not \"paramètres\"', fails: true },\n    ]}\n    locale=\"fr-FR\"\n    translation={{ language: \"French\", mine: \"Ouvrez les paramètres pour changer de langue.\" }}\n    onOverride={fn()}\n    onDismiss={fn()}\n  />\n);",
+          "template": [
+            "const SaveUsesARuledOutTerm = () => (\n  <GatePrompt\n    findings={[\n      { rule: \"terms.vocabulary\", message: 'Use \"réglages\", not \"paramètres\"', fails: true },\n    ]}\n    locale=\"fr-FR\"\n    translation={{ language: \"French\", mine: \"Ouvrez les paramètres pour changer de langue.\" }}\n    onOverride={fn()}\n    onDismiss={fn()}\n  />\n);"
+          ],
+          "description": "A save that uses a word the terms rule out."
+        },
+        "editor-changes-changeprompts--save-breaks-inline-codes": {
+          "id": "editor-changes-changeprompts--save-breaks-inline-codes",
+          "name": "Save Breaks Inline Codes",
+          "snippet": "const SaveBreaksInlineCodes = () => (\n  <GatePrompt\n    findings={[\n      {\n        rule: \"placeholders.integrity\",\n        message:\n          'Non-deletable Placeholder span \"code:variable\" is missing from target (1 missing)',\n        fails: true,\n      },\n      {\n        rule: \"placeholders.integrity\",\n        message: 'Non-cloneable Opening span \"link:hyperlink\" was duplicated in target (1 extra)',\n        fails: true,\n      },\n    ]}\n    locale=\"de-DE\"\n    translation={{\n      language: \"German\",\n      mine: 'Lesen Sie den <x id=\"1\"/>Leitfaden<x id=\"/1\"/> und den <x id=\"1\"/>Leitfaden<x id=\"/1\"/>.',\n    }}\n    onOverride={fn()}\n    onDismiss={fn()}\n  />\n);",
+          "template": [
+            "const SaveBreaksInlineCodes = () => (\n  <GatePrompt\n    findings={[\n      {\n        rule: \"placeholders.integrity\",\n        message:\n          'Non-deletable Placeholder span \"code:variable\" is missing from target (1 missing)',\n        fails: true,\n      },\n      {\n        rule: \"placeholders.integrity\",\n        message: 'Non-cloneable Opening span \"link:hyperlink\" was duplicated in target (1 extra)',\n        fails: true,\n      },\n    ]}\n    locale=\"de-DE\"\n    translation={{\n      language: \"German\",\n      mine: 'Lesen Sie den <x id=\"1\"/>Leitfaden<x id=\"/1\"/> und den <x id=\"1\"/>Leitfaden<x id=\"/1\"/>.',\n    }}\n    onOverride={fn()}\n    onDismiss={fn()}\n  />\n);"
+          ],
+          "description": "A save that drops a variable and repeats a link: two findings, codes as chips."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

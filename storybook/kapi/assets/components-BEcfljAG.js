@@ -1,1 +1,0 @@
-import"./iframe-DpiUCCU5.js";import{X as e,Z as t}from"./DocsRenderer-VNB4F7I7-B4c1dSlL.js";t();export{e as createCopyToClipboardFunction};

@@ -1,0 +1,61 @@
+{
+  "components": {
+    "diagrams-doc-examples": {
+      "id": "diagrams-doc-examples",
+      "name": "Docexamples",
+      "path": "../packages/docs-shared/src/diagram/DocExamples.stories.tsx",
+      "import": "import {\n  PhaseFlow,\n  PipelineDiagram,\n  PlaceGraphDiagram,\n  RedactionDiagram,\n  StreamDiagram,\n} from '@neokapi/docs-shared';",
+      "stories": {
+        "diagrams-doc-examples--redaction": {
+          "id": "diagrams-doc-examples--redaction",
+          "name": "Redaction — framework/redaction",
+          "snippet": "const Redaction = () => (\n  <RedactionDiagram\n    original=\"Email Sarah Chen the Project Halcyon launch date.\"\n    redact={[{ text: \"Sarah Chen\", label: \"Person\" }, \"Project Halcyon\"]}\n    translated=\"Envoyez à Sarah Chen la date de lancement de Project Halcyon.\"\n  />\n);",
+          "template": [
+            "const Redaction = () => (\n  <RedactionDiagram\n    original=\"Email Sarah Chen the Project Halcyon launch date.\"\n    redact={[{ text: \"Sarah Chen\", label: \"Person\" }, \"Project Halcyon\"]}\n    translated=\"Envoyez à Sarah Chen la date de lancement de Project Halcyon.\"\n  />\n);"
+          ]
+        },
+        "diagrams-doc-examples--content-preparation": {
+          "id": "diagrams-doc-examples--content-preparation",
+          "name": "Content-preparation pass — framework/content-preparation",
+          "snippet": "const ContentPreparation = () => (\n  <PipelineDiagram\n    channelLabel=\"\"\n    stages={[\n      { label: \"source\", role: \"io\" },\n      { label: \"settle\", sub: \"transformers\" },\n      { label: \"segment\", sub: \"sentence overlay\", role: \"annotate\" },\n      { label: \"recognize\", sub: \"terms · entities\", role: \"annotate\" },\n      { label: \"check\", sub: \"findings\", role: \"qa\" },\n      { label: \"translate\", sub: \"Memory · AI · MT\", role: \"translate\" },\n    ]}\n  />\n);",
+          "template": [
+            "const ContentPreparation = () => (\n  <PipelineDiagram\n    channelLabel=\"\"\n    stages={[\n      { label: \"source\", role: \"io\" },\n      { label: \"settle\", sub: \"transformers\" },\n      { label: \"segment\", sub: \"sentence overlay\", role: \"annotate\" },\n      { label: \"recognize\", sub: \"terms · entities\", role: \"annotate\" },\n      { label: \"check\", sub: \"findings\", role: \"qa\" },\n      { label: \"translate\", sub: \"Memory · AI · MT\", role: \"translate\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-doc-examples--segmentation": {
+          "id": "diagrams-doc-examples--segmentation",
+          "name": "Segmentation overlay — framework/segmentation",
+          "snippet": "const Segmentation = () => (\n  <StreamDiagram\n    title=\"segment (overlay only — source runs unchanged)\"\n    items={[\n      { kind: \"Block source\", detail: '\"Dr. Smith arrived. He was late.\"', role: \"block\" },\n      { kind: \"segmentation overlay\", role: \"meta\", note: \"anchored to run-index ranges\" },\n      { kind: \"segment\", detail: '[0 … 18] · \"Dr. Smith arrived.\"', depth: 1, role: \"layer\" },\n      { kind: \"segment\", detail: '[19 … 31] · \"He was late.\"', depth: 1, role: \"layer\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Segmentation = () => (\n  <StreamDiagram\n    title=\"segment (overlay only — source runs unchanged)\"\n    items={[\n      { kind: \"Block source\", detail: '\"Dr. Smith arrived. He was late.\"', role: \"block\" },\n      { kind: \"segmentation overlay\", role: \"meta\", note: \"anchored to run-index ranges\" },\n      { kind: \"segment\", detail: '[0 … 18] · \"Dr. Smith arrived.\"', depth: 1, role: \"layer\" },\n      { kind: \"segment\", detail: '[19 … 31] · \"He was late.\"', depth: 1, role: \"layer\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-doc-examples--react-round-trip": {
+          "id": "diagrams-doc-examples--react-round-trip",
+          "name": "neokapi-i18n round-trip — react/pipeline",
+          "snippet": "const ReactRoundTrip = () => (\n  <PhaseFlow\n    nodes={[\n      { label: \"src/App.tsx\", sub: \"<h1>Welcome</h1>\" },\n      {\n        label: \"i18n/ Block\",\n        sub: 'hash \"aB3\" · source + targets',\n        edge: \"neokapi-i18n extract (source only)\",\n        role: \"io\",\n        loop: [\"kapi translate --target-lang fr\", \"then de … (additive, in place)\"],\n      },\n      {\n        label: \"public/translations/{locale}.json\",\n        sub: '{ \"aB3\": \"Bienvenue\" }',\n        edge: \"compile\",\n        role: \"translate\",\n      },\n      {\n        label: \"dist/translations/{locale}/\",\n        sub: \"index.json + lazy chunks\",\n        edge: \"neokapi-i18n split (optional)\",\n      },\n      {\n        label: 'Your app renders \"Bienvenue\"',\n        edge: \"loadTranslations / loadTranslationChunk\",\n        role: \"io\",\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const ReactRoundTrip = () => (\n  <PhaseFlow\n    nodes={[\n      { label: \"src/App.tsx\", sub: \"<h1>Welcome</h1>\" },\n      {\n        label: \"i18n/ Block\",\n        sub: 'hash \"aB3\" · source + targets',\n        edge: \"neokapi-i18n extract (source only)\",\n        role: \"io\",\n        loop: [\"kapi translate --target-lang fr\", \"then de … (additive, in place)\"],\n      },\n      {\n        label: \"public/translations/{locale}.json\",\n        sub: '{ \"aB3\": \"Bienvenue\" }',\n        edge: \"compile\",\n        role: \"translate\",\n      },\n      {\n        label: \"dist/translations/{locale}/\",\n        sub: \"index.json + lazy chunks\",\n        edge: \"neokapi-i18n split (optional)\",\n      },\n      {\n        label: 'Your app renders \"Bienvenue\"',\n        edge: \"loadTranslations / loadTranslationChunk\",\n        role: \"io\",\n      },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-doc-examples--module-dependencies": {
+          "id": "diagrams-doc-examples--module-dependencies",
+          "name": "Module dependency layering — framework and modules",
+          "snippet": "const ModuleDependencies = () => (\n  <PipelineDiagram\n    channelLabel=\"\"\n    caption=\"Each module depends only on those to its left; CI enforces the boundaries.\"\n    stages={[\n      { label: \"framework\", sub: \"core/ · no platform deps\", role: \"io\" },\n      { label: \"cli\", sub: \"shared CLI base\" },\n      {\n        lanes: [{ label: \"kapi\" }, { label: \"kapi-desktop\" }],\n        parallelLabel: \"depend on framework + cli\",\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const ModuleDependencies = () => (\n  <PipelineDiagram\n    channelLabel=\"\"\n    caption=\"Each module depends only on those to its left; CI enforces the boundaries.\"\n    stages={[\n      { label: \"framework\", sub: \"core/ · no platform deps\", role: \"io\" },\n      { label: \"cli\", sub: \"shared CLI base\" },\n      {\n        lanes: [{ label: \"kapi\" }, { label: \"kapi-desktop\" }],\n        parallelLabel: \"depend on framework + cli\",\n      },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-doc-examples--places": {
+          "id": "diagrams-doc-examples--places",
+          "name": "Place graph — places, kapi/places",
+          "snippet": "const Places = () => (\n  <PlaceGraphDiagram\n    chain={[\n      { id: \"world\", name: \"World\", type: \"world\" },\n      { id: \"europe\", name: \"Europe\", type: \"region\" },\n      { id: \"northern-europe\", name: \"Northern Europe\", type: \"region\" },\n      { id: \"no\", name: \"Norway\", type: \"country\" },\n      { id: \"no-03\", name: \"Oslo\", type: \"subdivision\" },\n      { id: \"oslo\", name: \"Oslo\", type: \"locality\", declared: true },\n      { id: \"grunerlokka\", name: \"Grünerløkka\", type: \"neighbourhood\", declared: true },\n    ]}\n    siblings={{\n      no: [\n        { id: \"se\", name: \"Sweden\", type: \"country\" },\n        { id: \"dk\", name: \"Denmark\", type: \"country\" },\n        { id: \"fi\", name: \"Finland\", type: \"country\" },\n        { id: \"is\", name: \"Iceland\", type: \"country\" },\n      ],\n      \"no-03\": [{ id: \"no-32\", name: \"Akershus\", type: \"subdivision\" }],\n    }}\n    madeOf={[\n      {\n        id: \"nordics\",\n        name: \"Nordics\",\n        type: \"territory\",\n        of: [\"no\", \"se\", \"dk\", \"fi\", \"is\"],\n        declared: true,\n      },\n      {\n        id: \"greater-oslo\",\n        name: \"Greater Oslo\",\n        type: \"metro\",\n        of: [\"no-03\", \"no-32\"],\n        declared: true,\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Places = () => (\n  <PlaceGraphDiagram\n    chain={[\n      { id: \"world\", name: \"World\", type: \"world\" },\n      { id: \"europe\", name: \"Europe\", type: \"region\" },\n      { id: \"northern-europe\", name: \"Northern Europe\", type: \"region\" },\n      { id: \"no\", name: \"Norway\", type: \"country\" },\n      { id: \"no-03\", name: \"Oslo\", type: \"subdivision\" },\n      { id: \"oslo\", name: \"Oslo\", type: \"locality\", declared: true },\n      { id: \"grunerlokka\", name: \"Grünerløkka\", type: \"neighbourhood\", declared: true },\n    ]}\n    siblings={{\n      no: [\n        { id: \"se\", name: \"Sweden\", type: \"country\" },\n        { id: \"dk\", name: \"Denmark\", type: \"country\" },\n        { id: \"fi\", name: \"Finland\", type: \"country\" },\n        { id: \"is\", name: \"Iceland\", type: \"country\" },\n      ],\n      \"no-03\": [{ id: \"no-32\", name: \"Akershus\", type: \"subdivision\" }],\n    }}\n    madeOf={[\n      {\n        id: \"nordics\",\n        name: \"Nordics\",\n        type: \"territory\",\n        of: [\"no\", \"se\", \"dk\", \"fi\", \"is\"],\n        declared: true,\n      },\n      {\n        id: \"greater-oslo\",\n        name: \"Greater Oslo\",\n        type: \"metro\",\n        of: [\"no-03\", \"no-32\"],\n        declared: true,\n      },\n    ]}\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

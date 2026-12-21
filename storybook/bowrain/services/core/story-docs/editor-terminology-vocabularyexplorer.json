@@ -1,0 +1,76 @@
+{
+  "components": {
+    "editor-terminology-vocabularyexplorer": {
+      "id": "editor-terminology-vocabularyexplorer",
+      "name": "VocabularyExplorer",
+      "path": "../../packages/editor/src/stories/VocabularyExplorer.stories.tsx",
+      "import": "import { FormatVocabularyBadge, VocabularyExplorer } from '@neokapi/editor';\nimport { InlineCodeLegend, TagChipComponent } from '@neokapi/ui-primitives';",
+      "stories": {
+        "editor-terminology-vocabularyexplorer--all-vocabularies": {
+          "id": "editor-terminology-vocabularyexplorer--all-vocabularies",
+          "name": "All Vocabularies",
+          "snippet": "const AllVocabularies = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Vocabulary Explorer</h3>\n    <p style={descStyle}>\n      Click a category to expand it and see all span types, their chip representations, and\n      editing constraints.\n    </p>\n    <VocabularyExplorer />\n  </div>\n);",
+          "template": [
+            "const AllVocabularies = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Vocabulary Explorer</h3>\n    <p style={descStyle}>\n      Click a category to expand it and see all span types, their chip representations, and\n      editing constraints.\n    </p>\n    <VocabularyExplorer />\n  </div>\n);"
+          ],
+          "description": "Browse all vocabulary categories and their span types."
+        },
+        "editor-terminology-vocabularyexplorer--filtered-by-active-types": {
+          "id": "editor-terminology-vocabularyexplorer--filtered-by-active-types",
+          "name": "Filtered By Active Types",
+          "snippet": "const FilteredByActiveTypes = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Filtered by Document Types</h3>\n    <p style={descStyle}>\n      When a document only uses certain types, inactive categories are dimmed. This document uses\n      bold, italic, and hyperlinks.\n    </p>\n    <VocabularyExplorer activeTypes={[\"fmt:bold\", \"fmt:italic\", \"link:hyperlink\"]} />\n  </div>\n);",
+          "template": [
+            "const FilteredByActiveTypes = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Filtered by Document Types</h3>\n    <p style={descStyle}>\n      When a document only uses certain types, inactive categories are dimmed. This document uses\n      bold, italic, and hyperlinks.\n    </p>\n    <VocabularyExplorer activeTypes={[\"fmt:bold\", \"fmt:italic\", \"link:hyperlink\"]} />\n  </div>\n);"
+          ],
+          "description": "Filter mode: only types present in the current document are highlighted."
+        },
+        "editor-terminology-vocabularyexplorer--compact-mode": {
+          "id": "editor-terminology-vocabularyexplorer--compact-mode",
+          "name": "Compact Mode",
+          "snippet": "const CompactMode = () => (\n  <div style={{ maxWidth: 320, padding: 16 }}>\n    <h3 style={titleStyle}>Compact Mode</h3>\n    <VocabularyExplorer compact />\n  </div>\n);",
+          "template": [
+            "const CompactMode = () => (\n  <div style={{ maxWidth: 320, padding: 16 }}>\n    <h3 style={titleStyle}>Compact Mode</h3>\n    <VocabularyExplorer compact />\n  </div>\n);"
+          ],
+          "description": "Compact mode for tighter spaces like sidebars."
+        },
+        "editor-terminology-vocabularyexplorer--inline-code-legend-panel": {
+          "id": "editor-terminology-vocabularyexplorer--inline-code-legend-panel",
+          "name": "Inline Code Legend Panel",
+          "snippet": "const InlineCodeLegendPanel = () => {\n  const spans = codeSpans([\n    boldOpen,\n    boldClose,\n    linkOpen,\n    linkClose,\n    codeOpen,\n    codeClose,\n    lineBreak,\n  ]);\n\n  return (\n    <div style={{ maxWidth: 400, padding: 16 }}>\n      <h3 style={titleStyle}>Inline Code Legend</h3>\n      <p style={descStyle}>\n        Shows all inline tag types in the current segment, grouped by category, with constraint\n        indicators.\n      </p>\n      <InlineCodeLegend spans={spans} onClose={() => {}} />\n    </div>\n  );\n};",
+          "template": [
+            "const InlineCodeLegendPanel = () => {\n  const spans = codeSpans([\n    boldOpen,\n    boldClose,\n    linkOpen,\n    linkClose,\n    codeOpen,\n    codeClose,\n    lineBreak,\n  ]);\n\n  return (\n    <div style={{ maxWidth: 400, padding: 16 }}>\n      <h3 style={titleStyle}>Inline Code Legend</h3>\n      <p style={descStyle}>\n        Shows all inline tag types in the current segment, grouped by category, with constraint\n        indicators.\n      </p>\n      <InlineCodeLegend spans={spans} onClose={() => {}} />\n    </div>\n  );\n};"
+          ],
+          "description": "Inline code legend showing tags in the current segment."
+        },
+        "editor-terminology-vocabularyexplorer--code-token-legend": {
+          "id": "editor-terminology-vocabularyexplorer--code-token-legend",
+          "name": "Code Token Legend",
+          "snippet": "const CodeTokenLegend = () => {\n  const spans: SpanInfo[] = [\n    {\n      span_type: \"placeholder\",\n      type: \"code:variable\",\n      id: \"1\",\n      data: \"{userName}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: true,\n    },\n    {\n      span_type: \"placeholder\",\n      type: \"code:placeholder\",\n      id: \"2\",\n      data: \"{0}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: true,\n    },\n    {\n      span_type: \"opening\",\n      type: \"code:function\",\n      id: \"3\",\n      data: \"{count, plural,\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: false,\n    },\n    {\n      span_type: \"closing\",\n      type: \"code:function\",\n      id: \"3\",\n      data: \"}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: false,\n    },\n    ...codeSpans([boldOpen, boldClose]),\n  ];\n\n  return (\n    <div style={{ maxWidth: 400, padding: 16 }}>\n      <h3 style={titleStyle}>Code Tokens + Formatting</h3>\n      <p style={descStyle}>\n        A segment mixing code tokens (variables, placeholders, ICU functions) with formatting\n        tags. Note the different constraint levels.\n      </p>\n      <InlineCodeLegend spans={spans} onClose={() => {}} />\n    </div>\n  );\n};",
+          "template": [
+            "const CodeTokenLegend = () => {\n  const spans: SpanInfo[] = [\n    {\n      span_type: \"placeholder\",\n      type: \"code:variable\",\n      id: \"1\",\n      data: \"{userName}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: true,\n    },\n    {\n      span_type: \"placeholder\",\n      type: \"code:placeholder\",\n      id: \"2\",\n      data: \"{0}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: true,\n    },\n    {\n      span_type: \"opening\",\n      type: \"code:function\",\n      id: \"3\",\n      data: \"{count, plural,\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: false,\n    },\n    {\n      span_type: \"closing\",\n      type: \"code:function\",\n      id: \"3\",\n      data: \"}\",\n      deletable: false,\n      cloneable: false,\n      can_reorder: false,\n    },\n    ...codeSpans([boldOpen, boldClose]),\n  ];\n\n  return (\n    <div style={{ maxWidth: 400, padding: 16 }}>\n      <h3 style={titleStyle}>Code Tokens + Formatting</h3>\n      <p style={descStyle}>\n        A segment mixing code tokens (variables, placeholders, ICU functions) with formatting\n        tags. Note the different constraint levels.\n      </p>\n      <InlineCodeLegend spans={spans} onClose={() => {}} />\n    </div>\n  );\n};"
+          ],
+          "description": "Legend for a segment with code tokens (variables, placeholders)."
+        },
+        "editor-terminology-vocabularyexplorer--vocabulary-badge": {
+          "id": "editor-terminology-vocabularyexplorer--vocabulary-badge",
+          "name": "Vocabulary Badge",
+          "snippet": "const VocabularyBadge = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Vocabulary Badge</h3>\n    <p style={descStyle}>\n      Compact inline badge showing which vocabulary categories are active. Typically displayed in\n      the editor card header.\n    </p>\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: 12, marginTop: 16 }}>\n      <div>\n        <span style={labelStyle}>Simple formatting:</span>\n        <FormatVocabularyBadge runs={[boldOpen, boldClose, italicOpen, italicClose]} />\n      </div>\n      <div>\n        <span style={labelStyle}>Rich content:</span>\n        <FormatVocabularyBadge runs={richRuns} />\n      </div>\n      <div>\n        <span style={labelStyle}>Code tokens:</span>\n        <FormatVocabularyBadge\n          runs={[\n            { ph: { id: \"1\", type: \"code:variable\", data: \"{name}\", equiv: \"name\" } },\n            { ph: { id: \"2\", type: \"code:placeholder\", data: \"{0}\", equiv: \"0\" } },\n            boldOpen,\n            boldClose,\n          ]}\n        />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "const VocabularyBadge = () => (\n  <div style={{ maxWidth: 480, padding: 16 }}>\n    <h3 style={titleStyle}>Vocabulary Badge</h3>\n    <p style={descStyle}>\n      Compact inline badge showing which vocabulary categories are active. Typically displayed in\n      the editor card header.\n    </p>\n    <div style={{ display: \"flex\", flexDirection: \"column\", gap: 12, marginTop: 16 }}>\n      <div>\n        <span style={labelStyle}>Simple formatting:</span>\n        <FormatVocabularyBadge runs={[boldOpen, boldClose, italicOpen, italicClose]} />\n      </div>\n      <div>\n        <span style={labelStyle}>Rich content:</span>\n        <FormatVocabularyBadge runs={richRuns} />\n      </div>\n      <div>\n        <span style={labelStyle}>Code tokens:</span>\n        <FormatVocabularyBadge\n          runs={[\n            { ph: { id: \"1\", type: \"code:variable\", data: \"{name}\", equiv: \"name\" } },\n            { ph: { id: \"2\", type: \"code:placeholder\", data: \"{0}\", equiv: \"0\" } },\n            boldOpen,\n            boldClose,\n          ]}\n        />\n      </div>\n    </div>\n  </div>\n);"
+          ],
+          "description": "Format vocabulary badge — compact summary of tag categories."
+        },
+        "editor-terminology-vocabularyexplorer--all-chip-styles": {
+          "id": "editor-terminology-vocabularyexplorer--all-chip-styles",
+          "name": "All Chip Styles",
+          "snippet": "const AllChipStyles = () => {\n  const allTypes: Array<{ label: string; spans: SpanInfo[] }> = [\n    { label: \"Bold\", spans: codeSpans([boldOpen, boldClose]) },\n    { label: \"Italic\", spans: codeSpans([italicOpen, italicClose]) },\n    { label: \"Underline\", spans: codeSpans([underlineOpen, underlineClose]) },\n    { label: \"Strikethrough\", spans: codeSpans([strikeOpen, strikeClose]) },\n    { label: \"Superscript\", spans: codeSpans([supOpen, supClose]) },\n    { label: \"Hyperlink\", spans: codeSpans([linkOpen, linkClose]) },\n    { label: \"Inline Code\", spans: codeSpans([codeOpen, codeClose]) },\n    { label: \"Line Break\", spans: codeSpans([lineBreak]) },\n    { label: \"Image\", spans: codeSpans([imgTag]) },\n    {\n      label: \"Variable\",\n      spans: [{ span_type: \"placeholder\", type: \"code:variable\", id: \"1\", data: \"{name}\" }],\n    },\n    {\n      label: \"Placeholder\",\n      spans: [{ span_type: \"placeholder\", type: \"code:placeholder\", id: \"1\", data: \"{0}\" }],\n    },\n    {\n      label: \"Function (ICU)\",\n      spans: [\n        { span_type: \"opening\", type: \"code:function\", id: \"1\", data: \"{count, plural,\" },\n        { span_type: \"closing\", type: \"code:function\", id: \"1\", data: \"}\" },\n      ],\n    },\n  ];\n\n  return (\n    <div style={{ maxWidth: 640, padding: 16 }}>\n      <h3 style={titleStyle}>All Chip Styles</h3>\n      <p style={descStyle}>\n        Every vocabulary type rendered as tag chips, with constraint indicators.\n      </p>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8, marginTop: 16 }}>\n        {allTypes.map(({ label, spans }) => (\n          <div key={label} style={{ display: \"flex\", alignItems: \"center\", gap: 8 }}>\n            <span style={{ ...labelStyle, width: 120 }}>{label}</span>\n            <div style={{ display: \"flex\", gap: 4 }}>\n              {spans.map((s, i) => (\n                <TagChipComponent key={i} spanInfo={s} showConstraints />\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const AllChipStyles = () => {\n  const allTypes: Array<{ label: string; spans: SpanInfo[] }> = [\n    { label: \"Bold\", spans: codeSpans([boldOpen, boldClose]) },\n    { label: \"Italic\", spans: codeSpans([italicOpen, italicClose]) },\n    { label: \"Underline\", spans: codeSpans([underlineOpen, underlineClose]) },\n    { label: \"Strikethrough\", spans: codeSpans([strikeOpen, strikeClose]) },\n    { label: \"Superscript\", spans: codeSpans([supOpen, supClose]) },\n    { label: \"Hyperlink\", spans: codeSpans([linkOpen, linkClose]) },\n    { label: \"Inline Code\", spans: codeSpans([codeOpen, codeClose]) },\n    { label: \"Line Break\", spans: codeSpans([lineBreak]) },\n    { label: \"Image\", spans: codeSpans([imgTag]) },\n    {\n      label: \"Variable\",\n      spans: [{ span_type: \"placeholder\", type: \"code:variable\", id: \"1\", data: \"{name}\" }],\n    },\n    {\n      label: \"Placeholder\",\n      spans: [{ span_type: \"placeholder\", type: \"code:placeholder\", id: \"1\", data: \"{0}\" }],\n    },\n    {\n      label: \"Function (ICU)\",\n      spans: [\n        { span_type: \"opening\", type: \"code:function\", id: \"1\", data: \"{count, plural,\" },\n        { span_type: \"closing\", type: \"code:function\", id: \"1\", data: \"}\" },\n      ],\n    },\n  ];\n\n  return (\n    <div style={{ maxWidth: 640, padding: 16 }}>\n      <h3 style={titleStyle}>All Chip Styles</h3>\n      <p style={descStyle}>\n        Every vocabulary type rendered as tag chips, with constraint indicators.\n      </p>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8, marginTop: 16 }}>\n        {allTypes.map(({ label, spans }) => (\n          <div key={label} style={{ display: \"flex\", alignItems: \"center\", gap: 8 }}>\n            <span style={{ ...labelStyle, width: 120 }}>{label}</span>\n            <div style={{ display: \"flex\", gap: 4 }}>\n              {spans.map((s, i) => (\n                <TagChipComponent key={i} spanInfo={s} showConstraints />\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n};"
+          ],
+          "description": "All chip styles across every vocabulary type."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

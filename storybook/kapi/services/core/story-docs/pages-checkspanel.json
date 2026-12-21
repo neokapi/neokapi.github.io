@@ -1,0 +1,382 @@
+{
+  "components": {
+    "pages-checkspanel": {
+      "id": "pages-checkspanel",
+      "name": "ChecksPanel",
+      "path": "../apps/kapi-desktop/frontend/src/stories/ChecksPanel.stories.tsx",
+      "import": "import { ChecksPanel } from '../components/ChecksPanel';\nimport { ErrorProvider } from '../components/ErrorBanner';\nimport { MemoryChanges } from './memoryChanges';",
+      "stories": {
+        "pages-checkspanel--passing": {
+          "id": "pages-checkspanel--passing",
+          "name": "Passing",
+          "snippet": "const Passing = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: true,\n      verdict: \"passed\",\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}\n  />\n);",
+          "template": [
+            "const Passing = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: true,\n      verdict: \"passed\",\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A clean run — everything passes."
+        },
+        "pages-checkspanel--passing-with-warnings": {
+          "id": "pages-checkspanel--passing-with-warnings",
+          "name": "Passing With Warnings",
+          "snippet": "const PassingWithWarnings = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: true,\n      verdict: \"passed\",\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n      warnings: [\n        {\n          code: \"voice.unknown_key\",\n          message:\n            'unknown key \"vocab\" (line 9) is ignored when the profile loads; check its spelling and the section it sits under',\n          source: \".kapi/voice.yaml\",\n          key: \"channels.docs.vocabulary\",\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const PassingWithWarnings = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: true,\n      verdict: \"passed\",\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n      warnings: [\n        {\n          code: \"voice.unknown_key\",\n          message:\n            'unknown key \"vocab\" (line 9) is ignored when the profile loads; check its spelling and the section it sits under',\n          source: \".kapi/voice.yaml\",\n          key: \"channels.docs.vocabulary\",\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A passing run whose voice profile carries configuration to fix. The warnings\nsit apart from the findings, and the verdict and score are the clean run's."
+        },
+        "pages-checkspanel--failing": {
+          "id": "pages-checkspanel--failing",
+          "name": "Failing",
+          "snippet": "const Failing = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}\n    previewTree={{\n      format: \"json\",\n      root: [\n        {\n          kind: \"block\",\n          id: \"blk-1\",\n          name: \"home.welcome\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n          targets: { de: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-2\",\n          name: \"home.credits\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n          targets: { de: [{ text: \"Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-3\",\n          name: \"home.reset\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [\n            { text: \"Your credits reset on \" },\n            { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n            { text: \"leverage them before then.\" },\n          ],\n          targets: {\n            de: [\n              { text: \"Ihr Guthaben wird am \" },\n              { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n              { text: \" zurückgesetzt.\" },\n            ],\n          },\n        },\n      ],\n      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },\n    }}\n  />\n);",
+          "template": [
+            "const Failing = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewTree",
+              "text": "\n    previewTree={{\n      format: \"json\",\n      root: [\n        {\n          kind: \"block\",\n          id: \"blk-1\",\n          name: \"home.welcome\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n          targets: { de: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-2\",\n          name: \"home.credits\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n          targets: { de: [{ text: \"Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-3\",\n          name: \"home.reset\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [\n            { text: \"Your credits reset on \" },\n            { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n            { text: \"leverage them before then.\" },\n          ],\n          targets: {\n            de: [\n              { text: \"Ihr Guthaben wird am \" },\n              { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n              { text: \" zurückgesetzt.\" },\n            ],\n          },\n        },\n      ],\n      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result",
+                "previewTree"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A failing run with mixed severities and a couple of fixable findings. Each\ncard reads its finding in the text it was raised on with the span marked; a\nfinding about the translation reads the target first and the source beneath\nit with the words underlined, and one block carries two findings.",
+          "warning": "Incomplete snippet: `fixFor` could not be resolved statically."
+        },
+        "pages-checkspanel--failing-dark": {
+          "id": "pages-checkspanel--failing-dark",
+          "name": "Failing Dark",
+          "snippet": "const FailingDark = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}\n    previewTree={{\n      format: \"json\",\n      root: [\n        {\n          kind: \"block\",\n          id: \"blk-1\",\n          name: \"home.welcome\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n          targets: { de: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-2\",\n          name: \"home.credits\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n          targets: { de: [{ text: \"Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-3\",\n          name: \"home.reset\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [\n            { text: \"Your credits reset on \" },\n            { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n            { text: \"leverage them before then.\" },\n          ],\n          targets: {\n            de: [\n              { text: \"Ihr Guthaben wird am \" },\n              { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n              { text: \" zurückgesetzt.\" },\n            ],\n          },\n        },\n      ],\n      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },\n    }}\n  />\n);",
+          "template": [
+            "const FailingDark = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewTree",
+              "text": "\n    previewTree={{\n      format: \"json\",\n      root: [\n        {\n          kind: \"block\",\n          id: \"blk-1\",\n          name: \"home.welcome\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n          targets: { de: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-2\",\n          name: \"home.credits\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n          targets: { de: [{ text: \"Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.\" }] },\n        },\n        {\n          kind: \"block\",\n          id: \"blk-3\",\n          name: \"home.reset\",\n          type: \"text\",\n          translatable: true,\n          sourceLocale: \"en\",\n          source: [\n            { text: \"Your credits reset on \" },\n            { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n            { text: \"leverage them before then.\" },\n          ],\n          targets: {\n            de: [\n              { text: \"Ihr Guthaben wird am \" },\n              { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n              { text: \" zurückgesetzt.\" },\n            ],\n          },\n        },\n      ],\n      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result",
+                "previewTree"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `fixFor` could not be resolved statically."
+        },
+        "pages-checkspanel--did-not-run": {
+          "id": "pages-checkspanel--did-not-run",
+          "name": "Did Not Run",
+          "snippet": "const DidNotRun = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"nothing_to_check\",\n      did_not_run: [\"no content blocks were checked\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}\n  />\n);",
+          "template": [
+            "const DidNotRun = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"nothing_to_check\",\n      did_not_run: [\"no content blocks were checked\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A run with nothing in scope: it did not run, and never reads as passing."
+        },
+        "pages-checkspanel--checker-invalid": {
+          "id": "pages-checkspanel--checker-invalid",
+          "name": "Checker Invalid",
+          "snippet": "const CheckerInvalid = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"checker_invalid\",\n      did_not_run: [\"placeholder reported no finding on its canary on src/locales/en.json (de)\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}\n  />\n);",
+          "template": [
+            "const CheckerInvalid = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"checker_invalid\",\n      did_not_run: [\"placeholder reported no finding on its canary on src/locales/en.json (de)\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A run whose checker missed its canary: nothing it reported can be trusted."
+        },
+        "pages-checkspanel--checker-invalid-dark": {
+          "id": "pages-checkspanel--checker-invalid-dark",
+          "name": "Checker Invalid Dark",
+          "snippet": "const CheckerInvalidDark = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"checker_invalid\",\n      did_not_run: [\"placeholder reported no finding on its canary on src/locales/en.json (de)\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}\n  />\n);",
+          "template": [
+            "const CheckerInvalidDark = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"did_not_run\",\n      did_not_run_cause: \"checker_invalid\",\n      did_not_run: [\"placeholder reported no finding on its canary on src/locales/en.json (de)\"],\n      score: 100,\n      files: [{ path: \"src/locales/en.json\", findings: [] }],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "pages-checkspanel--loading": {
+          "id": "pages-checkspanel--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <ChecksPanel tabID=\"story\" forceLoading />;",
+          "template": [
+            "const Loading = () => <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": " tabID=\"story\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "forceLoading",
+              "text": " forceLoading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "forceLoading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The loading/skeleton state while a run is in flight."
+        },
+        "pages-checkspanel--interactive-fix": {
+          "id": "pages-checkspanel--interactive-fix",
+          "name": "Interactive Fix",
+          "snippet": "const InteractiveFix = () => {\n  function Wrapper() {\n    const [result, setResult] = useState<CheckRunResult>(FAILING);\n    const [changes] = useState<ChangePort>(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      return {\n        read: (r) => memory.read(r),\n        describe: () => memory.describe(),\n        history: (r) => memory.history(r),\n        apply: async (set) => {\n          const res = await memory.apply(set);\n          if (res.status === \"applied\") {\n            const fixed = new Set(set.ops.map((op) => (\"at\" in op ? op.at.block : \"\")));\n            setResult((prev) => {\n              const files = prev.files.map((f) => ({\n                ...f,\n                findings: f.findings.filter((x) => !(x.fix && fixed.has(x.block_id ?? \"\"))),\n              }));\n              const failing = files.some((f) => f.findings.some((x) => x.fails));\n              return { ...prev, pass: !failing, verdict: failing ? \"failed\" : \"passed\", files };\n            });\n          }\n          return res;\n        },\n      };\n    });\n    return <ChecksPanel tabID=\"story\" result={result} changes={changes} />;\n  }\n  return <Wrapper />;\n};",
+          "template": [
+            "const InteractiveFix = () => {\n  function Wrapper() {\n    const [result, setResult] = useState<CheckRunResult>(FAILING);\n    const [changes] = useState<ChangePort>(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      return {\n        read: (r) => memory.read(r),\n        describe: () => memory.describe(),\n        history: (r) => memory.history(r),\n        apply: async (set) => {\n          const res = await memory.apply(set);\n          if (res.status === \"applied\") {\n            const fixed = new Set(set.ops.map((op) => (\"at\" in op ? op.at.block : \"\")));\n            setResult((prev) => {\n              const files = prev.files.map((f) => ({\n                ...f,\n                findings: f.findings.filter((x) => !(x.fix && fixed.has(x.block_id ?? \"\"))),\n              }));\n              const failing = files.some((f) => f.findings.some((x) => x.fails));\n              return { ...prev, pass: !failing, verdict: failing ? \"failed\" : \"passed\", files };\n            });\n          }\n          return res;\n        },\n      };\n    });\n    return <ChecksPanel tabID=\"story\" result={result} changes={changes} />;\n  }\n  return <Wrapper />;\n};"
+          ],
+          "description": "Interactive: Apply fix sends the finding's fix to the change service, and the\nfinding leaves the list once it lands. The in-memory service stands in for\nthe bindings."
+        },
+        "pages-checkspanel--stale-fix": {
+          "id": "pages-checkspanel--stale-fix",
+          "name": "Fix: changed since the check",
+          "snippet": "const StaleFix = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}\n    changes={(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      memory.touch(\n        \"src/locales/en.json\",\n        \"blk-2\",\n        \"Please do utilize the dashboard before your credits reset.\",\n      );\n      return memory;\n    })()}\n  />\n);",
+          "template": [
+            "const StaleFix = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "changes",
+              "text": "\n    changes={(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      memory.touch(\n        \"src/locales/en.json\",\n        \"blk-2\",\n        \"Please do utilize the dashboard before your credits reset.\",\n      );\n      return memory;\n    })()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result",
+                "changes"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The block changed after the check read it. Apply fix writes nothing, shows\nthe text as it stands and asks before applying the fix to it.",
+          "warning": "Incomplete snippet: `fixFor`, `CHECKED_BLOCKS` could not be resolved statically."
+        },
+        "pages-checkspanel--stale-fix-over-formatting": {
+          "id": "pages-checkspanel--stale-fix-over-formatting",
+          "name": "Fix: words now span formatting",
+          "snippet": "const StaleFixOverFormatting = () => (\n  <ChecksPanel\n    tabID=\"story\"\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}\n    changes={(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      memory.touch(\n        \"src/locales/en.json\",\n        \"blk-2\",\n        'Please util<x id=\"1\"/>ize<x id=\"/1\"/> the dashboard to review your credits.',\n      );\n      return memory;\n    })()}\n  />\n);",
+          "template": [
+            "const StaleFixOverFormatting = () => (\n  <ChecksPanel",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"story\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "result",
+              "text": "\n    result={{\n      pass: false,\n      verdict: \"failed\",\n      score: 58,\n      files: [\n        {\n          path: \"src/locales/en.json\",\n          findings: [\n            {\n              category: \"do-not-translate\",\n              fails: true,\n              message:\n                'Do-not-translate term \"Acme Cloud\" is missing from the de target: it appears to have been translated or altered',\n              suggestion: 'Keep \"Acme Cloud\" verbatim in the target',\n              original_text: \"Acme Cloud\",\n              block_id: \"blk-1\",\n              field: \"target\",\n              locale: \"de\",\n              position: { kind: \"range\", start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },\n              source_runs: [{ text: \"Welcome to Acme Cloud, where your team ships faster.\" }],\n              target_runs: [{ text: \"Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: true,\n              message: 'Forbidden term \"utilize\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"utilize\",\n              replacement: \"use\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 7, 14, 0, \"use\"),\n              position: { kind: \"range\", start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Prefer \"overview\" to \"dashboard\" in product copy',\n              suggestion: 'Use \"overview\" instead',\n              original_text: \"dashboard\",\n              replacement: \"overview\",\n              block_id: \"blk-2\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-2\", 19, 28, 0, \"overview\"),\n              position: { kind: \"range\", start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },\n              source_runs: [{ text: \"Please utilize the dashboard to review your credits.\" }],\n            },\n            {\n              category: \"vocabulary\",\n              fails: false,\n              message: 'Forbidden term \"leverage\" found',\n              suggestion: 'Use \"use\" instead',\n              original_text: \"leverage\",\n              replacement: \"use\",\n              block_id: \"blk-3\",\n              field: \"source\",\n              locale: \"en\",\n              fix: fixFor(\"blk-3\", 0, 8, 2, \"use\"),\n              position: { kind: \"range\", start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },\n              source_runs: [\n                { text: \"Your credits reset on \" },\n                { ph: { id: \"date\", type: \"var\", data: \"{date}\", equiv: \"date\" } },\n                { text: \"leverage them before then.\" },\n              ],\n            },\n          ],\n        },\n        {\n          path: \"src/locales/de.json\",\n          findings: [\n            {\n              category: \"placeholder\",\n              fails: true,\n              message: \"Placeholder {count} is missing from the de target\",\n              original_text: \"{count}\",\n              block_id: \"blk-4\",\n              field: \"target\",\n              locale: \"de\",\n              source_runs: [\n                { text: \"You have \" },\n                { ph: { id: \"count\", type: \"var\", data: \"{count}\", equiv: \"count\" } },\n                { text: \" new messages\" },\n              ],\n              target_runs: [{ text: \"Sie haben neue Nachrichten\" }],\n            },\n            {\n              category: \"register\",\n              fails: false,\n              message: \"Tone reads more formal than the brand's casual register\",\n              block_id: \"blk-5\",\n              field: \"source\",\n              locale: \"en\",\n              source_runs: [\n                { text: \"Kindly proceed to the billing area at your earliest convenience.\" },\n              ],\n            },\n          ],\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "changes",
+              "text": "\n    changes={(() => {\n      const memory = new MemoryChanges(CHECKED_BLOCKS);\n      memory.touch(\n        \"src/locales/en.json\",\n        \"blk-2\",\n        'Please util<x id=\"1\"/>ize<x id=\"/1\"/> the dashboard to review your credits.',\n      );\n      return memory;\n    })()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "result",
+                "changes"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The block changed after the check read it, and its words now have a bold\nspan among them. The fix's plain-text replacement would delete the bold, so\nafter Apply fix the prompt says why and offers only to keep the text.",
+          "warning": "Incomplete snippet: `fixFor`, `CHECKED_BLOCKS` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

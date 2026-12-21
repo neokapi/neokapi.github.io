@@ -1,0 +1,180 @@
+{
+  "components": {
+    "formats-tools-schema-conditional-visibility": {
+      "id": "formats-tools-schema-conditional-visibility",
+      "name": "SchemaStory",
+      "path": "../apps/kapi-desktop/frontend/src/stories/schema-language/ConditionalVisibility.stories.tsx",
+      "import": "import { SchemaForm } from '@neokapi/ui-primitives';",
+      "stories": {
+        "formats-tools-schema-conditional-visibility--show-if-boolean": {
+          "id": "formats-tools-schema-conditional-visibility--show-if-boolean",
+          "name": "ui:visible — Toggle Field Visibility",
+          "snippet": "const ShowIfBoolean = () => (\n  <SchemaStory\n    description={'The `ui:visible` rule on a property controls its visibility based on another field\\'s value. Toggle \"Use Code Finder\" to show/hide the rules field.'}\n    schema={{\n      title: \"Conditional Fields\",\n      type: \"object\",\n      properties: {\n        use_code_finder: {\n          type: \"boolean\",\n          title: \"Use Code Finder\",\n          description: \"Enable inline code detection\",\n          default: false,\n        },\n        code_finder_rules: {\n          type: \"string\",\n          title: \"Code Finder Rules\",\n          description: \"Regex patterns for inline codes (one per line)\",\n          \"ui:widget\": \"textarea\",\n          \"ui:visible\": { field: \"use_code_finder\", eq: true },\n        },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const ShowIfBoolean = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={'The `ui:visible` rule on a property controls its visibility based on another field\\'s value. Toggle \"Use Code Finder\" to show/hide the rules field.'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Conditional Fields\",\n      type: \"object\",\n      properties: {\n        use_code_finder: {\n          type: \"boolean\",\n          title: \"Use Code Finder\",\n          description: \"Enable inline code detection\",\n          default: false,\n        },\n        code_finder_rules: {\n          type: \"string\",\n          title: \"Code Finder Rules\",\n          description: \"Regex patterns for inline codes (one per line)\",\n          \"ui:widget\": \"textarea\",\n          \"ui:visible\": { field: \"use_code_finder\", eq: true },\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-conditional-visibility--show-if-enum": {
+          "id": "formats-tools-schema-conditional-visibility--show-if-enum",
+          "name": "ui:visible — Enum-Driven Visibility",
+          "snippet": "const ShowIfEnum = () => (\n  <SchemaStory\n    description=\"Fields can be shown conditionally based on an enum value. Select different output modes to see different options appear.\"\n    initialValues={{ outputMode: \"file\" }}\n    schema={{\n      title: \"Mode-Dependent Fields\",\n      type: \"object\",\n      properties: {\n        outputMode: {\n          type: \"string\",\n          title: \"Output Mode\",\n          enum: [\"file\", \"stdout\", \"api\"],\n          default: \"file\",\n        },\n        outputPath: {\n          type: \"string\",\n          title: \"Output Path\",\n          description: \"File path for output\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"file\" },\n        },\n        apiEndpoint: {\n          type: \"string\",\n          title: \"API Endpoint\",\n          description: \"URL to POST results to\",\n          \"ui:placeholder\": \"https://api.example.com/results\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"api\" },\n        },\n        apiKey: {\n          type: \"string\",\n          title: \"API Key\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"api\" },\n        },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const ShowIfEnum = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Fields can be shown conditionally based on an enum value. Select different output modes to see different options appear.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialValues",
+              "text": "\n    initialValues={{ outputMode: \"file\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Mode-Dependent Fields\",\n      type: \"object\",\n      properties: {\n        outputMode: {\n          type: \"string\",\n          title: \"Output Mode\",\n          enum: [\"file\", \"stdout\", \"api\"],\n          default: \"file\",\n        },\n        outputPath: {\n          type: \"string\",\n          title: \"Output Path\",\n          description: \"File path for output\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"file\" },\n        },\n        apiEndpoint: {\n          type: \"string\",\n          title: \"API Endpoint\",\n          description: \"URL to POST results to\",\n          \"ui:placeholder\": \"https://api.example.com/results\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"api\" },\n        },\n        apiKey: {\n          type: \"string\",\n          title: \"API Key\",\n          \"ui:visible\": { field: \"outputMode\", eq: \"api\" },\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "initialValues",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-conditional-visibility--show-if-empty": {
+          "id": "formats-tools-schema-conditional-visibility--show-if-empty",
+          "name": "ui:visible empty — Show When Field is Unset",
+          "snippet": "const ShowIfEmpty = () => (\n  <SchemaStory\n    description={'Setting `empty: true` in ui:visible shows the field when the referenced field is empty or unset. Clear the \"Override Path\" to see the default path message.'}\n    schema={{\n      title: \"Empty-Based Visibility\",\n      type: \"object\",\n      properties: {\n        overridePath: {\n          type: \"string\",\n          title: \"Override Path\",\n          description: \"Custom output path (leave empty for default)\",\n        },\n        defaultPathInfo: {\n          type: \"string\",\n          title: \"Default Path\",\n          description: \"Using auto-generated path based on input file\",\n          \"ui:visible\": { field: \"overridePath\", empty: true },\n        },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const ShowIfEmpty = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={'Setting `empty: true` in ui:visible shows the field when the referenced field is empty or unset. Clear the \"Override Path\" to see the default path message.'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Empty-Based Visibility\",\n      type: \"object\",\n      properties: {\n        overridePath: {\n          type: \"string\",\n          title: \"Override Path\",\n          description: \"Custom output path (leave empty for default)\",\n        },\n        defaultPathInfo: {\n          type: \"string\",\n          title: \"Default Path\",\n          description: \"Using auto-generated path based on input file\",\n          \"ui:visible\": { field: \"overridePath\", empty: true },\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-conditional-visibility--enabled-by": {
+          "id": "formats-tools-schema-conditional-visibility--enabled-by",
+          "name": "ui:enabled — Enable/Disable Fields",
+          "snippet": "const EnabledBy = () => (\n  <SchemaStory\n    description={'The `ui:enabled` condition controls whether a field is interactive. The field remains visible but grayed out and non-interactive when disabled. Toggle \"Enable Translation\" to see the language fields enable/disable.'}\n    schema={{\n      title: \"Enabled-By Dependencies\",\n      type: \"object\",\n      properties: {\n        useTranslation: { type: \"boolean\", title: \"Enable Translation\", default: false },\n        sourceLanguage: {\n          type: \"string\",\n          title: \"Source Language\",\n          default: \"en\",\n          \"ui:enabled\": { field: \"useTranslation\", eq: true },\n        },\n        targetLanguage: {\n          type: \"string\",\n          title: \"Target Language\",\n          \"ui:placeholder\": \"e.g., fr\",\n          \"ui:enabled\": { field: \"useTranslation\", eq: true },\n        },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const EnabledBy = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={'The `ui:enabled` condition controls whether a field is interactive. The field remains visible but grayed out and non-interactive when disabled. Toggle \"Enable Translation\" to see the language fields enable/disable.'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Enabled-By Dependencies\",\n      type: \"object\",\n      properties: {\n        useTranslation: { type: \"boolean\", title: \"Enable Translation\", default: false },\n        sourceLanguage: {\n          type: \"string\",\n          title: \"Source Language\",\n          default: \"en\",\n          \"ui:enabled\": { field: \"useTranslation\", eq: true },\n        },\n        targetLanguage: {\n          type: \"string\",\n          title: \"Target Language\",\n          \"ui:placeholder\": \"e.g., fr\",\n          \"ui:enabled\": { field: \"useTranslation\", eq: true },\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-conditional-visibility--enabled-by-nested": {
+          "id": "formats-tools-schema-conditional-visibility--enabled-by-nested",
+          "name": "ui:enabled — Nested Object (Real Filter Pattern)",
+          "snippet": "const EnabledByNested = () => (\n  <SchemaStory\n    description={'In real filter schemas, related settings are grouped in nested objects (often via `$defs`). The `ui:enabled` condition references sibling fields within the same nested scope. Toggle \"Enable Inline Code Detection\" to enable/disable the rules and merge settings.'}\n    schema={{\n      title: \"Nested Enabled-By\",\n      type: \"object\",\n      properties: {\n        inlineCodes: {\n          type: \"object\",\n          title: \"Inline Codes\",\n          description: \"Pattern-based detection of inline codes within translatable text.\",\n          properties: {\n            enabled: {\n              type: \"boolean\",\n              title: \"Enable Inline Code Detection\",\n              description: \"Enable pattern-based detection of inline codes\",\n              default: false,\n            },\n            rules: {\n              type: \"string\",\n              title: \"Code Finder Rules\",\n              description: \"Regex patterns for inline codes (one per line)\",\n              \"ui:widget\": \"textarea\",\n              \"ui:enabled\": { field: \"enabled\", eq: true },\n            },\n            mergeAdjacent: {\n              type: \"boolean\",\n              title: \"Merge Adjacent Codes\",\n              description: \"Merge consecutive inline codes into a single placeholder\",\n              \"ui:enabled\": { field: \"enabled\", eq: true },\n            },\n          },\n        },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const EnabledByNested = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description={'In real filter schemas, related settings are grouped in nested objects (often via `$defs`). The `ui:enabled` condition references sibling fields within the same nested scope. Toggle \"Enable Inline Code Detection\" to enable/disable the rules and merge settings.'}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Nested Enabled-By\",\n      type: \"object\",\n      properties: {\n        inlineCodes: {\n          type: \"object\",\n          title: \"Inline Codes\",\n          description: \"Pattern-based detection of inline codes within translatable text.\",\n          properties: {\n            enabled: {\n              type: \"boolean\",\n              title: \"Enable Inline Code Detection\",\n              description: \"Enable pattern-based detection of inline codes\",\n              default: false,\n            },\n            rules: {\n              type: \"string\",\n              title: \"Code Finder Rules\",\n              description: \"Regex patterns for inline codes (one per line)\",\n              \"ui:widget\": \"textarea\",\n              \"ui:enabled\": { field: \"enabled\", eq: true },\n            },\n            mergeAdjacent: {\n              type: \"boolean\",\n              title: \"Merge Adjacent Codes\",\n              description: \"Merge consecutive inline codes into a single placeholder\",\n              \"ui:enabled\": { field: \"enabled\", eq: true },\n            },\n          },\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

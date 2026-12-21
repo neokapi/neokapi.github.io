@@ -1,0 +1,173 @@
+{
+  "components": {
+    "diagrams-components": {
+      "id": "diagrams-components",
+      "name": "Components",
+      "path": "../packages/docs-shared/src/diagram/Diagrams.stories.tsx",
+      "import": "import {\n  ArchitectureDiagram,\n  AxisFamiliesDiagram,\n  AxisLadderDiagram,\n  CycleDiagram,\n  GatedLoopDiagram,\n  LanesDiagram,\n  PhaseFlow,\n  PipelineDiagram,\n  PlaceGraphDiagram,\n  RedactionDiagram,\n  RelationGraphDiagram,\n  ReuseLadderDiagram,\n  RoundTripDiagram,\n  StreamDiagram,\n  SwimlaneDiagram,\n  TypeDiagram,\n} from '@neokapi/docs-shared';",
+      "stories": {
+        "diagrams-components--architecture": {
+          "id": "diagrams-components--architecture",
+          "name": "ArchitectureDiagram (hero)",
+          "snippet": "const Architecture = () => <ArchitectureDiagram animated />;",
+          "template": [
+            "const Architecture = () => <ArchitectureDiagram animated />;"
+          ]
+        },
+        "diagrams-components--pipeline": {
+          "id": "diagrams-components--pipeline",
+          "name": "PipelineDiagram (linear)",
+          "snippet": "const Pipeline = () => (\n  <PipelineDiagram\n    stages={[\n      { label: \"RawDocument\" },\n      { label: \"Reader\", sub: \"DataFormat\", role: \"io\" },\n      { label: \"segmentation\", role: \"annotate\" },\n      { label: \"translate\", role: \"translate\" },\n      { label: \"qa\", role: \"qa\" },\n      { label: \"Writer\", sub: \"DataFormat\", role: \"io\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Pipeline = () => (\n  <PipelineDiagram\n    stages={[\n      { label: \"RawDocument\" },\n      { label: \"Reader\", sub: \"DataFormat\", role: \"io\" },\n      { label: \"segmentation\", role: \"annotate\" },\n      { label: \"translate\", role: \"translate\" },\n      { label: \"qa\", role: \"qa\" },\n      { label: \"Writer\", sub: \"DataFormat\", role: \"io\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--pipeline-fan-out": {
+          "id": "diagrams-components--pipeline-fan-out",
+          "name": "PipelineDiagram (fan-out lanes)",
+          "snippet": "const PipelineFanOut = () => (\n  <PipelineDiagram\n    caption=\"A stage can fan out into parallel lanes (workers / branches).\"\n    stages={[\n      { label: \"Reader\", sub: \"DataFormat\", role: \"io\" },\n      {\n        lanes: [\n          { label: \"translate\", sub: \"fr\" },\n          { label: \"translate\", sub: \"de\" },\n          { label: \"translate\", sub: \"ja\" },\n        ],\n        parallelLabel: \"fan-out · N goroutines\",\n      },\n      { label: \"Writer\", sub: \"DataFormat\", role: \"io\" },\n    ]}\n  />\n);",
+          "template": [
+            "const PipelineFanOut = () => (\n  <PipelineDiagram\n    caption=\"A stage can fan out into parallel lanes (workers / branches).\"\n    stages={[\n      { label: \"Reader\", sub: \"DataFormat\", role: \"io\" },\n      {\n        lanes: [\n          { label: \"translate\", sub: \"fr\" },\n          { label: \"translate\", sub: \"de\" },\n          { label: \"translate\", sub: \"ja\" },\n        ],\n        parallelLabel: \"fan-out · N goroutines\",\n      },\n      { label: \"Writer\", sub: \"DataFormat\", role: \"io\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--stream": {
+          "id": "diagrams-components--stream",
+          "name": "StreamDiagram (Part sequence)",
+          "snippet": "const Stream = () => (\n  <StreamDiagram\n    title=\"Read(ctx)\"\n    items={[\n      { kind: \"PartLayerStart\", detail: 'format = \"json\"', role: \"layer\" },\n      { kind: \"PartBlock\", detail: '\"title\"', depth: 1, role: \"block\" },\n      {\n        kind: \"PartLayerStart\",\n        detail: 'embedded \"html\"',\n        depth: 1,\n        role: \"layer\",\n        note: \"child layer\",\n      },\n      {\n        kind: \"PartBlock\",\n        detail: '\"<b>Hello</b>\"',\n        depth: 2,\n        role: \"block\",\n      },\n      { kind: \"PartLayerEnd\", depth: 1, role: \"end\" },\n      { kind: \"PartLayerEnd\", role: \"end\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Stream = () => (\n  <StreamDiagram\n    title=\"Read(ctx)\"\n    items={[\n      { kind: \"PartLayerStart\", detail: 'format = \"json\"', role: \"layer\" },\n      { kind: \"PartBlock\", detail: '\"title\"', depth: 1, role: \"block\" },\n      {\n        kind: \"PartLayerStart\",\n        detail: 'embedded \"html\"',\n        depth: 1,\n        role: \"layer\",\n        note: \"child layer\",\n      },\n      {\n        kind: \"PartBlock\",\n        detail: '\"<b>Hello</b>\"',\n        depth: 2,\n        role: \"block\",\n      },\n      { kind: \"PartLayerEnd\", depth: 1, role: \"end\" },\n      { kind: \"PartLayerEnd\", role: \"end\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--round-trip": {
+          "id": "diagrams-components--round-trip",
+          "name": "RoundTripDiagram (extract / merge)",
+          "snippet": "const RoundTrip = () => (\n  <RoundTripDiagram\n    forward={[\n      { label: \"authored source\", role: \"io\" },\n      { label: \"extract\" },\n      { label: \"XLIFF / PO\" },\n      { label: \"translator\" },\n    ]}\n    back={[\n      { label: \"kapi merge\", role: \"io\" },\n      { label: \"translated XLIFF / PO\" },\n      { label: \"returned\" },\n    ]}\n    hub={{ label: \"project content memory\", sub: \"pre-fill · absorb\" }}\n    forwardLabel=\"pre-fill\"\n    backLabel=\"absorb\"\n  />\n);",
+          "template": [
+            "const RoundTrip = () => (\n  <RoundTripDiagram\n    forward={[\n      { label: \"authored source\", role: \"io\" },\n      { label: \"extract\" },\n      { label: \"XLIFF / PO\" },\n      { label: \"translator\" },\n    ]}\n    back={[\n      { label: \"kapi merge\", role: \"io\" },\n      { label: \"translated XLIFF / PO\" },\n      { label: \"returned\" },\n    ]}\n    hub={{ label: \"project content memory\", sub: \"pre-fill · absorb\" }}\n    forwardLabel=\"pre-fill\"\n    backLabel=\"absorb\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--phases": {
+          "id": "diagrams-components--phases",
+          "name": "PhaseFlow (vertical, looping node)",
+          "snippet": "const Phases = () => (\n  <PhaseFlow\n    nodes={[\n      { label: \"Your source code\" },\n      {\n        label: \"i18n/\",\n        sub: \"KBF archive\",\n        edge: \"neokapi-i18n extract\",\n        role: \"io\",\n        loop: [\"kapi translate / pseudo / qa\", \"accumulate locales in place\"],\n      },\n      {\n        label: \"public/translations/{locale}.json\",\n        edge: \"neokapi-i18n compile\",\n        role: \"translate\",\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Phases = () => (\n  <PhaseFlow\n    nodes={[\n      { label: \"Your source code\" },\n      {\n        label: \"i18n/\",\n        sub: \"KBF archive\",\n        edge: \"neokapi-i18n extract\",\n        role: \"io\",\n        loop: [\"kapi translate / pseudo / qa\", \"accumulate locales in place\"],\n      },\n      {\n        label: \"public/translations/{locale}.json\",\n        edge: \"neokapi-i18n compile\",\n        role: \"translate\",\n      },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--lanes": {
+          "id": "diagrams-components--lanes",
+          "name": "LanesDiagram (thread handoff)",
+          "snippet": "const Lanes = () => (\n  <LanesDiagram\n    handoff=\"eventQueue\"\n    lanes={[\n      {\n        title: \"Reader Thread\",\n        sub: \"filterPool, bounded\",\n        role: \"io\",\n        steps: [\"read source bytes\", \"run the Okapi filter\", \"emit events\"],\n      },\n      {\n        title: \"Writer Thread\",\n        sub: \"writerPool, unbounded\",\n        role: \"translate\",\n        steps: [\"receive events\", \"re-assemble the skeleton\", \"write target bytes\"],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Lanes = () => (\n  <LanesDiagram\n    handoff=\"eventQueue\"\n    lanes={[\n      {\n        title: \"Reader Thread\",\n        sub: \"filterPool, bounded\",\n        role: \"io\",\n        steps: [\"read source bytes\", \"run the Okapi filter\", \"emit events\"],\n      },\n      {\n        title: \"Writer Thread\",\n        sub: \"writerPool, unbounded\",\n        role: \"translate\",\n        steps: [\"receive events\", \"re-assemble the skeleton\", \"write target bytes\"],\n      },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--swimlane": {
+          "id": "diagrams-components--swimlane",
+          "name": "SwimlaneDiagram (message passing)",
+          "snippet": "const Swimlane = () => (\n  <SwimlaneDiagram\n    actors={[\n      { label: \"Developer\", sub: \"kapi CLI\", role: \"io\" },\n      { label: \"Bowrain Server\", role: \"translate\" },\n      { label: \"Translator\", role: \"qa\" },\n    ]}\n    messages={[\n      { from: 0, to: 1, label: \"kapi push\" },\n      { from: 1, to: 1, label: \"translate / checks\" },\n      { from: 1, to: 2, label: \"assign\" },\n      { from: 2, to: 1, label: \"review, approve\" },\n      { from: 0, to: 1, label: \"kapi pull\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Swimlane = () => (\n  <SwimlaneDiagram\n    actors={[\n      { label: \"Developer\", sub: \"kapi CLI\", role: \"io\" },\n      { label: \"Bowrain Server\", role: \"translate\" },\n      { label: \"Translator\", role: \"qa\" },\n    ]}\n    messages={[\n      { from: 0, to: 1, label: \"kapi push\" },\n      { from: 1, to: 1, label: \"translate / checks\" },\n      { from: 1, to: 2, label: \"assign\" },\n      { from: 2, to: 1, label: \"review, approve\" },\n      { from: 0, to: 1, label: \"kapi pull\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--redaction": {
+          "id": "diagrams-components--redaction",
+          "name": "RedactionDiagram (marker black-out + category chips)",
+          "snippet": "const Redaction = () => (\n  <RedactionDiagram\n    original=\"Email Sarah Chen the Project Halcyon launch date.\"\n    redact={[{ text: \"Sarah Chen\", label: \"Person\" }, \"Project Halcyon\"]}\n    translated=\"Envoyez à Sarah Chen la date de lancement de Project Halcyon.\"\n    caption=\"A span is either blacked out with a marker (sensitive) or shown as a labeled category chip.\"\n  />\n);",
+          "template": [
+            "const Redaction = () => (\n  <RedactionDiagram\n    original=\"Email Sarah Chen the Project Halcyon launch date.\"\n    redact={[{ text: \"Sarah Chen\", label: \"Person\" }, \"Project Halcyon\"]}\n    translated=\"Envoyez à Sarah Chen la date de lancement de Project Halcyon.\"\n    caption=\"A span is either blacked out with a marker (sensitive) or shown as a labeled category chip.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--axis-ladder": {
+          "id": "diagrams-components--axis-ladder",
+          "name": "AxisLadderDiagram (ascending rungs)",
+          "snippet": "const AxisLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      { grade: \"G0\", name: \"opaque\", gloss: \"bytes only\" },\n      { grade: \"G1\", name: \"metadata\", gloss: \"title, author, page count\" },\n      { grade: \"G2\", name: \"linear text\", gloss: \"reading-order characters\" },\n      {\n        grade: \"G3\",\n        name: \"roles\",\n        gloss: \"headings, tables, reading order\",\n      },\n      { grade: \"G4\", name: \"geometry\", gloss: \"page coords, bounding boxes\" },\n    ]}\n    caption=\"Structure & Geometry — how much document structure we recover, rung by rung.\"\n  />\n);",
+          "template": [
+            "const AxisLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      { grade: \"G0\", name: \"opaque\", gloss: \"bytes only\" },\n      { grade: \"G1\", name: \"metadata\", gloss: \"title, author, page count\" },\n      { grade: \"G2\", name: \"linear text\", gloss: \"reading-order characters\" },\n      {\n        grade: \"G3\",\n        name: \"roles\",\n        gloss: \"headings, tables, reading order\",\n      },\n      { grade: \"G4\", name: \"geometry\", gloss: \"page coords, bounding boxes\" },\n    ]}\n    caption=\"Structure & Geometry — how much document structure we recover, rung by rung.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--convergence-target-ladder": {
+          "id": "diagrams-components--convergence-target-ladder",
+          "name": "AxisLadderDiagram (convergence — target lifecycle)",
+          "snippet": "const ConvergenceTargetLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      {\n        grade: \"1\",\n        name: \"draft\",\n        gloss: \"machine placeholder or fuzzy leverage\",\n      },\n      { grade: \"2\", name: \"translated\", gloss: \"a real translation exists\" },\n      {\n        grade: \"3\",\n        name: \"established\",\n        gloss: \"a person approved this exact pair\",\n      },\n    ]}\n    caption=\"Target lifecycle — how far a translation has progressed.\"\n  />\n);",
+          "template": [
+            "const ConvergenceTargetLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      {\n        grade: \"1\",\n        name: \"draft\",\n        gloss: \"machine placeholder or fuzzy leverage\",\n      },\n      { grade: \"2\", name: \"translated\", gloss: \"a real translation exists\" },\n      {\n        grade: \"3\",\n        name: \"established\",\n        gloss: \"a person approved this exact pair\",\n      },\n    ]}\n    caption=\"Target lifecycle — how far a translation has progressed.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--convergence-source-ladder": {
+          "id": "diagrams-components--convergence-source-ladder",
+          "name": "AxisLadderDiagram (convergence — source readiness)",
+          "snippet": "const ConvergenceSourceLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      { grade: \"1\", name: \"written\", gloss: \"source content exists\" },\n      {\n        grade: \"2\",\n        name: \"established\",\n        gloss: \"a person approved the source\",\n      },\n    ]}\n    caption=\"Source authoring readiness — the source-side counterpart.\"\n  />\n);",
+          "template": [
+            "const ConvergenceSourceLadder = () => (\n  <AxisLadderDiagram\n    rungs={[\n      { grade: \"1\", name: \"written\", gloss: \"source content exists\" },\n      {\n        grade: \"2\",\n        name: \"established\",\n        gloss: \"a person approved the source\",\n      },\n    ]}\n    caption=\"Source authoring readiness — the source-side counterpart.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--place-graph": {
+          "id": "diagrams-components--place-graph",
+          "name": "PlaceGraphDiagram (containment)",
+          "snippet": "const PlaceGraph = () => (\n  <PlaceGraphDiagram\n    chain={[\n      { id: \"world\", name: \"World\", type: \"world\" },\n      { id: \"europe\", name: \"Europe\", type: \"region\" },\n      { id: \"western-europe\", name: \"Western Europe\", type: \"region\" },\n      { id: \"fr\", name: \"France\", type: \"country\" },\n      { id: \"fr-ara\", name: \"Auvergne-Rhône-Alpes\", type: \"subdivision\" },\n      { id: \"fr-69m\", name: \"Métropole de Lyon\", type: \"subdivision\" },\n      { id: \"lyon\", name: \"Lyon\", type: \"locality\", declared: true },\n    ]}\n    siblings={{ \"fr-69m\": [{ id: \"fr-69\", name: \"Rhône\", type: \"subdivision\" }] }}\n    madeOf={[\n      {\n        id: \"greater-lyon\",\n        name: \"Greater Lyon\",\n        type: \"metro\",\n        of: [\"fr-69m\", \"fr-69\"],\n        declared: true,\n      },\n    ]}\n    caption=\"A place sits within one or more places, or is made of places.\"\n  />\n);",
+          "template": [
+            "const PlaceGraph = () => (\n  <PlaceGraphDiagram\n    chain={[\n      { id: \"world\", name: \"World\", type: \"world\" },\n      { id: \"europe\", name: \"Europe\", type: \"region\" },\n      { id: \"western-europe\", name: \"Western Europe\", type: \"region\" },\n      { id: \"fr\", name: \"France\", type: \"country\" },\n      { id: \"fr-ara\", name: \"Auvergne-Rhône-Alpes\", type: \"subdivision\" },\n      { id: \"fr-69m\", name: \"Métropole de Lyon\", type: \"subdivision\" },\n      { id: \"lyon\", name: \"Lyon\", type: \"locality\", declared: true },\n    ]}\n    siblings={{ \"fr-69m\": [{ id: \"fr-69\", name: \"Rhône\", type: \"subdivision\" }] }}\n    madeOf={[\n      {\n        id: \"greater-lyon\",\n        name: \"Greater Lyon\",\n        type: \"metro\",\n        of: [\"fr-69m\", \"fr-69\"],\n        declared: true,\n      },\n    ]}\n    caption=\"A place sits within one or more places, or is made of places.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--axis-families": {
+          "id": "diagrams-components--axis-families",
+          "name": "AxisFamiliesDiagram (axes grouped by family)",
+          "snippet": "const AxisFamilies = () => (\n  <AxisFamiliesDiagram\n    families={[\n      {\n        name: \"Comprehension\",\n        tagline: \"how deeply we read it\",\n        axes: [\n          { label: \"Engine\", range: \"L0–L4\" },\n          { label: \"Vocabulary\", range: \"V0–V3\" },\n          { label: \"Structure & Geometry\", range: \"G0–G4\" },\n          { label: \"Prose\", range: \"P0–P4\" },\n        ],\n      },\n      {\n        name: \"Assurance\",\n        tagline: \"how we prove it\",\n        axes: [\n          { label: \"Corpus\", range: \"C0–C3\" },\n          { label: \"Security\", range: \"S0–S4\" },\n        ],\n      },\n      {\n        name: \"Enablement\",\n        tagline: \"how we work with it\",\n        axes: [\n          { label: \"Knowledge\", range: \"K0–K3\" },\n          { label: \"Editor\", range: \"E0–E4\" },\n        ],\n      },\n    ]}\n    caption=\"The maturity axes group by the question they answer.\"\n  />\n);",
+          "template": [
+            "const AxisFamilies = () => (\n  <AxisFamiliesDiagram\n    families={[\n      {\n        name: \"Comprehension\",\n        tagline: \"how deeply we read it\",\n        axes: [\n          { label: \"Engine\", range: \"L0–L4\" },\n          { label: \"Vocabulary\", range: \"V0–V3\" },\n          { label: \"Structure & Geometry\", range: \"G0–G4\" },\n          { label: \"Prose\", range: \"P0–P4\" },\n        ],\n      },\n      {\n        name: \"Assurance\",\n        tagline: \"how we prove it\",\n        axes: [\n          { label: \"Corpus\", range: \"C0–C3\" },\n          { label: \"Security\", range: \"S0–S4\" },\n        ],\n      },\n      {\n        name: \"Enablement\",\n        tagline: \"how we work with it\",\n        axes: [\n          { label: \"Knowledge\", range: \"K0–K3\" },\n          { label: \"Editor\", range: \"E0–E4\" },\n        ],\n      },\n    ]}\n    caption=\"The maturity axes group by the question they answer.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--cycle": {
+          "id": "diagrams-components--cycle",
+          "name": "CycleDiagram (closed runbook loop)",
+          "snippet": "const Cycle = () => (\n  <CycleDiagram\n    steps={[\n      { label: \"Reconcile\", sub: \"ledger vs reality\" },\n      { label: \"Compute due\", sub: \"signals + watermarks\" },\n      { label: \"Rank & budget\" },\n      { label: \"Execute\", sub: \"with evidence\" },\n      { label: \"Record\", sub: \"ledger commit\" },\n      { label: \"Reflect\", sub: \"learnings\" },\n    ]}\n    caption=\"The format-ops runbook is a self-feeding loop; each run records what it consumed.\"\n  />\n);",
+          "template": [
+            "const Cycle = () => (\n  <CycleDiagram\n    steps={[\n      { label: \"Reconcile\", sub: \"ledger vs reality\" },\n      { label: \"Compute due\", sub: \"signals + watermarks\" },\n      { label: \"Rank & budget\" },\n      { label: \"Execute\", sub: \"with evidence\" },\n      { label: \"Record\", sub: \"ledger commit\" },\n      { label: \"Reflect\", sub: \"learnings\" },\n    ]}\n    caption=\"The format-ops runbook is a self-feeding loop; each run records what it consumed.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--types": {
+          "id": "diagrams-components--types",
+          "name": "TypeDiagram (record types and their links)",
+          "snippet": "const Types = () => (\n  <TypeDiagram\n    caption=\"A type card lists its fields; an edge carries what the link between two types means.\"\n    boxes={[\n      {\n        name: \"Layer\",\n        col: 0,\n        role: \"io\",\n        self: \"nests — embedded content\",\n        fields: [\n          { name: \"Format\", type: \"string\" },\n          { name: \"ParentID\", type: \"string\" },\n        ],\n      },\n      {\n        name: \"Block\",\n        col: 1,\n        role: \"translate\",\n        fields: [\n          { name: \"Translatable\", type: \"bool\" },\n          { name: \"Editions\", type: \"map[EditionKey]*Edition\" },\n          { name: \"Native\", type: \"[]EditionKey\" },\n          { name: \"Overlays\", type: \"[]Overlay\" },\n        ],\n      },\n      {\n        name: \"Run\",\n        col: 2,\n        fields: [\n          { name: \"Text\", type: \"*TextRun\" },\n          { name: \"Ph\", type: \"*PlaceholderRun\" },\n        ],\n      },\n      {\n        name: \"Edition\",\n        col: 2,\n        role: \"translate\",\n        fields: [\n          { name: \"Runs\", type: \"[]Run\" },\n          { name: \"Status\", type: \"Status\" },\n          { name: \"Derived\", type: \"*Derivation\" },\n        ],\n      },\n      {\n        name: \"Overlay\",\n        col: 2,\n        role: \"annotate\",\n        fields: [\n          { name: \"Type\", type: \"OverlayType\" },\n          { name: \"Spans\", type: \"[]Span\" },\n        ],\n      },\n    ]}\n    edges={[\n      { from: 0, to: 1, label: \"contains\" },\n      { from: 1, to: 2, label: \"each edition's flat run sequence\" },\n      { from: 1, to: 3, label: \"one per edition key\" },\n      { from: 1, to: 4, label: \"stand-off, on one edition\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Types = () => (\n  <TypeDiagram\n    caption=\"A type card lists its fields; an edge carries what the link between two types means.\"\n    boxes={[\n      {\n        name: \"Layer\",\n        col: 0,\n        role: \"io\",\n        self: \"nests — embedded content\",\n        fields: [\n          { name: \"Format\", type: \"string\" },\n          { name: \"ParentID\", type: \"string\" },\n        ],\n      },\n      {\n        name: \"Block\",\n        col: 1,\n        role: \"translate\",\n        fields: [\n          { name: \"Translatable\", type: \"bool\" },\n          { name: \"Editions\", type: \"map[EditionKey]*Edition\" },\n          { name: \"Native\", type: \"[]EditionKey\" },\n          { name: \"Overlays\", type: \"[]Overlay\" },\n        ],\n      },\n      {\n        name: \"Run\",\n        col: 2,\n        fields: [\n          { name: \"Text\", type: \"*TextRun\" },\n          { name: \"Ph\", type: \"*PlaceholderRun\" },\n        ],\n      },\n      {\n        name: \"Edition\",\n        col: 2,\n        role: \"translate\",\n        fields: [\n          { name: \"Runs\", type: \"[]Run\" },\n          { name: \"Status\", type: \"Status\" },\n          { name: \"Derived\", type: \"*Derivation\" },\n        ],\n      },\n      {\n        name: \"Overlay\",\n        col: 2,\n        role: \"annotate\",\n        fields: [\n          { name: \"Type\", type: \"OverlayType\" },\n          { name: \"Spans\", type: \"[]Span\" },\n        ],\n      },\n    ]}\n    edges={[\n      { from: 0, to: 1, label: \"contains\" },\n      { from: 1, to: 2, label: \"each edition's flat run sequence\" },\n      { from: 1, to: 3, label: \"one per edition key\" },\n      { from: 1, to: 4, label: \"stand-off, on one edition\" },\n    ]}\n  />\n);"
+          ]
+        },
+        "diagrams-components--gated-loop": {
+          "id": "diagrams-components--gated-loop",
+          "name": "GatedLoopDiagram (source-first ship-gates)",
+          "snippet": "const GatedLoop = () => (\n  <GatedLoopDiagram\n    nodes={[\n      {\n        kind: \"phase\",\n        role: \"source\",\n        label: \"settle source\",\n        steps: [\"term-check + protect\", \"voice-check\", \"source checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"source hold\",\n        sub: \"translate_after\",\n        hold: \"hold — settle your source first\",\n      },\n      {\n        kind: \"phase\",\n        role: \"translate\",\n        label: \"translate approved source\",\n        steps: [\"recycle (content memory-first)\", \"AI remainder\", \"target checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"target ship-gate\",\n        sub: \"ship_gate\",\n        hold: \"wait for review\",\n      },\n      { kind: \"done\", label: \"converged\" },\n    ]}\n    caption=\"Get the source right, gate it, then translate the approved source per locale — a gate that is not met holds the work for a person rather than shipping.\"\n  />\n);",
+          "template": [
+            "const GatedLoop = () => (\n  <GatedLoopDiagram\n    nodes={[\n      {\n        kind: \"phase\",\n        role: \"source\",\n        label: \"settle source\",\n        steps: [\"term-check + protect\", \"voice-check\", \"source checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"source hold\",\n        sub: \"translate_after\",\n        hold: \"hold — settle your source first\",\n      },\n      {\n        kind: \"phase\",\n        role: \"translate\",\n        label: \"translate approved source\",\n        steps: [\"recycle (content memory-first)\", \"AI remainder\", \"target checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"target ship-gate\",\n        sub: \"ship_gate\",\n        hold: \"wait for review\",\n      },\n      { kind: \"done\", label: \"converged\" },\n    ]}\n    caption=\"Get the source right, gate it, then translate the approved source per locale — a gate that is not met holds the work for a person rather than shipping.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--gated-loop-monolingual": {
+          "id": "diagrams-components--gated-loop-monolingual",
+          "name": "GatedLoopDiagram (source-only — monolingual)",
+          "snippet": "const GatedLoopMonolingual = () => (\n  <GatedLoopDiagram\n    nodes={[\n      {\n        kind: \"phase\",\n        role: \"source\",\n        label: \"settle source\",\n        steps: [\"term-check + protect\", \"voice-check\", \"source checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"source hold\",\n        sub: \"translate_after\",\n        hold: \"hold — settle your source first\",\n      },\n      { kind: \"done\", label: \"on brand\" },\n    ]}\n    caption=\"A monolingual project stops after the first half: settle the source until it reaches translate_after.\"\n  />\n);",
+          "template": [
+            "const GatedLoopMonolingual = () => (\n  <GatedLoopDiagram\n    nodes={[\n      {\n        kind: \"phase\",\n        role: \"source\",\n        label: \"settle source\",\n        steps: [\"term-check + protect\", \"voice-check\", \"source checks\"],\n      },\n      {\n        kind: \"gate\",\n        label: \"source hold\",\n        sub: \"translate_after\",\n        hold: \"hold — settle your source first\",\n      },\n      { kind: \"done\", label: \"on brand\" },\n    ]}\n    caption=\"A monolingual project stops after the first half: settle the source until it reaches translate_after.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--relation-graph": {
+          "id": "diagrams-components--relation-graph",
+          "name": "RelationGraphDiagram (typed relations)",
+          "snippet": "const RelationGraph = () => (\n  <RelationGraphDiagram\n    nodes={[\n      { id: \"decision\", label: \"decision\", sub: \"decision ledger\", col: 0, row: 0, accent: true },\n      { id: \"term\", label: \"term\", sub: \"terms store\", col: 0, row: 1.5, accent: true },\n      { id: \"block\", label: \"block\", sub: \"block cache\", col: 1, row: 0.75, accent: true },\n      { id: \"collection\", label: \"collection\", sub: \"recipe\", col: 2, row: 0, accent: true },\n      { id: \"point\", label: \"point\", sub: \"recipe\", col: 2, row: 1.5 },\n    ]}\n    edges={[\n      { from: \"decision\", to: \"block\", label: \"approves\" },\n      { from: \"term\", to: \"block\", label: \"used in\" },\n      { from: \"block\", to: \"collection\", label: \"in\" },\n      { from: \"block\", to: \"point\", label: \"sits at\", dashed: true },\n      { from: \"collection\", to: \"point\", label: \"sits at\" },\n    ]}\n    legend={{ accent: \"in the graph copy\", dashed: \"not in the graph copy\" }}\n    caption=\"Things, the stores that hold them, and the relations between them.\"\n  />\n);",
+          "template": [
+            "const RelationGraph = () => (\n  <RelationGraphDiagram\n    nodes={[\n      { id: \"decision\", label: \"decision\", sub: \"decision ledger\", col: 0, row: 0, accent: true },\n      { id: \"term\", label: \"term\", sub: \"terms store\", col: 0, row: 1.5, accent: true },\n      { id: \"block\", label: \"block\", sub: \"block cache\", col: 1, row: 0.75, accent: true },\n      { id: \"collection\", label: \"collection\", sub: \"recipe\", col: 2, row: 0, accent: true },\n      { id: \"point\", label: \"point\", sub: \"recipe\", col: 2, row: 1.5 },\n    ]}\n    edges={[\n      { from: \"decision\", to: \"block\", label: \"approves\" },\n      { from: \"term\", to: \"block\", label: \"used in\" },\n      { from: \"block\", to: \"collection\", label: \"in\" },\n      { from: \"block\", to: \"point\", label: \"sits at\", dashed: true },\n      { from: \"collection\", to: \"point\", label: \"sits at\" },\n    ]}\n    legend={{ accent: \"in the graph copy\", dashed: \"not in the graph copy\" }}\n    caption=\"Things, the stores that hold them, and the relations between them.\"\n  />\n);"
+          ]
+        },
+        "diagrams-components--reuse-ladder": {
+          "id": "diagrams-components--reuse-ladder",
+          "name": "ReuseLadderDiagram (cascade of tests)",
+          "snippet": "const ReuseLadder = () => (\n  <ReuseLadderDiagram\n    rungs={[\n      {\n        label: \"exact match\",\n        sub: \"plain, structural or general key\",\n        outcome: \"fill the target\",\n      },\n      { label: \"cosmetic edit\", sub: \"same words\", outcome: \"fill the target\" },\n      { label: \"prior version\", sub: \"governance unchanged\", outcome: \"reference to the AI\" },\n    ]}\n    fallthrough={{ label: \"fresh draft\" }}\n    caption=\"Automatic reuse: each block takes the first rung it passes.\"\n  />\n);",
+          "template": [
+            "const ReuseLadder = () => (\n  <ReuseLadderDiagram\n    rungs={[\n      {\n        label: \"exact match\",\n        sub: \"plain, structural or general key\",\n        outcome: \"fill the target\",\n      },\n      { label: \"cosmetic edit\", sub: \"same words\", outcome: \"fill the target\" },\n      { label: \"prior version\", sub: \"governance unchanged\", outcome: \"reference to the AI\" },\n    ]}\n    fallthrough={{ label: \"fresh draft\" }}\n    caption=\"Automatic reuse: each block takes the first rung it passes.\"\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

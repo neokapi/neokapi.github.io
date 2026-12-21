@@ -1,0 +1,370 @@
+{
+  "components": {
+    "project-reviewpage": {
+      "id": "project-reviewpage",
+      "path": "../apps/kapi-desktop/frontend/src/stories/ReviewPage.stories.tsx",
+      "name": "ReviewPage",
+      "description": "The review surface: one queue, one language selector.\n\nA project has work in several languages, the source language among them, and\nthe reviewer picks the one they are working in. Picking the source language\nputs the author's own wording in front of them; picking a target puts\ntranslations of it there; \"All languages\" lists everything with each row\nsaying which language it belongs to and the source rows leading. One list\nholds both kinds, so a count in the selector and the rows under it are the\nsame answer.\n\nA keyboard-first three-pane page: the queue on the left (source first, then\nfindings-first, filterable by findings and collection), the unit in the\ncenter, and the five layers of the review model below, each headed by its own\nverdict. A target row shows its source read-only with its translation\neditable; a source row shows the author's wording editable, in SourceUnitPane.\nEvery edit and decision is a change set sent to the change service with the\nrevision the page read for the unit: an edit is a set_content (formatted text\nin the inline-code editor, a plural a form at a time), and a decision (a\napprove / r reject) is a decide bound to the text it judged. When the text\nchanged since the page read it, nothing is written: the page shows the text\nas it stands and asks before applying the change over it. A source unit has\none decision, approve, so `a` is the only decision key a source row answers.\nThe unit's recorded changes are listed under its provenance.\n\nThe AI paths are explicit clicks: per-unit actions (Fix with AI, Retranslate,\nExplain) yield a proposal diff that Accept sends as the same set_content a\nmanual edit sends, and the pre-review modal annotates by default (an optional\nauto-approve is recorded as ai/<model>, which human-required gates ignore).\nListing or loading the queue calls no provider.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ReviewPage",
+        "exportName": "ReviewPage",
+        "filePath": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx",
+        "props": {
+          "tabID": {
+            "name": "tabID",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "scope": {
+            "name": "scope",
+            "required": false,
+            "type": {
+              "name": "ReviewScope"
+            },
+            "description": "Narrow the queue to a (collection, locale) on entry.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "ReviewItem[]",
+              "element": {
+                "name": "ReviewItem"
+              }
+            },
+            "description": "Pre-loaded queue for Storybook/tests, in place of api.reviewQueue().",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "languages": {
+            "name": "languages",
+            "required": false,
+            "type": {
+              "name": "ReviewLanguage[]",
+              "element": {
+                "name": "ReviewLanguage"
+              }
+            },
+            "description": "Pre-loaded per-language counts (Storybook/tests). Derived from `items`\nwhen absent.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "warnings": {
+            "name": "warnings",
+            "required": false,
+            "type": {
+              "name": "CheckWarning[]",
+              "element": {
+                "name": "CheckWarning"
+              }
+            },
+            "description": "Pre-loaded queue warnings (Storybook/tests), in place of the ones\napi.reviewQueue() returns.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "loadUnit": {
+            "name": "loadUnit",
+            "required": false,
+            "type": {
+              "name": "(item: ReviewItem) => Promise<ReviewUnitDetail | null>"
+            },
+            "description": "Override the unit loader (Storybook/tests); defaults to api.getReviewUnit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "changes": {
+            "name": "changes",
+            "required": false,
+            "type": {
+              "name": "ChangePort"
+            },
+            "description": "The change service the page reads each unit from and sends every edit and\ndecision to, as change sets (Storybook/tests pass an in-memory one);\ndefaults to the tab's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "loadSourceContext": {
+            "name": "loadSourceContext",
+            "required": false,
+            "type": {
+              "name": "(item: ReviewItem) => Promise<ReviewContext | null>"
+            },
+            "description": "Override the source review-model loader (Storybook/tests); defaults to\napi.getSourceUnitContext.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "onAIAction": {
+            "name": "onAIAction",
+            "required": false,
+            "type": {
+              "name": "(item: ReviewItem, action: ReviewAIActionKind, instruction: string) => Promise<ReviewAIActionResult | null>"
+            },
+            "description": "Override the per-unit AI action (Storybook/tests); defaults to api.reviewAIAction.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          },
+          "onPreReview": {
+            "name": "onPreReview",
+            "required": false,
+            "type": {
+              "name": "(locale: string, scope: PreReviewScope) => Promise<PreReviewResult | null>"
+            },
+            "description": "Override the pre-review runner (Storybook/tests); defaults to api.runAIPreReview.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ReviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ReviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/ReviewPage.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tabID": {
+          "name": "tabID",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "scope": {
+          "name": "scope",
+          "description": "Narrow the queue to a (collection, locale) on entry.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReviewScope"
+          },
+          "table": {
+            "type": {
+              "summary": "ReviewScope"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Pre-loaded queue for Storybook/tests, in place of api.reviewQueue().",
+          "type": {
+            "required": false,
+            "raw": "ReviewItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReviewItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReviewItem[]"
+            }
+          }
+        },
+        "languages": {
+          "name": "languages",
+          "description": "Pre-loaded per-language counts (Storybook/tests). Derived from `items`\nwhen absent.",
+          "type": {
+            "required": false,
+            "raw": "ReviewLanguage[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ReviewLanguage"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ReviewLanguage[]"
+            }
+          }
+        },
+        "warnings": {
+          "name": "warnings",
+          "description": "Pre-loaded queue warnings (Storybook/tests), in place of the ones\napi.reviewQueue() returns.",
+          "type": {
+            "required": false,
+            "raw": "CheckWarning[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CheckWarning"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CheckWarning[]"
+            }
+          }
+        },
+        "loadUnit": {
+          "name": "loadUnit",
+          "description": "Override the unit loader (Storybook/tests); defaults to api.getReviewUnit.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ReviewItem) => Promise<ReviewUnitDetail | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ReviewItem) => Promise<ReviewUnitDetail | null>"
+            }
+          }
+        },
+        "changes": {
+          "name": "changes",
+          "description": "The change service the page reads each unit from and sends every edit and\ndecision to, as change sets (Storybook/tests pass an in-memory one);\ndefaults to the tab's.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ChangePort"
+          },
+          "table": {
+            "type": {
+              "summary": "ChangePort"
+            }
+          }
+        },
+        "loadSourceContext": {
+          "name": "loadSourceContext",
+          "description": "Override the source review-model loader (Storybook/tests); defaults to\napi.getSourceUnitContext.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ReviewItem) => Promise<ReviewContext | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ReviewItem) => Promise<ReviewContext | null>"
+            }
+          }
+        },
+        "onAIAction": {
+          "name": "onAIAction",
+          "description": "Override the per-unit AI action (Storybook/tests); defaults to api.reviewAIAction.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ReviewItem, action: ReviewAIActionKind, instruction: string) => Promise<ReviewAIActionResult | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ReviewItem, action: ReviewAIActionKind, instruction: string) => Promise<ReviewAIActionResult | null>"
+            }
+          }
+        },
+        "onPreReview": {
+          "name": "onPreReview",
+          "description": "Override the pre-review runner (Storybook/tests); defaults to api.runAIPreReview.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(locale: string, scope: PreReviewScope) => Promise<PreReviewResult | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(locale: string, scope: PreReviewScope) => Promise<PreReviewResult | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

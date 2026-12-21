@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-helptopics": {
+      "id": "components-helptopics",
+      "path": "../apps/kapi-desktop/frontend/src/stories/HelpTopics.stories.tsx",
+      "name": "HelpTopics",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n../apps/kapi-desktop/frontend/src/stories/HelpTopics.stories.tsx: (18:0)\n> 18 | const meta = {\n     | ^\n\n../apps/kapi-desktop/frontend/src/stories/HelpTopics.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useEffect } from \"react\";\nimport { fn } from \"storybook/test\";\nimport { PageHeader, useGuide } from \"@neokapi/ui-primitives\";\nimport { DesktopGuide } from \"../guide/DesktopGuide\";\nimport { TOPIC_IDS } from \"../guide/topics\";\n\n/** Opens the Help panel on one topic, or on its list without one. */\nfunction OpenOn({ topic }: { topic?: string }) {\n  const guide = useGuide();\n  useEffect(() => {\n    guide.openHelp(topic);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [topic]);\n  return null;\n}\n\nconst meta = {\n  title: \"Components/HelpTopics\",\n  parameters: { layout: \"fullscreen\" },\n  args: { topic: TOPIC_IDS.decide as string | undefined },\n  render: ({ topic }) => (\n    <DesktopGuide navigate={fn()} hasProject onOpenUrl={fn()}>\n      <div className=\"p-6\">\n        <PageHeader title=\"Decide\" help={TOPIC_IDS.decide} />\n      </div>\n      <OpenOn topic={topic} />\n    </DesktopGuide>\n  ),\n} satisfies Meta<{ topic?: string }>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\n/** The Decide section of the Kapi Desktop overview, read in the app. */\nexport const Decide: Story = {};\n\n/** The Overview section, whose links open the Decide, Reader and checks topics. */\nexport const Overview: Story = { args: { topic: TOPIC_IDS.overview } };\n\n/** The list of guides and topics, with the info button beside the title. */\nexport const List: Story = { args: { topic: undefined } };\n"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{t as i,z as a}from"./src-CRhjCHeH.js";import{n as o,t as s}from"./MobileWorkspaceSwitcher-CVwVsCrw.js";import{d as c,o as l,w as u}from"./fixtures-DEsRSFsz.js";var d,f,p,m,h;function g(){return(g=e((()=>{n(),i(),o(),l(),d=r(),t(),{fn:f}=__STORYBOOK_MODULE_TEST__,p={title:`Layout/MobileWorkspaceSwitcher`,component:s,tags:[`autodocs`],decorators:[e=>d.jsx(a,{children:d.jsx(`div`,{style:{width:260,padding:8,border:`1px solid var(--border)`,borderRadius:8},children:d.jsx(e,{})})})]},m={args:{workspaces:[u,c],activeWorkspace:u,onSelectWorkspace:f(),onCreateWorkspace:f()}},h=[`Default`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: {
+    workspaces: [sampleWorkspace, personalWorkspace],
+    activeWorkspace: sampleWorkspace,
+    onSelectWorkspace: fn(),
+    onCreateWorkspace: fn(),
+  },
+}`,...m.parameters?.docs?.source}}}})))()}g();export{m as Default,h as __namedExportsOrder,p as default};

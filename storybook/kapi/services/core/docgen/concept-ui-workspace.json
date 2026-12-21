@@ -1,0 +1,14 @@
+{
+  "components": {
+    "concept-ui-workspace": {
+      "id": "concept-ui-workspace",
+      "path": "../packages/concept-ui/src/stories/ConceptWorkspace.stories.tsx",
+      "name": "Workspace",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n../packages/concept-ui/src/stories/ConceptWorkspace.stories.tsx: (33:0)\n> 33 | const meta: Meta<typeof Workspace> = {\n     | ^\n\n../packages/concept-ui/src/stories/ConceptWorkspace.stories.tsx:\nimport { useState } from \"react\";\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { ConceptList } from \"../ConceptList\";\nimport { ConceptView } from \"../ConceptView\";\nimport type { ConceptDataSource } from \"../adapter\";\nimport { makeMemorySource } from \"./fixtures\";\nimport { demoSlots } from \"./demo-panels\";\n\n// The whole experience: the list is the entry; opening a concept shows its view;\n// a relation re-centres the view; back returns to the list.\nfunction Workspace({ source }: { source: ConceptDataSource }) {\n  const [openId, setOpenId] = useState<string | null>(null);\n  return (\n    <div className=\"mx-auto max-w-5xl p-6\">\n      {openId ? (\n        <ConceptView\n          conceptId={openId}\n          source={source}\n          slots={demoSlots}\n          onNavigate={setOpenId}\n          onBack={() => setOpenId(null)}\n          onEdit={() => undefined}\n        />\n      ) : (\n        <ConceptList source={source} onOpen={setOpenId} />\n      )}\n    </div>\n  );\n}\n\nconst richSource = makeMemorySource();\n\nconst meta: Meta<typeof Workspace> = {\n  title: \"Concept UI/Workspace\",\n  parameters: { layout: \"fullscreen\" },\n};\n\nexport default meta;\ntype Story = StoryObj<typeof Workspace>;\n\nexport const ListToConcept: Story = {\n  render: () => <Workspace source={richSource} />,\n};\n"
+      }
+    }
+  }
+}

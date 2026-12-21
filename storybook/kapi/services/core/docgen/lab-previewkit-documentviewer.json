@@ -1,0 +1,631 @@
+{
+  "components": {
+    "lab-previewkit-documentviewer": {
+      "id": "lab-previewkit-documentviewer",
+      "path": "../packages/kapi-lab/src/stories/DocumentViewer.stories.tsx",
+      "name": "DocumentViewer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DocumentViewer",
+        "exportName": "DocumentViewer",
+        "filePath": "../packages/ui/src/components/preview/index.ts",
+        "props": {
+          "tree": {
+            "name": "tree",
+            "required": true,
+            "type": {
+              "name": "ContentTree"
+            },
+            "description": "The engine output (from `kapi inspect` / labInspectAnnotated).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "filename": {
+            "name": "filename",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "File name shown in the header + used for the type icon / download.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "bytes": {
+            "name": "bytes",
+            "required": false,
+            "type": {
+              "name": "Uint8Array<ArrayBufferLike> | null | undefined"
+            },
+            "description": "Original file bytes, enabling the Download tab/button (optional).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "defaultTab": {
+            "name": "defaultTab",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"preview\" | \"structure\" | \"layout\" | \"media\" | \"blocks\" | \"raw\" | \"stats\"",
+              "value": [
+                {
+                  "value": "\"preview\""
+                },
+                {
+                  "value": "\"structure\""
+                },
+                {
+                  "value": "\"layout\""
+                },
+                {
+                  "value": "\"media\""
+                },
+                {
+                  "value": "\"blocks\""
+                },
+                {
+                  "value": "\"raw\""
+                },
+                {
+                  "value": "\"stats\""
+                }
+              ]
+            },
+            "description": "Tab shown first (default \"preview\"). Ignored when `value` is supplied.",
+            "defaultValue": {
+              "value": "\"preview\""
+            },
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controlled active tab. When supplied (with onValueChange), the host\nowns tab state — needed when selecting a tab triggers lazy work (e.g. the\nconvert lab converts on demand when an output-format pill is selected). Omit\nfor the default uncontrolled behavior keyed on defaultTab.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "extraTabs": {
+            "name": "extraTabs",
+            "required": false,
+            "type": {
+              "name": "readonly { value: string; label: ReactNode; content: ReactNode; }[]",
+              "element": {
+                "name": "{ value: string; label: ReactNode; content: ReactNode; }"
+              }
+            },
+            "description": "Extra tabs appended after the built-in ones, shown as additional pills in the\nsame strip (after a separator). The convert lab uses this for one pill per\noutput format; each pane re-serializes the same content model differently.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "changedIds": {
+            "name": "changedIds",
+            "required": false,
+            "type": {
+              "name": "ReadonlySet<string>"
+            },
+            "description": "Block ids changed by a recent run — flagged + auto-opened in Blocks.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "selectedBlockId": {
+            "name": "selectedBlockId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The block under attention, marked `aria-current` in the Preview and opened\nin Blocks. A host that arrives at a document to look at one unit (a review\nqueue, a finding) passes it here.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "onSelectBlock": {
+            "name": "onSelectBlock",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Called with a block's id when its element is activated in the Preview.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "defaultSide": {
+            "name": "defaultSide",
+            "required": false,
+            "type": {
+              "name": "PreviewSide | undefined"
+            },
+            "description": "Which side the Preview opens on: \"source\", or a target locale key. A host\narriving to look at one language starts there and toggles from it.",
+            "defaultValue": {
+              "value": "\"source\""
+            },
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "blockAttrs": {
+            "name": "blockAttrs",
+            "required": false,
+            "type": {
+              "name": "(id: string) => BlockAttrs | undefined"
+            },
+            "description": "Per-block class name and `data-*` markers, drawn on the block's element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "highlights": {
+            "name": "highlights",
+            "required": false,
+            "type": {
+              "name": "Readonly<Record<string, readonly PreviewHighlight[]>>"
+            },
+            "description": "Spans a host asks the Preview to mark, by block id: a check finding's run\nanchor on the side it addresses, drawn in the finding's tone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "rawChangedLines": {
+            "name": "rawChangedLines",
+            "required": false,
+            "type": {
+              "name": "ReadonlySet<number>"
+            },
+            "description": "Raw-view line numbers changed by a recent run — highlighted in Raw.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "code": {
+            "name": "code",
+            "required": false,
+            "type": {
+              "name": "DataCodeSource"
+            },
+            "description": "The written-back file, for the keyed reading's File view. A host that can\nserialize the document for the side in view supplies it; without one the\nkeyed reading shows the table alone. See DataPreview.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "resolveMediaUrl": {
+            "name": "resolveMediaUrl",
+            "required": false,
+            "type": {
+              "name": "(node: ContentNode) => string | undefined"
+            },
+            "description": "Resolve a media node to a loadable URL for the Media tab. Hosts inject this\nto map a node's media descriptor (uri / blob key / inline bytes) onto a URL\nthey can serve — a desktop content-store path, a wasm blob: URL, an http\nasset. Defaults to the node's declared `media.uri`.",
+            "defaultValue": {
+              "value": "defaultResolveMediaUrl"
+            },
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentViewerProps",
+              "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentViewerProps",
+                "fileName": "../packages/ui/src/components/preview/DocumentViewer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tree": {
+          "name": "tree",
+          "description": "The engine output (from `kapi inspect` / labInspectAnnotated).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ContentTree"
+          },
+          "table": {
+            "type": {
+              "summary": "ContentTree"
+            }
+          }
+        },
+        "filename": {
+          "name": "filename",
+          "description": "File name shown in the header + used for the type icon / download.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "bytes": {
+          "name": "bytes",
+          "description": "Original file bytes, enabling the Download tab/button (optional).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Uint8Array<ArrayBufferLike> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Uint8Array<ArrayBufferLike> | null | undefined"
+            }
+          }
+        },
+        "defaultTab": {
+          "name": "defaultTab",
+          "description": "Tab shown first (default \"preview\"). Ignored when `value` is supplied.",
+          "type": {
+            "required": false,
+            "raw": "\"preview\" | \"structure\" | \"layout\" | \"media\" | \"blocks\" | \"raw\" | \"stats\"",
+            "name": "enum",
+            "value": [
+              "preview",
+              "structure",
+              "layout",
+              "media",
+              "blocks",
+              "raw",
+              "stats"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"preview\" | \"structure\" | \"layout\" | \"media\" | \"blocks\" | \"raw\" | \"stats\""
+            },
+            "defaultValue": {
+              "summary": "\"preview\""
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controlled active tab. When supplied (with onValueChange), the host\nowns tab state — needed when selecting a tab triggers lazy work (e.g. the\nconvert lab converts on demand when an output-format pill is selected). Omit\nfor the default uncontrolled behavior keyed on defaultTab.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "extraTabs": {
+          "name": "extraTabs",
+          "description": "Extra tabs appended after the built-in ones, shown as additional pills in the\nsame strip (after a separator). The convert lab uses this for one pill per\noutput format; each pane re-serializes the same content model differently.",
+          "type": {
+            "required": false,
+            "raw": "readonly { value: string; label: ReactNode; content: ReactNode; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ value: string; label: ReactNode; content: ReactNode; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { value: string; label: ReactNode; content: ReactNode; }[]"
+            }
+          }
+        },
+        "changedIds": {
+          "name": "changedIds",
+          "description": "Block ids changed by a recent run — flagged + auto-opened in Blocks.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReadonlySet<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReadonlySet<string>"
+            }
+          }
+        },
+        "selectedBlockId": {
+          "name": "selectedBlockId",
+          "description": "The block under attention, marked `aria-current` in the Preview and opened\nin Blocks. A host that arrives at a document to look at one unit (a review\nqueue, a finding) passes it here.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelectBlock": {
+          "name": "onSelectBlock",
+          "description": "Called with a block's id when its element is activated in the Preview.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "defaultSide": {
+          "name": "defaultSide",
+          "description": "Which side the Preview opens on: \"source\", or a target locale key. A host\narriving to look at one language starts there and toggles from it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PreviewSide | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "PreviewSide | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"source\""
+            }
+          }
+        },
+        "blockAttrs": {
+          "name": "blockAttrs",
+          "description": "Per-block class name and `data-*` markers, drawn on the block's element.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => BlockAttrs | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => BlockAttrs | undefined"
+            }
+          }
+        },
+        "highlights": {
+          "name": "highlights",
+          "description": "Spans a host asks the Preview to mark, by block id: a check finding's run\nanchor on the side it addresses, drawn in the finding's tone.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Readonly<Record<string, readonly PreviewHighlight[]>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<Record<string, readonly PreviewHighlight[]>>"
+            }
+          }
+        },
+        "rawChangedLines": {
+          "name": "rawChangedLines",
+          "description": "Raw-view line numbers changed by a recent run — highlighted in Raw.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReadonlySet<number>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReadonlySet<number>"
+            }
+          }
+        },
+        "code": {
+          "name": "code",
+          "description": "The written-back file, for the keyed reading's File view. A host that can\nserialize the document for the side in view supplies it; without one the\nkeyed reading shows the table alone. See DataPreview.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DataCodeSource"
+          },
+          "table": {
+            "type": {
+              "summary": "DataCodeSource"
+            }
+          }
+        },
+        "resolveMediaUrl": {
+          "name": "resolveMediaUrl",
+          "description": "Resolve a media node to a loadable URL for the Media tab. Hosts inject this\nto map a node's media descriptor (uri / blob key / inline bytes) onto a URL\nthey can serve — a desktop content-store path, a wasm blob: URL, an http\nasset. Defaults to the node's declared `media.uri`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(node: ContentNode) => string | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(node: ContentNode) => string | undefined"
+            },
+            "defaultValue": {
+              "summary": "defaultResolveMediaUrl"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

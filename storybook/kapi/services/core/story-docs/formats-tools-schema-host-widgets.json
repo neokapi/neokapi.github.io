@@ -1,0 +1,91 @@
+{
+  "components": {
+    "formats-tools-schema-host-widgets": {
+      "id": "formats-tools-schema-host-widgets",
+      "name": "HostStory",
+      "path": "../apps/kapi-desktop/frontend/src/stories/schema-language/HostWidgets.stories.tsx",
+      "import": "import { SchemaForm } from '@neokapi/ui-primitives';",
+      "stories": {
+        "formats-tools-schema-host-widgets--with-host": {
+          "id": "formats-tools-schema-host-widgets--with-host",
+          "name": "With Host — File / Folder / Credential Pickers",
+          "snippet": "const WithHost = () => (\n  <HostStory\n    description=\"A stub host supplies onBrowse (file/folder/save-as dialogs) and credentials. The path fields show a Browse button; credential fields show a dropdown of saved providers (the AI Provider field is scoped to resourceKind: anthropic).\"\n    schema={{\n      title: \"Path & Credential Widgets\",\n      type: \"object\",\n      properties: {\n        inputFile: {\n          type: \"string\",\n          title: \"Input File\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Choose a document\",\n            accepts: [\"html\", \"htm\", \"txt\"],\n            filters: [{ name: \"HTML\", extensions: \"*.html *.htm\" }],\n          },\n        },\n        outputDir: {\n          type: \"string\",\n          title: \"Output Folder\",\n          \"ui:widget\": \"folder-picker\",\n          \"x-path\": { browseTitle: \"Choose an output folder\" },\n        },\n        exportTo: {\n          type: \"string\",\n          title: \"Export To\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Save TMX as\",\n            forSaveAs: true,\n            filters: [{ name: \"TMX\", extensions: \"*.tmx\" }],\n          },\n        },\n        provider: {\n          type: \"string\",\n          title: \"AI Provider\",\n          \"ui:widget\": \"credential-picker\",\n          \"x-path\": { resourceKind: \"anthropic\" },\n        },\n        anyProvider: {\n          type: \"string\",\n          title: \"Any Credential\",\n          \"ui:widget\": \"credential-picker\",\n        },\n      },\n    }}\n    host={{\n      onBrowse: async (request) => {\n        if (request.kind === \"directory\") return \"/Users/me/projects/site/locales\";\n        if (request.forSaveAs) return \"/Users/me/projects/site/out/result.tmx\";\n        return \"/Users/me/projects/site/input/document.html\";\n      },\n      credentials: (resourceKind) => {\n        const all = [\n          { value: \"anthropic-prod\", label: \"Anthropic (claude-sonnet)\", kind: \"anthropic\" },\n          { value: \"openai-test\", label: \"OpenAI (gpt-4o)\", kind: \"openai\" },\n          { value: \"ollama-local\", label: \"Ollama (llama3)\", kind: \"ollama\" },\n        ];\n        const scoped = resourceKind ? all.filter((c) => c.kind === resourceKind) : all;\n        return scoped.map(({ value, label }) => ({ value, label }));\n      },\n    }}\n  />\n);",
+          "template": [
+            "const WithHost = () => (\n  <HostStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"A stub host supplies onBrowse (file/folder/save-as dialogs) and credentials. The path fields show a Browse button; credential fields show a dropdown of saved providers (the AI Provider field is scoped to resourceKind: anthropic).\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Path & Credential Widgets\",\n      type: \"object\",\n      properties: {\n        inputFile: {\n          type: \"string\",\n          title: \"Input File\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Choose a document\",\n            accepts: [\"html\", \"htm\", \"txt\"],\n            filters: [{ name: \"HTML\", extensions: \"*.html *.htm\" }],\n          },\n        },\n        outputDir: {\n          type: \"string\",\n          title: \"Output Folder\",\n          \"ui:widget\": \"folder-picker\",\n          \"x-path\": { browseTitle: \"Choose an output folder\" },\n        },\n        exportTo: {\n          type: \"string\",\n          title: \"Export To\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Save TMX as\",\n            forSaveAs: true,\n            filters: [{ name: \"TMX\", extensions: \"*.tmx\" }],\n          },\n        },\n        provider: {\n          type: \"string\",\n          title: \"AI Provider\",\n          \"ui:widget\": \"credential-picker\",\n          \"x-path\": { resourceKind: \"anthropic\" },\n        },\n        anyProvider: {\n          type: \"string\",\n          title: \"Any Credential\",\n          \"ui:widget\": \"credential-picker\",\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "host",
+              "text": "\n    host={{\n      onBrowse: async (request) => {\n        if (request.kind === \"directory\") return \"/Users/me/projects/site/locales\";\n        if (request.forSaveAs) return \"/Users/me/projects/site/out/result.tmx\";\n        return \"/Users/me/projects/site/input/document.html\";\n      },\n      credentials: (resourceKind) => {\n        const all = [\n          { value: \"anthropic-prod\", label: \"Anthropic (claude-sonnet)\", kind: \"anthropic\" },\n          { value: \"openai-test\", label: \"OpenAI (gpt-4o)\", kind: \"openai\" },\n          { value: \"ollama-local\", label: \"Ollama (llama3)\", kind: \"ollama\" },\n        ];\n        const scoped = resourceKind ? all.filter((c) => c.kind === resourceKind) : all;\n        return scoped.map(({ value, label }) => ({ value, label }));\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema",
+                "host"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-host-widgets--no-host-degraded": {
+          "id": "formats-tools-schema-host-widgets--no-host-degraded",
+          "name": "No Host (Degraded) — Plain Text Inputs",
+          "snippet": "const NoHostDegraded = () => (\n  <HostStory\n    description=\"Without a host the path widgets drop the Browse button and the credential picker becomes a plain text input, so every field stays usable in hosts with no filesystem or credential store.\"\n    schema={{\n      title: \"Path & Credential Widgets\",\n      type: \"object\",\n      properties: {\n        inputFile: {\n          type: \"string\",\n          title: \"Input File\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Choose a document\",\n            accepts: [\"html\", \"htm\", \"txt\"],\n            filters: [{ name: \"HTML\", extensions: \"*.html *.htm\" }],\n          },\n        },\n        outputDir: {\n          type: \"string\",\n          title: \"Output Folder\",\n          \"ui:widget\": \"folder-picker\",\n          \"x-path\": { browseTitle: \"Choose an output folder\" },\n        },\n        exportTo: {\n          type: \"string\",\n          title: \"Export To\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Save TMX as\",\n            forSaveAs: true,\n            filters: [{ name: \"TMX\", extensions: \"*.tmx\" }],\n          },\n        },\n        provider: {\n          type: \"string\",\n          title: \"AI Provider\",\n          \"ui:widget\": \"credential-picker\",\n          \"x-path\": { resourceKind: \"anthropic\" },\n        },\n        anyProvider: {\n          type: \"string\",\n          title: \"Any Credential\",\n          \"ui:widget\": \"credential-picker\",\n        },\n      },\n    }}\n    host={undefined}\n  />\n);",
+          "template": [
+            "const NoHostDegraded = () => (\n  <HostStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Without a host the path widgets drop the Browse button and the credential picker becomes a plain text input, so every field stays usable in hosts with no filesystem or credential store.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Path & Credential Widgets\",\n      type: \"object\",\n      properties: {\n        inputFile: {\n          type: \"string\",\n          title: \"Input File\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Choose a document\",\n            accepts: [\"html\", \"htm\", \"txt\"],\n            filters: [{ name: \"HTML\", extensions: \"*.html *.htm\" }],\n          },\n        },\n        outputDir: {\n          type: \"string\",\n          title: \"Output Folder\",\n          \"ui:widget\": \"folder-picker\",\n          \"x-path\": { browseTitle: \"Choose an output folder\" },\n        },\n        exportTo: {\n          type: \"string\",\n          title: \"Export To\",\n          \"ui:widget\": \"path\",\n          \"x-path\": {\n            browseTitle: \"Save TMX as\",\n            forSaveAs: true,\n            filters: [{ name: \"TMX\", extensions: \"*.tmx\" }],\n          },\n        },\n        provider: {\n          type: \"string\",\n          title: \"AI Provider\",\n          \"ui:widget\": \"credential-picker\",\n          \"x-path\": { resourceKind: \"anthropic\" },\n        },\n        anyProvider: {\n          type: \"string\",\n          title: \"Any Credential\",\n          \"ui:widget\": \"credential-picker\",\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "host",
+              "text": "\n    host={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema",
+                "host"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

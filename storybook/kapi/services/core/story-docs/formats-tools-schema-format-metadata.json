@@ -1,0 +1,141 @@
+{
+  "components": {
+    "formats-tools-schema-format-metadata": {
+      "id": "formats-tools-schema-format-metadata",
+      "name": "SchemaStory",
+      "path": "../apps/kapi-desktop/frontend/src/stories/schema-language/FormatMetadata.stories.tsx",
+      "import": "import { FormatSchemaPreview } from '../_lib/schema-story';\nimport { formatSchemas } from '../_lib/reference-data';",
+      "stories": {
+        "formats-tools-schema-format-metadata--format-identification": {
+          "id": "formats-tools-schema-format-metadata--format-identification",
+          "name": "formatMeta — Format ID, Extensions, MIME Types",
+          "snippet": "const FormatIdentification = () => (\n  <SchemaStory\n    description=\"The `formatMeta` block identifies a format: its ID, supported file extensions, and MIME types. A format configuration surface renders these as badges above the form.\"\n    schema={{\n      title: \"JSON Format\",\n      description: \"Configuration for the JSON file format reader/writer\",\n      type: \"object\",\n      formatMeta: {\n        id: \"json\",\n        extensions: [\".json\", \".jsonc\", \".json5\"],\n        mimeTypes: [\"application/json\"],\n      },\n      properties: {\n        extract_all_pairs: { type: \"boolean\", title: \"Extract All Pairs\", default: true },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const FormatIdentification = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"The `formatMeta` block identifies a format: its ID, supported file extensions, and MIME types. A format configuration surface renders these as badges above the form.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"JSON Format\",\n      description: \"Configuration for the JSON file format reader/writer\",\n      type: \"object\",\n      formatMeta: {\n        id: \"json\",\n        extensions: [\".json\", \".jsonc\", \".json5\"],\n        mimeTypes: [\"application/json\"],\n      },\n      properties: {\n        extract_all_pairs: { type: \"boolean\", title: \"Extract All Pairs\", default: true },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-format-metadata--real-built-in-format": {
+          "id": "formats-tools-schema-format-metadata--real-built-in-format",
+          "name": "Real Example: Built-in JSON Schema",
+          "snippet": "const RealBuiltInFormat = () => (\n  <SchemaStory\n    description=\"A real built-in format schema generated from the neokapi Go codebase. Shows how the actual schema renders.\"\n    schema={formatSchemas.builtIn.find((f) => f[\"x-name\"] === \"json\") ?? {\n      title: \"JSON (not found)\",\n      type: \"object\",\n      properties: {},\n    }}\n  />\n);",
+          "template": [
+            "const RealBuiltInFormat = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"A real built-in format schema generated from the neokapi Go codebase. Shows how the actual schema renders.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={formatSchemas.builtIn.find((f) => f[\"x-name\"] === \"json\") ?? {\n      title: \"JSON (not found)\",\n      type: \"object\",\n      properties: {},\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-format-metadata--real-bridge-format": {
+          "id": "formats-tools-schema-format-metadata--real-bridge-format",
+          "name": "Real Example: Okapi Bridge HTML Schema",
+          "snippet": "const RealBridgeFormat = () => (\n  <SchemaStory\n    description=\"A real Okapi bridge format schema with formatMeta, ui:widget hints, and complex nested properties.\"\n    schema={formatSchemas.bridge.find((f) => f[\"x-name\"] === \"okf_html\") ?? {\n      title: \"HTML (not found)\",\n      type: \"object\",\n      properties: {},\n    }}\n  />\n);",
+          "template": [
+            "const RealBridgeFormat = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"A real Okapi bridge format schema with formatMeta, ui:widget hints, and complex nested properties.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={formatSchemas.bridge.find((f) => f[\"x-name\"] === \"okf_html\") ?? {\n      title: \"HTML (not found)\",\n      type: \"object\",\n      properties: {},\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "formats-tools-schema-format-metadata--ref-resolution": {
+          "id": "formats-tools-schema-format-metadata--ref-resolution",
+          "name": "$ref + $defs — Schema References",
+          "snippet": "const RefResolution = () => (\n  <SchemaStory\n    description=\"Properties can use `$ref` to reference shared definitions in `$defs`. The SchemaForm resolves these at render time. This is common in Okapi bridge schemas where multiple properties share the same structure.\"\n    schema={{\n      title: \"Schema with $defs\",\n      type: \"object\",\n      $defs: {\n        ruleEntry: {\n          type: \"object\",\n          properties: {\n            pattern: { type: \"string\", title: \"Pattern\" },\n            action: { type: \"string\", title: \"Action\", enum: [\"extract\", \"skip\", \"protect\"] },\n          },\n        },\n      },\n      properties: {\n        extraction_rules: { title: \"Extraction Rules\", $ref: \"#/$defs/ruleEntry\" },\n        protectionRules: { title: \"Protection Rules\", $ref: \"#/$defs/ruleEntry\" },\n      },\n    }}\n  />\n);",
+          "template": [
+            "const RefResolution = () => (\n  <SchemaStory",
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Properties can use `$ref` to reference shared definitions in `$defs`. The SchemaForm resolves these at render time. This is common in Okapi bridge schemas where multiple properties share the same structure.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      title: \"Schema with $defs\",\n      type: \"object\",\n      $defs: {\n        ruleEntry: {\n          type: \"object\",\n          properties: {\n            pattern: { type: \"string\", title: \"Pattern\" },\n            action: { type: \"string\", title: \"Action\", enum: [\"extract\", \"skip\", \"protect\"] },\n          },\n        },\n      },\n      properties: {\n        extraction_rules: { title: \"Extraction Rules\", $ref: \"#/$defs/ruleEntry\" },\n        protectionRules: { title: \"Protection Rules\", $ref: \"#/$defs/ruleEntry\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "description",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
