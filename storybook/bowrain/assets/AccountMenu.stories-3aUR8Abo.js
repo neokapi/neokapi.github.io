@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{n as i,t as a}from"./AccountMenu-DqdAwaxV.js";import{C as o,o as s}from"./fixtures-DEsRSFsz.js";var c,l,u,d,f,p,m,h,g;function _(){return(_=e((()=>{n(),i(),s(),c=r(),t(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Workspace/Access/AccountMenu`,component:a,tags:[`autodocs`],decorators:[e=>c.jsx(`div`,{style:{padding:24},children:c.jsx(e,{})})]},d={args:{user:o,onSignOut:l(),onSettings:l()}},f={args:{user:o,onSignOut:l(),variant:`icon`,status:`online`}},p={args:{user:o,onSignOut:l(),variant:`icon`,status:`offline`}},m={args:{user:o,onSignOut:l(),variant:`sidebar`,onSettings:l()}},h={args:{user:o,onSignOut:l(),variant:`sidebar`,collapsed:!0}},g=[`Default`,`IconVariant`,`IconOffline`,`SidebarVariant`,`SidebarCollapsed`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), onSettings: fn() },
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "icon", status: "online" },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "icon", status: "offline" },
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "sidebar", onSettings: fn() },
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "sidebar", collapsed: true },
+}`,...h.parameters?.docs?.source}}}})))()}_();export{d as Default,p as IconOffline,f as IconVariant,h as SidebarCollapsed,m as SidebarVariant,g as __namedExportsOrder,u as default};

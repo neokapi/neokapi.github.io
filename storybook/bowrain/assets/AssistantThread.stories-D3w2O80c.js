@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";import{D as n,O as r}from"./attachment-D2EOZB0i.js";import{n as i,t as a}from"./useExternalStoreRuntime-BVw9s8-D.js";import{n as o,t as s}from"./thread-CDycEScJ.js";import{a as c,i as l,n as u,r as d,t as f}from"./fixtures-aui-Bc32hiPZ.js";function p({messages:e=[],isRunning:t=!1}){let r=i({messages:e,isRunning:t,convertMessage:e=>e,onNew:async()=>{},onCancel:async()=>{}});return m.jsx(n,{runtime:r,children:m.jsx(`div`,{className:`h-[500px] w-[400px] border rounded-lg overflow-hidden flex flex-col bg-background text-foreground`,children:m.jsx(s,{})})})}var m,h,g,_,v,y,b;function x(){return(x=e((()=>{a(),r(),o(),f(),m=t(),h={title:`Bravo/Assistant UI/Thread`,tags:[`autodocs`],parameters:{layout:`centered`}},g={render:()=>m.jsx(p,{})},_={render:()=>m.jsx(p,{messages:d})},v={render:()=>m.jsx(p,{messages:l,isRunning:!0})},y={render:()=>m.jsx(p,{messages:[c,u]})},b=[`Empty`,`WithMessages`,`Streaming`,`RichMarkdown`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: () => <ThreadWithRuntime />,
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  render: () => <ThreadWithRuntime messages={sampleAuiMessages} />,
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  render: () => <ThreadWithRuntime messages={sampleAuiStreamingMessages} isRunning />,
+}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  render: () => <ThreadWithRuntime messages={[sampleAuiUserMessage, sampleAuiMarkdownMessage]} />,
+}`,...y.parameters?.docs?.source}}}})))()}x();export{g as Empty,y as RichMarkdown,v as Streaming,_ as WithMessages,b as __namedExportsOrder,h as default};
