@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{a as i,t as a}from"./ctrl-fixtures-BFl1Aj1X.js";import{n as o,t as s}from"./UserTable-QIRH3ViQ.js";var c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),o(),a(),c=r(),t(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Ctrl/UserTable`,component:s,parameters:{layout:`padded`},args:{onRowClick:l()},decorators:[e=>c.jsx(`div`,{className:`w-full max-w-4xl`,children:c.jsx(e,{})})]},d={args:{users:i,loading:!1,selectedUserId:null}},f={args:{users:i,loading:!1,selectedUserId:`usr_2`}},p={args:{users:[],loading:!0,selectedUserId:null}},m={args:{users:[],loading:!1,selectedUserId:null}},h=[`Default`,`RowSelected`,`Loading`,`Empty`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { users: sampleUsers, loading: false, selectedUserId: null },
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { users: sampleUsers, loading: false, selectedUserId: "usr_2" },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { users: [], loading: true, selectedUserId: null },
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: { users: [], loading: false, selectedUserId: null },
+}`,...m.parameters?.docs?.source}}}})))()}g();export{d as Default,m as Empty,p as Loading,f as RowSelected,h as __namedExportsOrder,u as default};
