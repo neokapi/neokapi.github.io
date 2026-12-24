@@ -1,0 +1,71 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{$n as t,Ad as n,Qn as r,Qu as i,Ul as a,Vl as o}from"./iframe-DlXHffeW.js";function s({initial:e=``,language:t=`plain`,placeholder:n,singleLine:i,disabled:a,minHeight:o}){let[s,u]=c.useState(e);return l.jsxs(`div`,{className:`max-w-lg space-y-2`,children:[l.jsx(r,{value:s,onChange:u,language:t,placeholder:n,singleLine:i,disabled:a,minHeight:o}),l.jsx(`pre`,{className:`p-2 rounded bg-muted text-xs font-mono overflow-auto max-h-[100px]`,children:JSON.stringify(s)})]})}var c,l,u,d,f,p,m,h,g,_,v;function y(){return(y=e((()=>{a(),c=n(),t(),l=i(),u={title:`Foundations/CodeInput`,component:r,tags:[`autodocs`],parameters:{docs:{description:{component:`CodeMirror 6 based code editor with syntax highlighting. Supports JavaScript, JSON, regex, and plain text modes. Used by SchemaForm code-editor widget and CodeFinderEditor regex inputs.`}}}},d={render:()=>l.jsx(s,{language:`javascript`,placeholder:o(`hFQg2K1JiGj`,`// Enter JavaScript code...`),initial:`function transform(segment) {
+  const text = segment.target || segment.source;
+  return text.toUpperCase();
+}`,minHeight:160})},f={name:`JSON`,render:()=>l.jsx(s,{language:`json`,placeholder:o(`6BeXu0BXSvB`,`{}`),initial:`{
+  "extractAll": true,
+  "pathRules": "$.messages[*].text",
+  "useCodeFinder": false
+}`,minHeight:140})},p={render:()=>l.jsx(s,{language:`regex`,placeholder:o(`iCx0F5o6JU6`,`Regex pattern...`),initial:`</?\\\\w[^>]*>`,singleLine:!0})},m={name:`Regex — Multiple Patterns`,render:()=>l.jsx(`div`,{className:`max-w-lg space-y-1.5`,children:[`</?\\w[^>]*>`,`\\{\\d+\\}`,`%[-+0 #]*\\d*\\.?\\d*[diouxXeEfgGaAcspn%]`,`\\$\\{[^}]+\\}`].map((e,t)=>l.jsxs(`div`,{className:`flex items-center gap-2`,children:[l.jsx(`span`,{className:`text-xs text-muted-foreground w-4 text-right`,children:t+1}),l.jsx(s,{initial:e,language:`regex`,singleLine:!0})]},t))})},h={render:()=>l.jsx(s,{language:`plain`,placeholder:o(`49LquSNXmyc`,`Enter text...`),initial:`One rule per line\\nAnother rule here`,minHeight:100})},g={render:()=>l.jsx(s,{language:`javascript`,placeholder:o(`aM0RuMkOucH`,`Single line expression...`),initial:`segment.source.replace(/\\\\s+/g, ' ')`,singleLine:!0})},_={render:()=>l.jsx(s,{language:`javascript`,initial:`const x = 42;`,disabled:!0,singleLine:!0})},v=[`JavaScript`,`JsonMode`,`Regex`,`RegexMultiplePatterns`,`PlainText`,`SingleLine`,`Disabled`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Wrapper
+      language="javascript"
+      placeholder="// Enter JavaScript code..."
+      initial={\`function transform(segment) {\\n  const text = segment.target || segment.source;\\n  return text.toUpperCase();\\n}\`}
+      minHeight={160}
+    />
+  ),
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  name: "JSON",
+  render: () => (
+    <Wrapper
+      language="json"
+      placeholder="{}"
+      initial={\`{\\n  "extractAll": true,\\n  "pathRules": "$.messages[*].text",\\n  "useCodeFinder": false\\n}\`}
+      minHeight={140}
+    />
+  ),
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Wrapper language="regex" placeholder="Regex pattern..." initial="</?\\\\w[^>]*>" singleLine />
+  ),
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  name: "Regex — Multiple Patterns",
+  render: () => {
+    const patterns = [
+      "</?\\\\w[^>]*>",
+      "\\\\{\\\\d+\\\\}",
+      "%[-+0 #]*\\\\d*\\\\.?\\\\d*[diouxXeEfgGaAcspn%]",
+      "\\\\$\\\\{[^}]+\\\\}",
+    ];
+    return (
+      <div className="max-w-lg space-y-1.5">
+        {patterns.map((p, i) => (
+          <div key={i} className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground w-4 text-right">{i + 1}</span>
+            <Wrapper initial={p} language="regex" singleLine />
+          </div>
+        ))}
+      </div>
+    );
+  },
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Wrapper
+      language="plain"
+      placeholder="Enter text..."
+      initial="One rule per line\\nAnother rule here"
+      minHeight={100}
+    />
+  ),
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Wrapper
+      language="javascript"
+      placeholder="Single line expression..."
+      initial="segment.source.replace(/\\\\s+/g, ' ')"
+      singleLine
+    />
+  ),
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  render: () => <Wrapper language="javascript" initial="const x = 42;" disabled singleLine />,
+}`,..._.parameters?.docs?.source}}}})))()}y();export{_ as Disabled,d as JavaScript,f as JsonMode,h as PlainText,p as Regex,m as RegexMultiplePatterns,g as SingleLine,v as __namedExportsOrder,u as default};
