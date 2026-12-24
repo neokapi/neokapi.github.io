@@ -1,7 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{$d as t,Qd as n,bd as r,ef as i}from"./iframe-BCGLjDCC.js";import{n as a,t as o}from"./ConceptDashboard-CTFwrbSd.js";import{n as s,t as c}from"./fixtures-VTRxhtWW.js";function l({source:e,start:t=`checkout`}){let[n,r]=u.useState(t);return d.jsx(`div`,{className:`mx-auto max-w-5xl p-6`,children:d.jsx(o,{conceptId:n,source:e,onNavigate:r,onBack:f(),onEdit:f()})})}var u,d,f,p,m,h,g,_,v;function y(){return(y=e((()=>{t(),u=n(),a(),c(),d=r(),i(),{fn:f}=__STORYBOOK_MODULE_TEST__,p=s(),m=s({rich:!1,editable:!1}),h={title:`Concept UI/ConceptDashboard`,component:o,parameters:{layout:`fullscreen`}},g={render:()=>d.jsx(l,{source:p})},_={render:()=>d.jsx(l,{source:m})},v=[`Full`,`CoreOnly`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
-  render: () => <Harness source={richSource} />,
-}`,...g.parameters?.docs?.source},description:{story:`Platform path: rich data source (markets, observations, comments, timeline).`,...g.parameters?.docs?.description}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
-  render: () => <Harness source={coreSource} />,
-}`,..._.parameters?.docs?.source},description:{story:`Framework path: a local terms only — core concept, terms, relations,
- tag-derived geography, constraints, and a synthesized timeline. Observations
- and discussion are absent and simply do not render.`,..._.parameters?.docs?.description}}}})))()}y();export{_ as CoreOnly,g as Full,v as __namedExportsOrder,h as default};
