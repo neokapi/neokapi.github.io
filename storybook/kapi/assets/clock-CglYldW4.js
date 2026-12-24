@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{au as t,ou as n}from"./iframe-DtXClsPA.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`clock`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`M12 6v6l4 2`,key:`mmk7yg`}]]}).node,i=t(r)})))()}export{a as n,i as t};

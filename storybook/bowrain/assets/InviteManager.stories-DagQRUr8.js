@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Jt as t,qt as n}from"./iframe-BzEPrAlV.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{n as i,r as a}from"./decorators-KQn8fTAu.js";import{E as o,o as s,w as c}from"./fixtures-DPA2k3u5.js";var l,u,d,f,p;function m(){return(m=e((()=>{t(),i(),s(),l=r(),u={title:`Workspace/Access/InviteManager`,component:n,tags:[`autodocs`],decorators:[a,e=>l.jsx(`div`,{style:{maxWidth:800,padding:24},children:l.jsx(e,{})})]},d={args:{workspace:c}},f={args:{workspace:o}},p=[`OwnerView`,`ViewerHidden`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
-  args: { workspace: sampleWorkspace },
-}`,...d.parameters?.docs?.source},description:{story:`Owner view with full access.`,...d.parameters?.docs?.description}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
-  args: { workspace: viewerWorkspace },
-}`,...f.parameters?.docs?.source},description:{story:`Viewer — component returns null since role is not owner/admin.`,...f.parameters?.docs?.description}}}})))()}m();export{d as OwnerView,f as ViewerHidden,p as __namedExportsOrder,u as default};
