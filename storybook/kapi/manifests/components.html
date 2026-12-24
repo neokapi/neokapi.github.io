@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/301 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/301 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1293 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">169/1293 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/301 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/301 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1296 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">170/1296 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4818,7 +4818,7 @@ export const OkapiConfig: Story = {
       <div class="badges">
         <label for="c-23-pages-checkspanel-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-23-pages-checkspanel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-pages-checkspanel-stories" class="badge ok as-toggle">15 stories · 8 incomplete</label>
+        <label for="c-23-pages-checkspanel-stories" class="badge ok as-toggle">18 stories · 9 incomplete</label>
         
         
       </div>
@@ -5816,6 +5816,193 @@ finding is read in its section, with the words marked.</div>
   /&gt;
 );</code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Text Kapi Can Read</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The only file is a deck of charts: kapi reads its title, and says that it read no text.</div>
+              <pre><code>const NoTextKapiCanRead = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;did_not_run&quot;,
+      did_not_run_cause: &quot;nothing_to_check&quot;,
+      did_not_run: [
+        &quot;decks/revenue.pptx holds no text kapi can read, only properties such as its title&quot;,
+      ],
+      no_content: [{ path: &quot;decks/revenue.pptx&quot;, properties: true }],
+      score: 100,
+      files: [{ path: &quot;decks/revenue.pptx&quot;, findings: [] }],
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Passing With No Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A passing run that names the files it found no text in.</div>
+              <pre><code>const PassingWithNoContent = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: true,
+      verdict: &quot;passed&quot;,
+      score: 100,
+      files: [{ path: &quot;src/locales/en.json&quot;, findings: [] }],
+      no_content: [
+        { path: &quot;decks/revenue.pptx&quot;, properties: true },
+        { path: &quot;docs/draft.md&quot;, empty: true },
+        { path: &quot;src/locales/limits.json&quot; },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Failing With No Content</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The same files above a list of findings.</div>
+              <pre><code>const FailingWithNoContent = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;failed&quot;,
+      score: 58,
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
+          ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
+      no_content: PASSING_WITH_NO_CONTENT.no_content,
+    }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `PASSING_WITH_NO_CONTENT`, `FAILING` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">

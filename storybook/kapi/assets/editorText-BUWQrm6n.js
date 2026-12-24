@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t,s as n,sn as r}from"./iframe-Wa8Dh6h3.js";function i(e){return function(e){return r(t(e??[]))}(e).spans}function a(){return(a=e((()=>{n()})))()}export{a as n,i as t};
