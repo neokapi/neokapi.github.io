@@ -4,7 +4,7 @@
       "id": "project-screens-rules",
       "name": "DecideView",
       "path": "../packages/project-screens/src/stories/Rules.stories.tsx",
-      "import": "import { DecideScreen, DecideView, KeptRulesView } from '@neokapi/project-screens';\nimport {\n  DECIDE_VIEW,\n  readKapiMart,\n  NAME_VIEW,\n  WORD_VIEW,\n  DECIDE_IDS,\n  VOICE_VIEW,\n  VOICE_REFUSED_VIEW,\n  SEVERAL_VIEW,\n  EMPTY_DECIDE_VIEW,\n  LONG_VIEW,\n  PROPOSED_VIEW,\n  ASSIGNED_VIEW,\n  DECIDE_MEMBERS,\n} from './fixtures';\nimport { fn } from 'storybook/test';",
+      "import": "import { DecideScreen, DecideView, KeptRulesView } from '@neokapi/project-screens';\nimport {\n  DECIDE_VIEW,\n  readKapiMart,\n  NAME_VIEW,\n  WORD_VIEW,\n  DECIDE_IDS,\n  VOICE_VIEW,\n  VOICE_REFUSED_VIEW,\n  SEVERAL_VIEW,\n  UNCOUNTED_VIEW,\n  EMPTY_DECIDE_VIEW,\n  LONG_VIEW,\n  PROPOSED_VIEW,\n  ASSIGNED_VIEW,\n  DECIDE_MEMBERS,\n} from './fixtures';\nimport { fn } from 'storybook/test';",
       "stories": {
         "project-screens-rules--many-questions": {
           "id": "project-screens-rules--many-questions",
@@ -664,6 +664,210 @@
           ],
           "description": "Two assistants disagree: each side with its own uses and what keeping it does."
         },
+        "project-screens-rules--counting": {
+          "id": "project-screens-rules--counting",
+          "name": "Counting",
+          "snippet": "const Counting = () => (\n  <DecideView\n    view={UNCOUNTED_VIEW}\n    passage={readKapiMart}\n    keyboard={false}\n    onAnswer={fn(async () => undefined)}\n    navigate={fn()}\n    counts={{ view: null, status: \"reading\" as const }}\n    defaultSelected={`suggested:${DECIDE_IDS.quickcast}`}\n  />\n);",
+          "template": [
+            "const Counting = () => (\n  <DecideView",
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={UNCOUNTED_VIEW}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "passage",
+              "text": "\n    passage={readKapiMart}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keyboard",
+              "text": "\n    keyboard={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAnswer",
+              "text": "\n    onAnswer={fn(async () => undefined)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "navigate",
+              "text": "\n    navigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "counts",
+              "text": "\n    counts={{ view: null, status: \"reading\" as const }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelected",
+              "text": "\n    defaultSelected={`suggested:${DECIDE_IDS.quickcast}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "view",
+                "passage",
+                "keyboard",
+                "onAnswer",
+                "navigate",
+                "counts",
+                "defaultSelected"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The question and its document are there while the texts it changes are counted."
+        },
+        "project-screens-rules--counting-disagreement": {
+          "id": "project-screens-rules--counting-disagreement",
+          "name": "Counting Disagreement",
+          "snippet": "const CountingDisagreement = () => (\n  <DecideView\n    view={UNCOUNTED_VIEW}\n    passage={readKapiMart}\n    keyboard={false}\n    onAnswer={fn(async () => undefined)}\n    navigate={fn()}\n    counts={{ view: null, status: \"reading\" as const }}\n    defaultSelected={`conflict:${DECIDE_IDS.store}`}\n  />\n);",
+          "template": [
+            "const CountingDisagreement = () => (\n  <DecideView",
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={UNCOUNTED_VIEW}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "passage",
+              "text": "\n    passage={readKapiMart}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keyboard",
+              "text": "\n    keyboard={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAnswer",
+              "text": "\n    onAnswer={fn(async () => undefined)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "navigate",
+              "text": "\n    navigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "counts",
+              "text": "\n    counts={{ view: null, status: \"reading\" as const }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelected",
+              "text": "\n    defaultSelected={`conflict:${DECIDE_IDS.store}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "view",
+                "passage",
+                "keyboard",
+                "onAnswer",
+                "navigate",
+                "counts",
+                "defaultSelected"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "While it is counted, a disagreement is kept once a side is picked."
+        },
+        "project-screens-rules--could-not-count": {
+          "id": "project-screens-rules--could-not-count",
+          "name": "Could Not Count",
+          "snippet": "const CouldNotCount = () => (\n  <DecideView\n    view={UNCOUNTED_VIEW}\n    passage={readKapiMart}\n    keyboard={false}\n    onAnswer={fn(async () => undefined)}\n    navigate={fn()}\n    counts={{ view: null, status: \"failed\", again: fn() }}\n    defaultSelected={`conflict:${DECIDE_IDS.store}`}\n  />\n);",
+          "template": [
+            "const CouldNotCount = () => (\n  <DecideView",
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={UNCOUNTED_VIEW}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "passage",
+              "text": "\n    passage={readKapiMart}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "keyboard",
+              "text": "\n    keyboard={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAnswer",
+              "text": "\n    onAnswer={fn(async () => undefined)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "navigate",
+              "text": "\n    navigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "counts",
+              "text": "\n    counts={{ view: null, status: \"failed\", again: fn() }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelected",
+              "text": "\n    defaultSelected={`conflict:${DECIDE_IDS.store}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "view",
+                "passage",
+                "keyboard",
+                "onAnswer",
+                "navigate",
+                "counts",
+                "defaultSelected"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The count did not come. The question can be decided without it."
+        },
         "project-screens-rules--nothing-to-decide": {
           "id": "project-screens-rules--nothing-to-decide",
           "name": "Nothing To Decide",
@@ -1133,7 +1337,7 @@
           "name": "Kept by (dark)",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n../packages/project-screens/src/stories/Rules.stories.tsx: (224:10)\n> 224 |   render: KeptBy.render,\n      |           ^"
+            "message": "Expected render to be an arrow function or function expression\n../packages/project-screens/src/stories/Rules.stories.tsx: (254:10)\n> 254 |   render: KeptBy.render,\n      |           ^"
           }
         },
         "project-screens-rules--kept-by-empty": {
@@ -1159,7 +1363,7 @@
           "name": "Kept by, grouped (dark)",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n../packages/project-screens/src/stories/Rules.stories.tsx: (248:10)\n> 248 |   render: KeptByGrouped.render,\n      |           ^"
+            "message": "Expected render to be an arrow function or function expression\n../packages/project-screens/src/stories/Rules.stories.tsx: (278:10)\n> 278 |   render: KeptByGrouped.render,\n      |           ^"
           }
         }
       }

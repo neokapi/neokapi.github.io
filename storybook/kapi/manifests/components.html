@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1313 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">174/1313 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1316 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">174/1316 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -14247,9 +14247,9 @@ view?: &quot;table&quot; | &quot;code&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> DecideView</h2>
       <div class="badges">
-        <label for="c-51-project-screens-rules-props" class="badge ok as-toggle">17 prop types</label>
+        <label for="c-51-project-screens-rules-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-51-project-screens-rules-stories" class="badge err as-toggle">2/25 story errors</label>
+        <label for="c-51-project-screens-rules-stories" class="badge err as-toggle">2/28 story errors</label>
         
         
       </div>
@@ -14280,7 +14280,7 @@ reports, read in its document.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">17 prop types</span>
+              <span class="badge ok">18 prop types</span>
             </div>
             <pre><code>Component: ../packages/project-screens/src/DecideView.tsx::DecideView</code></pre>
             <pre><code>Props:</code></pre>
@@ -14288,6 +14288,11 @@ reports, read in its document.</div>
  * Whether the host opens a target. Absent, it opens every one.
  */
 canNavigate?: (target: ScreenTarget) =&gt; boolean
+
+/**
+ * The counts of the questions `view` holds uncounted.
+ */
+counts?: DecideCounts
 
 /**
  * Open with the list narrowed to the questions assigned to the reader.
@@ -14352,7 +14357,7 @@ onOtherForm?: (d: RuleDecision, form: string) =&gt; void
 /**
  * What keeping a name with a typed form does. Absent states nothing for Other….
  */
-otherConsequence?: (d: RuleDecision, form: string) =&gt; RuleConsequence | undefined
+otherConsequence?: OtherConsequence
 
 /**
  * Reads a place in its document. Another function reads the place on screen again.
@@ -14379,8 +14384,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../packages/project-screens/src/stories/Rules.stories.tsx: (224:10)
-&gt; 224 |   render: KeptBy.render,
+../packages/project-screens/src/stories/Rules.stories.tsx: (254:10)
+&gt; 254 |   render: KeptBy.render,
       |           ^</code></pre>
             </div>
             <div class="note err">
@@ -14394,8 +14399,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../packages/project-screens/src/stories/Rules.stories.tsx: (248:10)
-&gt; 248 |   render: KeptByGrouped.render,
+../packages/project-screens/src/stories/Rules.stories.tsx: (278:10)
+&gt; 278 |   render: KeptByGrouped.render,
       |           ^</code></pre>
             </div>
           
@@ -14414,6 +14419,7 @@ import {
   VOICE_VIEW,
   VOICE_REFUSED_VIEW,
   SEVERAL_VIEW,
+  UNCOUNTED_VIEW,
   EMPTY_DECIDE_VIEW,
   LONG_VIEW,
   PROPOSED_VIEW,
@@ -14637,6 +14643,66 @@ import { fn } from 'storybook/test';</code></pre>
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
+    defaultSelected={`conflict:${DECIDE_IDS.store}`}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Counting</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The question and its document are there while the texts it changes are counted.</div>
+              <pre><code>const Counting = () =&gt; (
+  &lt;DecideView
+    view={UNCOUNTED_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+    counts={{ view: null, status: &quot;reading&quot; as const }}
+    defaultSelected={`suggested:${DECIDE_IDS.quickcast}`}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Counting Disagreement</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">While it is counted, a disagreement is kept once a side is picked.</div>
+              <pre><code>const CountingDisagreement = () =&gt; (
+  &lt;DecideView
+    view={UNCOUNTED_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+    counts={{ view: null, status: &quot;reading&quot; as const }}
+    defaultSelected={`conflict:${DECIDE_IDS.store}`}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Could Not Count</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The count did not come. The question can be decided without it.</div>
+              <pre><code>const CouldNotCount = () =&gt; (
+  &lt;DecideView
+    view={UNCOUNTED_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+    counts={{ view: null, status: &quot;failed&quot;, again: fn() }}
     defaultSelected={`conflict:${DECIDE_IDS.store}`}
   /&gt;
 );</code></pre>
