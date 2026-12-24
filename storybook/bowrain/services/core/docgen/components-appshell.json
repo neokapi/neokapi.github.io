@@ -3,7 +3,8 @@
     "components-appshell": {
       "id": "components-appshell",
       "path": "../packages/ui/src/stories/layout/AppShell.stories.tsx",
-      "name": "AppShell",
+      "name": "Shell",
+      "description": "The app around a page: the places, the project picker, and the page's tabs.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "AppShell",
@@ -89,108 +90,31 @@
               }
             ]
           },
-          "activeView": {
-            "name": "activeView",
-            "required": true,
-            "type": {
-              "name": "string",
-              "declared": "V"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "onViewChange": {
-            "name": "onViewChange",
-            "required": true,
-            "type": {
-              "name": "(view: V) => void"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "user": {
-            "name": "user",
-            "required": true,
-            "type": {
-              "name": "User | null"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "onSignOut": {
-            "name": "onSignOut",
-            "required": false,
-            "type": {
-              "name": "() => void"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "connectionState": {
-            "name": "connectionState",
+          "place": {
+            "name": "place",
             "required": false,
             "type": {
               "name": "enum",
-              "raw": "\"disconnected\" | \"connecting\" | \"connected\" | \"offline\" | \"reconnecting\"",
+              "raw": "\"home\" | \"review\" | \"content\" | \"context\" | \"settings\"",
               "value": [
                 {
-                  "value": "\"disconnected\""
+                  "value": "\"home\""
                 },
                 {
-                  "value": "\"connecting\""
+                  "value": "\"review\""
                 },
                 {
-                  "value": "\"connected\""
+                  "value": "\"content\""
                 },
                 {
-                  "value": "\"offline\""
+                  "value": "\"context\""
                 },
                 {
-                  "value": "\"reconnecting\""
+                  "value": "\"settings\""
                 }
               ]
             },
-            "description": "",
+            "description": "The place the page belongs to. Absent on the account page.",
             "defaultValue": null,
             "parent": {
               "name": "AppSidebarProps",
@@ -203,51 +127,13 @@
               }
             ]
           },
-          "showThemeToggle": {
-            "name": "showThemeToggle",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "sidebarContext": {
-            "name": "sidebarContext",
-            "required": false,
-            "type": {
-              "name": "SidebarContext | undefined"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppSidebarProps",
-              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppSidebarProps",
-                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
-              }
-            ]
-          },
-          "activeSubNav": {
-            "name": "activeSubNav",
+          "tab": {
+            "name": "tab",
             "required": false,
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "The page inside the place: a tab, or a page of Settings.",
             "defaultValue": null,
             "parent": {
               "name": "AppSidebarProps",
@@ -260,13 +146,13 @@
               }
             ]
           },
-          "onSubNavChange": {
-            "name": "onSubNavChange",
-            "required": false,
+          "onOpen": {
+            "name": "onOpen",
+            "required": true,
             "type": {
-              "name": "(id: string) => void"
+              "name": "(place: Place, tab?: string | undefined) => void"
             },
-            "description": "",
+            "description": "Open a place on its first page, or on the page named.",
             "defaultValue": null,
             "parent": {
               "name": "AppSidebarProps",
@@ -279,13 +165,13 @@
               }
             ]
           },
-          "subNavCounts": {
-            "name": "subNavCounts",
+          "counts": {
+            "name": "counts",
             "required": false,
             "type": {
               "name": "Record<string, number>"
             },
-            "description": "Counts of work waiting behind a sub-nav entry, keyed by item id. A non-zero\ncount renders as a pill on that entry — the nav is where someone looks to\nfind out there is anything to do at all. Zero and absent both render nothing.",
+            "description": "Items waiting behind a page, keyed `place/tab`.",
             "defaultValue": null,
             "parent": {
               "name": "AppSidebarProps",
@@ -298,32 +184,32 @@
               }
             ]
           },
-          "collapsed": {
-            "name": "collapsed",
-            "required": true,
+          "projectName": {
+            "name": "projectName",
+            "required": false,
             "type": {
-              "name": "boolean"
+              "name": "string"
             },
-            "description": "",
+            "description": "The name of the picked project, over its pages in Settings.",
             "defaultValue": null,
             "parent": {
-              "name": "AppShellProps",
-              "fileName": "../packages/ui/src/components/AppShell.tsx"
+              "name": "AppSidebarProps",
+              "fileName": "../packages/ui/src/components/AppSidebar.tsx"
             },
             "declarations": [
               {
-                "name": "AppShellProps",
-                "fileName": "../packages/ui/src/components/AppShell.tsx"
+                "name": "AppSidebarProps",
+                "fileName": "../packages/ui/src/components/AppSidebar.tsx"
               }
             ]
           },
-          "onCollapsedChange": {
-            "name": "onCollapsedChange",
-            "required": true,
+          "pickerSlot": {
+            "name": "pickerSlot",
+            "required": false,
             "type": {
-              "name": "(collapsed: boolean) => void"
+              "name": "ReactNode"
             },
-            "description": "",
+            "description": "The project picker, and what belongs beside it, at the start of the top bar.",
             "defaultValue": null,
             "parent": {
               "name": "AppShellProps",
@@ -345,7 +231,7 @@
                 "name": "BreadcrumbItem"
               }
             },
-            "description": "The trail the shell derives from the URL, shown in the header. A mounted\nroute appends what only it can name (a collection's title, a file) with\nuseBreadcrumbExtra.",
+            "description": "The trail the shell derives from the URL. A mounted route appends what only\nit can name (a collection's title, a file) with useBreadcrumbExtra. The\nheader draws it once it leads somewhere below the page's tab.",
             "defaultValue": null,
             "parent": {
               "name": "AppShellProps",
@@ -364,7 +250,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "",
+            "description": "The controls at the end of the top bar.",
             "defaultValue": null,
             "parent": {
               "name": "AppShellProps",
@@ -414,28 +300,8 @@
                 "fileName": "../packages/ui/src/components/AppShell.tsx"
               }
             ]
-          },
-          "topBar": {
-            "name": "topBar",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "AppShellProps",
-              "fileName": "../packages/ui/src/components/AppShell.tsx"
-            },
-            "declarations": [
-              {
-                "name": "AppShellProps",
-                "fileName": "../packages/ui/src/components/AppShell.tsx"
-              }
-            ]
           }
-        },
-        "typeParams": "V extends string = string"
+        }
       },
       "argTypes": {
         "workspaces": {
@@ -498,112 +364,30 @@
             }
           }
         },
-        "activeView": {
-          "name": "activeView",
-          "description": "",
-          "type": {
-            "required": true,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "onViewChange": {
-          "name": "onViewChange",
-          "description": "",
-          "type": {
-            "required": true,
-            "name": "function",
-            "value": "(view: V) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(view: V) => void"
-            }
-          }
-        },
-        "user": {
-          "name": "user",
-          "description": "",
-          "type": {
-            "required": true,
-            "name": "other",
-            "value": "User | null"
-          },
-          "table": {
-            "type": {
-              "summary": "User | null"
-            }
-          }
-        },
-        "onSignOut": {
-          "name": "onSignOut",
-          "description": "",
+        "place": {
+          "name": "place",
+          "description": "The place the page belongs to. Absent on the account page.",
           "type": {
             "required": false,
-            "name": "function",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            }
-          }
-        },
-        "connectionState": {
-          "name": "connectionState",
-          "description": "",
-          "type": {
-            "required": false,
-            "raw": "\"disconnected\" | \"connecting\" | \"connected\" | \"offline\" | \"reconnecting\"",
+            "raw": "\"home\" | \"review\" | \"content\" | \"context\" | \"settings\"",
             "name": "enum",
             "value": [
-              "disconnected",
-              "connecting",
-              "connected",
-              "offline",
-              "reconnecting"
+              "home",
+              "review",
+              "content",
+              "context",
+              "settings"
             ]
           },
           "table": {
             "type": {
-              "summary": "\"disconnected\" | \"connecting\" | \"connected\" | \"offline\" | \"reconnecting\""
+              "summary": "\"home\" | \"review\" | \"content\" | \"context\" | \"settings\""
             }
           }
         },
-        "showThemeToggle": {
-          "name": "showThemeToggle",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "sidebarContext": {
-          "name": "sidebarContext",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "SidebarContext | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "SidebarContext | undefined"
-            }
-          }
-        },
-        "activeSubNav": {
-          "name": "activeSubNav",
-          "description": "",
+        "tab": {
+          "name": "tab",
+          "description": "The page inside the place: a tab, or a page of Settings.",
           "type": {
             "required": false,
             "name": "string"
@@ -614,23 +398,23 @@
             }
           }
         },
-        "onSubNavChange": {
-          "name": "onSubNavChange",
-          "description": "",
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Open a place on its first page, or on the page named.",
           "type": {
-            "required": false,
+            "required": true,
             "name": "function",
-            "value": "(id: string) => void"
+            "value": "(place: Place, tab?: string | undefined) => void"
           },
           "table": {
             "type": {
-              "summary": "(id: string) => void"
+              "summary": "(place: Place, tab?: string | undefined) => void"
             }
           }
         },
-        "subNavCounts": {
-          "name": "subNavCounts",
-          "description": "Counts of work waiting behind a sub-nav entry, keyed by item id. A non-zero\ncount renders as a pill on that entry — the nav is where someone looks to\nfind out there is anything to do at all. Zero and absent both render nothing.",
+        "counts": {
+          "name": "counts",
+          "description": "Items waiting behind a page, keyed `place/tab`.",
           "type": {
             "required": false,
             "name": "other",
@@ -642,36 +426,36 @@
             }
           }
         },
-        "collapsed": {
-          "name": "collapsed",
-          "description": "",
+        "projectName": {
+          "name": "projectName",
+          "description": "The name of the picked project, over its pages in Settings.",
           "type": {
-            "required": true,
-            "name": "boolean"
+            "required": false,
+            "name": "string"
           },
           "table": {
             "type": {
-              "summary": "boolean"
+              "summary": "string"
             }
           }
         },
-        "onCollapsedChange": {
-          "name": "onCollapsedChange",
-          "description": "",
+        "pickerSlot": {
+          "name": "pickerSlot",
+          "description": "The project picker, and what belongs beside it, at the start of the top bar.",
           "type": {
-            "required": true,
-            "name": "function",
-            "value": "(collapsed: boolean) => void"
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
           },
           "table": {
             "type": {
-              "summary": "(collapsed: boolean) => void"
+              "summary": "ReactNode"
             }
           }
         },
         "breadcrumbs": {
           "name": "breadcrumbs",
-          "description": "The trail the shell derives from the URL, shown in the header. A mounted\nroute appends what only it can name (a collection's title, a file) with\nuseBreadcrumbExtra.",
+          "description": "The trail the shell derives from the URL. A mounted route appends what only\nit can name (a collection's title, a file) with useBreadcrumbExtra. The\nheader draws it once it leads somewhere below the page's tab.",
           "type": {
             "required": false,
             "raw": "BreadcrumbItem[]",
@@ -689,7 +473,7 @@
         },
         "headerSlot": {
           "name": "headerSlot",
-          "description": "",
+          "description": "The controls at the end of the top bar.",
           "type": {
             "required": false,
             "name": "other",
@@ -725,19 +509,6 @@
           "table": {
             "type": {
               "summary": "string"
-            }
-          }
-        },
-        "topBar": {
-          "name": "topBar",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
             }
           }
         }
