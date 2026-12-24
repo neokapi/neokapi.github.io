@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return!e||(e.collections?.length??0)===0&&!e.glob?.trim()&&(e.languages?.length??0)===0}function n(e,t){let n=t?.languages??[];return n.length?e.filter(e=>n.includes(e)):e}function r(){return(r=e((()=>{})))()}export{r as n,t as r,n as t};

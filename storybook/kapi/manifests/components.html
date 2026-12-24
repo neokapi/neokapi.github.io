@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1260 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">146/1260 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1266 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">150/1266 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4816,9 +4816,9 @@ export const OkapiConfig: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ChecksPanel</h2>
       <div class="badges">
-        <label for="c-23-pages-checkspanel-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-23-pages-checkspanel-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-23-pages-checkspanel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-pages-checkspanel-stories" class="badge ok as-toggle">11 stories · 4 incomplete</label>
+        <label for="c-23-pages-checkspanel-stories" class="badge ok as-toggle">15 stories · 8 incomplete</label>
         
         
       </div>
@@ -4852,7 +4852,7 @@ export const OkapiConfig: Story = {
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: ../apps/kapi-desktop/frontend/src/components/ChecksPanel.tsx::ChecksPanel</code></pre>
             <pre><code>Props:</code></pre>
@@ -4878,6 +4878,11 @@ onOpenContext?: (pin: { coordinate?: string | undefined; collection?: string | u
  * a file opens in the document preview.
  */
 onOpenReader?: (path: string, blockID?: string | undefined) =&gt; void
+
+/**
+ * Reads passages (Storybook/tests pass their own); defaults to the tab&#39;s.
+ */
+passages?: PassageRead
 
 /**
  * Pre-loaded document for Storybook/tests: handed to the preview in place of
@@ -4907,6 +4912,7 @@ tabID: string</code></pre>
                 </div>
                 <pre><code>import { ChecksPanel } from '../components/ChecksPanel';
 import { ErrorProvider } from '../components/ErrorBanner';
+import { placeAt, memoryPassages, memoryUnit } from './memoryPassages';
 import { MemoryChanges } from './memoryChanges';</code></pre>
               </div>
           
@@ -4967,10 +4973,8 @@ sit apart from the findings, and the verdict and score are the clean run&#39;s.<
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">A failing run with mixed severities and a couple of fixable findings. Each
-card reads its finding in the text it was raised on with the span marked; a
-finding about the translation reads the target first and the source beneath
-it with the words underlined, and one block carries two findings.</div>
+              <div class="hint">A failing run over a guide, a string catalog and a source file. The first
+finding is read in its section, with the words marked.</div>
               <pre><code>const Failing = () =&gt; (
   &lt;ChecksPanel
     tabID=&quot;story&quot;
@@ -4978,154 +4982,127 @@ it with the words underlined, and one block carries two findings.</div>
       pass: false,
       verdict: &quot;failed&quot;,
       score: 58,
-      files: [
-        {
-          path: &quot;src/locales/en.json&quot;,
-          findings: [
-            {
-              category: &quot;do-not-translate&quot;,
-              fails: true,
-              message:
-                &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
-              suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
-              original_text: &quot;Acme Cloud&quot;,
-              block_id: &quot;blk-1&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
-              source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-              target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: true,
-              message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;utilize&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
-              suggestion: &#39;Use &quot;overview&quot; instead&#39;,
-              original_text: &quot;dashboard&quot;,
-              replacement: &quot;overview&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Forbidden term &quot;leverage&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;leverage&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-3&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-3&quot;, 0, 8, 2, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },
-              source_runs: [
-                { text: &quot;Your credits reset on &quot; },
-                { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-                { text: &quot;leverage them before then.&quot; },
-              ],
-            },
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
           ],
-        },
-        {
-          path: &quot;src/locales/de.json&quot;,
-          findings: [
-            {
-              category: &quot;placeholder&quot;,
-              fails: true,
-              message: &quot;Placeholder {count} is missing from the de target&quot;,
-              original_text: &quot;{count}&quot;,
-              block_id: &quot;blk-4&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              source_runs: [
-                { text: &quot;You have &quot; },
-                { ph: { id: &quot;count&quot;, type: &quot;var&quot;, data: &quot;{count}&quot;, equiv: &quot;count&quot; } },
-                { text: &quot; new messages&quot; },
-              ],
-              target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
-            },
-            {
-              category: &quot;register&quot;,
-              fails: false,
-              message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
-              block_id: &quot;blk-5&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              source_runs: [
-                { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
-              ],
-            },
-          ],
-        },
-      ],
-    }}
-    previewTree={{
-      format: &quot;json&quot;,
-      root: [
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-1&quot;,
-          name: &quot;home.welcome&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-          targets: { de: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }] },
-        },
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-2&quot;,
-          name: &quot;home.credits&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-          targets: { de: [{ text: &quot;Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.&quot; }] },
-        },
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-3&quot;,
-          name: &quot;home.reset&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [
-            { text: &quot;Your credits reset on &quot; },
-            { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-            { text: &quot;leverage them before then.&quot; },
-          ],
-          targets: {
-            de: [
-              { text: &quot;Ihr Guthaben wird am &quot; },
-              { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-              { text: &quot; zurückgesetzt.&quot; },
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
             ],
           },
-        },
-      ],
-      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },
+        ],
+      }],
     }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `fixFor` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5141,154 +5118,682 @@ it with the words underlined, and one block carries two findings.</div>
       pass: false,
       verdict: &quot;failed&quot;,
       score: 58,
-      files: [
-        {
-          path: &quot;src/locales/en.json&quot;,
-          findings: [
-            {
-              category: &quot;do-not-translate&quot;,
-              fails: true,
-              message:
-                &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
-              suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
-              original_text: &quot;Acme Cloud&quot;,
-              block_id: &quot;blk-1&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
-              source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-              target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: true,
-              message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;utilize&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
-              suggestion: &#39;Use &quot;overview&quot; instead&#39;,
-              original_text: &quot;dashboard&quot;,
-              replacement: &quot;overview&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Forbidden term &quot;leverage&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;leverage&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-3&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-3&quot;, 0, 8, 2, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },
-              source_runs: [
-                { text: &quot;Your credits reset on &quot; },
-                { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-                { text: &quot;leverage them before then.&quot; },
-              ],
-            },
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
           ],
-        },
-        {
-          path: &quot;src/locales/de.json&quot;,
-          findings: [
-            {
-              category: &quot;placeholder&quot;,
-              fails: true,
-              message: &quot;Placeholder {count} is missing from the de target&quot;,
-              original_text: &quot;{count}&quot;,
-              block_id: &quot;blk-4&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              source_runs: [
-                { text: &quot;You have &quot; },
-                { ph: { id: &quot;count&quot;, type: &quot;var&quot;, data: &quot;{count}&quot;, equiv: &quot;count&quot; } },
-                { text: &quot; new messages&quot; },
-              ],
-              target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
-            },
-            {
-              category: &quot;register&quot;,
-              fails: false,
-              message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
-              block_id: &quot;blk-5&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              source_runs: [
-                { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
-              ],
-            },
-          ],
-        },
-      ],
-    }}
-    previewTree={{
-      format: &quot;json&quot;,
-      root: [
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-1&quot;,
-          name: &quot;home.welcome&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-          targets: { de: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }] },
-        },
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-2&quot;,
-          name: &quot;home.credits&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-          targets: { de: [{ text: &quot;Bitte nutzen Sie das Dashboard, um Ihr Guthaben zu prüfen.&quot; }] },
-        },
-        {
-          kind: &quot;block&quot;,
-          id: &quot;blk-3&quot;,
-          name: &quot;home.reset&quot;,
-          type: &quot;text&quot;,
-          translatable: true,
-          sourceLocale: &quot;en&quot;,
-          source: [
-            { text: &quot;Your credits reset on &quot; },
-            { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-            { text: &quot;leverage them before then.&quot; },
-          ],
-          targets: {
-            de: [
-              { text: &quot;Ihr Guthaben wird am &quot; },
-              { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-              { text: &quot; zurückgesetzt.&quot; },
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
             ],
           },
-        },
-      ],
-      stats: { layers: 0, groups: 0, blocks: 3, data: 0, media: 0, runs: 8 },
+        ],
+      }],
     }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `fixFor` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On A Translation</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A finding on a translation: the whole translation is marked, beside its source.</div>
+              <pre><code>const OnATranslation = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;failed&quot;,
+      score: 58,
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
+          ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
+    }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On A Comment</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A finding on a comment in code has no place in a document&#39;s text, so its lines are named.</div>
+              <pre><code>const OnAComment = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;failed&quot;,
+      score: 58,
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
+          ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
+    }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Changed Since</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The text was edited after the run: the finding stays, and the place says so.</div>
+              <pre><code>const ChangedSince = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;failed&quot;,
+      score: 58,
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
+          ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
+    }}
+    passages={memoryPassages(
+      DOCUMENTS.map((d) =&gt; ({
+        ...d,
+        units: d.units.map((u) =&gt;
+          u.ref.block === &quot;blk-3&quot;
+            ? memoryUnit(d.doc, &quot;blk-3&quot;, u.role, &quot;Your credits reset on the first of the month.&quot;)
+            : u,
+        ),
+      })),
+    )}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Gone</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The block was deleted after the run.</div>
+              <pre><code>const Gone = () =&gt; (
+  &lt;ChecksPanel
+    tabID=&quot;story&quot;
+    result={{
+      pass: false,
+      verdict: &quot;failed&quot;,
+      score: 58,
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
+          ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
+    }}
+    passages={memoryPassages(
+      DOCUMENTS.map((d) =&gt; ({ ...d, units: d.units.filter((u) =&gt; u.ref.block !== &quot;blk-3&quot;) })),
+    )}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5401,7 +5906,8 @@ the bindings.</div>
         },
       };
     });
-    return &lt;ChecksPanel tabID=&quot;story&quot; result={result} changes={changes} /&gt;;
+    const passages = useMemo(() =&gt; memoryPassages(DOCUMENTS, result), [result]);
+    return &lt;ChecksPanel tabID=&quot;story&quot; result={result} changes={changes} passages={passages} /&gt;;
   }
   return &lt;Wrapper /&gt;;
 };</code></pre>
@@ -5422,105 +5928,124 @@ the text as it stands and asks before applying the fix to it.</div>
       pass: false,
       verdict: &quot;failed&quot;,
       score: 58,
-      files: [
-        {
-          path: &quot;src/locales/en.json&quot;,
-          findings: [
-            {
-              category: &quot;do-not-translate&quot;,
-              fails: true,
-              message:
-                &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
-              suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
-              original_text: &quot;Acme Cloud&quot;,
-              block_id: &quot;blk-1&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
-              source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-              target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: true,
-              message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;utilize&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
-              suggestion: &#39;Use &quot;overview&quot; instead&#39;,
-              original_text: &quot;dashboard&quot;,
-              replacement: &quot;overview&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Forbidden term &quot;leverage&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;leverage&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-3&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-3&quot;, 0, 8, 2, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },
-              source_runs: [
-                { text: &quot;Your credits reset on &quot; },
-                { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-                { text: &quot;leverage them before then.&quot; },
-              ],
-            },
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
           ],
-        },
-        {
-          path: &quot;src/locales/de.json&quot;,
-          findings: [
-            {
-              category: &quot;placeholder&quot;,
-              fails: true,
-              message: &quot;Placeholder {count} is missing from the de target&quot;,
-              original_text: &quot;{count}&quot;,
-              block_id: &quot;blk-4&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              source_runs: [
-                { text: &quot;You have &quot; },
-                { ph: { id: &quot;count&quot;, type: &quot;var&quot;, data: &quot;{count}&quot;, equiv: &quot;count&quot; } },
-                { text: &quot; new messages&quot; },
-              ],
-              target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
-            },
-            {
-              category: &quot;register&quot;,
-              fails: false,
-              message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
-              block_id: &quot;blk-5&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              source_runs: [
-                { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
-              ],
-            },
-          ],
-        },
-      ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
     }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
     changes={(() =&gt; {
       const memory = new MemoryChanges(CHECKED_BLOCKS);
       memory.touch(
@@ -5532,7 +6057,7 @@ the text as it stands and asks before applying the fix to it.</div>
     })()}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `fixFor`, `CHECKED_BLOCKS` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING`, `CHECKED_BLOCKS` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5550,105 +6075,124 @@ after Apply fix the prompt says why and offers only to keep the text.</div>
       pass: false,
       verdict: &quot;failed&quot;,
       score: 58,
-      files: [
-        {
-          path: &quot;src/locales/en.json&quot;,
-          findings: [
-            {
-              category: &quot;do-not-translate&quot;,
-              fails: true,
-              message:
-                &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
-              suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
-              original_text: &quot;Acme Cloud&quot;,
-              block_id: &quot;blk-1&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
-              source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
-              target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: true,
-              message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;utilize&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
-              suggestion: &#39;Use &quot;overview&quot; instead&#39;,
-              original_text: &quot;dashboard&quot;,
-              replacement: &quot;overview&quot;,
-              block_id: &quot;blk-2&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
-              source_runs: [{ text: &quot;Please utilize the dashboard to review your credits.&quot; }],
-            },
-            {
-              category: &quot;vocabulary&quot;,
-              fails: false,
-              message: &#39;Forbidden term &quot;leverage&quot; found&#39;,
-              suggestion: &#39;Use &quot;use&quot; instead&#39;,
-              original_text: &quot;leverage&quot;,
-              replacement: &quot;use&quot;,
-              block_id: &quot;blk-3&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              fix: fixFor(&quot;blk-3&quot;, 0, 8, 2, &quot;use&quot;),
-              position: { kind: &quot;range&quot;, start: { run: 2, offset: 0 }, end: { run: 2, offset: 8 } },
-              source_runs: [
-                { text: &quot;Your credits reset on &quot; },
-                { ph: { id: &quot;date&quot;, type: &quot;var&quot;, data: &quot;{date}&quot;, equiv: &quot;date&quot; } },
-                { text: &quot;leverage them before then.&quot; },
-              ],
-            },
+      files: [{
+        path: GUIDE,
+        findings: [{
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          message: &#39;Forbidden term &quot;Leverage&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;Leverage&quot;,
+          replacement: &quot;Use&quot;,
+          point: &quot;support/docs&quot;,
+          block_id: &quot;blk-3&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-3&quot;, 2, 10, 2, &quot;Use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 2, offset: 2 }, end: { run: 2, offset: 10 } },
+          source_runs: RESET,
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;register&quot;,
+          rule: &quot;voice.register&quot;,
+          fails: false,
+          message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
+          block_id: &quot;blk-5&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          source_runs: [
+            { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
           ],
-        },
-        {
-          path: &quot;src/locales/de.json&quot;,
-          findings: [
-            {
-              category: &quot;placeholder&quot;,
-              fails: true,
-              message: &quot;Placeholder {count} is missing from the de target&quot;,
-              original_text: &quot;{count}&quot;,
-              block_id: &quot;blk-4&quot;,
-              field: &quot;target&quot;,
-              locale: &quot;de&quot;,
-              source_runs: [
-                { text: &quot;You have &quot; },
-                { ph: { id: &quot;count&quot;, type: &quot;var&quot;, data: &quot;{count}&quot;, equiv: &quot;count&quot; } },
-                { text: &quot; new messages&quot; },
-              ],
-              target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
-            },
-            {
-              category: &quot;register&quot;,
-              fails: false,
-              message: &quot;Tone reads more formal than the brand&#39;s casual register&quot;,
-              block_id: &quot;blk-5&quot;,
-              field: &quot;source&quot;,
-              locale: &quot;en&quot;,
-              source_runs: [
-                { text: &quot;Kindly proceed to the billing area at your earliest convenience.&quot; },
-              ],
-            },
-          ],
-        },
-      ],
+          ...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; }),
+        }],
+      }, {
+        path: STRINGS,
+        findings: [{
+          category: &quot;do-not-translate&quot;,
+          rule: &quot;terms.do-not-translate&quot;,
+          fails: true,
+          message:
+            &#39;Do-not-translate term &quot;Acme Cloud&quot; is missing from the de target: it appears to have been translated or altered&#39;,
+          suggestion: &#39;Keep &quot;Acme Cloud&quot; verbatim in the target&#39;,
+          original_text: &quot;Acme Cloud&quot;,
+          block_id: &quot;blk-1&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 11 }, end: { run: 0, offset: 21 } },
+          source_runs: [{ text: &quot;Welcome to Acme Cloud, where your team ships faster.&quot; }],
+          target_runs: [{ text: &quot;Willkommen bei Acme Wolke, wo Ihr Team schneller liefert.&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: true,
+          message: &#39;Forbidden term &quot;utilize&quot; found&#39;,
+          suggestion: &#39;Use &quot;use&quot; instead&#39;,
+          original_text: &quot;utilize&quot;,
+          replacement: &quot;use&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 7, 14, 0, &quot;use&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 7 }, end: { run: 0, offset: 14 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 }),
+        }, {
+          category: &quot;vocabulary&quot;,
+          rule: &quot;terms.vocabulary&quot;,
+          fails: false,
+          suggested: true,
+          message: &#39;Prefer &quot;overview&quot; to &quot;dashboard&quot; in product copy&#39;,
+          suggestion: &#39;Use &quot;overview&quot; instead&#39;,
+          original_text: &quot;dashboard&quot;,
+          replacement: &quot;overview&quot;,
+          block_id: &quot;blk-2&quot;,
+          field: &quot;source&quot;,
+          locale: &quot;en&quot;,
+          fix: fixFor(&quot;blk-2&quot;, 19, 28, 0, &quot;overview&quot;),
+          position: { kind: &quot;range&quot;, start: { run: 0, offset: 19 }, end: { run: 0, offset: 28 } },
+          source_runs: [{ text: UTILIZE }],
+          ...placeAt(DOCUMENTS, {
+            doc: STRINGS,
+            block: &quot;blk-2&quot;,
+            words: &quot;dashboard&quot;,
+            occurrence: 1,
+          }),
+        }, {
+          category: &quot;placeholder&quot;,
+          rule: &quot;placeholder.missing&quot;,
+          fails: true,
+          message: &quot;Placeholder {count} is missing from the de target&quot;,
+          original_text: &quot;{count}&quot;,
+          block_id: &quot;blk-4&quot;,
+          field: &quot;target&quot;,
+          locale: &quot;de&quot;,
+          target_runs: [{ text: &quot;Sie haben neue Nachrichten&quot; }],
+          ...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; }),
+        }],
+      }, {
+        path: &quot;src/billing/reset.go&quot;,
+        findings: [
+          {
+            category: &quot;hygiene&quot;,
+            rule: &quot;hygiene.doubled-word&quot;,
+            fails: false,
+            message: &#39;Content contains a doubled word: &quot;the&quot;&#39;,
+            original_text: &quot;the the&quot;,
+            block_id: &quot;func/NextReset&quot;,
+            field: &quot;source&quot;,
+            locale: &quot;en&quot;,
+            lines: { first: 41, last: 42 },
+            position: { kind: &quot;range&quot;, start: { run: 0, offset: 25 }, end: { run: 0, offset: 32 } },
+            source_runs: [
+              { text: &quot;NextReset is the date of the the next reset, in the time zone of the team.&quot; },
+            ],
+          },
+        ],
+      }],
     }}
+    passages={memoryPassages(DOCUMENTS, FAILING)}
     changes={(() =&gt; {
       const memory = new MemoryChanges(CHECKED_BLOCKS);
       memory.touch(
@@ -5660,7 +6204,7 @@ after Apply fix the prompt says why and offers only to keep the text.</div>
     })()}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `fixFor`, `CHECKED_BLOCKS` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-3&quot;, words: &quot;Leverage&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: GUIDE, block: &quot;blk-5&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-1&quot;, edition: &quot;de&quot; })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;utilize&quot;, occurrence: 1 })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-2&quot;, words: &quot;dashboard&quot;, occurrence: 1, })`, `...placeAt(DOCUMENTS, { doc: STRINGS, block: &quot;blk-4&quot;, edition: &quot;de&quot; })`, `GUIDE`, `fixFor`, `RESET`, `DOCUMENTS`, `STRINGS`, `UTILIZE`, `FAILING`, `CHECKED_BLOCKS` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -39751,9 +40295,9 @@ parts: Record&lt;string, PartSnapshotSet&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PassageView</h2>
       <div class="badges">
-        <label for="c-165-preview-passage-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-165-preview-passage-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-165-preview-passage-stories" class="badge ok as-toggle">23 stories · 2 incomplete</label>
+        <label for="c-165-preview-passage-stories" class="badge ok as-toggle">25 stories · 2 incomplete</label>
         
         
       </div>
@@ -39786,7 +40330,7 @@ and the keyboard&#39;s focus.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">12 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/passage/index.ts::PassageView</code></pre>
             <pre><code>Props:</code></pre>
@@ -39841,6 +40385,12 @@ passage: Passage
 reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 
 /**
+ * The revision the text had when the place was recorded. The view says at the
+ * place when the text has another one now.
+ */
+rev?: string
+
+/**
  * Scroll the page to the place when the view opens. On for a whole document,
  * and off for a container, which opens beside the thing that led to it.
  */
@@ -39856,7 +40406,7 @@ reveal?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Input, Label, PassageView } from '@neokapi/ui-primitives';
+                <pre><code>import { Button, Input, Label, PassageAt, PassageView } from '@neokapi/ui-primitives';
 import {
   guide,
   translated,
@@ -40222,6 +40772,41 @@ import { addTableHeads } from '../../components/passage';</code></pre>
   onShowMore={() =&gt; {}}
   onOpenDocument={() =&gt; {}}
 /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Changed Since</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The text was edited after somebody recorded this place.</div>
+              <pre><code>const ChangedSince = () =&gt; (
+  &lt;PassageView
+    passage={guide}
+    onShowMore={() =&gt; {}}
+    onOpenDocument={() =&gt; {}}
+    rev=&quot;r:1111111111111111&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Read From Its Address</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">What a screen that holds only an address shows: the shape of a paragraph
+while the text is read, a place that is gone, and a reading that failed.</div>
+              <pre><code>const ReadFromItsAddress = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-8&quot;&gt;
+    &lt;PassageAt at={guide.ref} read={readGuide} onOpenDocument={() =&gt; {}} /&gt;
+    &lt;PassageAt at={guide.ref} read={neverHere} /&gt;
+    &lt;PassageAt at={guide.ref} read={blockGone} onOpenDocument={() =&gt; {}} /&gt;
+    &lt;PassageAt at={guide.ref} read={offline} /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">

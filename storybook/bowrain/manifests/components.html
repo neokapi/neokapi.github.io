@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">32/290 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">187/290 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/290 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">2/1265 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">151/1265 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">32/290 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">187/290 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/290 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">2/1267 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">151/1267 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -37576,9 +37576,9 @@ parts: Record&lt;string, PartSnapshotSet&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PassageView</h2>
       <div class="badges">
-        <label for="c-173-preview-passage-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-173-preview-passage-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-173-preview-passage-stories" class="badge ok as-toggle">23 stories · 2 incomplete</label>
+        <label for="c-173-preview-passage-stories" class="badge ok as-toggle">25 stories · 2 incomplete</label>
         
         
       </div>
@@ -37611,7 +37611,7 @@ and the keyboard&#39;s focus.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">12 prop types</span>
             </div>
             <pre><code>Component: ../../packages/ui/src/components/passage/index.ts::PassageView</code></pre>
             <pre><code>Props:</code></pre>
@@ -37666,6 +37666,12 @@ passage: Passage
 reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 
 /**
+ * The revision the text had when the place was recorded. The view says at the
+ * place when the text has another one now.
+ */
+rev?: string
+
+/**
  * Scroll the page to the place when the view opens. On for a whole document,
  * and off for a container, which opens beside the thing that led to it.
  */
@@ -37681,7 +37687,7 @@ reveal?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Input, Label, PassageView } from '@neokapi/ui-primitives';
+                <pre><code>import { Button, Input, Label, PassageAt, PassageView } from '@neokapi/ui-primitives';
 import {
   guide,
   translated,
@@ -38047,6 +38053,41 @@ import { addTableHeads } from '../../components/passage';</code></pre>
   onShowMore={() =&gt; {}}
   onOpenDocument={() =&gt; {}}
 /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Changed Since</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The text was edited after somebody recorded this place.</div>
+              <pre><code>const ChangedSince = () =&gt; (
+  &lt;PassageView
+    passage={guide}
+    onShowMore={() =&gt; {}}
+    onOpenDocument={() =&gt; {}}
+    rev=&quot;r:1111111111111111&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Read From Its Address</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">What a screen that holds only an address shows: the shape of a paragraph
+while the text is read, a place that is gone, and a reading that failed.</div>
+              <pre><code>const ReadFromItsAddress = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-8&quot;&gt;
+    &lt;PassageAt at={guide.ref} read={readGuide} onOpenDocument={() =&gt; {}} /&gt;
+    &lt;PassageAt at={guide.ref} read={neverHere} /&gt;
+    &lt;PassageAt at={guide.ref} read={blockGone} onOpenDocument={() =&gt; {}} /&gt;
+    &lt;PassageAt at={guide.ref} read={offline} /&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
