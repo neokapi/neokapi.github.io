@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1266 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">150/1266 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1267 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">150/1267 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -35155,7 +35155,7 @@ import { sampleTermMatches, deprecatedTermMatch } from './fixtures';</code></pre
       <div class="badges">
         <label for="c-138-preview-marks-in-a-document-err" class="badge err as-toggle">API error</label>
         <label for="c-138-preview-marks-in-a-document-info" class="badge info as-toggle">1 info</label>
-        <label for="c-138-preview-marks-in-a-document-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-138-preview-marks-in-a-document-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -35311,6 +35311,41 @@ export const TurnedOff: Story = {
     &lt;FormatPreview tree={tree} surface=&quot;app&quot; annotations={false} className=&quot;max-w-xl p-4&quot; /&gt;
   ),
 };
+
+const kinds = [
+  [&quot;term&quot;, {}],
+  [&quot;qa&quot;, word],
+  [&quot;qa&quot;, { message: &quot;Two spaces&quot; }],
+  [&quot;entity&quot;, {}],
+  [&quot;segmentation&quot;, {}],
+  [&quot;alignment&quot;, {}],
+  [&quot;annotation&quot;, {}],
+  [&quot;language&quot;, { lang: &quot;la&quot; }],
+] as const;
+const everyKind = {
+  format: &quot;markdown&quot;,
+  stats: { layers: 0, groups: 0, blocks: kinds.length, data: 0, media: 0, runs: 0 },
+  root: kinds.map(([type, props], i) =&gt; ({
+    kind: &quot;block&quot;,
+    id: `k${i}`,
+    source: [text(`Invite every partner to the ${type} portal.`)],
+    overlays: [{ type, side: &quot;source&quot;, spans: [{ range: span(0, 13, 20), props }] }],
+  })),
+} as unknown as ContentTree;
+
+/**
+ * Every kind of mark on the white page a document has by default. The page
+ * stays white in a dark app, so a mark takes the ink of the page and never one
+ * picked for the theme.
+ */
+export const OnThePage: Story = {
+  render: () =&gt; (
+    &lt;div className=&quot;flex max-w-xl flex-col gap-4 p-4&quot;&gt;
+      &lt;FormatPreview tree={everyKind} /&gt;
+      &lt;FormatPreview tree={tree} /&gt;
+    &lt;/div&gt;
+  ),
+};
 </code></pre></div>
     </div>
         </div>
@@ -35357,6 +35392,23 @@ export const TurnedOff: Story = {
               <div class="hint">The same document for a host that turns the marks off.</div>
               <pre><code>const TurnedOff = () =&gt; (
   &lt;FormatPreview tree={tree} surface=&quot;app&quot; annotations={false} className=&quot;max-w-xl p-4&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On The Page</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every kind of mark on the white page a document has by default. The page
+stays white in a dark app, so a mark takes the ink of the page and never one
+picked for the theme.</div>
+              <pre><code>const OnThePage = () =&gt; (
+  &lt;div className=&quot;flex max-w-xl flex-col gap-4 p-4&quot;&gt;
+    &lt;FormatPreview tree={everyKind} /&gt;
+    &lt;FormatPreview tree={tree} /&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -76839,7 +76891,7 @@ export const Compare: Story = {
       <div class="badges">
         <label for="c-error-49-preview-marks-in-a-document-err" class="badge err as-toggle">API error</label>
         <label for="c-error-49-preview-marks-in-a-document-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-49-preview-marks-in-a-document-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-49-preview-marks-in-a-document-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -76995,6 +77047,41 @@ export const TurnedOff: Story = {
     &lt;FormatPreview tree={tree} surface=&quot;app&quot; annotations={false} className=&quot;max-w-xl p-4&quot; /&gt;
   ),
 };
+
+const kinds = [
+  [&quot;term&quot;, {}],
+  [&quot;qa&quot;, word],
+  [&quot;qa&quot;, { message: &quot;Two spaces&quot; }],
+  [&quot;entity&quot;, {}],
+  [&quot;segmentation&quot;, {}],
+  [&quot;alignment&quot;, {}],
+  [&quot;annotation&quot;, {}],
+  [&quot;language&quot;, { lang: &quot;la&quot; }],
+] as const;
+const everyKind = {
+  format: &quot;markdown&quot;,
+  stats: { layers: 0, groups: 0, blocks: kinds.length, data: 0, media: 0, runs: 0 },
+  root: kinds.map(([type, props], i) =&gt; ({
+    kind: &quot;block&quot;,
+    id: `k${i}`,
+    source: [text(`Invite every partner to the ${type} portal.`)],
+    overlays: [{ type, side: &quot;source&quot;, spans: [{ range: span(0, 13, 20), props }] }],
+  })),
+} as unknown as ContentTree;
+
+/**
+ * Every kind of mark on the white page a document has by default. The page
+ * stays white in a dark app, so a mark takes the ink of the page and never one
+ * picked for the theme.
+ */
+export const OnThePage: Story = {
+  render: () =&gt; (
+    &lt;div className=&quot;flex max-w-xl flex-col gap-4 p-4&quot;&gt;
+      &lt;FormatPreview tree={everyKind} /&gt;
+      &lt;FormatPreview tree={tree} /&gt;
+    &lt;/div&gt;
+  ),
+};
 </code></pre></div>
     </div>
         </div>
@@ -77041,6 +77128,23 @@ export const TurnedOff: Story = {
               <div class="hint">The same document for a host that turns the marks off.</div>
               <pre><code>const TurnedOff = () =&gt; (
   &lt;FormatPreview tree={tree} surface=&quot;app&quot; annotations={false} className=&quot;max-w-xl p-4&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On The Page</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every kind of mark on the white page a document has by default. The page
+stays white in a dark app, so a mark takes the ink of the page and never one
+picked for the theme.</div>
+              <pre><code>const OnThePage = () =&gt; (
+  &lt;div className=&quot;flex max-w-xl flex-col gap-4 p-4&quot;&gt;
+    &lt;FormatPreview tree={everyKind} /&gt;
+    &lt;FormatPreview tree={tree} /&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
