@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,f as n,n as r,t as i}from"./useBaseQuery-Ar0Zhhl5.js";function a(e,n){return r(e,t,n)}function o(){return(o=e((()=>{i(),n()})))()}export{a as n,o as t};
