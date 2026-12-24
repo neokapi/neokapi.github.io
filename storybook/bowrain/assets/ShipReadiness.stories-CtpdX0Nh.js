@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{It as t,Lt as n}from"./iframe-DYWiCunl.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{_ as i,r as a,t as o}from"./fixtures-sCdT046l.js";var s,c,l,u,d,f;function p(){return(p=e((()=>{n(),a(),s=r(),c={title:`Components/ShipReadiness`,component:t,tags:[`autodocs`],args:{onOpenLanguage:()=>{}},decorators:[e=>s.jsx(`div`,{style:{maxWidth:560,padding:24},children:s.jsx(e,{})})]},l={args:{localeStats:i.locale_stats}},u={args:{localeStats:o.locale_stats}},d={args:{localeStats:i.locale_stats.slice(0,1)}},f=[`Default`,`WithComplianceRates`,`SingleLanguage`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: { localeStats: shipStateDashboardStats.locale_stats },
+}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: { localeStats: complianceDashboardStats.locale_stats },
+}`,...u.parameters?.docs?.source},description:{story:`With how much of each language keeps to the project's rules.`,...u.parameters?.docs?.description}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { localeStats: shipStateDashboardStats.locale_stats.slice(0, 1) },
+}`,...d.parameters?.docs?.source}}}})))()}p();export{l as Default,d as SingleLanguage,u as WithComplianceRates,f as __namedExportsOrder,c as default};
