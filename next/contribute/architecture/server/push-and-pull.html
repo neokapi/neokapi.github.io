@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Push, pull and the sync tree | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/server/push-and-pull"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Push, pull and the sync tree | neokapi"><meta data-rh="true" name="description" content="Architecture decision: how a checkout and a server exchange a project. A push compares the checkout&#x27;s scan with the server&#x27;s tree, uploads content-addressed chunks and commits one manifest. The manifest contains content, declared context, decisions, terms and context operations. A pull reads translations and decisions back in pages and writes them through the pull gate."><meta data-rh="true" property="og:description" content="Architecture decision: how a checkout and a server exchange a project. A push compares the checkout&#x27;s scan with the server&#x27;s tree, uploads content-addressed chunks and commits one manifest. The manifest contains content, declared context, decisions, terms and context operations. A pull reads translations and decisions back in pages and writes them through the pull gate."><meta data-rh="true" name="keywords" content="push,pull,sync tree,record hash,scope,manifest,chunk,ingest,freshness ref,compare-and-swap,pull gate,last known,release tag,server protocol,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/server/push-and-pull"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/server/push-and-pull" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/push-and-pull" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Architecture Decisions","item":"https://neokapi.github.io/next/contribute/architecture/index"},{"@type":"ListItem","position":2,"name":"Server","item":"https://neokapi.github.io/next/contribute/architecture/server"},{"@type":"ListItem","position":3,"name":"Push, pull and the sync tree","item":"https://neokapi.github.io/next/contribute/architecture/server/push-and-pull"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.32db3c8b.css">
-<script src="/next/assets/js/runtime~main.0a915499.js" defer="defer"></script>
-<script src="/next/assets/js/main.96734aa7.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.c03bcbc8.js" defer="defer"></script>
+<script src="/next/assets/js/main.3ab71046.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -107,7 +107,7 @@ failure. The checkout records nothing, and the next push checks again.</li>
 push sends the same content again.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_K7IN" id="what-a-push-carries">Push contents<a href="#what-a-push-carries" class="hash-link" aria-label="Direct link to Push contents" title="Direct link to Push contents" translate="no">​</a></h3>
-<table><thead><tr><th>Part</th><th>Contents</th><th>Specified in</th></tr></thead><tbody><tr><td>Content</td><td>The changed blocks, with runs, overlays and skeleton, and the base of each</td><td>This AD, <a href="#concurrent-edits" class="">Concurrent edits</a></td></tr><tr><td>Scope and tree</td><td>The paths the push covers, and every item read within them with its block keys</td><td><a href="#the-scope" class="">The scope</a></td></tr><tr><td>Block property keys</td><td>The property keys this checkout&#x27;s readers emit</td><td><a href="#the-scope" class="">The scope</a></td></tr><tr><td>Declared context</td><td>The recipe&#x27;s collections, their coordinates and resolved governance, when the context hash differs</td><td><a class="" href="/next/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a></td></tr><tr><td>Decisions</td><td>The project&#x27;s decision record</td><td><a href="#verdicts" class="">Verdicts</a>, <a class="" href="/next/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></td></tr><tr><td>Edition writes</td><td>The origin of each translation: its source basis and its writer</td><td><a class="" href="/next/contribute/architecture/surfaces/context-centric-review#a-push-carries-decisions-the-venue-settles-them">The review model</a></td></tr><tr><td>Terms</td><td>Ordinary concept edits, applied directly, and governed ones as one proposal for review</td><td><a class="" href="/next/contribute/architecture/context/terms">Terms</a></td></tr><tr><td>Context operations</td><td>The log segments the server lacks, including any governance write, which carries the recipe&#x27;s project settings (converge policy, <code>translate_after</code>, target and frozen languages, term rules) and the commit the recipe was read from</td><td><a class="" href="/next/contribute/architecture/context/context-operations#governance-writes">Context operations</a>, <a class="" href="/next/contribute/architecture/context/context-store-and-graph#hosted-venue-governance">the context store and graph</a></td></tr><tr><td>Expected ref</td><td>The governance components the checkout last observed</td><td><a href="#guards" class="">Guards</a></td></tr></tbody></table>
+<table><thead><tr><th>Part</th><th>Contents</th><th>Specified in</th></tr></thead><tbody><tr><td>Content</td><td>The changed blocks, with runs, overlays and skeleton</td><td>This AD, <a href="#concurrent-edits" class="">Concurrent edits</a></td></tr><tr><td>Scope and tree</td><td>The paths the push covers, and every item read within them with its block keys</td><td><a href="#the-scope" class="">The scope</a></td></tr><tr><td>Block property keys</td><td>The property keys this checkout&#x27;s readers emit</td><td><a href="#the-scope" class="">The scope</a></td></tr><tr><td>Declared context</td><td>The recipe&#x27;s collections, their coordinates and resolved governance, when the context hash differs</td><td><a class="" href="/next/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a></td></tr><tr><td>Decisions</td><td>The project&#x27;s decision record</td><td><a href="#verdicts" class="">Verdicts</a>, <a class="" href="/next/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></td></tr><tr><td>Edition writes</td><td>The origin of each translation: its source basis and its writer</td><td><a class="" href="/next/contribute/architecture/surfaces/context-centric-review#a-push-carries-decisions-the-venue-settles-them">The review model</a></td></tr><tr><td>Terms</td><td>Ordinary concept edits, applied directly, and governed ones as one proposal for review</td><td><a class="" href="/next/contribute/architecture/context/terms">Terms</a></td></tr><tr><td>Context operations</td><td>The log segments the server lacks, including any governance write, which carries the recipe&#x27;s project settings (converge policy, <code>translate_after</code>, target and frozen languages, term rules) and the commit the recipe was read from</td><td><a class="" href="/next/contribute/architecture/context/context-operations#governance-writes">Context operations</a>, <a class="" href="/next/contribute/architecture/context/context-store-and-graph#hosted-venue-governance">the context store and graph</a></td></tr><tr><td>Expected ref</td><td>The governance components the checkout last observed</td><td><a href="#guards" class="">Guards</a></td></tr></tbody></table>
 <p>The server applies all parts in the push&#x27;s transaction, or none of them. A
 push that contains decisions, writes, terms or context operations commits even
 when no block changed.</p>
@@ -238,9 +238,6 @@ the push writes. On a mismatch it returns 409 <code>governance_moved</code> with
 name of the changed component. The checkout pulls and pushes again (<a class="" href="/next/contribute/architecture/context/freshness#compare-and-swap-per-component">Freshness and the composite ref</a>).</li>
 <li class=""><strong>A part is unsupported.</strong> If the server did not list a part at init, the
 checkout itself rejects a push that contains it.</li>
-<li class=""><strong>The checkout sends no bases.</strong> A checkout older than
-<a href="#concurrent-edits" class="">concurrent edits</a> cannot say what it changed, so the
-server refuses its content push at init and asks for a newer kapi.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_K7IN" id="writes-during-a-push">Other writes during a push<a href="#writes-during-a-push" class="hash-link" aria-label="Direct link to Other writes during a push" title="Direct link to Other writes during a push" translate="no">​</a></h3>
 <p>A push holds its stream from its first write until it ends. A review decision,
@@ -254,60 +251,91 @@ their work again.</p>
 <p>The status a review decision sets and the record of the decision are stored
 together or not at all.</p>
 <h3 class="anchor anchorTargetStickyNavbar_K7IN" id="concurrent-edits">Concurrent edits<a href="#concurrent-edits" class="hash-link" aria-label="Direct link to Concurrent edits" title="Direct link to Concurrent edits" translate="no">​</a></h3>
-<p>A block can change in two places between two syncs. A person edits a
-translation or a property in the web editor, a reviewer&#x27;s source fix is
-applied on the server, and meanwhile a checkout edits the same file. The push
-must neither replace the server&#x27;s change nor drop the checkout&#x27;s.</p>
-<p><strong>The base.</strong> For each block, kapi keeps the version of it that the checkout
-and the server last agreed on: the block as the last applied push stored it,
-with the translations the last pull or push brought. It keeps the fields the
-merge compares, not a copy of the file. The base belongs to one server,
-project and stream, and lives in the checkout&#x27;s work store. It is never
-committed. A pull records the base of every block it reads, and an applied
-push records the base of every block it sent. A block the server does not
-hold needs no base, because the push overwrites nothing. The server refuses a
-pushed block that it holds and that comes without a base, as in a checkout
-that never pulled, and asks for a pull first. The pull records the bases, and
-the next push goes through as usual, so a block without a base never reaches
-the merge.</p>
-<p><strong>What the server does.</strong> A push carries, with each block it changes, that
-block&#x27;s base. Inside the push&#x27;s transaction, under the stream&#x27;s lock, the
-server compares the base with what it holds:</p>
-<table><thead><tr><th>The server holds</th><th>Outcome</th></tr></thead><tbody><tr><td>the block, and the push sends no base for it</td><td>The block is refused, with a request to pull first. The push&#x27;s other blocks land.</td></tr><tr><td>the base</td><td>Only the checkout changed the block. The pushed version lands.</td></tr><tr><td>the pushed version</td><td>Both sides made the same change. Nothing changes.</td></tr><tr><td>something else</td><td>Both sides changed the block. The server merges the two changes.</td></tr></tbody></table>
-<p>A merge compares each field of the block with the base on both sides. A field
-that changed on one side takes that side&#x27;s value. A field that changed on
-both sides to the same value takes it. A field that changed on both sides to
-different values is a <strong>clash</strong>: the server keeps its own value for that
-field, records a conflict, and lands every other field of the block.</p>
-<table><thead><tr><th>Field</th><th>Merged as</th></tr></thead><tbody><tr><td>The source text with its inline codes</td><td>one value, compared by source revision</td></tr><tr><td>The block&#x27;s name, and its type</td><td>one value each</td></tr><tr><td>Each property</td><td>one value per key; derived locators and the server&#x27;s own stamps are not merged</td></tr><tr><td>Each translation</td><td>one value per language, compared by revision</td></tr><tr><td>Removal</td><td>a block the push removes and the server changed since the base is kept, as a clash</td></tr></tbody></table>
-<p>A translation&#x27;s status and the decision on it are not merged here. The
-<a href="#verdicts" class="">verdict rules</a> judge them.</p>
-<p><strong>What the push reports.</strong> The push response names, for each block it merged,
-the fields that took the server&#x27;s value, and, for each clash, the block, the
-field and the conflict, refused with <code>RefusedConcurrentEdit</code>. A clash does not fail the push, and <code>kapi push</code> exits
-zero. The next pull brings the server&#x27;s values of the merged fields. A
-translation goes through the <a href="#the-pull-gate" class="">pull gate</a> as any translation
-does. A source field goes through
-<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>, as a local edit of the
-file would. kapi then moves the block&#x27;s base to the version the file now
-holds. A field with an open conflict keeps the checkout&#x27;s value in its file,
-and its base stays where it was. The pull and <code>kapi status</code> list the block as
-in conflict, with a link to the review queue.</p>
-<p><strong>Conflicts in the review queue.</strong> A conflict holds the server&#x27;s value and
-the pushed value of one field of one block, the base where the server&#x27;s
-history has it, and who pushed it and when. It appears in the project&#x27;s review queue
-(<a class="" href="/next/contribute/architecture/surfaces/context-centric-review">the review model</a>). A person who may
-change that field (a source editor for the source text, name, type and
-properties; a reviewer of the language for a translation) resolves it by
-keeping one value or writing a third. The resolution is an ordinary edit, with
-its author in the block&#x27;s history, and the next pull brings it to every
-checkout. A later push that changes the field again updates the open
-conflict&#x27;s pushed value rather than opening another.</p>
-<p><strong>Older clients.</strong> A kapi older than this rule sends no bases. The server
-refuses its content push at init with a message to update kapi, rather than
-apply it without the check. Its pull is unchanged. A kapi that knows the rule
-refuses to push to a server that does not list it at init, with a message
-that the server needs an update. Neither side keeps the previous behaviour.</p>
+<p>The source text of a block can change in two places between two syncs. A
+reviewer corrects it on the server, and meanwhile the file still holds the old
+text, or somebody edited it there too. A push must neither replace the
+server&#x27;s change nor drop the file&#x27;s.</p>
+<p><strong>The base.</strong> For each block of a stream, the server records the version its
+file held in the last push that read the file. That version is the base. Two
+rules follow from it:</p>
+<ul>
+<li class="">A base is the version the <em>file</em> holds, never the version the server holds. A
+pull that does not write the server&#x27;s text into the file leaves the base where
+it was. Otherwise a file that is only behind would read as a file somebody
+edited, and the next push would undo the correction.</li>
+<li class="">The base is the server&#x27;s to keep. A push from a fresh clone or a build runner
+is judged like one from the checkout that pushed last, because both read the
+same files. A push names no base, so a kapi of any version gets the same
+answer.</li>
+</ul>
+<p><strong>What the server does.</strong> Inside the push&#x27;s transaction, under the stream&#x27;s
+lock, the server compares three versions of the source text with its inline
+codes: the one the file holds now, the one it stores, and the base.</p>
+<table><thead><tr><th>The file holds</th><th>The server stores</th><th>Outcome</th></tr></thead><tbody><tr><td>the stored text</td><td>any text</td><td>Nothing changes. The two sides agree, and the text becomes the base.</td></tr><tr><td>any text</td><td>the base</td><td>Only the file changed, or nobody did. The file&#x27;s text lands and becomes the base.</td></tr><tr><td>the base</td><td>another text</td><td>Only the server changed. The stored text stays, and the push reports the block as kept.</td></tr><tr><td>another text</td><td>another text</td><td>Both changed. The stored text stays, and the server opens a <strong>conflict</strong> that holds the file&#x27;s text.</td></tr><tr><td>no such block</td><td>the base</td><td>The block is removed.</td></tr><tr><td>no such block</td><td>another text</td><td>The block stays, and the server opens a conflict that asks whether to remove it.</td></tr></tbody></table>
+<p>The rest of the push lands in every case: a conflict holds back one text and
+does not fail the push. The block&#x27;s name, type, declared properties and place
+follow the file. The <a href="#verdicts" class="">verdict rules</a> judge the block&#x27;s translations.</p>
+<p><code>kapi push --force</code> sends every block again and is judged by the same table.</p>
+<p><strong>The translations of a block whose stored text stays.</strong> The file&#x27;s translations
+were made and approved beside the file&#x27;s text. None of them counts as made or
+approved for the stored one:</p>
+<ul>
+<li class="">A translation the server holds stays, with its approval, if it was made or
+approved for the stored text.</li>
+<li class="">Any other pushed translation lands as made for the file&#x27;s text, unapproved.</li>
+<li class="">A decision that names no source text is recorded for the file&#x27;s text. It
+never replaces a verdict given for the stored one.</li>
+</ul>
+<p><strong>A block without a base.</strong> A block stored before the server kept bases has
+none. The server then reads the block&#x27;s history. If the last change of its
+source was an edit on the server, the stored text stays, and a file that holds
+another text opens a conflict, because the server cannot tell whether the file
+changed too. If the last change was a push, the stored text counts as the base.
+The history of edits must therefore outlive the first push after that.</p>
+<p><strong>A conflict.</strong> A block has at most one open conflict. It names the two texts,
+who pushed the file&#x27;s, and when. A person who may edit the source text answers
+it by keeping the server&#x27;s text, taking the file&#x27;s, or writing a third. For a
+block the file no longer has, the answer keeps the block or removes it, and its
+translations go with it. An answer moves the base to the text the file holds, so
+a push that repeats that text does not ask again.</p>
+<p>Every answer is held to the rules of an edit of that block&#x27;s source, the one
+that keeps the server&#x27;s text too, because it discards what the file says. A
+restricted or published block keeps its own rules. A member sees the conflicts
+they can answer, and no others. An answer that changes the block is an edit with
+its author. Two rules differ, because an answer settles what a push brought:</p>
+<ul>
+<li class="">It is taken in a collection whose source is edited in the repository, where
+the server refuses any other edit of it.</li>
+<li class="">The file&#x27;s text lands with its findings, as the push would have landed it. A
+text the person writes is held to the checks.</li>
+</ul>
+<p>The edit and the answer are one transaction. An answer holds for the two texts
+the person read: if either changed, it is refused and nothing is written. The
+server&#x27;s text reaches the file with a pull, and the file keeps its own until
+then.</p>
+<p>An open conflict changes without an answer in two ways:</p>
+<ul>
+<li class="">A later push that carries another text updates it.</li>
+<li class="">A push whose file holds the server&#x27;s text, or the base again, ends it.</li>
+</ul>
+<p>Conflicts wait in the project&#x27;s review queue
+(<a class="" href="/next/contribute/architecture/surfaces/context-centric-review">the review model</a>).</p>
+<p><strong>Bringing the correction to the file.</strong> A pull compares the file with the base.
+If the file still holds the base, nobody edited it, and the pull may write the
+server&#x27;s text into it through
+<a class="" href="/next/contribute/architecture/engine/the-change-contract">the change contract</a>. If it holds another
+text, the file has an edit of its own. The pull leaves the file alone, and the
+next push opens the conflict.</p>
+<p><strong>Streams.</strong> Each stream keeps its own bases. A new stream copies its parent&#x27;s,
+because its files start as the parent&#x27;s. A merge of streams moves content and
+leaves the parent&#x27;s bases alone, because the parent&#x27;s files did not change. A
+<a class="" href="/next/contribute/architecture/server/streams-and-previews#preview-streams">preview stream</a> that still stores its
+parent&#x27;s text takes the change request&#x27;s text without a conflict. The
+correction on the parent meets the change when the change itself is pushed
+there. Two branches of a repository that push to one stream in turn share its
+bases, so each push reads the other branch&#x27;s text as an edit of the file. The
+last push wins, as with any two pushes, and a correction made on the server
+stays through both.</p>
 <h3 class="anchor anchorTargetStickyNavbar_K7IN" id="verdicts">Verdicts<a href="#verdicts" class="hash-link" aria-label="Direct link to Verdicts" title="Direct link to Verdicts" translate="no">​</a></h3>
 <p>The server is authoritative for the changes it accepts
 (<a class="" href="/next/contribute/architecture/context/block-state-and-decisions#a-venue-is-authoritative-for-what-it-accepts">Block state and the decision record</a>).
@@ -543,6 +571,6 @@ checkout changes content locally before it pushes.</li>
 <h2 class="anchor anchorTargetStickyNavbar_K7IN" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/server/server-wire#push">The server protocol wire</a>: the tree, ref, push and pull routes and their bodies, context objects and assets.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/push-and-pull.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Server protocol</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/server/streams-and-previews"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Streams and previews</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#identity-on-the-wire" class="table-of-contents__link toc-highlight">Identity in the protocol</a></li><li><a href="#the-tree" class="table-of-contents__link toc-highlight">The tree</a></li><li><a href="#the-push" class="table-of-contents__link toc-highlight">The push</a></li><li><a href="#what-a-push-carries" class="table-of-contents__link toc-highlight">Push contents</a></li><li><a href="#the-scope" class="table-of-contents__link toc-highlight">Scope</a></li><li><a href="#recorded-marks" class="table-of-contents__link toc-highlight">Notes and marks on a sentence</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Retired items</a></li><li><a href="#guards" class="table-of-contents__link toc-highlight">Guards</a></li><li><a href="#writes-during-a-push" class="table-of-contents__link toc-highlight">Other writes during a push</a></li><li><a href="#concurrent-edits" class="table-of-contents__link toc-highlight">Concurrent edits</a></li><li><a href="#verdicts" class="table-of-contents__link toc-highlight">Verdicts</a></li><li><a href="#the-pull" class="table-of-contents__link toc-highlight">The pull</a></li><li><a href="#the-pull-gate" class="table-of-contents__link toc-highlight">Pull gate</a></li><li><a href="#pull-levels" class="table-of-contents__link toc-highlight">Pull levels</a></li><li><a href="#shared-context" class="table-of-contents__link toc-highlight">Shared context</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-24 13:27 UTC · db51776</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/push-and-pull.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Server protocol</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/server/streams-and-previews"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Streams and previews</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#identity-on-the-wire" class="table-of-contents__link toc-highlight">Identity in the protocol</a></li><li><a href="#the-tree" class="table-of-contents__link toc-highlight">The tree</a></li><li><a href="#the-push" class="table-of-contents__link toc-highlight">The push</a></li><li><a href="#what-a-push-carries" class="table-of-contents__link toc-highlight">Push contents</a></li><li><a href="#the-scope" class="table-of-contents__link toc-highlight">Scope</a></li><li><a href="#recorded-marks" class="table-of-contents__link toc-highlight">Notes and marks on a sentence</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Retired items</a></li><li><a href="#guards" class="table-of-contents__link toc-highlight">Guards</a></li><li><a href="#writes-during-a-push" class="table-of-contents__link toc-highlight">Other writes during a push</a></li><li><a href="#concurrent-edits" class="table-of-contents__link toc-highlight">Concurrent edits</a></li><li><a href="#verdicts" class="table-of-contents__link toc-highlight">Verdicts</a></li><li><a href="#the-pull" class="table-of-contents__link toc-highlight">The pull</a></li><li><a href="#the-pull-gate" class="table-of-contents__link toc-highlight">Pull gate</a></li><li><a href="#pull-levels" class="table-of-contents__link toc-highlight">Pull levels</a></li><li><a href="#shared-context" class="table-of-contents__link toc-highlight">Shared context</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li><li><a href="#implementation-notes" class="table-of-contents__link toc-highlight">Implementation notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-24 13:47 UTC · b26c268</div></div></div></footer></div>
 </body>
 </html>
