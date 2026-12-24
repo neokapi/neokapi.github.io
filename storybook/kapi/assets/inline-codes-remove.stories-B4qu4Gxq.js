@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{od as t}from"./iframe-C8KGkT49.js";import{a as n,i as r}from"./schema-story-DlQ13U8L.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Text Processing/Inline Codes Remove`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`inline-codes-remove`,source:`builtIn`})},s=[`NativeConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  name: "Configuration",
-  render: () => <ToolConfig schemaName="inline-codes-remove" source="builtIn" />,
-}`,...o.parameters?.docs?.source}}}})))()}c();export{o as NativeConfig,s as __namedExportsOrder,a as default};
