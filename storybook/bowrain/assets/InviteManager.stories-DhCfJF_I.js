@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{At as t,jt as n}from"./iframe-am7bXCRR.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{n as i,r as a}from"./decorators-xe5E_BFG.js";import{_ as o,a as s,g as c}from"./fixtures-G0lSjCr6.js";var l,u,d,f,p,m;function h(){return(h=e((()=>{n(),i(),s(),l=r(),u={title:`Workspace/Access/InviteManager`,component:t,tags:[`autodocs`],decorators:[a,e=>l.jsx(`div`,{style:{maxWidth:800,padding:24},children:l.jsx(e,{})})]},d={args:{workspace:c}},f={args:{workspace:c,sendsEmail:!1}},p={args:{workspace:o}},m=[`OwnerView`,`ServerSendsNoEmails`,`ViewerHidden`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { workspace: sampleWorkspace },
+}`,...d.parameters?.docs?.source},description:{story:`Owner view with full access.`,...d.parameters?.docs?.description}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { workspace: sampleWorkspace, sendsEmail: false },
+}`,...f.parameters?.docs?.source},description:{story:`A server that sends no emails: the invitation is a link to copy.`,...f.parameters?.docs?.description}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { workspace: viewerWorkspace },
+}`,...p.parameters?.docs?.source},description:{story:`Viewer — component returns null since role is not owner/admin.`,...p.parameters?.docs?.description}}}})))()}h();export{d as OwnerView,f as ServerSendsNoEmails,p as ViewerHidden,m as __namedExportsOrder,u as default};

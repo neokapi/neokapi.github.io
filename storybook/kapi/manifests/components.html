@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1326 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">186/1326 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">206/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1327 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">187/1327 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -44933,7 +44933,7 @@ export const Compare: Story = {
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -44942,9 +44942,9 @@ export const Compare: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PointCard</h2>
       <div class="badges">
-        <label for="c-185-review-pointcard-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-185-review-pointcard-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-185-review-pointcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-185-review-pointcard-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-185-review-pointcard-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
         
         
       </div>
@@ -44978,13 +44978,18 @@ export const Compare: Story = {
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/review/index.ts::PointCard</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
 
 defaultOpen?: boolean
+
+/**
+ * Writes a term&#39;s rendering where the reader is typing. Absent while they are not.
+ */
+onInsertTerm?: (rendering: string) =&gt; void
 
 point?: ReviewPoint
 
@@ -45055,6 +45060,47 @@ voiceScore?: number</code></pre>
   /&gt;
 &lt;/div&gt;;</code></pre>
               
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">While the reader writes: a term&#39;s translation and a name can be inserted</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const WhileWriting = () =&gt; &lt;div className=&quot;w-[28rem]&quot;&gt;
+  &lt;PointCard
+    point={{
+      ref: &quot;retail/web&quot;,
+      default: false,
+      path: &quot;content/checkout/en.json&quot;,
+      collection: &quot;Product UI&quot;,
+      coordinates: { product: &quot;kapimart&quot;, channel: &quot;web&quot;, brand: &quot;northsea&quot; },
+      voice: {
+        name: &quot;Kapimart retail&quot;,
+        source: &quot;pack:retail&quot;,
+        guide:
+          &quot;Voice profile (personality: precise, plain; formality: neutral; use active voice). &quot; +
+          &quot;Tone guidance: say what the product does for the reader, in their words. &quot; +
+          &#39;Never use these terms (use the replacement): &quot;cart&quot; → &quot;basket&quot;; &quot;sign in&quot; → &quot;log in&quot;.&#39;,
+      },
+      term_rules: [
+        { term: &quot;cart&quot;, replacement: &quot;basket&quot;, severity: &quot;major&quot;, note: &quot;The store&#39;s own word.&quot; },
+        { term: &quot;sign in&quot;, replacement: &quot;log in&quot;, severity: &quot;minor&quot; },
+        { term: &quot;checkout&quot;, replacement: &quot;pay&quot; },
+        { term: &quot;Kapimart&quot;, do_not_translate: true },
+      ],
+      terms_total: 40,
+      profiles: [{ name: &quot;retail&quot;, state: &quot;active&quot;, valid_from: &quot;2026-01-01&quot; }],
+      notes: [&quot;The channel was derived from the collection&#39;s channel.&quot;],
+    }}
+    termHits={[...platformRows.termHits, { term: &quot;Kapi Mart&quot;, keep: true }]}
+    voiceScore={62}
+    voiceBar={90}
+    onInsertTerm={() =&gt; {}}
+  /&gt;
+&lt;/div&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `platformRows` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
