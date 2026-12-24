@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{cd as t}from"./iframe-BAYgvBvH.js";import{a as n,i as r}from"./schema-story-BSCU3oFo.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Conversion/RTF Conversion`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`r-t-f-conversion`,source:`bridge`})},s=[`OkapiConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Configuration",
+  render: () => <ToolConfig schemaName="r-t-f-conversion" source="bridge" />,
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as OkapiConfig,s as __namedExportsOrder,a as default};

@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{cd as t}from"./iframe-BAYgvBvH.js";import{a as n,n as r}from"./schema-story-BSCU3oFo.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Formats/Data/CSV Format`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`csv`,source:`builtIn`})},s=[`NativeConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Configuration",
+  render: () => <FormatConfig schemaName="csv" source="builtIn" />,
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as NativeConfig,s as __namedExportsOrder,a as default};

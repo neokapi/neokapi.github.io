@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Hd as t,Vd as n,cd as r}from"./iframe-BAYgvBvH.js";import{n as i,t as a}from"./FlowTemplateLibrary-bWw8CGKy.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=r(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Flow Editor/FlowTemplateLibrary`,component:a,tags:[`autodocs`],args:{onSelect:s(),onDismiss:s()},decorators:[e=>o.jsx(`div`,{style:{height:600,overflow:`auto`},children:o.jsx(e,{})})]},l={},u={args:{onDismiss:void 0}},d=[`Default`,`WithoutDismiss`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    onDismiss: undefined,
+  },
+}`,...u.parameters?.docs?.source}}}})))()}f();export{l as Default,u as WithoutDismiss,d as __namedExportsOrder,c as default};
