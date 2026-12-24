@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">33/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">177/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">19/1245 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">130/1245 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">33/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">176/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">19/1245 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">130/1245 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -34644,7 +34644,7 @@ import { fn } from 'storybook/test';</code></pre>
   id="components-openindesktop"
   class="card 
   no-error
-  has-info
+  no-info
   no-story-error
   no-story-warning
   
@@ -34655,8 +34655,8 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> OpenInDesktop</h2>
       <div class="badges">
-        <label for="c-159-components-openindesktop-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-159-components-openindesktop-info" class="badge info as-toggle">1 info</label>
+        <label for="c-159-components-openindesktop-props" class="badge ok as-toggle">2 prop types</label>
+        
         <label for="c-159-components-openindesktop-stories" class="badge ok as-toggle">1 story</label>
         
         
@@ -34664,13 +34664,15 @@ import { fn } from 'storybook/test';</code></pre>
     </div>
     <div class="meta" title="../packages/ui/src/stories/components/OpenInDesktop.stories.tsx">components-openindesktop · ../packages/ui/src/stories/components/OpenInDesktop.stories.tsx</div>
     
-    
+    <div class="hint">Offers to open the page in Bowrain Desktop, which opens the same address. The
+address can hold the words of a sentence, so it stays out of the markup, which
+a session recording stores.</div>
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-159-components-openindesktop-info" class="tg tg-info" type="checkbox" hidden />
+  
   <input id="c-159-components-openindesktop-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
@@ -34679,27 +34681,21 @@ import { fn } from 'storybook/test';</code></pre>
   <div class="panels">
     
     
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
     
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/OpenInDesktop.tsx::OpenInDesktop</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>projectId: string
+            <pre><code>className?: string
 
-serverURL: string
-
-workspaceSlug: string</code></pre>
+/**
+ * The address of the page the app opens, on the server that serves it.
+ */
+page: string</code></pre>
           </div>
         </div>
     
@@ -34723,11 +34719,7 @@ workspaceSlug: string</code></pre>
               
               
               <pre><code>const Default = () =&gt; (
-  &lt;OpenInDesktop
-    projectId=&quot;proj-1&quot;
-    serverURL=&quot;http://localhost:8080&quot;
-    workspaceSlug=&quot;acme&quot;
-  /&gt;
+  &lt;OpenInDesktop page=&quot;http://localhost:8080/acme/content?project=proj-1&quot; /&gt;
 );</code></pre>
               
             </div>
@@ -40928,17 +40920,17 @@ onUploadFiles: (files: File[]) =&gt; void
 onUploadToCollection?: (collectionId: string, files: File[]) =&gt; void
 
 /**
+ * The address of this page. Given, the &quot;Open in Bowrain Desktop&quot; banner opens it there.
+ */
+page?: string
+
+/**
  * Given, a row opens the file&#39;s preview instead of an editor, and the editors
  * are reached from the preview&#39;s own actions.
  */
 preview?: ItemPreviewBinding
 
-project: ProjectInfo
-
-/**
- * When set, shows &quot;Open in Bowrain Desktop&quot; banner with deep link.
- */
-serverMode?: { serverURL: string; workspaceSlug: string; }</code></pre>
+project: ProjectInfo</code></pre>
           </div>
         </div>
     
@@ -41098,18 +41090,18 @@ import { fn } from 'storybook/test';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">With Server Mode</span>
+                <span class="ex-name">With Desktop Banner</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const WithServerMode = () =&gt; (
+              <pre><code>const WithDesktopBanner = () =&gt; (
   &lt;ProjectView
     project={sampleProject}
     onOpenFile={fn()}
     onUploadFiles={fn()}
     onRemoveFile={fn()}
-    serverMode={{ serverURL: &quot;https://bowrain.example.com&quot;, workspaceSlug: &quot;demo&quot; }}
+    page=&quot;https://bowrain.example.com/demo/content?project=proj-1&quot;
     onCreateCollection={fn()}
     onEditCollection={fn()}
     onDeleteCollection={fn()}
