@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CLirA-am.js";e();
