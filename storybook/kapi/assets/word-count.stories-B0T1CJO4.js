@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{bd as t}from"./iframe-Csv0B7Ym.js";import{a as n,i as r}from"./schema-story-Docz7tPg.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Analysis/Word Count`,parameters:{layout:`padded`}},o={name:`Okapi Configuration`,render:()=>i.jsx(r,{schemaName:`word-count`,source:`bridge`})},s=[`OkapiConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Okapi Configuration",
+  render: () => <ToolConfig schemaName="word-count" source="bridge" />,
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as OkapiConfig,s as __namedExportsOrder,a as default};
