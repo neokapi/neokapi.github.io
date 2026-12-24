@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{n as r,t as i}from"./StreamEditDialog-BIfJ1j5j.js";import{a,o}from"./fixtures-DPA2k3u5.js";var s,c,l,u;function d(){return(d=e((()=>{n(),r(),o(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Streams/StreamEditDialog`,component:i,tags:[`autodocs`]},l={args:{stream:a,onSubmit:s(),onClose:s(),open:!0}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
-  args: { stream: featureStream, onSubmit: fn(), onClose: fn(), open: true },
-}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};
