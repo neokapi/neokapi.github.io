@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Kt as t,qt as n}from"./iframe-f2iU2TrD.js";import{n as r,t as i}from"./runtime-DrI35A4S.js";import{t as a}from"./jsx-runtime-tLXMZmm6.js";import{_ as o,a as s}from"./fixtures-YGqCkKc3.js";var c,l,u,d,f,p,m,h,g;function _(){return(_=e((()=>{i(),n(),s(),c=a(),r(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Workspace/Access/AccountMenu`,component:t,tags:[`autodocs`],decorators:[e=>c.jsx(`div`,{style:{padding:24},children:c.jsx(e,{})})]},d={args:{user:o,onSignOut:l(),onSettings:l()}},f={args:{user:o,onSignOut:l(),variant:`icon`,status:`online`}},p={args:{user:o,onSignOut:l(),variant:`icon`,status:`offline`}},m={args:{user:o,onSignOut:l(),variant:`sidebar`,onSettings:l()}},h={args:{user:o,onSignOut:l(),variant:`sidebar`,collapsed:!0}},g=[`Default`,`IconVariant`,`IconOffline`,`SidebarVariant`,`SidebarCollapsed`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), onSettings: fn() },
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "icon", status: "online" },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "icon", status: "offline" },
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "sidebar", onSettings: fn() },
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  args: { user: sampleUser, onSignOut: fn(), variant: "sidebar", collapsed: true },
+}`,...h.parameters?.docs?.source}}}})))()}_();export{d as Default,p as IconOffline,f as IconVariant,h as SidebarCollapsed,m as SidebarVariant,g as __namedExportsOrder,u as default};

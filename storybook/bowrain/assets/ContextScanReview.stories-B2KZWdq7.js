@@ -1,0 +1,45 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,T as n}from"./iframe-f2iU2TrD.js";import{n as r,t as i}from"./runtime-DrI35A4S.js";import{t as a}from"./jsx-runtime-tLXMZmm6.js";import{a as o,i as s,n as c,r as l}from"./decorators-DqiR70hQ.js";var u,d,f,p,m,h,g,_;function v(){return(v=e((()=>{i(),t(),c(),s(),u=a(),r(),{fn:d}=__STORYBOOK_MODULE_TEST__,f={title:`Context Scan/ContextScanReview`,component:n,tags:[`autodocs`],decorators:[l,e=>u.jsx(`div`,{style:{maxWidth:1100,padding:24},children:u.jsx(e,{})})]},p={args:{draft:o,onApproved:d(),onRegenerate:d()}},m={args:{draft:{...o,truncated:!0},onApproved:d(),onRegenerate:d()}},h={args:{draft:{...o,artefacts:[]},onApproved:d(),onRegenerate:d()}},g={args:{draft:{...o,axes:[{axis:`product_line`,values:[`cloud`,`desktop`],evidence:[`Cloud plans start at…`,`Download the desktop app`],confidence:.84},{axis:`market`,values:[`emea`,`japan`],evidence:[`Prices shown in EUR for EMEA customers`],confidence:.61}]},onApproved:d(),onRegenerate:d()}},_=[`CompletedDraft`,`TruncatedCorpus`,`NoVoiceProposed`,`AxesDiscovered`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: {
+    draft: sampleContextScanDraft,
+    onApproved: fn(),
+    onRegenerate: fn(),
+  },
+}`,...p.parameters?.docs?.source},description:{story:`A completed draft with confidence, attribution, terms, and the live tester.`,...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: {
+    draft: { ...sampleContextScanDraft, truncated: true },
+    onApproved: fn(),
+    onRegenerate: fn(),
+  },
+}`,...m.parameters?.docs?.source},description:{story:`A truncated corpus notes that the draft rests on a sample.`,...m.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  args: {
+    draft: { ...sampleContextScanDraft, artefacts: [] },
+    onApproved: fn(),
+    onRegenerate: fn(),
+  },
+}`,...h.parameters?.docs?.source},description:{story:`A scan can finish having proposed nothing — an empty or unreadable corpus is
+the usual cause. The surface says so rather than rendering an editor full of
+blank fields that looks like a loaded draft.`,...h.parameters?.docs?.description}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: {
+    draft: {
+      ...sampleContextScanDraft,
+      axes: [
+        {
+          axis: "product_line",
+          values: ["cloud", "desktop"],
+          evidence: ["Cloud plans start at…", "Download the desktop app"],
+          confidence: 0.84,
+        },
+        {
+          axis: "market",
+          values: ["emea", "japan"],
+          evidence: ["Prices shown in EUR for EMEA customers"],
+          confidence: 0.61,
+        },
+      ],
+    },
+    onApproved: fn(),
+    onRegenerate: fn(),
+  },
+}`,...g.parameters?.docs?.source},description:{story:`A corpus that varies. The axes card names the dimensions the scan found and
+what it would propose for the recipe; the voice below is what governs at the
+point they describe.`,...g.parameters?.docs?.description}}}})))()}v();export{g as AxesDiscovered,p as CompletedDraft,h as NoVoiceProposed,m as TruncatedCorpus,_ as __namedExportsOrder,f as default};

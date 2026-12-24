@@ -1,0 +1,19 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{U as t,W as n}from"./iframe-f2iU2TrD.js";import{n as r,t as i}from"./runtime-DrI35A4S.js";import{a,p as o,r as s}from"./fixtures-YGqCkKc3.js";var c,l,u,d,f;function p(){return(p=e((()=>{i(),n(),a(),r(),{fn:c}=__STORYBOOK_MODULE_TEST__,l={title:`Streams/StreamMergeDialog`,component:t,tags:[`autodocs`]},u={args:{result:o,streamName:`feature/translations`,parentName:`main`,onConfirm:c(),onClose:c(),open:!0}},d={args:{result:s,streamName:`feature/translations`,parentName:`main`,onConfirm:c(),onClose:c(),open:!0}},f=[`WithChanges`,`NoChanges`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    result: sampleMergeResult,
+    streamName: "feature/translations",
+    parentName: "main",
+    onConfirm: fn(),
+    onClose: fn(),
+    open: true,
+  },
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: {
+    result: emptyMergeResult,
+    streamName: "feature/translations",
+    parentName: "main",
+    onConfirm: fn(),
+    onClose: fn(),
+    open: true,
+  },
+}`,...d.parameters?.docs?.source}}}})))()}p();export{d as NoChanges,u as WithChanges,f as __namedExportsOrder,l as default};
