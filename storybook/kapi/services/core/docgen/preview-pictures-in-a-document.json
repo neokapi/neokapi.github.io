@@ -1,0 +1,14 @@
+{
+  "components": {
+    "preview-pictures-in-a-document": {
+      "id": "preview-pictures-in-a-document",
+      "path": "../packages/ui/src/stories/preview/DocumentPictures.stories.tsx",
+      "name": "Picturesinadocument",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n../packages/ui/src/stories/preview/DocumentPictures.stories.tsx: (6:0)\n> 6 | const meta: Meta = {\n    | ^\n\n../packages/ui/src/stories/preview/DocumentPictures.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport DocumentViewer from \"../../components/preview/DocumentViewer\";\nimport FormatPreview from \"../../components/preview/FormatPreview\";\nimport { ofTheWeb, withMedia } from \"./pictures\";\n\nconst meta: Meta = {\n  title: \"Preview/Pictures in a document\",\n  parameters: {\n    docs: {\n      description: {\n        component:\n          \"A preview requests nothing a document names. A picture on the web shows its text, and one that holds its own bytes is drawn.\",\n      },\n    },\n  },\n};\n\nexport default meta;\ntype Story = StoryObj;\n\n/** One picture on the web, and one that holds its own bytes. */\nexport const OnTheWebAndItsOwn: Story = {\n  render: () => <FormatPreview tree={ofTheWeb} className=\"max-w-xl p-4\" />,\n};\n\n/** The host answers for the address, and the picture is drawn. */\nexport const ResolvedByTheHost: Story = {\n  render: () => (\n    <FormatPreview\n      tree={ofTheWeb}\n      className=\"max-w-xl p-4\"\n      resolveImage={() =>\n        `data:image/svg+xml,${encodeURIComponent(\n          '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"48\"><rect width=\"120\" height=\"48\" fill=\"#b45309\"/></svg>',\n        )}`\n      }\n    />\n  ),\n};\n\n/** A picture file whose own address is on the web. */\nexport const PictureFileOnTheWeb: Story = {\n  render: () => (\n    <DocumentViewer\n      filename=\"harbour\"\n      tree={withMedia(\"image/png\")}\n      defaultTab=\"media\"\n      className=\"max-w-xl\"\n    />\n  ),\n};\n\n/** A film whose own address is on the web. */\nexport const FilmOnTheWeb: Story = {\n  render: () => (\n    <DocumentViewer\n      filename=\"harbour\"\n      tree={withMedia(\"video/mp4\")}\n      defaultTab=\"media\"\n      className=\"max-w-xl\"\n    />\n  ),\n};\n"
+      }
+    }
+  }
+}

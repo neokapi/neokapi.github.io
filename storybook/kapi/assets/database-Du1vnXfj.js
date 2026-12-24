@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Xl as t,Zl as n}from"./iframe-Bxp_Aolt.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`database`,size:24,node:[[`ellipse`,{cx:`12`,cy:`5`,rx:`9`,ry:`3`,key:`msslwz`}],[`path`,{d:`M3 5v14a9 3 0 0 0 18 0V5`,key:`aqi0yr`}],[`path`,{d:`M3 12a9 3 0 0 0 18 0`,key:`115u2b`}]]}).node,i=t(r)})))()}export{a as n,i as t};
