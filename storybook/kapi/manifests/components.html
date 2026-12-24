@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">205/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1321 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">181/1321 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/303 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">205/303 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1322 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">181/1322 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -16094,7 +16094,7 @@ reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 /**
  * What the reader can do with the text at the place, for a host that takes changes.
  */
-renderPlace?: (at: PlaceText) =&gt; PlaceParts | undefined
+renderPlace?: (at: PlaceText, next: NextText) =&gt; PlaceParts | undefined
 
 /**
  * The revision the text had when the place was recorded. The view says at the
@@ -30053,7 +30053,7 @@ export const OkapiConfig: Story = {
       <div class="badges">
         <label for="c-109-editor-core-inlinecodeeditor-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-109-editor-core-inlinecodeeditor-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-109-editor-core-inlinecodeeditor-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -30100,7 +30100,8 @@ Enter saves, Escape cancels.</div>
 autoFocus?: boolean = true
 
 /**
- * When true, hides the tag palette and preview for compact inline editing.
+ * Editing in place: the codes that are missing from the text, instead of the
+ * palette of all of them, and no preview.
  */
 compact?: boolean
 
@@ -30248,6 +30249,25 @@ import { fn } from 'storybook/test';</code></pre>
     initialCodedText={simpleBoldCodedText}
     initialSpans={simpleBoldSpans}
     sourceSpans={simpleBoldSpans}
+    onSave={fn()}
+    onCancel={fn()}
+    compact
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Missing Codes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Editing in place: what the original holds and the text does not is a row of buttons.</div>
+              <pre><code>const MissingCodes = () =&gt; (
+  &lt;InlineCodeEditor
+    initialCodedText=&quot;Les hjelpesidene&quot;
+    initialSpans={[]}
+    sourceSpans={richSpans}
     onSave={fn()}
     onCancel={fn()}
     compact
@@ -40607,7 +40627,8 @@ import { fn } from 'storybook/test';</code></pre>
     
     <div class="hint">The text at the place of a document. A member edits it there, suggests
 another wording of the original, and approves or rejects a translation. Enter
-opens the editor, and the keys on the buttons take the acts.</div>
+opens the editor, the keys on the buttons take the acts, and Save and next
+goes from one text to the next.</div>
     
   </div>
 
@@ -40626,8 +40647,8 @@ opens the editor, and the keys on the buttons take the acts.</div>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Page&quot; component.
-../packages/project-screens/src/stories/DocumentText.stories.tsx: (103:0)
-&gt; 103 | const meta: Meta&lt;typeof Page&gt; = {
+../packages/project-screens/src/stories/DocumentText.stories.tsx: (104:0)
+&gt; 104 | const meta: Meta&lt;typeof Page&gt; = {
       | ^
 
 ../packages/project-screens/src/stories/DocumentText.stories.tsx:
@@ -40731,7 +40752,8 @@ function Page({ rights, owner, access, edition, block = &quot;p3&quot; }: PagePr
 /**
  * The text at the place of a document. A member edits it there, suggests
  * another wording of the original, and approves or rejects a translation. Enter
- * opens the editor, and the keys on the buttons take the acts.
+ * opens the editor, the keys on the buttons take the acts, and Save and next
+ * goes from one text to the next.
  */
 const meta: Meta&lt;typeof Page&gt; = {
   title: &quot;Project screens/Document text&quot;,
@@ -41740,7 +41762,7 @@ reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 /**
  * What the reader can do with the text at the place, for a host that takes changes.
  */
-renderPlace?: (at: PlaceText) =&gt; PlaceParts | undefined
+renderPlace?: (at: PlaceText, next: NextText) =&gt; PlaceParts | undefined
 
 /**
  * The revision the text had when the place was recorded. The view says at the
@@ -89825,7 +89847,8 @@ import { makeAtlasFixture } from './fixtures';</code></pre>
     
     <div class="hint">The text at the place of a document. A member edits it there, suggests
 another wording of the original, and approves or rejects a translation. Enter
-opens the editor, and the keys on the buttons take the acts.</div>
+opens the editor, the keys on the buttons take the acts, and Save and next
+goes from one text to the next.</div>
     
   </div>
 
@@ -89844,8 +89867,8 @@ opens the editor, and the keys on the buttons take the acts.</div>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Page&quot; component.
-../packages/project-screens/src/stories/DocumentText.stories.tsx: (103:0)
-&gt; 103 | const meta: Meta&lt;typeof Page&gt; = {
+../packages/project-screens/src/stories/DocumentText.stories.tsx: (104:0)
+&gt; 104 | const meta: Meta&lt;typeof Page&gt; = {
       | ^
 
 ../packages/project-screens/src/stories/DocumentText.stories.tsx:
@@ -89949,7 +89972,8 @@ function Page({ rights, owner, access, edition, block = &quot;p3&quot; }: PagePr
 /**
  * The text at the place of a document. A member edits it there, suggests
  * another wording of the original, and approves or rejects a translation. Enter
- * opens the editor, and the keys on the buttons take the acts.
+ * opens the editor, the keys on the buttons take the acts, and Save and next
+ * goes from one text to the next.
  */
 const meta: Meta&lt;typeof Page&gt; = {
   title: &quot;Project screens/Document text&quot;,
