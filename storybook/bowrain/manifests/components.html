@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">33/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">176/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">19/1245 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">130/1245 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">33/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">176/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">26/1253 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">130/1253 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -15420,7 +15420,8 @@ autoFocus?: boolean = false
 compact?: boolean
 
 /**
- * The edition as the change service read it.
+ * The edition as the change service read it. A source text offers every code
+ * its `codes` list, those of another version of it included.
  */
 content: EditionContent
 
@@ -23167,9 +23168,9 @@ name: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormattedSourceDisplay</h2>
       <div class="badges">
-        <label for="c-98-editor-core-formattedsourcedisplay-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-98-editor-core-formattedsourcedisplay-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-98-editor-core-formattedsourcedisplay-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-98-editor-core-formattedsourcedisplay-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -23205,11 +23206,16 @@ select reads as its ICU spelling.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: ../../packages/editor/src/views/FormattedSourceDisplay.tsx::FormattedSourceDisplay</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * Marks what another text does not have, where two are read side by side.
+ */
+changed?: ChangedParts
+
+/**
  * Entity annotations to underline, positioned over the plain text. Optional:
  * a target cell has none, and a source cell shows them only where the surface
  * has loaded them.
@@ -23309,6 +23315,25 @@ import {
               
               <pre><code>const MarkdownFormatting = () =&gt; (
   &lt;FormattedSourceDisplay runs={mdFormattingRuns} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Changed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">What another version of the text does not have is marked: words and a code.</div>
+              <pre><code>const Changed = () =&gt; (
+  &lt;FormattedSourceDisplay
+    runs={[
+      { text: &quot;Your plan has &quot; },
+      { ph: { id: &quot;1&quot;, type: &quot;code:variable&quot;, data: &quot;{seats}&quot;, equiv: &quot;{seats}&quot; } },
+      { text: &quot; seats. Change the number when your team grows.&quot; },
+    ]}
+    changed={{ text: [{ start: 22, end: 39 }], codes: new Set([0]) }}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -41616,7 +41641,7 @@ testId?: string</code></pre>
       <div class="badges">
         <label for="c-191-review-queue-panes-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-191-review-queue-panes-stories" class="badge err as-toggle">17/17 story errors</label>
+        <label for="c-191-review-queue-panes-stories" class="badge err as-toggle">24/24 story errors</label>
         
         
       </div>
@@ -41644,8 +41669,8 @@ about it after that. An item that no single place holds says why in one line.</d
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (46:0)
-&gt; 46 | const meta: Meta = {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (53:0)
+&gt; 53 | const meta: Meta = {
      | ^
 
 ../packages/ui/src/stories/review/QueuePanes.stories.tsx:
@@ -41656,6 +41681,7 @@ import type { QueueEntry } from &quot;@neokapi/project-screens&quot;;
 import { readKapiMart } from &quot;@neokapi/project-screens/fixtures&quot;;
 import { ListDetailEmpty } from &quot;@neokapi/ui-primitives&quot;;
 import { ChangeDetail } from &quot;../../components/review/ChangeDetail&quot;;
+import { ConflictDetail } from &quot;../../components/review/ConflictDetail&quot;;
 import { CorrectionDetail } from &quot;../../components/review/CorrectionDetail&quot;;
 import { SourceDetail } from &quot;../../components/review/SourceDetail&quot;;
 import { TermDetail } from &quot;../../components/review/TermDetail&quot;;
@@ -41666,8 +41692,14 @@ import { emptyReviewContext, sampleProject } from &quot;../fixtures&quot;;
 import type { MockAdapter } from &quot;../mock-adapter&quot;;
 import {
   changeEntry,
+  conflictEntry,
+  conflictLong,
+  conflictRemoved,
+  conflictTexts,
+  conflictWithCodes,
   correctionEntry,
   morePlaces,
+  readConflict,
   sampleChange,
   sampleCorrection,
   sampleProposal,
@@ -41788,6 +41820,42 @@ export const SourceApproval: StoryObj = story(source(), {
   ],
 });
 
+const conflict = (of = conflictTexts) =&gt; (
+  &lt;ConflictDetail
+    {...acts}
+    read={readConflict(of)}
+    onOpenDocument={fn()}
+    entry={conflictEntry(of)}
+    project={sampleProject}
+  /&gt;
+);
+
+/** A text that changed in Bowrain and in its file. What differs is marked in both. */
+export const Conflict: StoryObj = story(conflict());
+
+export const ConflictDark: StoryObj = { ...dark, name: &quot;Conflict (dark)&quot;, ...Conflict };
+
+/** The texts name other variables, and the same words lead to another page. */
+export const ConflictCodes: StoryObj = story(conflict(conflictWithCodes));
+
+export const ConflictCodesDark: StoryObj = {
+  ...dark,
+  name: &quot;Conflict Codes (dark)&quot;,
+  ...ConflictCodes,
+};
+
+/** A long text that differs in a few words. */
+export const ConflictLong: StoryObj = story(conflict(conflictLong));
+
+/** The file no longer has the text. What removing it does stands under the button. */
+export const ConflictRemoved: StoryObj = story(conflict(conflictRemoved));
+
+export const ConflictRemovedDark: StoryObj = {
+  ...dark,
+  name: &quot;Conflict Removed (dark)&quot;,
+  ...ConflictRemoved,
+};
+
 const change = (over = {}) =&gt; (
   &lt;ChangeDetail
     {...acts}
@@ -41871,8 +41939,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (80:37)
-&gt; 80 | export const Translation: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (87:37)
+&gt; 87 | export const Translation: StoryObj = story(translation(), {
      |                                      ^</code></pre>
             </div>
             <div class="note err">
@@ -41898,8 +41966,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (87:42)
-&gt; 87 | export const TranslationFails: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (94:42)
+&gt; 94 | export const TranslationFails: StoryObj = story(translation(), {
      |                                           ^</code></pre>
             </div>
             <div class="note err">
@@ -41913,8 +41981,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (102:47)
-&gt; 102 | export const TranslationNotChecked: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (109:47)
+&gt; 109 | export const TranslationNotChecked: StoryObj = story(translation(), {
       |                                                ^</code></pre>
             </div>
             <div class="note err">
@@ -41928,8 +41996,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (110:41)
-&gt; 110 | export const TranslationBare: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (117:41)
+&gt; 117 | export const TranslationBare: StoryObj = story(
       |                                          ^</code></pre>
             </div>
             <div class="note err">
@@ -41943,8 +42011,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (117:47)
-&gt; 117 | export const TranslationNotAllowed: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (124:47)
+&gt; 124 | export const TranslationNotAllowed: StoryObj = story(translation(), {
       |                                                ^</code></pre>
             </div>
             <div class="note err">
@@ -41958,8 +42026,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (129:36)
-&gt; 129 | export const SourceText: StoryObj = story(source({ ...sourceEntry, place: shopPlace }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (136:36)
+&gt; 136 | export const SourceText: StoryObj = story(source({ ...sourceEntry, place: shopPlace }), {
       |                                     ^</code></pre>
             </div>
             <div class="note err">
@@ -41973,9 +42041,105 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (134:40)
-&gt; 134 | export const SourceApproval: StoryObj = story(source(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (141:40)
+&gt; 141 | export const SourceApproval: StoryObj = story(source(), {
       |                                         ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (158:34)
+&gt; 158 | export const Conflict: StoryObj = story(conflict());
+      |                                   ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Codes</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (163:39)
+&gt; 163 | export const ConflictCodes: StoryObj = story(conflict(conflictWithCodes));
+      |                                        ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Codes (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Long</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (172:38)
+&gt; 172 | export const ConflictLong: StoryObj = story(conflict(conflictLong));
+      |                                       ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Removed</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (175:41)
+&gt; 175 | export const ConflictRemoved: StoryObj = story(conflict(conflictRemoved));
+      |                                          ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Removed (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -41988,8 +42152,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (150:32)
-&gt; 150 | export const Change: StoryObj = story(change(), { getChangeset: async () =&gt; sampleChange });
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (193:32)
+&gt; 193 | export const Change: StoryObj = story(change(), { getChangeset: async () =&gt; sampleChange });
       |                                 ^</code></pre>
             </div>
             <div class="note err">
@@ -42015,8 +42179,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (155:35)
-&gt; 155 | export const ChangeOwn: StoryObj = story(change({ own: true }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (198:35)
+&gt; 198 | export const ChangeOwn: StoryObj = story(change({ own: true }), {
       |                                    ^</code></pre>
             </div>
             <div class="note err">
@@ -42030,8 +42194,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (160:40)
-&gt; 160 | export const ChangeApproved: StoryObj = story(change(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (203:40)
+&gt; 203 | export const ChangeApproved: StoryObj = story(change(), {
       |                                         ^</code></pre>
             </div>
             <div class="note err">
@@ -42045,8 +42209,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (165:42)
-&gt; 165 | export const ChangeNotAllowed: StoryObj = story(change(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (208:42)
+&gt; 208 | export const ChangeNotAllowed: StoryObj = story(change(), {
       |                                           ^</code></pre>
             </div>
             <div class="note err">
@@ -42060,8 +42224,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (176:30)
-&gt; 176 | export const Term: StoryObj = story(term, {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (219:30)
+&gt; 219 | export const Term: StoryObj = story(term, {
       |                               ^</code></pre>
             </div>
             <div class="note err">
@@ -42075,8 +42239,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (182:33)
-&gt; 182 | export const TermOwn: StoryObj = story(term, {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (225:33)
+&gt; 225 | export const TermOwn: StoryObj = story(term, {
       |                                  ^</code></pre>
             </div>
             <div class="note err">
@@ -42090,8 +42254,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (198:34)
-&gt; 198 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (241:34)
+&gt; 241 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
       |                                   ^</code></pre>
             </div>
             <div class="note err">
@@ -42105,8 +42269,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (203:43)
-&gt; 203 | export const WordRuleNoProject: StoryObj = story(correction());
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (246:43)
+&gt; 246 | export const WordRuleNoProject: StoryObj = story(correction());
       |                                            ^</code></pre>
             </div>
           
@@ -42115,7 +42279,14 @@ export const WordRuleNoProject: StoryObj = story(correction());
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { ChangeDetail, CorrectionDetail, SourceDetail, TermDetail, TranslationDetail } from '@neokapi/ui';
+                <pre><code>import {
+  ChangeDetail,
+  ConflictDetail,
+  CorrectionDetail,
+  SourceDetail,
+  TermDetail,
+  TranslationDetail,
+} from '@neokapi/ui';
 import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
               </div>
           
@@ -50437,7 +50608,7 @@ Red row for errors (missing tags, unpaired tags), yellow for warnings (extra tag
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TargetCellEditor</h2>
       <div class="badges">
-        <label for="c-234-editor-core-targetcelleditor-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-234-editor-core-targetcelleditor-props" class="badge ok as-toggle">11 prop types</label>
         
         <label for="c-234-editor-core-targetcelleditor-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -50473,7 +50644,7 @@ Enter saves, Escape cancels.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">10 prop types</span>
+              <span class="badge ok">11 prop types</span>
             </div>
             <pre><code>Component: ../../packages/ui/src/index.ts::InlineCodeEditor</code></pre>
             <pre><code>Props:</code></pre>
@@ -50505,6 +50676,12 @@ initialSpans: SpanInfo[]
  * keystroke behave as if the translator were typing English.
  */
 locale?: string
+
+/**
+ * The codes to offer, where a person may write more than the content is held
+ * to. `sourceSpans` when left out.
+ */
+offeredSpans?: SpanInfo[] = sourceSpans
 
 onCancel: () =&gt; void
 
@@ -66739,7 +66916,7 @@ export const FilmOnTheWeb: Story = {
       <div class="badges">
         <label for="c-error-13-review-queue-panes-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-error-13-review-queue-panes-stories" class="badge err as-toggle">17/17 story errors</label>
+        <label for="c-error-13-review-queue-panes-stories" class="badge err as-toggle">24/24 story errors</label>
         
         
       </div>
@@ -66767,8 +66944,8 @@ about it after that. An item that no single place holds says why in one line.</d
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (46:0)
-&gt; 46 | const meta: Meta = {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (53:0)
+&gt; 53 | const meta: Meta = {
      | ^
 
 ../packages/ui/src/stories/review/QueuePanes.stories.tsx:
@@ -66779,6 +66956,7 @@ import type { QueueEntry } from &quot;@neokapi/project-screens&quot;;
 import { readKapiMart } from &quot;@neokapi/project-screens/fixtures&quot;;
 import { ListDetailEmpty } from &quot;@neokapi/ui-primitives&quot;;
 import { ChangeDetail } from &quot;../../components/review/ChangeDetail&quot;;
+import { ConflictDetail } from &quot;../../components/review/ConflictDetail&quot;;
 import { CorrectionDetail } from &quot;../../components/review/CorrectionDetail&quot;;
 import { SourceDetail } from &quot;../../components/review/SourceDetail&quot;;
 import { TermDetail } from &quot;../../components/review/TermDetail&quot;;
@@ -66789,8 +66967,14 @@ import { emptyReviewContext, sampleProject } from &quot;../fixtures&quot;;
 import type { MockAdapter } from &quot;../mock-adapter&quot;;
 import {
   changeEntry,
+  conflictEntry,
+  conflictLong,
+  conflictRemoved,
+  conflictTexts,
+  conflictWithCodes,
   correctionEntry,
   morePlaces,
+  readConflict,
   sampleChange,
   sampleCorrection,
   sampleProposal,
@@ -66911,6 +67095,42 @@ export const SourceApproval: StoryObj = story(source(), {
   ],
 });
 
+const conflict = (of = conflictTexts) =&gt; (
+  &lt;ConflictDetail
+    {...acts}
+    read={readConflict(of)}
+    onOpenDocument={fn()}
+    entry={conflictEntry(of)}
+    project={sampleProject}
+  /&gt;
+);
+
+/** A text that changed in Bowrain and in its file. What differs is marked in both. */
+export const Conflict: StoryObj = story(conflict());
+
+export const ConflictDark: StoryObj = { ...dark, name: &quot;Conflict (dark)&quot;, ...Conflict };
+
+/** The texts name other variables, and the same words lead to another page. */
+export const ConflictCodes: StoryObj = story(conflict(conflictWithCodes));
+
+export const ConflictCodesDark: StoryObj = {
+  ...dark,
+  name: &quot;Conflict Codes (dark)&quot;,
+  ...ConflictCodes,
+};
+
+/** A long text that differs in a few words. */
+export const ConflictLong: StoryObj = story(conflict(conflictLong));
+
+/** The file no longer has the text. What removing it does stands under the button. */
+export const ConflictRemoved: StoryObj = story(conflict(conflictRemoved));
+
+export const ConflictRemovedDark: StoryObj = {
+  ...dark,
+  name: &quot;Conflict Removed (dark)&quot;,
+  ...ConflictRemoved,
+};
+
 const change = (over = {}) =&gt; (
   &lt;ChangeDetail
     {...acts}
@@ -66994,8 +67214,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (80:37)
-&gt; 80 | export const Translation: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (87:37)
+&gt; 87 | export const Translation: StoryObj = story(translation(), {
      |                                      ^</code></pre>
             </div>
             <div class="note err">
@@ -67021,8 +67241,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (87:42)
-&gt; 87 | export const TranslationFails: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (94:42)
+&gt; 94 | export const TranslationFails: StoryObj = story(translation(), {
      |                                           ^</code></pre>
             </div>
             <div class="note err">
@@ -67036,8 +67256,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (102:47)
-&gt; 102 | export const TranslationNotChecked: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (109:47)
+&gt; 109 | export const TranslationNotChecked: StoryObj = story(translation(), {
       |                                                ^</code></pre>
             </div>
             <div class="note err">
@@ -67051,8 +67271,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (110:41)
-&gt; 110 | export const TranslationBare: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (117:41)
+&gt; 117 | export const TranslationBare: StoryObj = story(
       |                                          ^</code></pre>
             </div>
             <div class="note err">
@@ -67066,8 +67286,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (117:47)
-&gt; 117 | export const TranslationNotAllowed: StoryObj = story(translation(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (124:47)
+&gt; 124 | export const TranslationNotAllowed: StoryObj = story(translation(), {
       |                                                ^</code></pre>
             </div>
             <div class="note err">
@@ -67081,8 +67301,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (129:36)
-&gt; 129 | export const SourceText: StoryObj = story(source({ ...sourceEntry, place: shopPlace }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (136:36)
+&gt; 136 | export const SourceText: StoryObj = story(source({ ...sourceEntry, place: shopPlace }), {
       |                                     ^</code></pre>
             </div>
             <div class="note err">
@@ -67096,9 +67316,105 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (134:40)
-&gt; 134 | export const SourceApproval: StoryObj = story(source(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (141:40)
+&gt; 141 | export const SourceApproval: StoryObj = story(source(), {
       |                                         ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (158:34)
+&gt; 158 | export const Conflict: StoryObj = story(conflict());
+      |                                   ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Codes</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (163:39)
+&gt; 163 | export const ConflictCodes: StoryObj = story(conflict(conflictWithCodes));
+      |                                        ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Codes (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Long</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (172:38)
+&gt; 172 | export const ConflictLong: StoryObj = story(conflict(conflictLong));
+      |                                       ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Removed</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (175:41)
+&gt; 175 | export const ConflictRemoved: StoryObj = story(conflict(conflictRemoved));
+      |                                          ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Conflict Removed (dark)</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Could not generate snippet without component name.</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -67111,8 +67427,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (150:32)
-&gt; 150 | export const Change: StoryObj = story(change(), { getChangeset: async () =&gt; sampleChange });
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (193:32)
+&gt; 193 | export const Change: StoryObj = story(change(), { getChangeset: async () =&gt; sampleChange });
       |                                 ^</code></pre>
             </div>
             <div class="note err">
@@ -67138,8 +67454,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (155:35)
-&gt; 155 | export const ChangeOwn: StoryObj = story(change({ own: true }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (198:35)
+&gt; 198 | export const ChangeOwn: StoryObj = story(change({ own: true }), {
       |                                    ^</code></pre>
             </div>
             <div class="note err">
@@ -67153,8 +67469,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (160:40)
-&gt; 160 | export const ChangeApproved: StoryObj = story(change(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (203:40)
+&gt; 203 | export const ChangeApproved: StoryObj = story(change(), {
       |                                         ^</code></pre>
             </div>
             <div class="note err">
@@ -67168,8 +67484,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (165:42)
-&gt; 165 | export const ChangeNotAllowed: StoryObj = story(change(), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (208:42)
+&gt; 208 | export const ChangeNotAllowed: StoryObj = story(change(), {
       |                                           ^</code></pre>
             </div>
             <div class="note err">
@@ -67183,8 +67499,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (176:30)
-&gt; 176 | export const Term: StoryObj = story(term, {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (219:30)
+&gt; 219 | export const Term: StoryObj = story(term, {
       |                               ^</code></pre>
             </div>
             <div class="note err">
@@ -67198,8 +67514,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (182:33)
-&gt; 182 | export const TermOwn: StoryObj = story(term, {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (225:33)
+&gt; 225 | export const TermOwn: StoryObj = story(term, {
       |                                  ^</code></pre>
             </div>
             <div class="note err">
@@ -67213,8 +67529,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (198:34)
-&gt; 198 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (241:34)
+&gt; 241 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
       |                                   ^</code></pre>
             </div>
             <div class="note err">
@@ -67228,8 +67544,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (203:43)
-&gt; 203 | export const WordRuleNoProject: StoryObj = story(correction());
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (246:43)
+&gt; 246 | export const WordRuleNoProject: StoryObj = story(correction());
       |                                            ^</code></pre>
             </div>
           
@@ -67238,7 +67554,14 @@ export const WordRuleNoProject: StoryObj = story(correction());
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { ChangeDetail, CorrectionDetail, SourceDetail, TermDetail, TranslationDetail } from '@neokapi/ui';
+                <pre><code>import {
+  ChangeDetail,
+  ConflictDetail,
+  CorrectionDetail,
+  SourceDetail,
+  TermDetail,
+  TranslationDetail,
+} from '@neokapi/ui';
 import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
               </div>
           

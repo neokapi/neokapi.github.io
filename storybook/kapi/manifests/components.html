@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/302 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/302 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1308 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">174/1308 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/302 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/302 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1309 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">174/1309 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -16821,7 +16821,8 @@ autoFocus?: boolean = false
 compact?: boolean
 
 /**
- * The edition as the change service read it.
+ * The edition as the change service read it. A source text offers every code
+ * its `codes` list, those of another version of it included.
  */
 content: EditionContent
 
@@ -26063,9 +26064,9 @@ import { formatList, pluginDocs } from './_lib/reference-data';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormattedSourceDisplay</h2>
       <div class="badges">
-        <label for="c-91-editor-core-formattedsourcedisplay-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-91-editor-core-formattedsourcedisplay-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-91-editor-core-formattedsourcedisplay-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-91-editor-core-formattedsourcedisplay-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -26101,11 +26102,16 @@ select reads as its ICU spelling.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: ../packages/editor/src/views/FormattedSourceDisplay.tsx::FormattedSourceDisplay</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * Marks what another text does not have, where two are read side by side.
+ */
+changed?: ChangedParts
+
+/**
  * Entity annotations to underline, positioned over the plain text. Optional:
  * a target cell has none, and a source cell shows them only where the surface
  * has loaded them.
@@ -26205,6 +26211,25 @@ import {
               
               <pre><code>const MarkdownFormatting = () =&gt; (
   &lt;FormattedSourceDisplay runs={mdFormattingRuns} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Changed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">What another version of the text does not have is marked: words and a code.</div>
+              <pre><code>const Changed = () =&gt; (
+  &lt;FormattedSourceDisplay
+    runs={[
+      { text: &quot;Your plan has &quot; },
+      { ph: { id: &quot;1&quot;, type: &quot;code:variable&quot;, data: &quot;{seats}&quot;, equiv: &quot;{seats}&quot; } },
+      { text: &quot; seats. Change the number when your team grows.&quot; },
+    ]}
+    changed={{ text: [{ start: 22, end: 39 }], codes: new Set([0]) }}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -30119,7 +30144,7 @@ export const OkapiConfig: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InlineCodeEditor</h2>
       <div class="badges">
-        <label for="c-110-editor-core-inlinecodeeditor-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-110-editor-core-inlinecodeeditor-props" class="badge ok as-toggle">11 prop types</label>
         
         <label for="c-110-editor-core-inlinecodeeditor-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -30155,7 +30180,7 @@ Enter saves, Escape cancels.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">10 prop types</span>
+              <span class="badge ok">11 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/editor/InlineCodeEditor.tsx::InlineCodeEditor</code></pre>
             <pre><code>Props:</code></pre>
@@ -30187,6 +30212,12 @@ initialSpans: SpanInfo[]
  * keystroke behave as if the translator were typing English.
  */
 locale?: string
+
+/**
+ * The codes to offer, where a person may write more than the content is held
+ * to. `sourceSpans` when left out.
+ */
+offeredSpans?: SpanInfo[] = sourceSpans
 
 onCancel: () =&gt; void
 
