@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Qu as t,Zu as n}from"./iframe-BCjA6F7s.js";import{r,t as i}from"./useWailsEvent-oE6ozpMe.js";function a(e,n){let i=t();r(Array.isArray(e)?e:[e],()=>{for(let e of n)i.invalidateQueries({queryKey:e})})}function o(){return(o=e((()=>{n(),i()})))()}export{a as n,o as t};

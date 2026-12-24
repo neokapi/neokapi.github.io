@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{ad as t}from"./iframe-B91e4L02.js";import{a as n,n as r}from"./schema-story-tI5QKKWp.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Formats/Plain Text/Plain Text Filter (baseplaintext)`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`okf_baseplaintext`,source:`bridge`})},s=[`OkapiConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  name: "Configuration",
+  render: () => <FormatConfig schemaName="okf_baseplaintext" source="bridge" />,
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as OkapiConfig,s as __namedExportsOrder,a as default};
