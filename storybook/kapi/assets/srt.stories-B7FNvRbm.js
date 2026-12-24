@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Yu as t}from"./iframe-Cp3Wk-V6.js";import{a as n,n as r}from"./schema-story-BA5zKBDH.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Formats/Subtitle/SRT Subtitles`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`srt`,source:`builtIn`})},s=[`NativeConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  name: "Configuration",
-  render: () => <FormatConfig schemaName="srt" source="builtIn" />,
-}`,...o.parameters?.docs?.source}}}})))()}c();export{o as NativeConfig,s as __namedExportsOrder,a as default};

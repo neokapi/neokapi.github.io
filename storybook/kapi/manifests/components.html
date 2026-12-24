@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1268 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">150/1268 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">142/299 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">208/299 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1271 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">150/1271 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -11704,7 +11704,7 @@ selected: its operations and its runs in one list by time.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ContextHub</h2>
       <div class="badges">
-        <label for="c-42-components-contexthub-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-42-components-contexthub-props" class="badge ok as-toggle">10 prop types</label>
         <label for="c-42-components-contexthub-info" class="badge info as-toggle">1 info</label>
         <label for="c-42-components-contexthub-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -11740,7 +11740,7 @@ selected: its operations and its runs in one list by time.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: ../apps/kapi-desktop/frontend/src/components/ContextHub.tsx::ContextHub</code></pre>
             <pre><code>Props:</code></pre>
@@ -11775,6 +11775,11 @@ hasTargetLanguages?: boolean
  * Go to another view of the project: &quot;map&quot;, …
  */
 onNavigate?: (view: string) =&gt; void
+
+/**
+ * Open a document in the Reader.
+ */
+onOpenReader?: OpenReader
 
 /**
  * Open the explorer pinned at a point, e.g. from a check finding.
@@ -14055,9 +14060,9 @@ view?: &quot;table&quot; | &quot;code&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> DecideView</h2>
       <div class="badges">
-        <label for="c-51-project-screens-rules-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-51-project-screens-rules-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-51-project-screens-rules-stories" class="badge err as-toggle">2/20 story errors</label>
+        <label for="c-51-project-screens-rules-stories" class="badge err as-toggle">2/22 story errors</label>
         
         
       </div>
@@ -14067,7 +14072,8 @@ view?: &quot;table&quot; | &quot;code&quot;</code></pre>
     <div class="hint">Decide: each suggestion waiting for a person as one question. The list on
 the left holds one row per suggestion; the pane on the right asks the
 question `kapi rules` asks, with the evidence as its options, what keeping
-the picked one does, and Keep, Not a rule and Later.</div>
+the picked one does, Keep, Not a rule and Later, and each text a check then
+reports, read in its document.</div>
     
   </div>
 
@@ -14087,7 +14093,7 @@ the picked one does, and Keep, Not a rule and Later.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">17 prop types</span>
             </div>
             <pre><code>Component: ../packages/project-screens/src/DecideView.tsx::DecideView</code></pre>
             <pre><code>Props:</code></pre>
@@ -14158,7 +14164,12 @@ onOtherForm?: (d: RuleDecision, form: string) =&gt; void
 /**
  * What keeping a name with a typed form does. Absent states nothing for Other….
  */
-otherConsequence?: (d: RuleDecision, form: string) =&gt; string | undefined
+otherConsequence?: (d: RuleDecision, form: string) =&gt; RuleConsequence | undefined
+
+/**
+ * Reads a place in its document. Another function reads the place on screen again.
+ */
+passage: PassageRead
 
 /**
  * The questions, null while the first read is in flight.
@@ -14180,8 +14191,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../packages/project-screens/src/stories/Rules.stories.tsx: (185:10)
-&gt; 185 |   render: KeptBy.render,
+../packages/project-screens/src/stories/Rules.stories.tsx: (203:10)
+&gt; 203 |   render: KeptBy.render,
       |           ^</code></pre>
             </div>
             <div class="note err">
@@ -14195,8 +14206,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../packages/project-screens/src/stories/Rules.stories.tsx: (209:10)
-&gt; 209 |   render: KeptByGrouped.render,
+../packages/project-screens/src/stories/Rules.stories.tsx: (227:10)
+&gt; 227 |   render: KeptByGrouped.render,
       |           ^</code></pre>
             </div>
           
@@ -14208,9 +14219,11 @@ view: RulesDecideView | null</code></pre>
                 <pre><code>import { DecideScreen, DecideView, KeptRulesView } from '@neokapi/project-screens';
 import {
   DECIDE_VIEW,
+  readKapiMart,
   NAME_VIEW,
   WORD_VIEW,
   DECIDE_IDS,
+  SEVERAL_VIEW,
   EMPTY_DECIDE_VIEW,
   LONG_VIEW,
   PROPOSED_VIEW,
@@ -14231,6 +14244,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const ManyQuestions = () =&gt; (
   &lt;DecideView
     view={DECIDE_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14248,6 +14262,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const ManyQuestionsDark = () =&gt; (
   &lt;DecideView
     view={DECIDE_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14265,6 +14280,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const NameWithForms = () =&gt; (
   &lt;DecideView
     view={NAME_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14282,6 +14298,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const NameWithFormsDark = () =&gt; (
   &lt;DecideView
     view={NAME_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14299,6 +14316,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const YesOrNoRule = () =&gt; (
   &lt;DecideView
     view={WORD_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14316,6 +14334,44 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const YesOrNoRuleDark = () =&gt; (
   &lt;DecideView
     view={WORD_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Note</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A note, which no check reads: the text it was written about.</div>
+              <pre><code>const Note = () =&gt; (
+  &lt;DecideView
+    view={DECIDE_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+    defaultSelected={`suggested:${DECIDE_IDS.tone}`}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Place Not Known</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The document says the sentence more than once, so no place is shown.</div>
+              <pre><code>const PlaceNotKnown = () =&gt; (
+  &lt;DecideView
+    view={SEVERAL_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14333,6 +14389,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Disagreement = () =&gt; (
   &lt;DecideView
     view={DECIDE_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14351,6 +14408,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const NothingToDecide = () =&gt; (
   &lt;DecideView
     view={EMPTY_DECIDE_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14368,6 +14426,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const NothingToDecideDark = () =&gt; (
   &lt;DecideView
     view={EMPTY_DECIDE_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14385,6 +14444,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const LongContent = () =&gt; (
   &lt;DecideView
     view={LONG_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14402,6 +14462,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Proposed = () =&gt; (
   &lt;DecideView
     view={PROPOSED_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14419,6 +14480,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Assigned = () =&gt; (
   &lt;DecideView
     view={ASSIGNED_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14439,6 +14501,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const AssignedDark = () =&gt; (
   &lt;DecideView
     view={ASSIGNED_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -14459,6 +14522,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const AssignedToMe = () =&gt; (
   &lt;DecideView
     view={ASSIGNED_VIEW}
+    passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
     navigate={fn()}
@@ -40365,9 +40429,9 @@ parts: Record&lt;string, PartSnapshotSet&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PassageView</h2>
       <div class="badges">
-        <label for="c-165-preview-passage-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-165-preview-passage-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-165-preview-passage-stories" class="badge ok as-toggle">25 stories · 2 incomplete</label>
+        <label for="c-165-preview-passage-stories" class="badge ok as-toggle">26 stories · 2 incomplete</label>
         
         
       </div>
@@ -40400,7 +40464,7 @@ and the keyboard&#39;s focus.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">12 prop types</span>
+              <span class="badge ok">13 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/passage/index.ts::PassageView</code></pre>
             <pre><code>Props:</code></pre>
@@ -40464,7 +40528,13 @@ rev?: string
  * Scroll the page to the place when the view opens. On for a whole document,
  * and off for a container, which opens beside the thing that led to it.
  */
-reveal?: boolean</code></pre>
+reveal?: boolean
+
+/**
+ * Says how far the text at the place has come: written, reviewed, approved. On
+ * unless a screen turns it off because it asks about something else there.
+ */
+showStatus?: boolean = true</code></pre>
           </div>
         </div>
     
@@ -40476,7 +40546,7 @@ reveal?: boolean</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Input, Label, PassageAt, PassageView } from '@neokapi/ui-primitives';
+                <pre><code>import { Button, Input, Label, PassageAt, PassagePlaces, PassageView } from '@neokapi/ui-primitives';
 import {
   guide,
   translated,
@@ -40876,6 +40946,28 @@ while the text is read, a place that is gone, and a reading that failed.</div>
     &lt;PassageAt at={guide.ref} read={blockGone} onOpenDocument={() =&gt; {}} /&gt;
     &lt;PassageAt at={guide.ref} read={offline} /&gt;
   &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Several Places</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Three places read one at a time, where a list names more of them than it holds.</div>
+              <pre><code>const SeveralPlaces = () =&gt; (
+  &lt;PassagePlaces
+    label=&quot;What becomes a finding&quot;
+    places={[&quot;doc-p3&quot;, &quot;doc-p9&quot;, &quot;doc-p21&quot;].map((block) =&gt; ({
+      doc: guide.ref.doc,
+      block,
+      words: &quot;The person on duty&quot;,
+    }))}
+    total={4046}
+    read={readStep}
+    onOpenDocument={() =&gt; {}}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -46795,6 +46887,9 @@ fixingAll?: boolean
  */
 fixingID?: string
 
+/**
+ * The block to open at, by its id or by the key an address names it by.
+ */
 focusBlockID?: string
 
 navigate: (target: ScreenTarget) =&gt; void
@@ -54881,7 +54976,7 @@ import {
   VENUE_NEVER_SYNCED_VIEW,
   VENUE_UNREACHABLE_VIEW,
 } from './fixtures/sharing';
-import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokapi/project-screens/fixtures';</code></pre>
+import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES, readKapiMart } from '@neokapi/project-screens/fixtures';</code></pre>
               </div>
           
           
@@ -54902,6 +54997,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -54924,6 +55020,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -54946,6 +55043,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -54968,6 +55066,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -54990,6 +55089,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -55012,6 +55112,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -55034,6 +55135,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -55056,6 +55158,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
     contextOnly
   /&gt;
@@ -62313,7 +62416,7 @@ source?: &quot;venue&quot; | &quot;local&quot; = &quot;local&quot;</code></pre>
                 </div>
                 <pre><code>import { VenuePreviewSheet } from '../components/VenuePreviewSheet';
 import { fn } from 'storybook/test';
-import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokapi/project-screens/fixtures';</code></pre>
+import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES, readKapiMart } from '@neokapi/project-screens/fixtures';</code></pre>
               </div>
           
           
@@ -62334,6 +62437,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -62356,6 +62460,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -62378,6 +62483,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
     defaultTab=&quot;rules&quot;
   /&gt;
@@ -62401,6 +62507,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
     defaultTab=&quot;rules&quot;
   /&gt;
@@ -62424,6 +62531,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
   /&gt;
 );</code></pre>
@@ -62446,6 +62554,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
       actorName: (actor) =&gt; actor.name || (actor.kind === &quot;person&quot; ? &quot;Mira Holt&quot; : undefined),
     }}
     source=&quot;venue&quot;
@@ -62473,6 +62582,7 @@ import { MAP_PENDING, READER_WITH_FIXES, DECIDE_VIEW, KEPT_RULES } from '@neokap
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
       actorName: (actor) =&gt; actor.name || (actor.kind === &quot;person&quot; ? &quot;Mira Holt&quot; : undefined),
     }}
     source=&quot;venue&quot;
@@ -62525,6 +62635,7 @@ with the server named and the command that signs in.</div>
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
     serverURL={CONNECTED.serverURL}
     projectURL={CONNECTED.projectURL}
@@ -62551,6 +62662,7 @@ with the server named and the command that signs in.</div>
       readerFile: async () =&gt; READER_WITH_FIXES,
       decideView: async () =&gt; DECIDE_VIEW,
       keptRules: async () =&gt; KEPT_RULES,
+      passage: readKapiMart,
     }}
     serverURL={CONNECTED.serverURL}
     projectURL={CONNECTED.projectURL}

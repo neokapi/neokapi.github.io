@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Il as t,Ll as n}from"./iframe-BfYr4GTV.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`user-round`,size:24,node:[[`circle`,{cx:`12`,cy:`8`,r:`5`,key:`1hypcn`}],[`path`,{d:`M20 21a8 8 0 0 0-16 0`,key:`rfgkzh`}]],aliases:[`user-2`]}).node,i=t(r)})))()}export{a as n,i as t};
