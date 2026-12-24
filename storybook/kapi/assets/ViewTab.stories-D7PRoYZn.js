@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Bl as t,Hl as n,Zu as r,dr as i,fr as a,kd as o,ur as s}from"./iframe-CDjD7rGH.js";function c({choices:e}){let[n,r]=l.useState(e[0]);return u.jsx(i,{"aria-label":t(`fJ8isE04pbZ`,`View`),children:e.map(e=>u.jsx(s,{active:n===e,onClick:()=>r(e),children:e},e))})}var l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),l=o(),a(),u=r(),d={title:`Foundations/ViewTab`,component:i,tags:[`autodocs`],parameters:{docs:{description:{component:`A compact view switch: a pill group of small toggle buttons for choosing which reading of one thing to show. Used by the data preview (Keys / File) and the flow editor (Steps / Diagram / Run).`}}}},f={render:()=>u.jsx(c,{choices:[`Keys`,`File`]})},p={render:()=>u.jsx(c,{choices:[`Steps`,`Diagram`,`Run`]})},m={globals:{theme:`dark`},render:()=>u.jsx(c,{choices:[`Steps`,`Diagram`,`Run`]})},h=[`TwoChoices`,`ThreeChoices`,`Dark`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  render: () => <Demo choices={["Keys", "File"]} />,
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  render: () => <Demo choices={["Steps", "Diagram", "Run"]} />,
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  globals: { theme: "dark" },
+  render: () => <Demo choices={["Steps", "Diagram", "Run"]} />,
+}`,...m.parameters?.docs?.source}}}})))()}g();export{m as Dark,p as ThreeChoices,f as TwoChoices,h as __namedExportsOrder,d as default};

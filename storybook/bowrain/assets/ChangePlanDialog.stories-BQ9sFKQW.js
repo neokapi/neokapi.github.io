@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{n as r,t as i}from"./ChangePlanDialog-18RoZ0vB.js";var a,o,s,c,l;function u(){return(u=e((()=>{n(),r(),t(),{fn:a}=__STORYBOOK_MODULE_TEST__,o={title:`Ctrl/ChangePlanDialog`,component:i,parameters:{layout:`fullscreen`},args:{onOpenChange:a(),workspaceId:`ws_acme`,currentPlan:`pro`}},s={args:{open:!0}},c={args:{open:!0,currentPlan:`enterprise`}},l=[`Open`,`EnterprisePlan`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
-  args: { open: true },
-}`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
-  args: { open: true, currentPlan: "enterprise" },
-}`,...c.parameters?.docs?.source}}}})))()}u();export{c as EnterprisePlan,s as Open,l as __namedExportsOrder,o as default};
