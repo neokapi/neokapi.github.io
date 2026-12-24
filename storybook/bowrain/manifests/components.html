@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/280 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">176/280 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/280 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">26/1270 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">133/1270 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/280 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">176/280 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/280 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">26/1273 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">133/1273 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -14651,9 +14651,9 @@ content model itself instead of framing the listing in an iframe.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DocumentView</h2>
       <div class="badges">
-        <label for="c-71-preview-document-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-71-preview-document-props" class="badge ok as-toggle">22 prop types</label>
         
-        <label for="c-71-preview-document-stories" class="badge ok as-toggle">12 stories · 12 incomplete</label>
+        <label for="c-71-preview-document-stories" class="badge ok as-toggle">15 stories · 12 incomplete</label>
         
         
       </div>
@@ -14684,7 +14684,7 @@ by giving its address as `at`. The place has the link that opens it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">20 prop types</span>
+              <span class="badge ok">22 prop types</span>
             </div>
             <pre><code>Component: ../../packages/ui/src/components/passage/index.ts::DocumentView</code></pre>
             <pre><code>Props:</code></pre>
@@ -14733,6 +14733,18 @@ marks?: readonly PassageMarkKind[]
  * The display name of whoever made a mark, for a host that knows people.
  */
 nameOf?: (by: string) =&gt; string | undefined
+
+/**
+ * What the reader narrowed the document to. The host holds it, as it holds the place.
+ */
+only?: PassageOnly
+
+/**
+ * Takes what the reader narrows the document to, and the place to show it at.
+ * With it the page offers to find words in the document and to show the texts
+ * that stand in one way, where whoever holds the document can count them.
+ */
+onOnly?: (only: PassageOnly | undefined, at: PassageAddress) =&gt; void
 
 /**
  * Opens the thing a mark stands for, from its details.
@@ -14808,7 +14820,8 @@ textFirst?: boolean</code></pre>
                 <pre><code>import { ArrowLeft } from 'lucide-react';
 import { Button, DocumentView } from '@neokapi/ui-primitives';
 import { DOC } from './passages';
-import { passageLink } from '@neokapi/kapi-format';</code></pre>
+import { passageLink } from '@neokapi/kapi-format';
+import { readerOf, translatedDocument } from './documents';</code></pre>
               </div>
           
           
@@ -14941,6 +14954,60 @@ import { passageLink } from '@neokapi/kapi-format';</code></pre>
   &lt;/Button&gt;}
 /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `read` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Waiting For Approval</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The translations nobody has approved yet, to work through one by one.</div>
+              <pre><code>const WaitingForApproval = () =&gt; &lt;Page
+  at={{ doc: DOC, edition: &quot;nb&quot; }}
+  read={readerOf(translatedDocument, { wait: 250 }).read}
+  linkOf={(at: PassageAddress) =&gt;
+    passageLink({
+      ...at,
+      server: &quot;https://content.example.com&quot;,
+      workspace: &quot;acme&quot;,
+      project: &quot;docs&quot;,
+      stream: &quot;main&quot;,
+    })}
+  onPlace={() =&gt; {}}
+  backButton={&lt;Button size=&quot;sm&quot; variant=&quot;ghost&quot;&gt;
+    &lt;ArrowLeft aria-hidden /&gt;
+    Documents
+  &lt;/Button&gt;}
+  only={{ standing: &quot;waiting&quot; }}
+/&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Found Words</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The texts that say the words, in either language, with the words filled.</div>
+              <pre><code>const FoundWords = () =&gt; &lt;Page
+  at={{ doc: DOC, edition: &quot;nb&quot; }}
+  read={readerOf(translatedDocument, { wait: 250 }).read}
+  linkOf={(at: PassageAddress) =&gt;
+    passageLink({
+      ...at,
+      server: &quot;https://content.example.com&quot;,
+      workspace: &quot;acme&quot;,
+      project: &quot;docs&quot;,
+      stream: &quot;main&quot;,
+    })}
+  onPlace={() =&gt; {}}
+  backButton={&lt;Button size=&quot;sm&quot; variant=&quot;ghost&quot;&gt;
+    &lt;ArrowLeft aria-hidden /&gt;
+    Documents
+  &lt;/Button&gt;}
+  only={{ text: &quot;first error&quot; }}
+/&gt;;</code></pre>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -15140,6 +15207,33 @@ import { passageLink } from '@neokapi/kapi-format';</code></pre>
   &lt;/Button&gt;}
 /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `read` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Phone Width Waiting</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PhoneWidthWaiting = () =&gt; &lt;Page
+  at={{ doc: DOC, edition: &quot;nb&quot; }}
+  read={readerOf(translatedDocument, { wait: 250 }).read}
+  linkOf={(at: PassageAddress) =&gt;
+    passageLink({
+      ...at,
+      server: &quot;https://content.example.com&quot;,
+      workspace: &quot;acme&quot;,
+      project: &quot;docs&quot;,
+      stream: &quot;main&quot;,
+    })}
+  onPlace={() =&gt; {}}
+  backButton={&lt;Button size=&quot;sm&quot; variant=&quot;ghost&quot;&gt;
+    &lt;ArrowLeft aria-hidden /&gt;
+    Documents
+  &lt;/Button&gt;}
+  only={{ standing: &quot;waiting&quot; }}
+/&gt;;</code></pre>
+              
             </div>
         </div>
     

@@ -4,7 +4,7 @@
       "id": "preview-document",
       "name": "DocumentView",
       "path": "../packages/ui/src/stories/preview/DocumentView.stories.tsx",
-      "import": "import { ArrowLeft } from 'lucide-react';\nimport { Button, DocumentView } from '@neokapi/ui-primitives';\nimport { DOC } from './passages';\nimport { passageLink } from '@neokapi/kapi-format';",
+      "import": "import { ArrowLeft } from 'lucide-react';\nimport { Button, DocumentView } from '@neokapi/ui-primitives';\nimport { DOC } from './passages';\nimport { passageLink } from '@neokapi/kapi-format';\nimport { readerOf, translatedDocument } from './documents';",
       "stories": {
         "preview-document--at-a-place": {
           "id": "preview-document--at-a-place",
@@ -280,6 +280,128 @@
           ],
           "description": "The text of an old link has gone. The document is still there to open.",
           "warning": "Incomplete snippet: `read` could not be resolved statically."
+        },
+        "preview-document--waiting-for-approval": {
+          "id": "preview-document--waiting-for-approval",
+          "name": "Waiting For Approval",
+          "snippet": "const WaitingForApproval = () => <Page\n  at={{ doc: DOC, edition: \"nb\" }}\n  read={readerOf(translatedDocument, { wait: 250 }).read}\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}\n  onPlace={() => {}}\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}\n  only={{ standing: \"waiting\" }}\n/>;",
+          "template": [
+            "const WaitingForApproval = () => <Page",
+            {
+              "kind": "attr",
+              "arg": "at",
+              "text": "\n  at={{ doc: DOC, edition: \"nb\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read",
+              "text": "\n  read={readerOf(translatedDocument, { wait: 250 }).read}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkOf",
+              "text": "\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPlace",
+              "text": "\n  onPlace={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backButton",
+              "text": "\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "only",
+              "text": "\n  only={{ standing: \"waiting\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "at",
+                "read",
+                "linkOf",
+                "onPlace",
+                "backButton",
+                "only"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "The translations nobody has approved yet, to work through one by one."
+        },
+        "preview-document--found-words": {
+          "id": "preview-document--found-words",
+          "name": "Found Words",
+          "snippet": "const FoundWords = () => <Page\n  at={{ doc: DOC, edition: \"nb\" }}\n  read={readerOf(translatedDocument, { wait: 250 }).read}\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}\n  onPlace={() => {}}\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}\n  only={{ text: \"first error\" }}\n/>;",
+          "template": [
+            "const FoundWords = () => <Page",
+            {
+              "kind": "attr",
+              "arg": "at",
+              "text": "\n  at={{ doc: DOC, edition: \"nb\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read",
+              "text": "\n  read={readerOf(translatedDocument, { wait: 250 }).read}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkOf",
+              "text": "\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPlace",
+              "text": "\n  onPlace={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backButton",
+              "text": "\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "only",
+              "text": "\n  only={{ text: \"first error\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "at",
+                "read",
+                "linkOf",
+                "onPlace",
+                "backButton",
+                "only"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "The texts that say the words, in either language, with the words filled."
         },
         "preview-document--with-fixes": {
           "id": "preview-document--with-fixes",
@@ -677,6 +799,66 @@
             "\n/>;"
           ],
           "warning": "Incomplete snippet: `read` could not be resolved statically."
+        },
+        "preview-document--phone-width-waiting": {
+          "id": "preview-document--phone-width-waiting",
+          "name": "Phone Width Waiting",
+          "snippet": "const PhoneWidthWaiting = () => <Page\n  at={{ doc: DOC, edition: \"nb\" }}\n  read={readerOf(translatedDocument, { wait: 250 }).read}\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}\n  onPlace={() => {}}\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}\n  only={{ standing: \"waiting\" }}\n/>;",
+          "template": [
+            "const PhoneWidthWaiting = () => <Page",
+            {
+              "kind": "attr",
+              "arg": "at",
+              "text": "\n  at={{ doc: DOC, edition: \"nb\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "read",
+              "text": "\n  read={readerOf(translatedDocument, { wait: 250 }).read}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkOf",
+              "text": "\n  linkOf={(at: PassageAddress) =>\n    passageLink({\n      ...at,\n      server: \"https://content.example.com\",\n      workspace: \"acme\",\n      project: \"docs\",\n      stream: \"main\",\n    })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPlace",
+              "text": "\n  onPlace={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backButton",
+              "text": "\n  backButton={<Button size=\"sm\" variant=\"ghost\">\n    <ArrowLeft aria-hidden />\n    Documents\n  </Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "only",
+              "text": "\n  only={{ standing: \"waiting\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "at",
+                "read",
+                "linkOf",
+                "onPlace",
+                "backButton",
+                "only"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
         }
       }
     }

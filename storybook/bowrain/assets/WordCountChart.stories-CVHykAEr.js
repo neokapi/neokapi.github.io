@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{n,t as r}from"./WordCountChart-DXTZnKFt.js";import{a as i,f as a}from"./fixtures-YGqCkKc3.js";var o,s,c,l;function u(){return(u=e((()=>{n(),i(),o=t(),s={title:`Components/WordCountChart`,component:r,tags:[`autodocs`],decorators:[e=>o.jsx(`div`,{style:{maxWidth:600,padding:24},children:o.jsx(e,{})})]},c={args:{localeStats:a}},l=[`Default`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: { localeStats: sampleLocaleStats },
+}`,...c.parameters?.docs?.source}}}})))()}u();export{c as Default,l as __namedExportsOrder,s as default};
