@@ -7814,7 +7814,10 @@ onDeleteCollection?: (id: string) =&gt; void
 
 onEditCollection?: (collection: CollectionInfo) =&gt; void
 
-onSelectCollection: (id: string) =&gt; void</code></pre>
+/**
+ * Null is &quot;All items&quot;, the row above the collections.
+ */
+onSelectCollection: (id: string | null) =&gt; void</code></pre>
           </div>
         </div>
     
@@ -7903,16 +7906,16 @@ unrelated names.</div>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">The default collection sits above the groups: it stands for all of them.</div>
+              <div class="hint">Nothing picked shows every item. The default collection holds the files in no other one.</div>
               <pre><code>const WithDefaultAndUngrouped = () =&gt; (
   &lt;CollectionRail
     onSelectCollection={fn()}
     onCreateCollection={fn()}
     onEditCollection={fn()}
     onDeleteCollection={fn()}
-    activeCollectionId=&quot;all&quot;
+    activeCollectionId={null}
     collections={[
-      collection({ id: &quot;all&quot;, name: &quot;All Items&quot;, is_default: true, item_count: 507 }),
+      collection({ id: &quot;default&quot;, name: &quot;default&quot;, is_default: true, item_count: 7 }),
       surface(&quot;bowrain&quot;, &quot;app&quot;, 297),
       surface(&quot;bowrain&quot;, &quot;docs&quot;, 113),
       collection({ id: &quot;u1&quot;, name: &quot;Uploads&quot;, kind: &quot;uploaded&quot;, editable: true, item_count: 4 }),
@@ -43044,9 +43047,9 @@ import { permittedPort } from './project-screens-port';</code></pre>
  * The collection being read, and how to change it. Given, the selection is
  * the consumer&#39;s — a search param, so a reader can link to a collection and
  * Back returns to the one before. Without it the view holds the selection
- * itself and a reload lands on the first collection again.
+ * itself. Null is every collection, which is where the page opens.
  */
-collection?: { id: string | null; onSelect: (id: string) =&gt; void; }
+collection?: { id: string | null; onSelect: (id: string | null) =&gt; void; }
 
 onArchiveProject?: () =&gt; void
 
