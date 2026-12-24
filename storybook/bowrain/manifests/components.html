@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">26/1253 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">133/1253 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">26/1254 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">134/1254 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -14889,7 +14889,7 @@ reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 /**
  * What the reader can do with the text at the place, for a host that takes changes.
  */
-renderPlace?: (at: PlaceText, next: NextText) =&gt; PlaceParts | undefined
+renderPlace?: (at: PlaceText, canGoOn: CanGoOn) =&gt; PlaceParts | undefined
 
 /**
  * The revision the text had when the place was recorded. The view says at the
@@ -36503,7 +36503,7 @@ reading?: &quot;edition&quot; | &quot;source&quot; | &quot;both&quot;
 /**
  * What the reader can do with the text at the place, for a host that takes changes.
  */
-renderPlace?: (at: PlaceText, next: NextText) =&gt; PlaceParts | undefined
+renderPlace?: (at: PlaceText, canGoOn: CanGoOn) =&gt; PlaceParts | undefined
 
 /**
  * The revision the text had when the place was recorded. The view says at the
@@ -52091,9 +52091,9 @@ status: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextContext</h2>
       <div class="badges">
-        <label for="c-243-document-this-text-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-243-document-this-text-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-243-document-this-text-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-243-document-this-text-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -52101,8 +52101,8 @@ status: string</code></pre>
     <div class="meta" title="../packages/ui/src/stories/document/TextContext.stories.tsx">document-this-text · ../packages/ui/src/stories/document/TextContext.stories.tsx</div>
     
     <div class="hint">What the page of a document says about the text its reader is at: the
-recycled translation, the rules and the terms that hold for it, how it was
-written, and the notes on it.</div>
+recycled translation, what it said before, the rules and the terms that hold
+for it, how it was written, how other languages say it, and the notes on it.</div>
     
   </div>
 
@@ -52122,7 +52122,7 @@ written, and the notes on it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/document/TextContext.tsx::TextContext</code></pre>
             <pre><code>Props:</code></pre>
@@ -52137,7 +52137,18 @@ at: PlaceText
 onNote?: (text: string) =&gt; Promise&lt;void&gt;
 
 /**
- * Saves a recycled translation. Absent for a reader who may not write it.
+ * Opens the text in another language.
+ */
+onOpen: (edition: string) =&gt; void
+
+/**
+ * Removes a note.
+ */
+onRemoveNote?: (id: string) =&gt; Promise&lt;void&gt;
+
+/**
+ * Saves a wording the translation can take: a recycled one, or one it had.
+ * Absent for a reader who may not write it.
  */
 onUse?: (runs: readonly Run[]) =&gt; void
 
@@ -52194,7 +52205,49 @@ import { fn } from 'storybook/test';</code></pre>
       ],
     }}
     onUse={fn()}
+    onOpen={fn()}
     onNote={async () =&gt; {}}
+    onRemoveNote={async () =&gt; {}}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `ref` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Versions And Languages</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">What it said before, and what it says in the other languages, unfolded.</div>
+              <pre><code>const VersionsAndLanguages = () =&gt; (
+  &lt;TextContext
+    projectId={sampleProject.id}
+    stream=&quot;main&quot;
+    at={{
+      document: { doc: ref.doc, title: &quot;Messages&quot;, language: &quot;en-US&quot; },
+      unit: { ref, id: &quot;blk-1&quot;, role: &quot;paragraph&quot;, source: { rev: &quot;r:1&quot;, runs: [{ text: &quot;Open&quot; }] } },
+      ref: {
+        doc: &quot;messages.json&quot;,
+        block: &quot;u-1&quot;,
+        edition: &quot;fr-FR&quot;,
+      },
+      text: { rev: &quot;r:2&quot;, runs: [{ text: &quot;Ouvert&quot; }], waiting: true },
+      locale: &quot;fr-FR&quot;,
+      marks: [
+        {
+          kind: &quot;note&quot;,
+          id: &quot;note-1&quot;,
+          ref,
+          title: &quot;This is a button. Use the verb.&quot;,
+          by: &quot;Maria Schmidt&quot;,
+          at: &quot;2026-12-20T09:00:00Z&quot;,
+        },
+      ],
+    }}
+    onUse={fn()}
+    onOpen={fn()}
+    onNote={async () =&gt; {}}
+    onRemoveNote={async () =&gt; {}}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `ref` could not be resolved statically.</div>
@@ -52228,7 +52281,9 @@ import { fn } from 'storybook/test';</code></pre>
       ],
     }}
     onUse={undefined}
+    onOpen={fn()}
     onNote={async () =&gt; {}}
+    onRemoveNote={async () =&gt; {}}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `ref`, `at` could not be resolved statically.</div>
@@ -52266,7 +52321,9 @@ import { fn } from 'storybook/test';</code></pre>
       ],
     }}
     onUse={fn()}
+    onOpen={fn()}
     onNote={async () =&gt; {}}
+    onRemoveNote={async () =&gt; {}}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `ref` could not be resolved statically.</div>

@@ -1,0 +1,20 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{n as i,t as a}from"./TextContext-B0nBdwQh.js";import{o,u as s}from"./ErrorNotice-DSdpjLuy.js";import{n as c,t as l}from"./decorators-D_KfuCxj.js";import{m as u,r as d}from"./fixtures-B8Lt6p4U.js";var f,p,m,h,g,_,v,y,b,x;function S(){return(S=e((()=>{n(),i(),s(),c(),d(),f=r(),t(),{fn:p}=__STORYBOOK_MODULE_TEST__,m={doc:`messages.json`,block:`u-1`},h={document:{doc:m.doc,title:`Messages`,language:`en-US`},unit:{ref:m,id:`blk-1`,role:`paragraph`,source:{rev:`r:1`,runs:[{text:`Open`}]}},ref:{...m,edition:`fr-FR`},text:{rev:`r:2`,runs:[{text:`Ouvert`}],waiting:!0},locale:`fr-FR`,marks:[{kind:`note`,id:`note-1`,ref:m,title:`This is a button. Use the verb.`,by:`Maria Schmidt`,at:`2026-12-20T09:00:00Z`}]},g={parameters:{docs:{description:{component:`What the page of a document says about the text its reader is at: the
+recycled translation, what it said before, the rules and the terms that hold
+for it, how it was written, how other languages say it, and the notes on it.`}}},title:`Document/This text`,component:a,args:{projectId:u.id,stream:`main`,at:h,onUse:p(),onOpen:p(),onNote:async()=>{},onRemoveNote:async()=>{}},decorators:[e=>f.jsx(`div`,{className:`w-72 p-4`,children:f.jsx(e,{})})]},_={decorators:[l()]},v={decorators:[l()],play:async({canvas:e,userEvent:t})=>{await t.click(await e.findByRole(`button`,{name:`Earlier versions`})),await t.click(await e.findByRole(`button`,{name:`Other languages`})),await e.findByText(`Willkommen bei Neokapi`)}},y={args:{at:{...h,ref:m,text:h.unit.source,locale:`en-US`},onUse:void 0},decorators:[l()]},b={decorators:[l(void 0,{getReviewContext:()=>Promise.reject(new o({message:`no answer`,status:503,bodyText:``}))})]},x=[`ATranslation`,`VersionsAndLanguages`,`TheOriginal`,`NotRead`],_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{ decorators: [createProvidersDecorator()] }`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  decorators: [createProvidersDecorator()],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole("button", { name: "Earlier versions" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Other languages" }));
+    await canvas.findByText("Willkommen bei Neokapi");
+  },
+}`,...v.parameters?.docs?.source},description:{story:`What it said before, and what it says in the other languages, unfolded.`,...v.parameters?.docs?.description}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  args: { at: { ...at, ref, text: at.unit.source, locale: "en-US" }, onUse: undefined },
+  decorators: [createProvidersDecorator()],
+}`,...y.parameters?.docs?.source},description:{story:`The original has no rules of its own language here, and takes notes.`,...y.parameters?.docs?.description}}},b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+  decorators: [
+    createProvidersDecorator(undefined, {
+      getReviewContext: () =>
+        Promise.reject(new ApiError({ message: "no answer", status: 503, bodyText: "" })),
+    }),
+  ],
+}`,...b.parameters?.docs?.source},description:{story:`The rest is there when the rules and the history cannot be read.`,...b.parameters?.docs?.description}}}})))()}S();export{_ as ATranslation,b as NotRead,y as TheOriginal,v as VersionsAndLanguages,x as __namedExportsOrder,g as default};
