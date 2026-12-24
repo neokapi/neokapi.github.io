@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{au as t,ou as n}from"./iframe-DtXClsPA.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`cloud`,size:24,node:[[`path`,{d:`M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9`,key:`1dankx`}]]}).node,i=t(r)})))()}export{a as n,i as t};
