@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/302 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">204/302 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1314 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">179/1314 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/302 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">204/302 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1316 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">179/1316 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -40496,7 +40496,7 @@ import { fn } from 'storybook/test';</code></pre>
       <div class="badges">
         <label for="c-161-project-screens-document-text-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-161-project-screens-document-text-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-161-project-screens-document-text-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -40524,13 +40524,19 @@ opens the editor, and the keys on the buttons take the acts.</div>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Page&quot; component.
-../packages/project-screens/src/stories/DocumentText.stories.tsx: (87:0)
-&gt; 87 | const meta: Meta&lt;typeof Page&gt; = {
-     | ^
+../packages/project-screens/src/stories/DocumentText.stories.tsx: (103:0)
+&gt; 103 | const meta: Meta&lt;typeof Page&gt; = {
+      | ^
 
 ../packages/project-screens/src/stories/DocumentText.stories.tsx:
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
-import type { ChangeResult, Passage, PassageAddress, PassageOwner } from &quot;@neokapi/contract-types&quot;;
+import type {
+  ChangeResult,
+  Passage,
+  PassageAccess,
+  PassageAddress,
+  PassageOwner,
+} from &quot;@neokapi/contract-types&quot;;
 import { DocumentView, type PassageRead } from &quot;@neokapi/ui-primitives/passage&quot;;
 import { useState } from &quot;react&quot;;
 import { useDocumentText, type DocumentTextPort, type TextRights } from &quot;../DocumentText&quot;;
@@ -40547,7 +40553,7 @@ const NB: Record&lt;string, string&gt; = {
 
 /** The page about KapiMart, with its Norwegian translation. */
 const read =
-  (owner?: PassageOwner): PassageRead =&gt;
+  (owner?: PassageOwner, access?: PassageAccess): PassageRead =&gt;
   async (request) =&gt; {
     const passage = (await readKapiMart({
       ...request,
@@ -40565,8 +40571,10 @@ const read =
             rev: &quot;r:1a2b3c4d5e6f7081&quot;,
             runs: [{ text: NB[unit.ref.block] }],
             status: &quot;translated&quot;,
-            waiting: true,
+            waiting: unit.ref.block !== &quot;p4&quot;,
             stale: unit.ref.block === &quot;p3&quot;,
+            rejected: unit.ref.block === &quot;p4&quot;,
+            access,
           },
         }),
       })),
@@ -40588,15 +40596,23 @@ const apply: DocumentTextPort[&quot;apply&quot;] = async ({ ops }): Promise&lt;C
 interface PageProps {
   rights: TextRights;
   owner?: PassageOwner;
+  access?: PassageAccess;
   edition?: string;
+  block?: string;
 }
 
 /** The page of a document whose reader has these rights to its texts. */
-function Page({ rights, owner, edition }: PageProps) {
-  const [at, setAt] = useState&lt;PassageAddress&gt;({ doc: DOC, block: &quot;p3&quot;, edition });
-  const [reader] = useState(() =&gt; read(owner));
+function Page({ rights, owner, access, edition, block = &quot;p3&quot; }: PageProps) {
+  const [at, setAt] = useState&lt;PassageAddress&gt;({ doc: DOC, block, edition });
+  const [reader] = useState(() =&gt; read(owner, access));
   const text = useDocumentText(
-    { rights: () =&gt; rights, apply, suggest: async () =&gt; ({ status: &quot;proposed&quot; }), languages: 3 },
+    {
+      rights: () =&gt; rights,
+      apply,
+      suggest: async () =&gt; ({ status: &quot;proposed&quot; }),
+      draft: async () =&gt; {},
+      languages: 3,
+    },
     at.block ?? &quot;&quot;,
   );
   return (
@@ -40632,7 +40648,17 @@ type Story = StoryObj&lt;typeof Page&gt;;
 
 /** A translation, for a member who may edit and approve it. Its original has changed. */
 export const ATranslation: Story = {
-  args: { edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, approve: true, reject: true } },
+  args: { edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, decide: true, draft: true } },
+};
+
+/** A translation a reviewer rejected, which waits for a new draft. */
+export const Rejected: Story = {
+  args: { block: &quot;p4&quot;, edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, decide: true, draft: true } },
+};
+
+/** A translation that is held back, for a member who may not change it. */
+export const Restricted: Story = {
+  args: { edition: &quot;nb&quot;, access: { state: &quot;restricted&quot; }, rights: {} },
 };
 
 /** The original, for a member who may write it. */
@@ -40674,7 +40700,35 @@ export const OwnerUnread: Story = { args: { rights: {}, owner: { kind: &quot;unr
               
               <div class="hint">A translation, for a member who may edit and approve it. Its original has changed.</div>
               <pre><code>const ATranslation = () =&gt; (
-  &lt;Page edition=&quot;nb&quot; rights={{ edit: &quot;write&quot;, approve: true, reject: true }} /&gt;
+  &lt;Page edition=&quot;nb&quot; rights={{ edit: &quot;write&quot;, decide: true, draft: true }} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rejected</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A translation a reviewer rejected, which waits for a new draft.</div>
+              <pre><code>const Rejected = () =&gt; (
+  &lt;Page
+    block=&quot;p4&quot;
+    edition=&quot;nb&quot;
+    rights={{ edit: &quot;write&quot;, decide: true, draft: true }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Restricted</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A translation that is held back, for a member who may not change it.</div>
+              <pre><code>const Restricted = () =&gt; (
+  &lt;Page edition=&quot;nb&quot; access={{ state: &quot;restricted&quot; }} rights={{}} /&gt;
 );</code></pre>
               
             </div>
@@ -89537,7 +89591,7 @@ import { makeAtlasFixture } from './fixtures';</code></pre>
       <div class="badges">
         <label for="c-error-3-project-screens-document-text-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-error-3-project-screens-document-text-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-3-project-screens-document-text-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -89565,13 +89619,19 @@ opens the editor, and the keys on the buttons take the acts.</div>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Page&quot; component.
-../packages/project-screens/src/stories/DocumentText.stories.tsx: (87:0)
-&gt; 87 | const meta: Meta&lt;typeof Page&gt; = {
-     | ^
+../packages/project-screens/src/stories/DocumentText.stories.tsx: (103:0)
+&gt; 103 | const meta: Meta&lt;typeof Page&gt; = {
+      | ^
 
 ../packages/project-screens/src/stories/DocumentText.stories.tsx:
 import type { Meta, StoryObj } from &quot;@storybook/react-vite&quot;;
-import type { ChangeResult, Passage, PassageAddress, PassageOwner } from &quot;@neokapi/contract-types&quot;;
+import type {
+  ChangeResult,
+  Passage,
+  PassageAccess,
+  PassageAddress,
+  PassageOwner,
+} from &quot;@neokapi/contract-types&quot;;
 import { DocumentView, type PassageRead } from &quot;@neokapi/ui-primitives/passage&quot;;
 import { useState } from &quot;react&quot;;
 import { useDocumentText, type DocumentTextPort, type TextRights } from &quot;../DocumentText&quot;;
@@ -89588,7 +89648,7 @@ const NB: Record&lt;string, string&gt; = {
 
 /** The page about KapiMart, with its Norwegian translation. */
 const read =
-  (owner?: PassageOwner): PassageRead =&gt;
+  (owner?: PassageOwner, access?: PassageAccess): PassageRead =&gt;
   async (request) =&gt; {
     const passage = (await readKapiMart({
       ...request,
@@ -89606,8 +89666,10 @@ const read =
             rev: &quot;r:1a2b3c4d5e6f7081&quot;,
             runs: [{ text: NB[unit.ref.block] }],
             status: &quot;translated&quot;,
-            waiting: true,
+            waiting: unit.ref.block !== &quot;p4&quot;,
             stale: unit.ref.block === &quot;p3&quot;,
+            rejected: unit.ref.block === &quot;p4&quot;,
+            access,
           },
         }),
       })),
@@ -89629,15 +89691,23 @@ const apply: DocumentTextPort[&quot;apply&quot;] = async ({ ops }): Promise&lt;C
 interface PageProps {
   rights: TextRights;
   owner?: PassageOwner;
+  access?: PassageAccess;
   edition?: string;
+  block?: string;
 }
 
 /** The page of a document whose reader has these rights to its texts. */
-function Page({ rights, owner, edition }: PageProps) {
-  const [at, setAt] = useState&lt;PassageAddress&gt;({ doc: DOC, block: &quot;p3&quot;, edition });
-  const [reader] = useState(() =&gt; read(owner));
+function Page({ rights, owner, access, edition, block = &quot;p3&quot; }: PageProps) {
+  const [at, setAt] = useState&lt;PassageAddress&gt;({ doc: DOC, block, edition });
+  const [reader] = useState(() =&gt; read(owner, access));
   const text = useDocumentText(
-    { rights: () =&gt; rights, apply, suggest: async () =&gt; ({ status: &quot;proposed&quot; }), languages: 3 },
+    {
+      rights: () =&gt; rights,
+      apply,
+      suggest: async () =&gt; ({ status: &quot;proposed&quot; }),
+      draft: async () =&gt; {},
+      languages: 3,
+    },
     at.block ?? &quot;&quot;,
   );
   return (
@@ -89673,7 +89743,17 @@ type Story = StoryObj&lt;typeof Page&gt;;
 
 /** A translation, for a member who may edit and approve it. Its original has changed. */
 export const ATranslation: Story = {
-  args: { edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, approve: true, reject: true } },
+  args: { edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, decide: true, draft: true } },
+};
+
+/** A translation a reviewer rejected, which waits for a new draft. */
+export const Rejected: Story = {
+  args: { block: &quot;p4&quot;, edition: &quot;nb&quot;, rights: { edit: &quot;write&quot;, decide: true, draft: true } },
+};
+
+/** A translation that is held back, for a member who may not change it. */
+export const Restricted: Story = {
+  args: { edition: &quot;nb&quot;, access: { state: &quot;restricted&quot; }, rights: {} },
 };
 
 /** The original, for a member who may write it. */
@@ -89715,7 +89795,35 @@ export const OwnerUnread: Story = { args: { rights: {}, owner: { kind: &quot;unr
               
               <div class="hint">A translation, for a member who may edit and approve it. Its original has changed.</div>
               <pre><code>const ATranslation = () =&gt; (
-  &lt;Page edition=&quot;nb&quot; rights={{ edit: &quot;write&quot;, approve: true, reject: true }} /&gt;
+  &lt;Page edition=&quot;nb&quot; rights={{ edit: &quot;write&quot;, decide: true, draft: true }} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rejected</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A translation a reviewer rejected, which waits for a new draft.</div>
+              <pre><code>const Rejected = () =&gt; (
+  &lt;Page
+    block=&quot;p4&quot;
+    edition=&quot;nb&quot;
+    rights={{ edit: &quot;write&quot;, decide: true, draft: true }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Restricted</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A translation that is held back, for a member who may not change it.</div>
+              <pre><code>const Restricted = () =&gt; (
+  &lt;Page edition=&quot;nb&quot; access={{ state: &quot;restricted&quot; }} rights={{}} /&gt;
 );</code></pre>
               
             </div>

@@ -1,0 +1,33 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{t as i}from"./src-BmDiJoxt.js";import{r as a}from"./MemoryGroupedEntry-CMQwC8oR.js";import{t as o}from"./src-B1VcavS2.js";import{r as s,t as c}from"./editorText-o3K58Phr.js";import{C as l,b as u,m as d}from"./fixtures-BBUk7Z3Y.js";import{r as f}from"./fixtures-CedCZd-p.js";var p,m,h,g,_,v,y,b;function x(){return(x=e((()=>{n(),i(),f(),o(),p=r(),t(),{fn:m}=__STORYBOOK_MODULE_TEST__,h={title:`Editor/Core/TargetCellEditor`,component:a,tags:[`autodocs`],decorators:[e=>p.jsx(`div`,{style:{maxWidth:640,padding:16},children:p.jsx(e,{})})]},g={args:{initialCodedText:``,initialSpans:[],sourceSpans:c(l),onSave:m(),onCancel:m()}},_={args:{initialCodedText:s(l).codedText,initialSpans:s(l).spans,sourceSpans:c(l),onSave:m(),onCancel:m()}},v={args:{initialCodedText:s(d).codedText,initialSpans:s(d).spans,sourceSpans:c(d),onSave:m(),onCancel:m()}},y={args:{initialCodedText:s(u).codedText,initialSpans:s(u).spans,sourceSpans:c(u),onSave:m(),onCancel:m()}},b=[`Empty`,`WithBoldText`,`WithLinks`,`RichContent`],g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: {
+    initialCodedText: "",
+    initialSpans: [],
+    sourceSpans: codeSpans(simpleBoldRuns),
+    onSave: fn(),
+    onCancel: fn(),
+  },
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  args: {
+    initialCodedText: toEditorText(simpleBoldRuns).codedText,
+    initialSpans: toEditorText(simpleBoldRuns).spans,
+    sourceSpans: codeSpans(simpleBoldRuns),
+    onSave: fn(),
+    onCancel: fn(),
+  },
+}`,..._.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  args: {
+    initialCodedText: toEditorText(linkAndItalicRuns).codedText,
+    initialSpans: toEditorText(linkAndItalicRuns).spans,
+    sourceSpans: codeSpans(linkAndItalicRuns),
+    onSave: fn(),
+    onCancel: fn(),
+  },
+}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  args: {
+    initialCodedText: toEditorText(richRuns).codedText,
+    initialSpans: toEditorText(richRuns).spans,
+    sourceSpans: codeSpans(richRuns),
+    onSave: fn(),
+    onCancel: fn(),
+  },
+}`,...y.parameters?.docs?.source}}}})))()}x();export{g as Empty,y as RichContent,_ as WithBoldText,v as WithLinks,b as __namedExportsOrder,h as default};
