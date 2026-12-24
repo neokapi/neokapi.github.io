@@ -1,0 +1,35 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{i as n,n as r,r as i,t as a}from"./tabs-D7IeMFsi.js";import{t as o}from"./src-D2Ie7u7M.js";import{r as s,t as c}from"./runtime-DV-aikmF.js";var l,u,d,f,p;function m(){return(m=e((()=>{s(),o(),l=t(),u={title:`Foundations/Tabs`,component:a,tags:[`autodocs`],decorators:[e=>l.jsx(`div`,{style:{maxWidth:500,padding:16},children:l.jsx(e,{})})]},d={render:()=>l.jsxs(a,{defaultValue:`source`,children:[l.jsxs(i,{children:[l.jsx(n,{value:`source`,children:c(`cOwsRTbOMJg`,`Source`)}),l.jsx(n,{value:`target`,children:c(`1YCE4fE53GS`,`Target`)}),l.jsx(n,{value:`preview`,children:c(`ePIL3KkZnjf`,`Preview`)})]}),l.jsx(r,{value:`source`,children:l.jsx(`p`,{className:`text-sm text-muted-foreground p-4`,children:c(`k5a2COug7oo`,`Source text content`)})}),l.jsx(r,{value:`target`,children:l.jsx(`p`,{className:`text-sm text-muted-foreground p-4`,children:c(`a0cBYWl1y8M`,`Target translation content`)})}),l.jsx(r,{value:`preview`,children:l.jsx(`p`,{className:`text-sm text-muted-foreground p-4`,children:c(`3Y6kcZ0V5t`,`Formatted preview`)})})]})},f={render:()=>l.jsxs(a,{defaultValue:`memory`,children:[l.jsxs(i,{children:[l.jsx(n,{value:`memory`,children:c(`674Kk0Pgb8z`,`Content memory`)}),l.jsx(n,{value:`terms`,children:c(`haOitlGm0Dg`,`Terminology`)})]}),l.jsx(r,{value:`memory`,children:l.jsx(`p`,{className:`text-sm text-muted-foreground p-4`,children:c(`ihfcLA8cnr8`,`content-memory matches will appear here`)})}),l.jsx(r,{value:`terms`,children:l.jsx(`p`,{className:`text-sm text-muted-foreground p-4`,children:c(`b3XQzKCKQgT`,`Term suggestions will appear here`)})})]})},p=[`Default`,`Glass`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Tabs defaultValue="source">
+      <TabsList>
+        <TabsTrigger value="source">Source</TabsTrigger>
+        <TabsTrigger value="target">Target</TabsTrigger>
+        <TabsTrigger value="preview">Preview</TabsTrigger>
+      </TabsList>
+      <TabsContent value="source">
+        <p className="text-sm text-muted-foreground p-4">Source text content</p>
+      </TabsContent>
+      <TabsContent value="target">
+        <p className="text-sm text-muted-foreground p-4">Target translation content</p>
+      </TabsContent>
+      <TabsContent value="preview">
+        <p className="text-sm text-muted-foreground p-4">Formatted preview</p>
+      </TabsContent>
+    </Tabs>
+  ),
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <Tabs defaultValue="memory">
+      <TabsList>
+        <TabsTrigger value="memory">Content memory</TabsTrigger>
+        <TabsTrigger value="terms">Terminology</TabsTrigger>
+      </TabsList>
+      <TabsContent value="memory">
+        <p className="text-sm text-muted-foreground p-4">content-memory matches will appear here</p>
+      </TabsContent>
+      <TabsContent value="terms">
+        <p className="text-sm text-muted-foreground p-4">Term suggestions will appear here</p>
+      </TabsContent>
+    </Tabs>
+  ),
+}`,...f.parameters?.docs?.source}}}})))()}m();export{d as Default,f as Glass,p as __namedExportsOrder,u as default};
