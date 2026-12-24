@@ -1,8 +1,0 @@
-import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{n as i,t as a}from"./ExperimentsView-DNNY8TzJ.js";import{n as o,t as s}from"./decorators-MoTYuAA1.js";import{a as c,i as l,t as u}from"./voiceHubFixtures-qmJJLCRI.js";var d,f,p,m,h,g,_;function v(){return(v=e((()=>{n(),i(),u(),o(),d=r(),t(),{fn:f}=__STORYBOOK_MODULE_TEST__,p=e=>d.jsx(`div`,{style:{padding:24},children:d.jsx(e,{})}),m={title:`Context/Experiments/ExperimentsView`,component:a,tags:[`autodocs`],parameters:{layout:`fullscreen`},args:{onOpenExperiment:f()}},h={decorators:[c,p]},g={decorators:[s(void 0,{...l,listChangesets:async()=>[]}),p]},_=[`Default`,`Empty`],h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
-  decorators: [withContextHub, pad],
-}`,...h.parameters?.docs?.source},description:{story:`Change-sets grouped by lifecycle status.`,...h.parameters?.docs?.description}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
-  decorators: [
-    createProvidersDecorator(undefined, { ...voiceHubOverrides, listChangesets: async () => [] }),
-    pad,
-  ],
-}`,...g.parameters?.docs?.source},description:{story:`Empty workspace — invites composing the first experiment.`,...g.parameters?.docs?.description}}}})))()}v();export{h as Default,g as Empty,_ as __namedExportsOrder,m as default};

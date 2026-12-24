@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{t as n}from"./react-D_lY8FQD.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";function i({className:e,children:t}){return s.jsx(c.Provider,{value:e,children:t})}function a(){return o.useContext(c)}var o,s,c;function l(){return(l=t((()=>{o=e(n(),1),s=r(),c=o.createContext(``)})))()}export{l as n,a as r,i as t};

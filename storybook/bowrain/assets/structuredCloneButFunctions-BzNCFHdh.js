@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./Object.fromEntries-BBspFnb-.js";function n(e){return!(e instanceof Object)||typeof e==`function`?e:e instanceof Array?e.map(n):Object.fromEntries(Object.entries(e).map(([e,t])=>[e,n(t)]))}function r(){return(r=e((()=>{t()})))()}export{n,r as t};

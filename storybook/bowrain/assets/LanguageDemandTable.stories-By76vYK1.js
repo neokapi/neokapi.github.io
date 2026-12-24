@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{n,t as r}from"./LanguageDemandTable-7tmJZDlh.js";import{c as i,u as a}from"./locale-demand-fixtures-Da19UmHQ.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=t(),s=a.getSnapshot(`30d`),c={title:`Locale Demand/LanguageDemandTable`,component:r,decorators:[e=>o.jsx(`div`,{className:`max-w-4xl p-6`,children:o.jsx(e,{})})]},l={args:{languages:s.languages}},u={args:{languages:s.languages,selectedLanguage:`pt-BR`}},d=[`Default`,`RowSelected`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: { languages: snapshot.languages },
+}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: { languages: snapshot.languages, selectedLanguage: "pt-BR" },
+}`,...u.parameters?.docs?.source}}}})))()}f();export{l as Default,u as RowSelected,d as __namedExportsOrder,c as default};

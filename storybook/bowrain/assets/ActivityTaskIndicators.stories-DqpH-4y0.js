@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{r as i,t as a}from"./ActivityTaskIndicators-Cyj2tlSi.js";import{o,p as s}from"./fixtures-DEsRSFsz.js";var c,l,u,d,f,p;function m(){return(m=e((()=>{n(),i(),o(),c=r(),t(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Pages/Activity/ActivityIndicator`,component:a,tags:[`autodocs`],decorators:[e=>c.jsx(`div`,{style:{padding:24},children:c.jsx(e,{})})]},d={args:{activities:s,onActivityClick:l(),onViewAll:l()}},f={args:{activities:[],onActivityClick:l()}},p=[`WithActivities`,`Empty`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
-  args: { activities: sampleActivities, onActivityClick: fn(), onViewAll: fn() },
-}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
-  args: { activities: [], onActivityClick: fn() },
-}`,...f.parameters?.docs?.source}}}})))()}m();export{f as Empty,d as WithActivities,p as __namedExportsOrder,u as default};
