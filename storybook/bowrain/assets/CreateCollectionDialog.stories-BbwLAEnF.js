@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-DuX8jhpC.js";import{n as r,t as i}from"./CreateCollectionDialog-DK5WsVgn.js";import{n as a,o}from"./fixtures-DEsRSFsz.js";var s,c,l,u,d;function f(){return(f=e((()=>{n(),r(),o(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Workspace/Collections/CreateCollectionDialog`,component:i,tags:[`autodocs`]},l={args:{open:!0,onClose:s(),onSubmit:s()}},u={args:{open:!0,onClose:s(),onSubmit:s(),editCollection:a}},d=[`Create`,`Edit`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: { open: true, onClose: fn(), onSubmit: fn() },
+}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: { open: true, onClose: fn(), onSubmit: fn(), editCollection: docsCollection },
+}`,...u.parameters?.docs?.source}}}})))()}f();export{l as Create,u as Edit,d as __namedExportsOrder,c as default};
