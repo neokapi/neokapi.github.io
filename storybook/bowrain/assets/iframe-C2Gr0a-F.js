@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-CLi_gbt-.js";e();
