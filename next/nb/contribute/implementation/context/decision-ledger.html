@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Decision ledger | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Decision ledger | neokapi"><meta data-rh="true" name="description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" property="og:description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" name="keywords" content="decision ledger,core/state,WorkStore,document adoption,pairing,basis,revision,stale,rejected,record absorber,shards,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Block state and the decision record","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/block-state-and-decisions"},{"@type":"ListItem","position":2,"name":"Decision ledger","item":"https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.eb9764d0.css">
-<script src="/next/nb/assets/js/runtime~main.4988c237.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.751d8f13.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.ede9a4bb.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.914c2995.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -196,9 +196,9 @@ recovery of the source at a basis match the same keys.</p>
 <h2 class="anchor anchorTargetStickyNavbar_K7IN" id="following-a-text">Following a text<a href="#following-a-text" class="hash-link" aria-label="Direkte lenke til Following a text" title="Direkte lenke til Following a text" translate="no">​</a></h2>
 <p><code>state.Follow</code> takes the records of one document in one language and a fresh
 read of the document. It returns <code>state.Names</code>, which says under which key the
-record of each block was made. When every record finds its pair under its own
-key, it stops there. Otherwise <code>reconcile.Follow</code> matches the whole document,
-strongest signal first:</p>
+record of each block was made. It stops there when every record finds its pair
+under its own key and no <a href="#equal-texts" class="">equal texts</a> have different verdicts.
+Otherwise <code>reconcile.Follow</code> matches the whole document, strongest signal first:</p>
 <ol>
 <li class="">A pair that one record names and one block holds. These are the anchors.</li>
 <li class="">Equal pairs between the same two anchors, in document order. Records and
@@ -215,16 +215,28 @@ same way.</li>
 </ol>
 <p>A record compares by revision when it has one and by hash when it has none, as
 in <a href="#the-two-halves-of-the-pairing" class="">Pairing halves</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_K7IN" id="equal-texts">Equal texts<a href="#equal-texts" class="hash-link" aria-label="Direkte lenke til Equal texts" title="Direkte lenke til Equal texts" translate="no">​</a></h3>
 <p>Between two anchors, the document can have fewer or more blocks with one pair
-than there are records of it. Which record belongs to which block is then a
-guess (<code>reconcile.Match.Guess</code>). If the records have the same verdict, they
-apply to the texts that are there. If the verdicts differ, none of them applies,
-and the records are spare.</p>
-<p>More blocks than records can also mean that one of the texts was never decided.
-The records then keep their blocks when all of them are in place, the anchors
-around them did not move, and no text was added. The block history says whether
-one was: it has the source of every translation kapi wrote, by the key the text
-had (<code>state.Document.Written</code>). Without a history, the records keep their blocks.</p>
+than before. Which record belongs to which block is then a guess
+(<code>reconcile.Match.Guess</code>). If the records have the same verdict, they apply to as
+many texts as there are records. If the verdicts differ, none of them applies,
+and the records are spare. <code>Names.Unsettled</code> lists them, and
+<code>host.DocumentRecords</code> writes a warning for each.</p>
+<p>A text nobody decided has no record, so the records alone do not say how many
+equal texts there were. Each time a checkout files its records, it also notes the
+equal texts of the document, decided or not, and the texts directly beside them
+that occur once (<code>WorkStore.NoteEqualTexts</code>). The note has the key, the source and
+the translation of each, as revisions and hashes. It is one row of <code>state_meta</code>
+for each checkout, document and variant (<code>equal_texts</code>), and a document without
+equal texts has none. <code>Follow</code> puts the noted texts beside the records, with no
+verdict. For this comparison, &quot;undecided&quot; is a verdict of its own.</p>
+<p>A checkout that imports another committed record of a document drops its note,
+because the keys in it are those of the record it had. Without a note, <code>Follow</code>
+asks the block history whether a text was added: it has the source of every
+translation kapi wrote, by the key the text had (<code>state.Document.Written</code>). The
+records keep their blocks when all of them are in place, the anchors around them
+did not move and the history shows no added text.</p>
+<h3 class="anchor anchorTargetStickyNavbar_K7IN" id="filing">Filing<a href="#filing" class="hash-link" aria-label="Direkte lenke til Filing" title="Direkte lenke til Filing" translate="no">​</a></h3>
 <p><code>WorkStore.Refile</code> files the records under the new keys. The entry in force for a
 text is written again with the new key, the same actor, origin and moment, and
 so is each rejection in force of another translation of the same source, because
@@ -235,6 +247,14 @@ view points only at the new key, so a snapshot has one line per text, and a spar
 record leaves the view. <code>host.RefileDecisions</code> does this for a project. The
 callers are <code>kapi up</code>, a push (a preview files nothing), a pull, and each
 decision.</p>
+<p>The ledger has one answer for a key and a pair, for all checkouts and branches.
+<code>Refile</code> therefore writes nothing under a key where an entry on the same pair
+answers already. That entry is about an equal text that has the key on another
+branch, or had it before. The view points at it when it has the same verdict
+(<code>UnitState.sameVerdict</code>). When the verdict differs, or the entry withdraws a
+decision, the text gets no record. <code>Refile</code> returns those records, and
+<code>host.DocumentRecords</code> writes a warning with the file, the block, the verdict,
+the person and the time.</p>
 <p>A key can thus hold entries about several texts, one after the other.
 <code>state.TextHistory</code> reads the ledger by text: it leaves out an entry that answers
 for a text whose record has another key now.</p>
@@ -675,6 +695,38 @@ A refused approval never replaces that rejection either.</p>
 of the review queue. A rejection without the mark, from before the server asked
 for the permission, still schedules a draft and leaves the translation in the
 queue.</p>
+<p>A pushed decision that the ledger has under another unit of the item, with the
+same variant, basis, revision, verdict and <code>decided_at</code>, is a copy. The push
+compares it as it was sent, before <code>nameVerdicts</code> fills in what it leaves out.
+What happens to a copy depends on the record that the ledger has for its unit:</p>
+<ul>
+<li class="">The same verdict on the same wording: the stored record stays, with its time
+and its person. Nothing is refused.</li>
+<li class="">The opposite verdict on the same wording: the copy is refused with
+<code>RefusedRepeatedVerdict</code>, and the refusal sends the stored record back.</li>
+<li class="">No verdict on that wording, and the copy is a rejection: it is taken, and the
+report counts it (<code>PushGovernance.Repeated</code>). The text is drafted again or
+decided by a person.</li>
+<li class="">No verdict on that wording, and the copy is an approval: it is taken while
+there is a place for it, and refused with <code>RefusedRepeatedVerdict</code> otherwise.</li>
+</ul>
+<p>A stored record without a revision counts as one on the same wording, and so
+does a rejection without a basis. The places for an approval are the units on
+which the decision stood before the push, less those on which it still stands
+after it. When it stood on none, the places are the units of its records that
+are no longer in the document. They go to the copies in document order. There is
+no place when the document lost several texts of the same source and translation
+and they did not all have the same verdict.</p>
+<p>A checkout names a decision in the same way (<code>venue.UnitDecision.Made</code>). A pull
+reads the committed shards first, as a push does, because a fresh clone has the
+decisions only there, under the names the texts had. Before it records what the
+server sent, it looks for its own records of a decision that the pull brought
+for another text of the document, or for a text the document no longer has. When
+the server gave no verdict time for the unit of such a record, the record is a
+copy, and <code>WorkStore.LeaveOut</code> takes it out of the checkout&#x27;s view. The ledger
+keeps the entry. The same happens when the pull brings a decision of the text&#x27;s
+own: that one is recorded, even when the copy is the later of the two. The pull
+names a record that is left out when the text the decision was made on is gone.</p>
 <p>A server also orders verdicts by when it recorded them. The hosted server
 stores the time of each verdict in <code>unit_decisions.verdict_at</code>, which a write
 moves only when the record&#x27;s status, review state, revision or basis changes;
@@ -730,7 +782,8 @@ pair cannot displace a newer decision.</p>
 checkout&#x27;s view. Both <code>WorkStore.Commit</code> and <code>RecordDiff</code> call
 <code>WorkStore.Import</code> before they write or compare shards. That call compares
 <code>state.CommittedDigest</code>, a digest of the file names and bytes, with the
-checkout&#x27;s stamp in <code>state_meta</code>. A match skips the reload. A write leaves
+checkout&#x27;s stamp in <code>state_meta</code>. A match skips the reload. A push, and a pull
+that brings decisions, call it before they read or record one. A write leaves
 unchanged files alone and removes shards for documents outside the view.
 A ledger handle with no checkout reads and writes no shards.</p>
 <p><strong>Moving the history.</strong> <code>kapi store export</code> writes a <code>.kpz</code> file with
@@ -780,6 +833,6 @@ package:</p>
 become <code>decision.record</code> operations.</li>
 <li class=""><code>core/profile.GovernanceContext</code> computes the governing fingerprint that both
 a decision and a produced target store.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 08:45 UTC · b1509a5</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a><ul><li><a href="#equal-texts" class="table-of-contents__link toc-highlight">Equal texts</a></li><li><a href="#filing" class="table-of-contents__link toc-highlight">Filing</a></li></ul></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 09:08 UTC · e570a63</div></div></div></footer></div>
 </body>
 </html>
