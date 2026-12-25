@@ -4,7 +4,7 @@
       "id": "status-convergencerunview",
       "path": "../../packages/status-views/src/stories/ConvergenceRunView.stories.tsx",
       "name": "ConvergenceRunView",
-      "description": "The live convergence view of a \"Catch up\" run. It renders the reduced\nevent stream into passes, each showing one row per locale with a unit-progress\nbar, the content memory-vs-AI split, and the locale's state (queued → running → done),\nthen the pass's post-derivation summary (produced delta, failing checks, still\npending locales). Once the run settles it shows the structured outcome, with\neach parked (collection, locale) scope rendered as a deep link. Parity with\nthe CLI's live renderer. Shared across kapi-desktop and bowrain.",
+      "description": "A run of the drafting: one row per language with how far it is now, how many\nof its translations fail a check and where they came from. The row moves\nwhile the run works. The passes of a run that needed several, and its log,\nstand behind Details.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "ConvergenceRunView",
@@ -17,7 +17,7 @@
             "type": {
               "name": "ConvergenceRunModel"
             },
-            "description": "The reduced run model (folded from the caller's event/SSE stream). The\nreduction is app-side; this view is purely presentational.",
+            "description": "The run, folded from the host's events or read from its record.",
             "defaultValue": null,
             "parent": {
               "name": "ConvergenceRunViewProps",
@@ -36,7 +36,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Whether the run is still in flight (renders the working affordances).",
+            "description": "Whether the run is still in flight.",
             "defaultValue": null,
             "parent": {
               "name": "ConvergenceRunViewProps",
@@ -55,7 +55,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Whether the run was cancelled (renders the terminal cancelled row).",
+            "description": "Whether the run was cancelled.",
             "defaultValue": null,
             "parent": {
               "name": "ConvergenceRunViewProps",
@@ -93,7 +93,7 @@
             "type": {
               "name": "ConvergenceOutcome"
             },
-            "description": "Optional structured terminal outcome, when the caller holds it out-of-band\nfrom the model (kapi-desktop). Renders the converged / parked-scopes block.\nWhen omitted, a footer counts what the model holds beyond its rows, and the\nhost says how the run ended.",
+            "description": "How the run ended, for a host that holds it beside the model\n(kapi-desktop). Without it the host says that itself.",
             "defaultValue": null,
             "parent": {
               "name": "ConvergenceRunViewProps",
@@ -124,13 +124,32 @@
                 "fileName": "../../packages/status-views/src/ConvergenceRunView.tsx"
               }
             ]
+          },
+          "link": {
+            "name": "link",
+            "required": false,
+            "type": {
+              "name": "(to: { locale: string; }, props: ConvergenceRunLinkProps) => ReactElement<unknown, string | JSXElementConstructor<any>> | null"
+            },
+            "description": "Draws a link to the texts of a language that fail a check. Without one,\nor where it draws none, their number is text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConvergenceRunViewProps",
+              "fileName": "../../packages/status-views/src/ConvergenceRunView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConvergenceRunViewProps",
+                "fileName": "../../packages/status-views/src/ConvergenceRunView.tsx"
+              }
+            ]
           }
         }
       },
       "argTypes": {
         "model": {
           "name": "model",
-          "description": "The reduced run model (folded from the caller's event/SSE stream). The\nreduction is app-side; this view is purely presentational.",
+          "description": "The run, folded from the host's events or read from its record.",
           "type": {
             "required": true,
             "name": "other",
@@ -144,7 +163,7 @@
         },
         "running": {
           "name": "running",
-          "description": "Whether the run is still in flight (renders the working affordances).",
+          "description": "Whether the run is still in flight.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -157,7 +176,7 @@
         },
         "canceled": {
           "name": "canceled",
-          "description": "Whether the run was cancelled (renders the terminal cancelled row).",
+          "description": "Whether the run was cancelled.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -183,7 +202,7 @@
         },
         "result": {
           "name": "result",
-          "description": "Optional structured terminal outcome, when the caller holds it out-of-band\nfrom the model (kapi-desktop). Renders the converged / parked-scopes block.\nWhen omitted, a footer counts what the model holds beyond its rows, and the\nhost says how the run ended.",
+          "description": "How the run ended, for a host that holds it beside the model\n(kapi-desktop). Without it the host says that itself.",
           "type": {
             "required": false,
             "name": "other",
@@ -206,6 +225,20 @@
           "table": {
             "type": {
               "summary": "(scope: { collection?: string | undefined; locale?: string | undefined; }) => void"
+            }
+          }
+        },
+        "link": {
+          "name": "link",
+          "description": "Draws a link to the texts of a language that fail a check. Without one,\nor where it draws none, their number is text.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(to: { locale: string; }, props: ConvergenceRunLinkProps) => ReactElement<unknown, string | JSXElementConstructor<any>> | null"
+          },
+          "table": {
+            "type": {
+              "summary": "(to: { locale: string; }, props: ConvergenceRunLinkProps) => ReactElement<unknown, string | JSXElementConstructor<any>> | null"
             }
           }
         }

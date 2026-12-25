@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/304 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/304 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1338 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">183/1338 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/304 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/304 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1338 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">188/1338 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -12729,22 +12729,19 @@ tabID: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ConvergenceRunView</h2>
       <div class="badges">
-        <label for="c-44-status-convergencerunview-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-44-status-convergencerunview-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-44-status-convergencerunview-stories" class="badge ok as-toggle">6 stories · 1 incomplete</label>
+        <label for="c-44-status-convergencerunview-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
         
         
       </div>
     </div>
     <div class="meta" title="../packages/status-views/src/stories/ConvergenceRunView.stories.tsx">status-convergencerunview · ../packages/status-views/src/stories/ConvergenceRunView.stories.tsx</div>
     
-    <div class="hint">The live convergence view of a &quot;Catch up&quot; run. It renders the reduced
-event stream into passes, each showing one row per locale with a unit-progress
-bar, the content memory-vs-AI split, and the locale&#39;s state (queued → running → done),
-then the pass&#39;s post-derivation summary (produced delta, failing checks, still
-pending locales). Once the run settles it shows the structured outcome, with
-each parked (collection, locale) scope rendered as a deep link. Parity with
-the CLI&#39;s live renderer. Shared across kapi-desktop and bowrain.</div>
+    <div class="hint">A run of the drafting: one row per language with how far it is now, how many
+of its translations fail a check and where they came from. The row moves
+while the run works. The passes of a run that needed several, and its log,
+stand behind Details.</div>
     
   </div>
 
@@ -12764,12 +12761,12 @@ the CLI&#39;s live renderer. Shared across kapi-desktop and bowrain.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: ../packages/status-views/src/ConvergenceRunView.tsx::ConvergenceRunView</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Whether the run was cancelled (renders the terminal cancelled row).
+ * Whether the run was cancelled.
  */
 canceled?: boolean
 
@@ -12779,8 +12776,13 @@ canceled?: boolean
 connecting?: boolean
 
 /**
- * The reduced run model (folded from the caller&#39;s event/SSE stream). The
- * reduction is app-side; this view is purely presentational.
+ * Draws a link to the texts of a language that fail a check. Without one,
+ * or where it draws none, their number is text.
+ */
+link?: (to: { locale: string; }, props: ConvergenceRunLinkProps) =&gt; ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | null
+
+/**
+ * The run, folded from the host&#39;s events or read from its record.
  */
 model: ConvergenceRunModel
 
@@ -12790,15 +12792,13 @@ model: ConvergenceRunModel
 onOpenReview?: (scope: { collection?: string | undefined; locale?: string | undefined; }) =&gt; void
 
 /**
- * Optional structured terminal outcome, when the caller holds it out-of-band
- * from the model (kapi-desktop). Renders the converged / parked-scopes block.
- * When omitted, a footer counts what the model holds beyond its rows, and the
- * host says how the run ended.
+ * How the run ended, for a host that holds it beside the model
+ * (kapi-desktop). Without it the host says that itself.
  */
 result?: ConvergenceOutcome
 
 /**
- * Whether the run is still in flight (renders the working affordances).
+ * Whether the run is still in flight.
  */
 running?: boolean</code></pre>
           </div>
@@ -12819,23 +12819,21 @@ running?: boolean</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Running</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">kapi-desktop&#39;s Runner surface: live passes, no header.</div>
+              <div class="hint">A run that is still working.</div>
               <pre><code>const Running = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
       passes: [
         {
           pass: 1,
           maxPasses: 6,
-          settled: false,
           rows: [
-            { locale: &quot;de-DE&quot;, units: 42, done: 42, viaMemory: 30, viaAI: 12, state: &quot;done&quot; },
-            { locale: &quot;ja-JP&quot;, units: 42, done: 18, viaMemory: 6, viaAI: 12, state: &quot;running&quot; },
-            { locale: &quot;nb-NO&quot;, units: 0, done: 0, viaMemory: 0, viaAI: 0, state: &quot;queued&quot; },
+            row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 12, 30, 0]),
+            row(&quot;ja-JP&quot;, &quot;running&quot;, [42, 18, 12, 6, 0]),
+            row(&quot;nb-NO&quot;, &quot;queued&quot;, [0, 0, 0, 0, 0]),
           ],
         },
       ],
@@ -12843,32 +12841,30 @@ running?: boolean</code></pre>
     running
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Waiting For Review</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               <div class="hint">An outcome waiting for review, with deep-link chips (kapi-desktop&#39;s structured result).</div>
               <pre><code>const WaitingForReview = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
       passes: [
         {
           pass: 1,
           maxPasses: 6,
-          settled: true,
-          produced: 178,
-          producedDelta: 178,
-          failingChecks: 2,
-          pending: [&quot;ja-JP&quot;],
-          rows: [
-            { locale: &quot;de-DE&quot;, units: 42, done: 42, viaMemory: 30, viaAI: 12, state: &quot;done&quot; },
-            { locale: &quot;ja-JP&quot;, units: 42, done: 40, viaMemory: 8, viaAI: 32, state: &quot;done&quot; },
-          ],
+          failing: { &quot;ja-JP&quot;: 5 },
+          rows: [row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 7, 30, 5]), row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 38, 30, 8, 0])],
+        },
+        {
+          pass: 2,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 2 },
+          rows: [row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 42, 4, 0, 38])],
         },
       ],
     }}
@@ -12883,64 +12879,60 @@ running?: boolean</code></pre>
     onOpenReview={(scope) =&gt; console.log(&quot;open review&quot;, scope)}
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Converged</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               <div class="hint">A converged outcome with materialized-file count.</div>
               <pre><code>const Converged = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
       passes: [
         {
           pass: 1,
           maxPasses: 6,
-          settled: true,
-          produced: 178,
-          producedDelta: 178,
-          failingChecks: 2,
-          pending: [&quot;ja-JP&quot;],
-          rows: [
-            { locale: &quot;de-DE&quot;, units: 42, done: 42, viaMemory: 30, viaAI: 12, state: &quot;done&quot; },
-            { locale: &quot;ja-JP&quot;, units: 42, done: 40, viaMemory: 8, viaAI: 32, state: &quot;done&quot; },
-          ],
+          failing: { &quot;ja-JP&quot;: 5 },
+          rows: [row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 7, 30, 5]), row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 38, 30, 8, 0])],
+        },
+        {
+          pass: 2,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 2 },
+          rows: [row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 42, 4, 0, 38])],
         },
       ],
     }}
     result={{ converged: true, passes: 2, materialized_files: 6 }}
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Unwritten Translations</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               <div class="hint">A server run whose pull could not write two translations. Every other one was written.</div>
               <pre><code>const UnwrittenTranslations = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
       passes: [
         {
           pass: 1,
           maxPasses: 6,
-          settled: true,
-          produced: 178,
-          producedDelta: 178,
-          failingChecks: 2,
-          pending: [&quot;ja-JP&quot;],
-          rows: [
-            { locale: &quot;de-DE&quot;, units: 42, done: 42, viaMemory: 30, viaAI: 12, state: &quot;done&quot; },
-            { locale: &quot;ja-JP&quot;, units: 42, done: 40, viaMemory: 8, viaAI: 32, state: &quot;done&quot; },
-          ],
+          failing: { &quot;ja-JP&quot;: 5 },
+          rows: [row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 7, 30, 5]), row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 38, 30, 8, 0])],
+        },
+        {
+          pass: 2,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 2 },
+          rows: [row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 42, 4, 0, 38])],
         },
       ],
     }}
@@ -12967,32 +12959,30 @@ running?: boolean</code></pre>
     }}
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Watch Ended Early</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               <div class="hint">A server run that was still settling its source when the watch on it ended.</div>
               <pre><code>const WatchEndedEarly = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
       passes: [
         {
           pass: 1,
           maxPasses: 6,
-          settled: true,
-          produced: 178,
-          producedDelta: 178,
-          failingChecks: 2,
-          pending: [&quot;ja-JP&quot;],
-          rows: [
-            { locale: &quot;de-DE&quot;, units: 42, done: 42, viaMemory: 30, viaAI: 12, state: &quot;done&quot; },
-            { locale: &quot;ja-JP&quot;, units: 42, done: 40, viaMemory: 8, viaAI: 32, state: &quot;done&quot; },
-          ],
+          failing: { &quot;ja-JP&quot;: 5 },
+          rows: [row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 7, 30, 5]), row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 38, 30, 8, 0])],
+        },
+        {
+          pass: 2,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 2 },
+          rows: [row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 42, 4, 0, 38])],
         },
       ],
     }}
@@ -13004,7 +12994,7 @@ running?: boolean</code></pre>
     }}
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -13012,25 +13002,32 @@ running?: boolean</code></pre>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">A run on the server: ship badges, logs, and done footer.</div>
+              <div class="hint">A run on the server, with a link to the texts that fail a check, and a log.</div>
               <pre><code>const WithLogs = () =&gt; (
   &lt;ConvergenceRunView
     model={{
-      live: true,
-      passes: settledModel.passes.map((p) =&gt; ({
-        ...p,
-        rows: p.rows.map((r) =&gt; ({
-          ...r,
-          localeState: r.locale === &quot;ja-JP&quot; ? &quot;parked&quot; : &quot;shippable&quot;,
-        })),
-      })),
+      passes: [
+        {
+          pass: 1,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 5 },
+          rows: [row(&quot;de-DE&quot;, &quot;done&quot;, [42, 42, 7, 30, 5]), row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 38, 30, 8, 0])],
+        },
+        {
+          pass: 2,
+          maxPasses: 6,
+          failing: { &quot;ja-JP&quot;: 2 },
+          rows: [row(&quot;ja-JP&quot;, &quot;done&quot;, [42, 42, 4, 0, 38])],
+        },
+      ],
       done: true,
       materializedFiles: 3,
       logs: [&quot;Extracted 128 blocks from 4 files&quot;, &quot;Transport: streamed 2 passes&quot;],
     }}
+    link={({ locale }, props) =&gt; &lt;a href={`#failing-${locale}`} {...props} /&gt;}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `settledModel` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `row` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -13052,7 +13049,7 @@ running?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ConvergeRunView</h2>
       <div class="badges">
-        <label for="c-45-project-convergerunview-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-45-project-convergerunview-props" class="badge ok as-toggle">5 prop types</label>
         
         <label for="c-45-project-convergerunview-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
@@ -13085,7 +13082,7 @@ with bowrain&#39;s Runs surface.</span></div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">5 prop types</span>
             </div>
             <pre><code>Component: ../apps/kapi-desktop/frontend/src/components/ConvergeRunView.tsx::ConvergeRunView</code></pre>
             <pre><code>Props:</code></pre>
@@ -13098,6 +13095,11 @@ canceled?: boolean
  * The run&#39;s event stream (from the job feed).
  */
 events: RunEvent[]
+
+/**
+ * Open Checks, where a failing check is explained.
+ */
+onOpenChecks?: () =&gt; void
 
 /**
  * Open the Review page filtered to a (collection, locale) scope waiting for review.
@@ -13188,12 +13190,21 @@ running?: boolean</code></pre>
         pass: 1,
         produced: 178,
         produced_delta: 178,
-        failing_checks: 9,
+        failing_checks: 2,
+        failing_by_locale: { &quot;ja-JP&quot;: 2 },
         pending: [&quot;ja-JP&quot;],
       }),
       ce({ type: &quot;pass_start&quot;, pass: 2, max_passes: 6, pending: [&quot;ja-JP&quot;] }),
       ce({ type: &quot;locale_start&quot;, pass: 2, locale: &quot;ja-JP&quot;, units: 42 }),
-      ce({ type: &quot;unit_progress&quot;, pass: 2, locale: &quot;ja-JP&quot;, done: 27, via_memory: 4, via_ai: 23 }),
+      ce({
+        type: &quot;unit_progress&quot;,
+        pass: 2,
+        locale: &quot;ja-JP&quot;,
+        done: 27,
+        via_memory: 4,
+        via_ai: 1,
+        via_drafts: 22,
+      }),
     ]}
     running
   /&gt;
@@ -13218,7 +13229,8 @@ running?: boolean</code></pre>
         units: 42,
         done: 42,
         via_memory: 8,
-        via_ai: 34,
+        via_ai: 4,
+        via_drafts: 30,
       }),
       ce({
         type: &quot;pass_done&quot;,
@@ -13269,7 +13281,8 @@ running?: boolean</code></pre>
         units: 42,
         done: 40,
         via_memory: 8,
-        via_ai: 32,
+        via_ai: 2,
+        via_drafts: 30,
       }),
       ce({
         type: &quot;pass_done&quot;,
@@ -13277,6 +13290,7 @@ running?: boolean</code></pre>
         produced: 200,
         produced_delta: 22,
         failing_checks: 2,
+        failing_by_locale: { &quot;ja-JP&quot;: 2 },
         pending: [&quot;ja-JP&quot;],
       }),
       ce({ type: &quot;done&quot;, state: &quot;parked&quot; }),
@@ -13299,6 +13313,7 @@ running?: boolean</code></pre>
       },
     ]}
     onOpenReview={() =&gt; {}}
+    onOpenChecks={() =&gt; {}}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `TWO_PASSES`, `ce` could not be resolved statically.</div>
