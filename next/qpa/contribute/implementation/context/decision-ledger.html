@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ | neokapi"><meta data-rh="true" name="description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" property="og:description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" name="keywords" content="decision ledger,core/state,WorkStore,document adoption,pairing,basis,revision,stale,rejected,record absorber,shards,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context/block-state-and-decisions"},{"@type":"ListItem","position":2,"name":"Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ","item":"https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.33b8e32c.css">
-<script src="/next/qpa/assets/js/runtime~main.6572291f.js" defer="defer"></script>
-<script src="/next/qpa/assets/js/main.49834913.js" defer="defer"></script>
+<title data-rh="true">Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ | neokapi"><meta data-rh="true" name="description" content="Ḥọẉ ạ ḷẹḍg̣ẹṛ ẹṇṭṛỵ ịṣ ạḍḍṛẹṣṣẹḍ ạṇḍ p̣ṛọj̣ẹçṭẹḍ, ḥọẉ ḍọçụṃẹṇṭ ḳẹỵṣ ạṛẹ ạḍọp̣ṭẹḍ, ḥọẉ ạ ṛẹçọṛḍ ịṣ ḷọọḳẹḍ ụp̣, ṃạṭçḥẹḍ ẉịṭḥ ịṭṣ ṭẹx̣ṭ ạṇḍ g̣ṛạḍẹḍ ạg̣ạịṇṣṭ ṭḥẹ çọṇṭẹṇṭ, ḥọẉ ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ḅẹçọṃẹ ẉọṛḳ ạṇḍ ạṛẹ çọụṇṭẹḍ, ḥọẉ ṭḥẹ p̣ḷạṇ p̣ṛịçẹṣ ṭḥẹṃ, ḥọẉ ṭḥẹ ṛẹçọṛḍ ạḅṣọṛḅẹṛ ṛẹạḍṣ ạ çọṇṭṛạḍịçṭẹḍ p̣ạịṛịṇg̣, ḥọẉ ạ ṣẹṛṿẹṛ ṛẹṣp̣ọṇḍṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ, ạṇḍ ṭḥẹ ṣḥạṛḍṣ."><meta data-rh="true" property="og:description" content="Ḥọẉ ạ ḷẹḍg̣ẹṛ ẹṇṭṛỵ ịṣ ạḍḍṛẹṣṣẹḍ ạṇḍ p̣ṛọj̣ẹçṭẹḍ, ḥọẉ ḍọçụṃẹṇṭ ḳẹỵṣ ạṛẹ ạḍọp̣ṭẹḍ, ḥọẉ ạ ṛẹçọṛḍ ịṣ ḷọọḳẹḍ ụp̣, ṃạṭçḥẹḍ ẉịṭḥ ịṭṣ ṭẹx̣ṭ ạṇḍ g̣ṛạḍẹḍ ạg̣ạịṇṣṭ ṭḥẹ çọṇṭẹṇṭ, ḥọẉ ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ḅẹçọṃẹ ẉọṛḳ ạṇḍ ạṛẹ çọụṇṭẹḍ, ḥọẉ ṭḥẹ p̣ḷạṇ p̣ṛịçẹṣ ṭḥẹṃ, ḥọẉ ṭḥẹ ṛẹçọṛḍ ạḅṣọṛḅẹṛ ṛẹạḍṣ ạ çọṇṭṛạḍịçṭẹḍ p̣ạịṛịṇg̣, ḥọẉ ạ ṣẹṛṿẹṛ ṛẹṣp̣ọṇḍṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ, ạṇḍ ṭḥẹ ṣḥạṛḍṣ."><meta data-rh="true" name="keywords" content="decision ledger,core/state,WorkStore,document adoption,pairing,basis,revision,stale,rejected,record absorber,shards,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ","item":"https://neokapi.github.io/next/qpa/contribute/architecture/context/block-state-and-decisions"},{"@type":"ListItem","position":2,"name":"Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ","item":"https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger"}]}</script><link rel="stylesheet" href="/next/qpa/assets/css/styles.33b8e32c.css">
+<script src="/next/qpa/assets/js/runtime~main.4dd18a94.js" defer="defer"></script>
+<script src="/next/qpa/assets/js/main.fdb0b3a5.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -60,17 +60,17 @@
 ạf̣ṭẹṛ ṭḥẹṃ. Ạṇ ịṃp̣ọṛṭ ṛẹp̣ọṛṭṣ ṭḥẹ ḍẹçịṣịọṇṣ ịṭ ṛẹçọṛḍẹḍ.</p>
 <p>Ẹạçḥ ẉṛịṭẹṛ f̣ọḷḷọẉṣ f̣ṛọṃ ṭḥẹṣẹ ṛụḷẹṣ:</p>
 <ul>
-<li class="">A pull records the server&#x27;s decisions. It leaves out the server&#x27;s records of
-what the server produced. Those translations arrive as content, and the pull
-records their write in the block history. Where the source in the server&#x27;s
-record is the source that the checkout has, the pull uses it as the basis.
-The server names a record&#x27;s item by path, and the pull files the record
-under the document&#x27;s key (<code>host.DocumentIndex.Key</code>), where the change
-service files a decision made in the checkout. A pulled record replaces the
-one under that key only when its <code>Updated</code> is later, compared as instants, or
-when it is the same decision and names the translation that the record in the
-checkout does not.
-Each pull first moves records an earlier pull filed under a path to the key
+<li class="">Ạ p̣ụḷḷ ṛẹçọṛḍṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ḍẹçịṣịọṇṣ. Ịṭ ḷẹạṿẹṣ ọụṭ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṛẹçọṛḍṣ ọf̣
+ẉḥạṭ ṭḥẹ ṣẹṛṿẹṛ p̣ṛọḍụçẹḍ. Ṭḥọṣẹ ṭṛạṇṣḷạṭịọṇṣ ạṛṛịṿẹ ạṣ çọṇṭẹṇṭ, ạṇḍ ṭḥẹ p̣ụḷḷ
+ṛẹçọṛḍṣ ṭḥẹịṛ ẉṛịṭẹ ịṇ ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ. Ẉḥẹṛẹ ṭḥẹ ṣọụṛçẹ ịṇ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ
+ṛẹçọṛḍ ịṣ ṭḥẹ ṣọụṛçẹ ṭḥạṭ ṭḥẹ çḥẹçḳọụṭ ḥạṣ, ṭḥẹ p̣ụḷḷ ụṣẹṣ ịṭ ạṣ ṭḥẹ ḅạṣịṣ.
+Ṭḥẹ ṣẹṛṿẹṛ ṇạṃẹṣ ạ ṛẹçọṛḍ&#x27;ṣ ịṭẹṃ ḅỵ p̣ạṭḥ, ạṇḍ ṭḥẹ p̣ụḷḷ f̣ịḷẹṣ ṭḥẹ ṛẹçọṛḍ
+ụṇḍẹṛ ṭḥẹ ḍọçụṃẹṇṭ&#x27;ṣ ḳẹỵ (<code>host.DocumentIndex.Key</code>), ẉḥẹṛẹ ṭḥẹ çḥạṇg̣ẹ
+ṣẹṛṿịçẹ f̣ịḷẹṣ ạ ḍẹçịṣịọṇ ṃạḍẹ ịṇ ṭḥẹ çḥẹçḳọụṭ. Ạ p̣ụḷḷẹḍ ṛẹçọṛḍ ṛẹp̣ḷạçẹṣ ṭḥẹ
+ọṇẹ ụṇḍẹṛ ṭḥạṭ ḳẹỵ ọṇḷỵ ẉḥẹṇ ịṭṣ <code>Updated</code> ịṣ ḷạṭẹṛ, çọṃp̣ạṛẹḍ ạṣ ịṇṣṭạṇṭṣ, ọṛ
+ẉḥẹṇ ịṭ ịṣ ṭḥẹ ṣạṃẹ ḍẹçịṣịọṇ ạṇḍ ṇạṃẹṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ṭḥẹ ṛẹçọṛḍ ịṇ ṭḥẹ
+çḥẹçḳọụṭ ḍọẹṣ ṇọṭ.
+Ẹạçḥ p̣ụḷḷ f̣ịṛṣṭ ṃọṿẹṣ ṛẹçọṛḍṣ ạṇ ẹạṛḷịẹṛ p̣ụḷḷ f̣ịḷẹḍ ụṇḍẹṛ ạ p̣ạṭḥ ṭọ ṭḥẹ ḳẹỵ
 (<code>WorkStore.RekeyAddresses</code>).</li>
 <li class="">kapi ẉṛịṭẹṣ ạ g̣ọṿẹṛṇịṇg̣ f̣ịṇg̣ẹṛp̣ṛịṇṭ ṛẹạḍ ḅạçḳ f̣ṛọṃ ạ çọṇṭẹṇṭ-ṃẹṃọṛỵ ḅụṇḍḷẹ
 ọṇḷỵ ṭọ ạ ḍẹçịṣịọṇ.</li>
@@ -193,119 +193,119 @@ g̣ịṿẹṣ ịṭ (<code>model.Block.SourceRevisions</code>). Ẹṿẹṛ�
 ṣạṃẹ ụṇḍẹṛ ẹṿẹṛỵ ḳẹỵ, ṣọ ṭḥẹ ṃạṭçḥ f̣ịṇḍṣ ẹx̣ạçṭḷỵ ṭḥẹ çụṛṛẹṇṭ ṣọụṛçẹ. Ạ
 ḍẹṛịṿạṭịọṇ&#x27;ṣ ṣṭạṇḍịṇg̣ (<code>model.Block.BasisStanding</code>) ạṇḍ ṭḥẹ ṛẹçọṛḍ ạḅṣọṛḅẹṛ&#x27;ṣ
 ṛẹçọṿẹṛỵ ọf̣ ṭḥẹ ṣọụṛçẹ ạṭ ạ ḅạṣịṣ ṃạṭçḥ ṭḥẹ ṣạṃẹ ḳẹỵṣ.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="following-a-text">Following a text<a href="#following-a-text" class="hash-link" aria-label="Direct link to Following a text" title="Direct link to Following a text" translate="no">​</a></h2>
-<p><code>state.Follow</code> takes the records of one document in one language and a fresh
-read of the document. It returns <code>state.Names</code>, which says under which key the
-record of each block was made. When every record finds its pair under its own
-key, it stops there. Otherwise <code>reconcile.Follow</code> matches the whole document,
-strongest signal first:</p>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="following-a-text">F̣ọḷḷọẉịṇg̣ ạ ṭẹx̣ṭ<a href="#following-a-text" class="hash-link" aria-label="Direct link to F̣ọḷḷọẉịṇg̣ ạ ṭẹx̣ṭ" title="Direct link to F̣ọḷḷọẉịṇg̣ ạ ṭẹx̣ṭ" translate="no">​</a></h2>
+<p><code>state.Follow</code> ṭạḳẹṣ ṭḥẹ ṛẹçọṛḍṣ ọf̣ ọṇẹ ḍọçụṃẹṇṭ ịṇ ọṇẹ ḷạṇg̣ụạg̣ẹ ạṇḍ ạ f̣ṛẹṣḥ
+ṛẹạḍ ọf̣ ṭḥẹ ḍọçụṃẹṇṭ. Ịṭ ṛẹṭụṛṇṣ <code>state.Names</code>, ẉḥịçḥ ṣạỵṣ ụṇḍẹṛ ẉḥịçḥ ḳẹỵ ṭḥẹ
+ṛẹçọṛḍ ọf̣ ẹạçḥ ḅḷọçḳ ẉạṣ ṃạḍẹ. Ẉḥẹṇ ẹṿẹṛỵ ṛẹçọṛḍ f̣ịṇḍṣ ịṭṣ p̣ạịṛ ụṇḍẹṛ ịṭṣ ọẉṇ
+ḳẹỵ, ịṭ ṣṭọp̣ṣ ṭḥẹṛẹ. Ọṭḥẹṛẉịṣẹ <code>reconcile.Follow</code> ṃạṭçḥẹṣ ṭḥẹ ẉḥọḷẹ ḍọçụṃẹṇṭ,
+ṣṭṛọṇg̣ẹṣṭ ṣịg̣ṇạḷ f̣ịṛṣṭ:</p>
 <ol>
-<li class="">A pair that one record names and one block holds. These are the anchors.</li>
-<li class="">Equal pairs between the same two anchors, in document order. Records and
-blocks of one series go together first, because a reader counts paragraphs
-and pictures separately. The series of a key is the key without the numbers
-that count: <code>p#2</code>, <code>para7</code>, <code>sheet1.xml/B12</code> and <code>steps[3].title</code> belong to
-<code>p</code>, <code>para</code>, <code>sheet1.xml/B</code> and <code>steps[].title</code>.</li>
-<li class="">A pair held elsewhere in the document, for a text that moved.</li>
-<li class="">One half of the pair, the record&#x27;s own block first. The record is stale
-there.</li>
-<li class="">The record&#x27;s own key, when the records around it kept theirs. A record that
-names neither half goes as far as the records around it, when both went the
-same way.</li>
+<li class="">Ạ p̣ạịṛ ṭḥạṭ ọṇẹ ṛẹçọṛḍ ṇạṃẹṣ ạṇḍ ọṇẹ ḅḷọçḳ ḥọḷḍṣ. Ṭḥẹṣẹ ạṛẹ ṭḥẹ ạṇçḥọṛṣ.</li>
+<li class="">Ẹq̣ụạḷ p̣ạịṛṣ ḅẹṭẉẹẹṇ ṭḥẹ ṣạṃẹ ṭẉọ ạṇçḥọṛṣ, ịṇ ḍọçụṃẹṇṭ ọṛḍẹṛ. Ṛẹçọṛḍṣ ạṇḍ
+ḅḷọçḳṣ ọf̣ ọṇẹ ṣẹṛịẹṣ g̣ọ ṭọg̣ẹṭḥẹṛ f̣ịṛṣṭ, ḅẹçạụṣẹ ạ ṛẹạḍẹṛ çọụṇṭṣ p̣ạṛạg̣ṛạp̣ḥṣ
+ạṇḍ p̣ịçṭụṛẹṣ ṣẹp̣ạṛạṭẹḷỵ. Ṭḥẹ ṣẹṛịẹṣ ọf̣ ạ ḳẹỵ ịṣ ṭḥẹ ḳẹỵ ẉịṭḥọụṭ ṭḥẹ ṇụṃḅẹṛṣ
+ṭḥạṭ çọụṇṭ: <code>p#2</code>, <code>para7</code>, <code>sheet1.xml/B12</code> ạṇḍ <code>steps[3].title</code> ḅẹḷọṇg̣ ṭọ
+<code>p</code>, <code>para</code>, <code>sheet1.xml/B</code> ạṇḍ <code>steps[].title</code>.</li>
+<li class="">Ạ p̣ạịṛ ḥẹḷḍ ẹḷṣẹẉḥẹṛẹ ịṇ ṭḥẹ ḍọçụṃẹṇṭ, f̣ọṛ ạ ṭẹx̣ṭ ṭḥạṭ ṃọṿẹḍ.</li>
+<li class="">Ọṇẹ ḥạḷf̣ ọf̣ ṭḥẹ p̣ạịṛ, ṭḥẹ ṛẹçọṛḍ&#x27;ṣ ọẉṇ ḅḷọçḳ f̣ịṛṣṭ. Ṭḥẹ ṛẹçọṛḍ ịṣ ṣṭạḷẹ
+ṭḥẹṛẹ.</li>
+<li class="">Ṭḥẹ ṛẹçọṛḍ&#x27;ṣ ọẉṇ ḳẹỵ, ẉḥẹṇ ṭḥẹ ṛẹçọṛḍṣ ạṛọụṇḍ ịṭ ḳẹp̣ṭ ṭḥẹịṛṣ. Ạ ṛẹçọṛḍ ṭḥạṭ
+ṇạṃẹṣ ṇẹịṭḥẹṛ ḥạḷf̣ g̣ọẹṣ ạṣ f̣ạṛ ạṣ ṭḥẹ ṛẹçọṛḍṣ ạṛọụṇḍ ịṭ, ẉḥẹṇ ḅọṭḥ ẉẹṇṭ ṭḥẹ
+ṣạṃẹ ẉạỵ.</li>
 </ol>
-<p>A record compares by revision when it has one and by hash when it has none, as
-in <a href="#the-two-halves-of-the-pairing" class="">Pairing halves</a>.</p>
-<p>Between two anchors, the document can have fewer or more blocks with one pair
-than there are records of it. Which record belongs to which block is then a
-guess (<code>reconcile.Match.Guess</code>). If the records have the same verdict, they
-apply to the texts that are there. If the verdicts differ, none of them applies,
-and the records are spare.</p>
-<p>More blocks than records can also mean that one of the texts was never decided.
-The records then keep their blocks when all of them are in place, the anchors
-around them did not move, and no text was added. The block history says whether
-one was: it has the source of every translation kapi wrote, by the key the text
-had (<code>state.Document.Written</code>). Without a history, the records keep their blocks.</p>
-<p><code>WorkStore.Refile</code> files the records under the new keys. The entry in force for a
-text is written again with the new key, the same actor, origin and moment, and
-so is each rejection in force of another translation of the same source, because
-the feedback to the next draft counts them. A document thus adds one entry for
-each decision below an added paragraph. The entries under the old key stay in the
-ledger, because a checkout of another branch may use that key. The checkout&#x27;s
-view points only at the new key, so a snapshot has one line per text, and a spare
-record leaves the view. <code>host.RefileDecisions</code> does this for a project. The
-callers are <code>kapi up</code>, a push (a preview files nothing), a pull, and each
-decision.</p>
-<p>A key can thus hold entries about several texts, one after the other.
-<code>state.TextHistory</code> reads the ledger by text: it leaves out an entry that answers
-for a text whose record has another key now.</p>
-<p>A decision, a rejection or a withdrawal replaces the entry under its key. It
-is also recorded under every other key that holds the same entry: the same
-pair, decided in the same way by the same person at the same time
-(<code>WorkStore.underEveryName</code>). Two equal texts approved together look the same,
-so three limits apply. A key that this checkout&#x27;s view or the same batch uses
-is left alone. A key with a later decision is left alone. An approval is
-copied only over an approval, so a rejected text never becomes approved in
-this way.</p>
-<p><code>state.PairTranslations</code> pairs the blocks of a translated file with the source,
-for <code>host.OverlayRecordedTargets</code>. The three cases are:</p>
+<p>Ạ ṛẹçọṛḍ çọṃp̣ạṛẹṣ ḅỵ ṛẹṿịṣịọṇ ẉḥẹṇ ịṭ ḥạṣ ọṇẹ ạṇḍ ḅỵ ḥạṣḥ ẉḥẹṇ ịṭ ḥạṣ ṇọṇẹ, ạṣ
+ịṇ <a href="#the-two-halves-of-the-pairing" class="">P̣ạịṛịṇg̣ ḥạḷṿẹṣ</a>.</p>
+<p>Ḅẹṭẉẹẹṇ ṭẉọ ạṇçḥọṛṣ, ṭḥẹ ḍọçụṃẹṇṭ çạṇ ḥạṿẹ f̣ẹẉẹṛ ọṛ ṃọṛẹ ḅḷọçḳṣ ẉịṭḥ ọṇẹ p̣ạịṛ
+ṭḥạṇ ṭḥẹṛẹ ạṛẹ ṛẹçọṛḍṣ ọf̣ ịṭ. Ẉḥịçḥ ṛẹçọṛḍ ḅẹḷọṇg̣ṣ ṭọ ẉḥịçḥ ḅḷọçḳ ịṣ ṭḥẹṇ ạ
+g̣ụẹṣṣ (<code>reconcile.Match.Guess</code>). Ịf̣ ṭḥẹ ṛẹçọṛḍṣ ḥạṿẹ ṭḥẹ ṣạṃẹ ṿẹṛḍịçṭ, ṭḥẹỵ
+ạp̣p̣ḷỵ ṭọ ṭḥẹ ṭẹx̣ṭṣ ṭḥạṭ ạṛẹ ṭḥẹṛẹ. Ịf̣ ṭḥẹ ṿẹṛḍịçṭṣ ḍịf̣f̣ẹṛ, ṇọṇẹ ọf̣ ṭḥẹṃ ạp̣p̣ḷịẹṣ,
+ạṇḍ ṭḥẹ ṛẹçọṛḍṣ ạṛẹ ṣp̣ạṛẹ.</p>
+<p>Ṃọṛẹ ḅḷọçḳṣ ṭḥạṇ ṛẹçọṛḍṣ çạṇ ạḷṣọ ṃẹạṇ ṭḥạṭ ọṇẹ ọf̣ ṭḥẹ ṭẹx̣ṭṣ ẉạṣ ṇẹṿẹṛ ḍẹçịḍẹḍ.
+Ṭḥẹ ṛẹçọṛḍṣ ṭḥẹṇ ḳẹẹp̣ ṭḥẹịṛ ḅḷọçḳṣ ẉḥẹṇ ạḷḷ ọf̣ ṭḥẹṃ ạṛẹ ịṇ p̣ḷạçẹ, ṭḥẹ ạṇçḥọṛṣ
+ạṛọụṇḍ ṭḥẹṃ ḍịḍ ṇọṭ ṃọṿẹ, ạṇḍ ṇọ ṭẹx̣ṭ ẉạṣ ạḍḍẹḍ. Ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ ṣạỵṣ ẉḥẹṭḥẹṛ
+ọṇẹ ẉạṣ: ịṭ ḥạṣ ṭḥẹ ṣọụṛçẹ ọf̣ ẹṿẹṛỵ ṭṛạṇṣḷạṭịọṇ kapi ẉṛọṭẹ, ḅỵ ṭḥẹ ḳẹỵ ṭḥẹ ṭẹx̣ṭ
+ḥạḍ (<code>state.Document.Written</code>). Ẉịṭḥọụṭ ạ ḥịṣṭọṛỵ, ṭḥẹ ṛẹçọṛḍṣ ḳẹẹp̣ ṭḥẹịṛ ḅḷọçḳṣ.</p>
+<p><code>WorkStore.Refile</code> f̣ịḷẹṣ ṭḥẹ ṛẹçọṛḍṣ ụṇḍẹṛ ṭḥẹ ṇẹẉ ḳẹỵṣ. Ṭḥẹ ẹṇṭṛỵ ịṇ f̣ọṛçẹ f̣ọṛ ạ
+ṭẹx̣ṭ ịṣ ẉṛịṭṭẹṇ ạg̣ạịṇ ẉịṭḥ ṭḥẹ ṇẹẉ ḳẹỵ, ṭḥẹ ṣạṃẹ ạçṭọṛ, ọṛịg̣ịṇ ạṇḍ ṃọṃẹṇṭ, ạṇḍ
+ṣọ ịṣ ẹạçḥ ṛẹj̣ẹçṭịọṇ ịṇ f̣ọṛçẹ ọf̣ ạṇọṭḥẹṛ ṭṛạṇṣḷạṭịọṇ ọf̣ ṭḥẹ ṣạṃẹ ṣọụṛçẹ, ḅẹçạụṣẹ
+ṭḥẹ f̣ẹẹḍḅạçḳ ṭọ ṭḥẹ ṇẹx̣ṭ ḍṛạf̣ṭ çọụṇṭṣ ṭḥẹṃ. Ạ ḍọçụṃẹṇṭ ṭḥụṣ ạḍḍṣ ọṇẹ ẹṇṭṛỵ f̣ọṛ
+ẹạçḥ ḍẹçịṣịọṇ ḅẹḷọẉ ạṇ ạḍḍẹḍ p̣ạṛạg̣ṛạp̣ḥ. Ṭḥẹ ẹṇṭṛịẹṣ ụṇḍẹṛ ṭḥẹ ọḷḍ ḳẹỵ ṣṭạỵ ịṇ ṭḥẹ
+ḷẹḍg̣ẹṛ, ḅẹçạụṣẹ ạ çḥẹçḳọụṭ ọf̣ ạṇọṭḥẹṛ ḅṛạṇçḥ ṃạỵ ụṣẹ ṭḥạṭ ḳẹỵ. Ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ
+ṿịẹẉ p̣ọịṇṭṣ ọṇḷỵ ạṭ ṭḥẹ ṇẹẉ ḳẹỵ, ṣọ ạ ṣṇạp̣ṣḥọṭ ḥạṣ ọṇẹ ḷịṇẹ p̣ẹṛ ṭẹx̣ṭ, ạṇḍ ạ ṣp̣ạṛẹ
+ṛẹçọṛḍ ḷẹạṿẹṣ ṭḥẹ ṿịẹẉ. <code>host.RefileDecisions</code> ḍọẹṣ ṭḥịṣ f̣ọṛ ạ p̣ṛọj̣ẹçṭ. Ṭḥẹ
+çạḷḷẹṛṣ ạṛẹ <code>kapi up</code>, ạ p̣ụṣḥ (ạ p̣ṛẹṿịẹẉ f̣ịḷẹṣ ṇọṭḥịṇg̣), ạ p̣ụḷḷ, ạṇḍ ẹạçḥ
+ḍẹçịṣịọṇ.</p>
+<p>Ạ ḳẹỵ çạṇ ṭḥụṣ ḥọḷḍ ẹṇṭṛịẹṣ ạḅọụṭ ṣẹṿẹṛạḷ ṭẹx̣ṭṣ, ọṇẹ ạf̣ṭẹṛ ṭḥẹ ọṭḥẹṛ.
+<code>state.TextHistory</code> ṛẹạḍṣ ṭḥẹ ḷẹḍg̣ẹṛ ḅỵ ṭẹx̣ṭ: ịṭ ḷẹạṿẹṣ ọụṭ ạṇ ẹṇṭṛỵ ṭḥạṭ ạṇṣẉẹṛṣ
+f̣ọṛ ạ ṭẹx̣ṭ ẉḥọṣẹ ṛẹçọṛḍ ḥạṣ ạṇọṭḥẹṛ ḳẹỵ ṇọẉ.</p>
+<p>Ạ ḍẹçịṣịọṇ, ạ ṛẹj̣ẹçṭịọṇ ọṛ ạ ẉịṭḥḍṛạẉạḷ ṛẹp̣ḷạçẹṣ ṭḥẹ ẹṇṭṛỵ ụṇḍẹṛ ịṭṣ ḳẹỵ. Ịṭ
+ịṣ ạḷṣọ ṛẹçọṛḍẹḍ ụṇḍẹṛ ẹṿẹṛỵ ọṭḥẹṛ ḳẹỵ ṭḥạṭ ḥọḷḍṣ ṭḥẹ ṣạṃẹ ẹṇṭṛỵ: ṭḥẹ ṣạṃẹ
+p̣ạịṛ, ḍẹçịḍẹḍ ịṇ ṭḥẹ ṣạṃẹ ẉạỵ ḅỵ ṭḥẹ ṣạṃẹ p̣ẹṛṣọṇ ạṭ ṭḥẹ ṣạṃẹ ṭịṃẹ
+(<code>WorkStore.underEveryName</code>). Ṭẉọ ẹq̣ụạḷ ṭẹx̣ṭṣ ạp̣p̣ṛọṿẹḍ ṭọg̣ẹṭḥẹṛ ḷọọḳ ṭḥẹ ṣạṃẹ,
+ṣọ ṭḥṛẹẹ ḷịṃịṭṣ ạp̣p̣ḷỵ. Ạ ḳẹỵ ṭḥạṭ ṭḥịṣ çḥẹçḳọụṭ&#x27;ṣ ṿịẹẉ ọṛ ṭḥẹ ṣạṃẹ ḅạṭçḥ ụṣẹṣ
+ịṣ ḷẹf̣ṭ ạḷọṇẹ. Ạ ḳẹỵ ẉịṭḥ ạ ḷạṭẹṛ ḍẹçịṣịọṇ ịṣ ḷẹf̣ṭ ạḷọṇẹ. Ạṇ ạp̣p̣ṛọṿạḷ ịṣ
+çọp̣ịẹḍ ọṇḷỵ ọṿẹṛ ạṇ ạp̣p̣ṛọṿạḷ, ṣọ ạ ṛẹj̣ẹçṭẹḍ ṭẹx̣ṭ ṇẹṿẹṛ ḅẹçọṃẹṣ ạp̣p̣ṛọṿẹḍ ịṇ
+ṭḥịṣ ẉạỵ.</p>
+<p><code>state.PairTranslations</code> p̣ạịṛṣ ṭḥẹ ḅḷọçḳṣ ọf̣ ạ ṭṛạṇṣḷạṭẹḍ f̣ịḷẹ ẉịṭḥ ṭḥẹ ṣọụṛçẹ,
+f̣ọṛ <code>host.OverlayRecordedTargets</code>. Ṭḥẹ ṭḥṛẹẹ çạṣẹṣ ạṛẹ:</p>
 <ul>
-<li class=""><strong>The file states its source</strong> (XLIFF, TMX, TS). Each translation belongs to
-the text it was made from.</li>
-<li class=""><strong>The format names its texts by key</strong> (<code>registry.FormatRegistry.NamesBlocksByKey</code>,
-from the family the format declares). Blocks with the same key belong together.
-A key that is left over holds the translation of a text that was renamed, and
-the records say which one. The items of a list, as in <code>steps[3].title</code>, are
-counted, so they pair as in the next case.</li>
-<li class=""><strong>The format counts its texts.</strong> For each block, the block history and the
-ledger state which source the translation was made from. When that source is no
-longer at the block&#x27;s place, <code>reconcile.Pair</code> matches the file in the same
-steps. A block without a record keeps its place between the blocks that have
-one. It is a guess (<code>state.Paired.Guess</code>) when the source has another number of
-texts than the file between those two. <code>kapi up</code> learns no guess.</li>
+<li class=""><strong>Ṭḥẹ f̣ịḷẹ ṣṭạṭẹṣ ịṭṣ ṣọụṛçẹ</strong> (X̣ḶỊF̣F̣, ṬṂX̣, ṬṢ). Ẹạçḥ ṭṛạṇṣḷạṭịọṇ ḅẹḷọṇg̣ṣ ṭọ
+ṭḥẹ ṭẹx̣ṭ ịṭ ẉạṣ ṃạḍẹ f̣ṛọṃ.</li>
+<li class=""><strong>Ṭḥẹ f̣ọṛṃạṭ ṇạṃẹṣ ịṭṣ ṭẹx̣ṭṣ ḅỵ ḳẹỵ</strong> (<code>registry.FormatRegistry.NamesBlocksByKey</code>,
+f̣ṛọṃ ṭḥẹ f̣ạṃịḷỵ ṭḥẹ f̣ọṛṃạṭ ḍẹçḷạṛẹṣ). Ḅḷọçḳṣ ẉịṭḥ ṭḥẹ ṣạṃẹ ḳẹỵ ḅẹḷọṇg̣ ṭọg̣ẹṭḥẹṛ.
+Ạ ḳẹỵ ṭḥạṭ ịṣ ḷẹf̣ṭ ọṿẹṛ ḥọḷḍṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ọf̣ ạ ṭẹx̣ṭ ṭḥạṭ ẉạṣ ṛẹṇạṃẹḍ, ạṇḍ
+ṭḥẹ ṛẹçọṛḍṣ ṣạỵ ẉḥịçḥ ọṇẹ. Ṭḥẹ ịṭẹṃṣ ọf̣ ạ ḷịṣṭ, ạṣ ịṇ <code>steps[3].title</code>, ạṛẹ
+çọụṇṭẹḍ, ṣọ ṭḥẹỵ p̣ạịṛ ạṣ ịṇ ṭḥẹ ṇẹx̣ṭ çạṣẹ.</li>
+<li class=""><strong>Ṭḥẹ f̣ọṛṃạṭ çọụṇṭṣ ịṭṣ ṭẹx̣ṭṣ.</strong> F̣ọṛ ẹạçḥ ḅḷọçḳ, ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ ạṇḍ ṭḥẹ
+ḷẹḍg̣ẹṛ ṣṭạṭẹ ẉḥịçḥ ṣọụṛçẹ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ẉạṣ ṃạḍẹ f̣ṛọṃ. Ẉḥẹṇ ṭḥạṭ ṣọụṛçẹ ịṣ ṇọ
+ḷọṇg̣ẹṛ ạṭ ṭḥẹ ḅḷọçḳ&#x27;ṣ p̣ḷạçẹ, <code>reconcile.Pair</code> ṃạṭçḥẹṣ ṭḥẹ f̣ịḷẹ ịṇ ṭḥẹ ṣạṃẹ
+ṣṭẹp̣ṣ. Ạ ḅḷọçḳ ẉịṭḥọụṭ ạ ṛẹçọṛḍ ḳẹẹp̣ṣ ịṭṣ p̣ḷạçẹ ḅẹṭẉẹẹṇ ṭḥẹ ḅḷọçḳṣ ṭḥạṭ ḥạṿẹ
+ọṇẹ. Ịṭ ịṣ ạ g̣ụẹṣṣ (<code>state.Paired.Guess</code>) ẉḥẹṇ ṭḥẹ ṣọụṛçẹ ḥạṣ ạṇọṭḥẹṛ ṇụṃḅẹṛ ọf̣
+ṭẹx̣ṭṣ ṭḥạṇ ṭḥẹ f̣ịḷẹ ḅẹṭẉẹẹṇ ṭḥọṣẹ ṭẉọ. <code>kapi up</code> ḷẹạṛṇṣ ṇọ g̣ụẹṣṣ.</li>
 </ul>
-<p><code>state.Paired.Outdated</code> reports a file in an earlier shape: a recorded text of it
-is gone from the source, or two of its texts changed places. Coverage counts such
-files (<code>outdated_files</code>), and <code>localesNeedingPass</code> selects their language.</p>
-<p>The records come from the ledger and the block history (<code>state.Records</code>).
-<code>Latest</code> lists the decisions and the latest write under each name. <code>Earlier</code>
-lists every write of the document (<code>history.Store.Made</code>), and is read only when
-the latest ones do not settle the pairs. A text whose name changed is recorded
-under its old name, and the next write there is about another text.</p>
-<p>Coverage, <code>kapi check</code>, a run and the change service share this one pairing
-(<code>host/checkservice.go</code>, <code>pairRecorded</code>). So an edit reaches the translation that
-<code>kapi status</code> counts (<a class="" href="/next/qpa/contribute/implementation/engine/file-home#editions-in-files-of-their-own">the file home</a>).</p>
-<p>A run hands every block to the writer in one place (<code>flowDoc.Leave</code>), and two
-rules hold there for every pass:</p>
+<p><code>state.Paired.Outdated</code> ṛẹp̣ọṛṭṣ ạ f̣ịḷẹ ịṇ ạṇ ẹạṛḷịẹṛ ṣḥạp̣ẹ: ạ ṛẹçọṛḍẹḍ ṭẹx̣ṭ ọf̣ ịṭ
+ịṣ g̣ọṇẹ f̣ṛọṃ ṭḥẹ ṣọụṛçẹ, ọṛ ṭẉọ ọf̣ ịṭṣ ṭẹx̣ṭṣ çḥạṇg̣ẹḍ p̣ḷạçẹṣ. Çọṿẹṛạg̣ẹ çọụṇṭṣ ṣụçḥ
+f̣ịḷẹṣ (<code>outdated_files</code>), ạṇḍ <code>localesNeedingPass</code> ṣẹḷẹçṭṣ ṭḥẹịṛ ḷạṇg̣ụạg̣ẹ.</p>
+<p>Ṭḥẹ ṛẹçọṛḍṣ çọṃẹ f̣ṛọṃ ṭḥẹ ḷẹḍg̣ẹṛ ạṇḍ ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ (<code>state.Records</code>).
+<code>Latest</code> ḷịṣṭṣ ṭḥẹ ḍẹçịṣịọṇṣ ạṇḍ ṭḥẹ ḷạṭẹṣṭ ẉṛịṭẹ ụṇḍẹṛ ẹạçḥ ṇạṃẹ. <code>Earlier</code>
+ḷịṣṭṣ ẹṿẹṛỵ ẉṛịṭẹ ọf̣ ṭḥẹ ḍọçụṃẹṇṭ (<code>history.Store.Made</code>), ạṇḍ ịṣ ṛẹạḍ ọṇḷỵ ẉḥẹṇ
+ṭḥẹ ḷạṭẹṣṭ ọṇẹṣ ḍọ ṇọṭ ṣẹṭṭḷẹ ṭḥẹ p̣ạịṛṣ. Ạ ṭẹx̣ṭ ẉḥọṣẹ ṇạṃẹ çḥạṇg̣ẹḍ ịṣ ṛẹçọṛḍẹḍ
+ụṇḍẹṛ ịṭṣ ọḷḍ ṇạṃẹ, ạṇḍ ṭḥẹ ṇẹx̣ṭ ẉṛịṭẹ ṭḥẹṛẹ ịṣ ạḅọụṭ ạṇọṭḥẹṛ ṭẹx̣ṭ.</p>
+<p>Çọṿẹṛạg̣ẹ, <code>kapi check</code>, ạ ṛụṇ ạṇḍ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ ṣḥạṛẹ ṭḥịṣ ọṇẹ p̣ạịṛịṇg̣
+(<code>host/checkservice.go</code>, <code>pairRecorded</code>). Ṣọ ạṇ ẹḍịṭ ṛẹạçḥẹṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ
+<code>kapi status</code> çọụṇṭṣ (<a class="" href="/next/qpa/contribute/implementation/engine/file-home#editions-in-files-of-their-own">ṭḥẹ f̣ịḷẹ ḥọṃẹ</a>).</p>
+<p>Ạ ṛụṇ ḥạṇḍṣ ẹṿẹṛỵ ḅḷọçḳ ṭọ ṭḥẹ ẉṛịṭẹṛ ịṇ ọṇẹ p̣ḷạçẹ (<code>flowDoc.Leave</code>), ạṇḍ ṭẉọ
+ṛụḷẹṣ ḥọḷḍ ṭḥẹṛẹ f̣ọṛ ẹṿẹṛỵ p̣ạṣṣ:</p>
 <ul>
-<li class="">A block the run made no translation of gets the one its file holds
-(<code>keepHeld</code>). The run records nothing about it, so it stays out of date or
-rejected.</li>
-<li class="">If that pair is a guess, the document is not written (<code>leaveAlone</code>). Coverage
-names the file (<code>unpaired_files</code>), and <code>kapi status</code> and the run print the same
-sentence. The files count as neither stale nor withheld.</li>
+<li class="">Ạ ḅḷọçḳ ṭḥẹ ṛụṇ ṃạḍẹ ṇọ ṭṛạṇṣḷạṭịọṇ ọf̣ g̣ẹṭṣ ṭḥẹ ọṇẹ ịṭṣ f̣ịḷẹ ḥọḷḍṣ
+(<code>keepHeld</code>). Ṭḥẹ ṛụṇ ṛẹçọṛḍṣ ṇọṭḥịṇg̣ ạḅọụṭ ịṭ, ṣọ ịṭ ṣṭạỵṣ ọụṭ ọf̣ ḍạṭẹ ọṛ
+ṛẹj̣ẹçṭẹḍ.</li>
+<li class="">Ịf̣ ṭḥạṭ p̣ạịṛ ịṣ ạ g̣ụẹṣṣ, ṭḥẹ ḍọçụṃẹṇṭ ịṣ ṇọṭ ẉṛịṭṭẹṇ (<code>leaveAlone</code>). Çọṿẹṛạg̣ẹ
+ṇạṃẹṣ ṭḥẹ f̣ịḷẹ (<code>unpaired_files</code>), ạṇḍ <code>kapi status</code> ạṇḍ ṭḥẹ ṛụṇ p̣ṛịṇṭ ṭḥẹ ṣạṃẹ
+ṣẹṇṭẹṇçẹ. Ṭḥẹ f̣ịḷẹṣ çọụṇṭ ạṣ ṇẹịṭḥẹṛ ṣṭạḷẹ ṇọṛ ẉịṭḥḥẹḷḍ.</li>
 </ul>
-<p>The write that left a translation is found by the translation, under any name in
-the document (<code>loopWrites.wroteIn</code>). If several texts have had the same
-translation, the one made from the block&#x27;s current source answers. So an outdated
-translation stays outdated when its text moves.</p>
-<p>Two texts of a document can read the same in translation, and one of them can be
-written into the file outside kapi. A write under another name, from a source the
-block does not have, is then another text&#x27;s:</p>
+<p>Ṭḥẹ ẉṛịṭẹ ṭḥạṭ ḷẹf̣ṭ ạ ṭṛạṇṣḷạṭịọṇ ịṣ f̣ọụṇḍ ḅỵ ṭḥẹ ṭṛạṇṣḷạṭịọṇ, ụṇḍẹṛ ạṇỵ ṇạṃẹ ịṇ
+ṭḥẹ ḍọçụṃẹṇṭ (<code>loopWrites.wroteIn</code>). Ịf̣ ṣẹṿẹṛạḷ ṭẹx̣ṭṣ ḥạṿẹ ḥạḍ ṭḥẹ ṣạṃẹ
+ṭṛạṇṣḷạṭịọṇ, ṭḥẹ ọṇẹ ṃạḍẹ f̣ṛọṃ ṭḥẹ ḅḷọçḳ&#x27;ṣ çụṛṛẹṇṭ ṣọụṛçẹ ạṇṣẉẹṛṣ. Ṣọ ạṇ ọụṭḍạṭẹḍ
+ṭṛạṇṣḷạṭịọṇ ṣṭạỵṣ ọụṭḍạṭẹḍ ẉḥẹṇ ịṭṣ ṭẹx̣ṭ ṃọṿẹṣ.</p>
+<p>Ṭẉọ ṭẹx̣ṭṣ ọf̣ ạ ḍọçụṃẹṇṭ çạṇ ṛẹạḍ ṭḥẹ ṣạṃẹ ịṇ ṭṛạṇṣḷạṭịọṇ, ạṇḍ ọṇẹ ọf̣ ṭḥẹṃ çạṇ ḅẹ
+ẉṛịṭṭẹṇ ịṇṭọ ṭḥẹ f̣ịḷẹ ọụṭṣịḍẹ kapi. Ạ ẉṛịṭẹ ụṇḍẹṛ ạṇọṭḥẹṛ ṇạṃẹ, f̣ṛọṃ ạ ṣọụṛçẹ ṭḥẹ
+ḅḷọçḳ ḍọẹṣ ṇọṭ ḥạṿẹ, ịṣ ṭḥẹṇ ạṇọṭḥẹṛ ṭẹx̣ṭ&#x27;ṣ:</p>
 <ul>
-<li class="">In a format that names its texts by key, it never answers. It also does not in
-a file the recipe does not claim.</li>
-<li class="">In a format that counts its texts, it answers only when it is left over.
-<code>holdersOf</code> replays the changes that touched the translation
-(<code>history.Store.Document</code>), which gives one write for each text that still has
-it. <code>unclaimed</code> gives each write to the text of the document that has its
-source or its name. What is left answers for the blocks that remain. If more
-blocks remain than writes, nothing says whose they are, and they answer for
-none. This is worked out once for each translation of a document
+<li class="">Ịṇ ạ f̣ọṛṃạṭ ṭḥạṭ ṇạṃẹṣ ịṭṣ ṭẹx̣ṭṣ ḅỵ ḳẹỵ, ịṭ ṇẹṿẹṛ ạṇṣẉẹṛṣ. Ịṭ ạḷṣọ ḍọẹṣ ṇọṭ ịṇ
+ạ f̣ịḷẹ ṭḥẹ ṛẹçịp̣ẹ ḍọẹṣ ṇọṭ çḷạịṃ.</li>
+<li class="">Ịṇ ạ f̣ọṛṃạṭ ṭḥạṭ çọụṇṭṣ ịṭṣ ṭẹx̣ṭṣ, ịṭ ạṇṣẉẹṛṣ ọṇḷỵ ẉḥẹṇ ịṭ ịṣ ḷẹf̣ṭ ọṿẹṛ.
+<code>holdersOf</code> ṛẹp̣ḷạỵṣ ṭḥẹ çḥạṇg̣ẹṣ ṭḥạṭ ṭọụçḥẹḍ ṭḥẹ ṭṛạṇṣḷạṭịọṇ
+(<code>history.Store.Document</code>), ẉḥịçḥ g̣ịṿẹṣ ọṇẹ ẉṛịṭẹ f̣ọṛ ẹạçḥ ṭẹx̣ṭ ṭḥạṭ ṣṭịḷḷ ḥạṣ
+ịṭ. <code>unclaimed</code> g̣ịṿẹṣ ẹạçḥ ẉṛịṭẹ ṭọ ṭḥẹ ṭẹx̣ṭ ọf̣ ṭḥẹ ḍọçụṃẹṇṭ ṭḥạṭ ḥạṣ ịṭṣ
+ṣọụṛçẹ ọṛ ịṭṣ ṇạṃẹ. Ẉḥạṭ ịṣ ḷẹf̣ṭ ạṇṣẉẹṛṣ f̣ọṛ ṭḥẹ ḅḷọçḳṣ ṭḥạṭ ṛẹṃạịṇ. Ịf̣ ṃọṛẹ
+ḅḷọçḳṣ ṛẹṃạịṇ ṭḥạṇ ẉṛịṭẹṣ, ṇọṭḥịṇg̣ ṣạỵṣ ẉḥọṣẹ ṭḥẹỵ ạṛẹ, ạṇḍ ṭḥẹỵ ạṇṣẉẹṛ f̣ọṛ
+ṇọṇẹ. Ṭḥịṣ ịṣ ẉọṛḳẹḍ ọụṭ ọṇçẹ f̣ọṛ ẹạçḥ ṭṛạṇṣḷạṭịọṇ ọf̣ ạ ḍọçụṃẹṇṭ
 (<code>heldTexts</code>).</li>
 </ul>
-<p>A block without a write has an unknown basis. It is not stale, and no run drafts
-it again.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="a-venue-grades-by-revision">Server grading by revision<a href="#a-venue-grades-by-revision" class="hash-link" aria-label="Direct link to Server grading by revision" title="Direct link to Server grading by revision" translate="no">​</a></h2>
+<p>Ạ ḅḷọçḳ ẉịṭḥọụṭ ạ ẉṛịṭẹ ḥạṣ ạṇ ụṇḳṇọẉṇ ḅạṣịṣ. Ịṭ ịṣ ṇọṭ ṣṭạḷẹ, ạṇḍ ṇọ ṛụṇ ḍṛạf̣ṭṣ
+ịṭ ạg̣ạịṇ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="a-venue-grades-by-revision">Ṣẹṛṿẹṛ g̣ṛạḍịṇg̣ ḅỵ ṛẹṿịṣịọṇ<a href="#a-venue-grades-by-revision" class="hash-link" aria-label="Direct link to Ṣẹṛṿẹṛ g̣ṛạḍịṇg̣ ḅỵ ṛẹṿịṣịọṇ" title="Direct link to Ṣẹṛṿẹṛ g̣ṛạḍịṇg̣ ḅỵ ṛẹṿịṣịọṇ" translate="no">​</a></h2>
 <p>Ạ çọṇṇẹçṭẹḍ ṣẹṛṿẹṛ ịḍẹṇṭịf̣ịẹṣ ṭḥẹ p̣ạịṛịṇg̣ ḅỵ ṛẹṿịṣịọṇ ọṇḷỵ. Ṭḥẹ ṣỵṇç p̣ṛọṭọçọḷ
 ṣẹṇḍṣ ạ ḍẹçịṣịọṇ ạṣ ịṭṣ ṭẉọ ṛẹṿịṣịọṇṣ, ẉịṭḥọụṭ ṭḥẹ ḥạṣḥẹṣ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ g̣ṛạḍẹṣ
 ịṭṣ ḷẹḍg̣ẹṛ ḅỵ ṭḥẹṃ. Ṭḥẹ ṣẹṛṿẹṛ ṣṭạṃp̣ṣ ẹṿẹṛỵ ḅḷọçḳ ịṭ ṣṭọṛẹṣ ẉịṭḥ ṭḥẹ ṛẹṿịṣịọṇ ọf̣
@@ -333,7 +333,7 @@ it again.</p>
 Ṣọ ạ ṛẹçọṛḍ p̣ụḷḷẹḍ f̣ṛọṃ ṭḥẹ ṣẹṛṿẹṛ ṛẹạḍṣ ạṣ çụṛṛẹṇṭ ọṇ ạ çḥẹçḳọụṭ ẉịṭḥ ṭḥẹ ṣạṃẹ
 ṣọụṛçẹ. Ạ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ çạṇṇọṭ çḥạṇg̣ẹ ạf̣ṭẹṛ ịṭṣ ṣẹṛṿẹṛ ḥạṣ
 çọṇṭẹṇṭ, ḅẹçạụṣẹ ẹṿẹṛỵ ṣṭạṃp̣ẹḍ ṛẹṿịṣịọṇ ạṇḍ ẹṿẹṛỵ ḅạṣịṣ ụṣẹṣ ṭḥạṭ ḷạṇg̣ụạg̣ẹ.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="ship-states">Ship states<a href="#ship-states" class="hash-link" aria-label="Direct link to Ship states" title="Direct link to Ship states" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="ship-states">Ṣḥịp̣ ṣṭạṭẹṣ<a href="#ship-states" class="hash-link" aria-label="Direct link to Ṣḥịp̣ ṣṭạṭẹṣ" title="Direct link to Ṣḥịp̣ ṣṭạṭẹṣ" translate="no">​</a></h2>
 <p>Ạ ṣçọp̣ẹ ḥạṣ ọṇẹ ọf̣ ṭḥṛẹẹ ṣḥịp̣ ṣṭạṭẹṣ. Ṭḥẹ çọṿẹṛạg̣ẹ ṛọḷḷụp̣ çọṃp̣ụṭẹṣ ṭḥẹ ṣṭạṭẹ
 ọṇçẹ, ạṇḍ ẹṿẹṛỵ ṣụṛf̣ạçẹ ṭḥạṭ ṛẹp̣ọṛṭṣ ạ ṣṭạṭẹ ṛẹạḍṣ ịṭ f̣ṛọṃ ṭḥẹṛẹ.</p>
 <ul>
@@ -349,7 +349,7 @@ it again.</p>
 ṭẉọ-f̣ịẹḷḍ ṛẹạḍịṇg̣ <code>gated: false</code>, <code>shippable: true</code>, ṣọ ạ çọṇṣụṃẹṛ ṭḥạṭ ṛẹạḍṣ
 ọṇḷỵ <code>shippable</code> ọf̣f̣ẹṛṣ ịṭ. Ạ ḷọçạḷẹ ṣp̣ṛẹạḍ ọṿẹṛ ṣẹṿẹṛạḷ çọḷḷẹçṭịọṇṣ g̣ẹṭṣ ṭḥẹ
 ẉẹạḳẹṣṭ ṣṭạṭẹ ạṃọṇg̣ ṭḥẹṃ.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="stale-and-rejected-blocks-as-work">Stale and rejected blocks as work<a href="#stale-and-rejected-blocks-as-work" class="hash-link" aria-label="Direct link to Stale and rejected blocks as work" title="Direct link to Stale and rejected blocks as work" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="stale-and-rejected-blocks-as-work">Ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ạṣ ẉọṛḳ<a href="#stale-and-rejected-blocks-as-work" class="hash-link" aria-label="Direct link to Ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ạṣ ẉọṛḳ" title="Direct link to Ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ạṣ ẉọṛḳ" translate="no">​</a></h2>
 <p><strong>Ạ ṣṭạḷẹ ḅḷọçḳ ịṣ ẉọṛḳ, ạṇḍ ịṣ ạḷṣọ ṛẹp̣ọṛṭẹḍ.</strong> Ṭḥẹ f̣ạṇ-ọụṭ ọf̣ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣
 ṭṛẹạṭṣ ạ ḅạṣịṣ-ṣṭạḷẹ ḅḷọçḳ ịṇ ṭḥẹ ṣạṃẹ ẉạỵ ạṣ ạ ḅḷọçḳ ẉịṭḥ ṇọ ṭṛạṇṣḷạṭịọṇ:</p>
 <ul>
@@ -378,19 +378,19 @@ g̣ṛạḍẹṣ ẹṿẹṛỵ ṛẹçọṛḍẹḍ ḅạṣịṣ ạg�
 ṛẹçọṛḍṣ ṭḥẹ ẹḍịṭịọṇ&#x27;ṣ ḍẹṛịṿạṭịọṇ ạṭ ṭḥẹ ṭịṃẹ ọf̣ ṭḥẹ ẉṛịṭẹ
 (<code>block_history.basis</code> ạṇḍ <code>basis_from</code>). Ṭḥẹ ḥịṣṭọṛỵ ẹṇḍp̣ọịṇṭ ṛẹṭụṛṇṣ ịṭ
 ẉịṭḥ ṭḥẹ ẹṇṭṛỵ.</p>
-<p>A <strong>rejection</strong> records the verdict, the rejected translation and the
-reviewer. It keeps the basis from the last approval, or from the run that
-produced the translation, so the block&#x27;s staleness does not change. For a
-translation without either, such as one put into the file outside kapi, it
-records the source in front of the reviewer. For a translation with no decision,
-the basis is in the block history, as the write that left it: a run&#x27;s, a
-person&#x27;s or an agent&#x27;s
-(<a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>).
-A decision on that translation starts from that write: its basis, by revision
-and by hash, and the producer&#x27;s stamp. Coverage grades the write&#x27;s basis by
-revision, whoever wrote the translation (<code>madeFromSource</code>). An edit made outside
-kapi names no source, so nothing grades it. Withdrawing an approval has the same effect. On the server, a
-rejection also clears the draft mark, which schedules a new draft.</p>
+<p>Ạ <strong>ṛẹj̣ẹçṭịọṇ</strong> ṛẹçọṛḍṣ ṭḥẹ ṿẹṛḍịçṭ, ṭḥẹ ṛẹj̣ẹçṭẹḍ ṭṛạṇṣḷạṭịọṇ ạṇḍ ṭḥẹ
+ṛẹṿịẹẉẹṛ. Ịṭ ḳẹẹp̣ṣ ṭḥẹ ḅạṣịṣ f̣ṛọṃ ṭḥẹ ḷạṣṭ ạp̣p̣ṛọṿạḷ, ọṛ f̣ṛọṃ ṭḥẹ ṛụṇ ṭḥạṭ
+p̣ṛọḍụçẹḍ ṭḥẹ ṭṛạṇṣḷạṭịọṇ, ṣọ ṭḥẹ ḅḷọçḳ&#x27;ṣ ṣṭạḷẹṇẹṣṣ ḍọẹṣ ṇọṭ çḥạṇg̣ẹ. F̣ọṛ ạ
+ṭṛạṇṣḷạṭịọṇ ẉịṭḥọụṭ ẹịṭḥẹṛ, ṣụçḥ ạṣ ọṇẹ p̣ụṭ ịṇṭọ ṭḥẹ f̣ịḷẹ ọụṭṣịḍẹ kapi, ịṭ
+ṛẹçọṛḍṣ ṭḥẹ ṣọụṛçẹ ịṇ f̣ṛọṇṭ ọf̣ ṭḥẹ ṛẹṿịẹẉẹṛ. F̣ọṛ ạ ṭṛạṇṣḷạṭịọṇ ẉịṭḥ ṇọ ḍẹçịṣịọṇ,
+ṭḥẹ ḅạṣịṣ ịṣ ịṇ ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ, ạṣ ṭḥẹ ẉṛịṭẹ ṭḥạṭ ḷẹf̣ṭ ịṭ: ạ ṛụṇ&#x27;ṣ, ạ
+p̣ẹṛṣọṇ&#x27;ṣ ọṛ ạṇ ạg̣ẹṇṭ&#x27;ṣ
+(<a class="" href="/next/qpa/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">ṭḥẹ çọṇṭẹx̣ṭ ṣṭọṛẹ ạṇḍ g̣ṛạp̣ḥ</a>).
+Ạ ḍẹçịṣịọṇ ọṇ ṭḥạṭ ṭṛạṇṣḷạṭịọṇ ṣṭạṛṭṣ f̣ṛọṃ ṭḥạṭ ẉṛịṭẹ: ịṭṣ ḅạṣịṣ, ḅỵ ṛẹṿịṣịọṇ
+ạṇḍ ḅỵ ḥạṣḥ, ạṇḍ ṭḥẹ p̣ṛọḍụçẹṛ&#x27;ṣ ṣṭạṃp̣. Çọṿẹṛạg̣ẹ g̣ṛạḍẹṣ ṭḥẹ ẉṛịṭẹ&#x27;ṣ ḅạṣịṣ ḅỵ
+ṛẹṿịṣịọṇ, ẉḥọẹṿẹṛ ẉṛọṭẹ ṭḥẹ ṭṛạṇṣḷạṭịọṇ (<code>madeFromSource</code>). Ạṇ ẹḍịṭ ṃạḍẹ ọụṭṣịḍẹ
+kapi ṇạṃẹṣ ṇọ ṣọụṛçẹ, ṣọ ṇọṭḥịṇg̣ g̣ṛạḍẹṣ ịṭ. Ẉịṭḥḍṛạẉịṇg̣ ạṇ ạp̣p̣ṛọṿạḷ ḥạṣ ṭḥẹ ṣạṃẹ ẹf̣f̣ẹçṭ. Ọṇ ṭḥẹ ṣẹṛṿẹṛ, ạ
+ṛẹj̣ẹçṭịọṇ ạḷṣọ çḷẹạṛṣ ṭḥẹ ḍṛạf̣ṭ ṃạṛḳ, ẉḥịçḥ ṣçḥẹḍụḷẹṣ ạ ṇẹẉ ḍṛạf̣ṭ.</p>
 <p><strong>Ạ ṛẹj̣ẹçṭẹḍ ḅḷọçḳ ịṣ ẉọṛḳ, ẉḥạṭẹṿẹṛ ṭḥẹ ḅạṣịṣ ṣḥọẉṣ.</strong> Ạ çọṃp̣ạṛịṣọṇ ọf̣ ṭḥẹ ṭẉọ
 ḥạḷṿẹṣ ọf̣ ṭḥẹ p̣ạịṛịṇg̣ ṣḥọẉṣ ẉḥẹṭḥẹṛ ạ ṭṛạṇṣḷạṭịọṇ ṃạṭçḥẹṣ ṭḥẹ çụṛṛẹṇṭ ṣọụṛçẹ.
 Ịṭ ḍọẹṣ ṇọṭ ṣḥọẉ ẉḥẹṭḥẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ ạççẹp̣ṭṣ ṭḥạṭ ṭṛạṇṣḷạṭịọṇ. Ạ ṛẹṿịẹẉẹṛ ẉḥọ
@@ -417,89 +417,89 @@ f̣ṛọṃ ịṭ. Ạ ṛẹj̣ẹçṭịọṇ ọṇ ạṇ ụṇçḥạ
 <li class=""><code>DecisionBasisTally.RejectedOwed</code> ịṇ ṭḥẹ ḷẹḍg̣ẹṛ&#x27;ṣ g̣ṛọụp̣ẹḍ ṭạḷḷỵ. Ịṭ çọụṇṭṣ
 ṭḥẹ ṛẹj̣ẹçṭịọṇṣ ṭḥạṭ <code>Stale</code> ḍọẹṣ ṇọṭ çọụṇṭ, ṣọ ṭḥẹ ṭẉọ ạṛẹ ḍịṣj̣ọịṇṭ.</li>
 </ul>
-<p>A pass of the update loop drafts <code>Owed + RejectedOwed</code> blocks. The derive step
-withholds this number from the produced count, and the worker&#x27;s own predicate
-selects the same set.</p>
-<p>What withholds a scope from shipping is wider: every translation that still has
-the wording its latest decision rejects (<code>venue.RejectsWording</code>, and below for a
-rejection that names no wording). It includes a block that no pass drafts again,
-because a reviewer rejected its drafts too often or because the last draft gave
-the rejected wording once more. Locally,
-<code>RejectedLeftForPerson</code> counts the blocks that reached the limit. On the server,
-<code>DecisionBasisTally.Rejected</code> counts every such translation, and
-<code>rejected_awaiting_person_blocks</code> in the dashboard stats counts those that only a
-person settles. SQL cannot compute the revision of a translation, so
-the store reads the rejected ones and compares them in Go.</p>
-<p><strong>A verdict can name no translation.</strong> A record with neither <code>revision</code> nor
-<code>targetHash</code> does not say what was approved or rejected, so the two verdicts
-count differently:</p>
+<p>Ạ p̣ạṣṣ ọf̣ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ḍṛạf̣ṭṣ <code>Owed + RejectedOwed</code> ḅḷọçḳṣ. Ṭḥẹ ḍẹṛịṿẹ ṣṭẹp̣
+ẉịṭḥḥọḷḍṣ ṭḥịṣ ṇụṃḅẹṛ f̣ṛọṃ ṭḥẹ p̣ṛọḍụçẹḍ çọụṇṭ, ạṇḍ ṭḥẹ ẉọṛḳẹṛ&#x27;ṣ ọẉṇ p̣ṛẹḍịçạṭẹ
+ṣẹḷẹçṭṣ ṭḥẹ ṣạṃẹ ṣẹṭ.</p>
+<p>Ẉḥạṭ ẉịṭḥḥọḷḍṣ ạ ṣçọp̣ẹ f̣ṛọṃ ṣḥịp̣p̣ịṇg̣ ịṣ ẉịḍẹṛ: ẹṿẹṛỵ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ṣṭịḷḷ ḥạṣ
+ṭḥẹ ẉọṛḍịṇg̣ ịṭṣ ḷạṭẹṣṭ ḍẹçịṣịọṇ ṛẹj̣ẹçṭṣ (<code>venue.RejectsWording</code>, ạṇḍ ḅẹḷọẉ f̣ọṛ ạ
+ṛẹj̣ẹçṭịọṇ ṭḥạṭ ṇạṃẹṣ ṇọ ẉọṛḍịṇg̣). Ịṭ ịṇçḷụḍẹṣ ạ ḅḷọçḳ ṭḥạṭ ṇọ p̣ạṣṣ ḍṛạf̣ṭṣ ạg̣ạịṇ,
+ḅẹçạụṣẹ ạ ṛẹṿịẹẉẹṛ ṛẹj̣ẹçṭẹḍ ịṭṣ ḍṛạf̣ṭṣ ṭọọ ọf̣ṭẹṇ ọṛ ḅẹçạụṣẹ ṭḥẹ ḷạṣṭ ḍṛạf̣ṭ g̣ạṿẹ
+ṭḥẹ ṛẹj̣ẹçṭẹḍ ẉọṛḍịṇg̣ ọṇçẹ ṃọṛẹ. Ḷọçạḷḷỵ,
+<code>RejectedLeftForPerson</code> çọụṇṭṣ ṭḥẹ ḅḷọçḳṣ ṭḥạṭ ṛẹạçḥẹḍ ṭḥẹ ḷịṃịṭ. Ọṇ ṭḥẹ ṣẹṛṿẹṛ,
+<code>DecisionBasisTally.Rejected</code> çọụṇṭṣ ẹṿẹṛỵ ṣụçḥ ṭṛạṇṣḷạṭịọṇ, ạṇḍ
+<code>rejected_awaiting_person_blocks</code> ịṇ ṭḥẹ ḍạṣḥḅọạṛḍ ṣṭạṭṣ çọụṇṭṣ ṭḥọṣẹ ṭḥạṭ ọṇḷỵ ạ
+p̣ẹṛṣọṇ ṣẹṭṭḷẹṣ. ṢQ̣Ḷ çạṇṇọṭ çọṃp̣ụṭẹ ṭḥẹ ṛẹṿịṣịọṇ ọf̣ ạ ṭṛạṇṣḷạṭịọṇ, ṣọ
+ṭḥẹ ṣṭọṛẹ ṛẹạḍṣ ṭḥẹ ṛẹj̣ẹçṭẹḍ ọṇẹṣ ạṇḍ çọṃp̣ạṛẹṣ ṭḥẹṃ ịṇ Ģọ.</p>
+<p><strong>Ạ ṿẹṛḍịçṭ çạṇ ṇạṃẹ ṇọ ṭṛạṇṣḷạṭịọṇ.</strong> Ạ ṛẹçọṛḍ ẉịṭḥ ṇẹịṭḥẹṛ <code>revision</code> ṇọṛ
+<code>targetHash</code> ḍọẹṣ ṇọṭ ṣạỵ ẉḥạṭ ẉạṣ ạp̣p̣ṛọṿẹḍ ọṛ ṛẹj̣ẹçṭẹḍ, ṣọ ṭḥẹ ṭẉọ ṿẹṛḍịçṭṣ
+çọụṇṭ ḍịf̣f̣ẹṛẹṇṭḷỵ:</p>
 <ul>
-<li class="">An <strong>approval</strong> approves nothing (<code>state.UnitState.ApprovesUnknown</code>), and the
-text waits for review.</li>
-<li class="">A <strong>rejection</strong> holds back the translation that is there until somebody writes
-another one or decides again.</li>
+<li class="">Ạṇ <strong>ạp̣p̣ṛọṿạḷ</strong> ạp̣p̣ṛọṿẹṣ ṇọṭḥịṇg̣ (<code>state.UnitState.ApprovesUnknown</code>), ạṇḍ ṭḥẹ
+ṭẹx̣ṭ ẉạịṭṣ f̣ọṛ ṛẹṿịẹẉ.</li>
+<li class="">Ạ <strong>ṛẹj̣ẹçṭịọṇ</strong> ḥọḷḍṣ ḅạçḳ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ịṣ ṭḥẹṛẹ ụṇṭịḷ ṣọṃẹḅọḍỵ ẉṛịṭẹṣ
+ạṇọṭḥẹṛ ọṇẹ ọṛ ḍẹçịḍẹṣ ạg̣ạịṇ.</li>
 </ul>
-<p>The write that ends such a rejection also gives it its name. On the server, a
-write that replaces the translation stores the revision of the replaced one on
-the ledger row, in the same transaction (<code>markWritten</code>). The rejected wording is
-then rejected again if it comes back, and a pass does not keep a draft that
-repeats it. Where the rejection held nothing back, because the text had no
-translation or was written since, the row gets the revision of an absent
-translation. The ship state, a delivery and the document page all ask
-<code>platstore.RejectsTranslation</code>. It also reads the draft mark of the row, for a
-translation written before the server gave the name.</p>
-<p>In a checkout, the ledger keeps the record as it is, and each reader finds the
-name in the block history (<code>loopWrites.replacedSince</code>): the translation that a
-run or a person replaced first after the rejection. An edit of the file counts
-too, before anything recorded it. A pulled translation does not end the
-rejection, because the server sends the name with it when it has one. The
-<a class="" href="/next/qpa/contribute/architecture/server/push-and-pull#the-pull-gate">pull gate</a> skips the
-translation until then. The record may name no source either. The pull then adds
-the content hash of the text it files the record on, so that the record can
-<a href="#following-a-text" class="">follow its text</a>. A push does not send that hash.</p>
-<p>Only a reviewer can take such a record back on the server.</p>
-<p>The server&#x27;s ledger had such records from pushes before a push recorded what it
-judged. Migration 118 of the content store names each of them once
-(<code>nameVerdicts</code>), where <code>block_history</code> shows the translation that the verdict
-found. The history has a row for each change of the words, and none for a
-change of the codes alone. So the migration names the present translation only
-where the store itself agrees: an approved translation is still established,
-and a rejected one has no current draft mark. Where the words changed
-afterwards, it names the earlier translation. It leaves a record as it is when
-the verdict is not in the history, or was recorded again after the words
-changed. It never fills in the source, because the history of a translation does
-not show every change of its source. A row&#x27;s time stays as it was, and its
-<code>written_xid</code> moves, so the next pull hands the record out again.</p>
-<p><strong>A decided block is redrafted once per source change.</strong> A redraft cannot make
-a decision. So a stale decision stays stale until a person reviews it again. A
-loop that read only the decision would draft the block again on every pass. So
-each side, local and remote, records what it last drafted. Locally, the content memory absorbs
-the redrafted pairing, and the next pass recycles it at no cost. On the
-server, the ledger row stores the source of the platform&#x27;s last draft next to
-the decision (<code>unit_decisions.draft_basis</code>). The worker writes this for every
-decided block that it drafts, and never overwrites the decision itself. A
-translation with no decision stores its basis on the edition. The stream home
-records the derivation (<code>Edition.Derived</code>) when a change set writes it. The
-worker writes no ledger row for it, and the grouped tally grades that
-derivation next to the decisions. If a stale block&#x27;s mark refers to the
-current source, the loop has no work for it. The block counts as produced
-again, the run brings the project up to date, and the block waits for a reviewer with its ship
-state withheld. If the source is rewritten again, it differs from the
-mark, and the block needs a draft again.</p>
-<p><strong>The stale count is split by the next step for the block.</strong> A stale block
-that the loop has not yet drafted against the current source needs a
-pass of the update loop. A stale block that the loop has drafted needs a person&#x27;s
-review. Both are stale and both withhold the scope, but the work is different.
-So the count is published as its two halves and as a total:
-<code>convergence.LocaleCoverage.StaleAwaitingDraft</code> and <code>StaleAwaitingReview</code>
-locally, and <code>stale_awaiting_draft_blocks</code> and <code>stale_awaiting_review_blocks</code>
-in the dashboard stats. Each side, local and remote, computes the split from data it already
-stores. Locally, the test is whether the record still describes the
-translation on disk. On the server, the test is whether the row&#x27;s draft mark
-refers to the block&#x27;s current source, which is the <code>Owed</code> half of the grouped
-tally. <code>Owed</code> stays a subset of <code>Stale</code>. So the derive step can subtract it
-from a produced count that already includes the stale blocks.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="pricing-the-plan">Pricing the plan<a href="#pricing-the-plan" class="hash-link" aria-label="Direct link to Pricing the plan" title="Direct link to Pricing the plan" translate="no">​</a></h2>
+<p>Ṭḥẹ ẉṛịṭẹ ṭḥạṭ ẹṇḍṣ ṣụçḥ ạ ṛẹj̣ẹçṭịọṇ ạḷṣọ g̣ịṿẹṣ ịṭ ịṭṣ ṇạṃẹ. Ọṇ ṭḥẹ ṣẹṛṿẹṛ, ạ
+ẉṛịṭẹ ṭḥạṭ ṛẹp̣ḷạçẹṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṣṭọṛẹṣ ṭḥẹ ṛẹṿịṣịọṇ ọf̣ ṭḥẹ ṛẹp̣ḷạçẹḍ ọṇẹ ọṇ
+ṭḥẹ ḷẹḍg̣ẹṛ ṛọẉ, ịṇ ṭḥẹ ṣạṃẹ ṭṛạṇṣạçṭịọṇ (<code>markWritten</code>). Ṭḥẹ ṛẹj̣ẹçṭẹḍ ẉọṛḍịṇg̣ ịṣ
+ṭḥẹṇ ṛẹj̣ẹçṭẹḍ ạg̣ạịṇ ịf̣ ịṭ çọṃẹṣ ḅạçḳ, ạṇḍ ạ p̣ạṣṣ ḍọẹṣ ṇọṭ ḳẹẹp̣ ạ ḍṛạf̣ṭ ṭḥạṭ
+ṛẹp̣ẹạṭṣ ịṭ. Ẉḥẹṛẹ ṭḥẹ ṛẹj̣ẹçṭịọṇ ḥẹḷḍ ṇọṭḥịṇg̣ ḅạçḳ, ḅẹçạụṣẹ ṭḥẹ ṭẹx̣ṭ ḥạḍ ṇọ
+ṭṛạṇṣḷạṭịọṇ ọṛ ẉạṣ ẉṛịṭṭẹṇ ṣịṇçẹ, ṭḥẹ ṛọẉ g̣ẹṭṣ ṭḥẹ ṛẹṿịṣịọṇ ọf̣ ạṇ ạḅṣẹṇṭ
+ṭṛạṇṣḷạṭịọṇ. Ṭḥẹ ṣḥịp̣ ṣṭạṭẹ, ạ ḍẹḷịṿẹṛỵ ạṇḍ ṭḥẹ ḍọçụṃẹṇṭ p̣ạg̣ẹ ạḷḷ ạṣḳ
+<code>platstore.RejectsTranslation</code>. Ịṭ ạḷṣọ ṛẹạḍṣ ṭḥẹ ḍṛạf̣ṭ ṃạṛḳ ọf̣ ṭḥẹ ṛọẉ, f̣ọṛ ạ
+ṭṛạṇṣḷạṭịọṇ ẉṛịṭṭẹṇ ḅẹf̣ọṛẹ ṭḥẹ ṣẹṛṿẹṛ g̣ạṿẹ ṭḥẹ ṇạṃẹ.</p>
+<p>Ịṇ ạ çḥẹçḳọụṭ, ṭḥẹ ḷẹḍg̣ẹṛ ḳẹẹp̣ṣ ṭḥẹ ṛẹçọṛḍ ạṣ ịṭ ịṣ, ạṇḍ ẹạçḥ ṛẹạḍẹṛ f̣ịṇḍṣ ṭḥẹ
+ṇạṃẹ ịṇ ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ (<code>loopWrites.replacedSince</code>): ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ạ
+ṛụṇ ọṛ ạ p̣ẹṛṣọṇ ṛẹp̣ḷạçẹḍ f̣ịṛṣṭ ạf̣ṭẹṛ ṭḥẹ ṛẹj̣ẹçṭịọṇ. Ạṇ ẹḍịṭ ọf̣ ṭḥẹ f̣ịḷẹ çọụṇṭṣ
+ṭọọ, ḅẹf̣ọṛẹ ạṇỵṭḥịṇg̣ ṛẹçọṛḍẹḍ ịṭ. Ạ p̣ụḷḷẹḍ ṭṛạṇṣḷạṭịọṇ ḍọẹṣ ṇọṭ ẹṇḍ ṭḥẹ
+ṛẹj̣ẹçṭịọṇ, ḅẹçạụṣẹ ṭḥẹ ṣẹṛṿẹṛ ṣẹṇḍṣ ṭḥẹ ṇạṃẹ ẉịṭḥ ịṭ ẉḥẹṇ ịṭ ḥạṣ ọṇẹ. Ṭḥẹ
+<a class="" href="/next/qpa/contribute/architecture/server/push-and-pull#the-pull-gate">p̣ụḷḷ g̣ạṭẹ</a> ṣḳịp̣ṣ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ụṇṭịḷ ṭḥẹṇ. Ṭḥẹ ṛẹçọṛḍ ṃạỵ ṇạṃẹ ṇọ ṣọụṛçẹ ẹịṭḥẹṛ. Ṭḥẹ p̣ụḷḷ ṭḥẹṇ ạḍḍṣ
+ṭḥẹ çọṇṭẹṇṭ ḥạṣḥ ọf̣ ṭḥẹ ṭẹx̣ṭ ịṭ f̣ịḷẹṣ ṭḥẹ ṛẹçọṛḍ ọṇ, ṣọ ṭḥạṭ ṭḥẹ ṛẹçọṛḍ çạṇ
+<a href="#following-a-text" class="">f̣ọḷḷọẉ ịṭṣ ṭẹx̣ṭ</a>. Ạ p̣ụṣḥ ḍọẹṣ ṇọṭ ṣẹṇḍ ṭḥạṭ ḥạṣḥ.</p>
+<p>Ọṇḷỵ ạ ṛẹṿịẹẉẹṛ çạṇ ṭạḳẹ ṣụçḥ ạ ṛẹçọṛḍ ḅạçḳ ọṇ ṭḥẹ ṣẹṛṿẹṛ.</p>
+<p>Ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ḷẹḍg̣ẹṛ ḥạḍ ṣụçḥ ṛẹçọṛḍṣ f̣ṛọṃ p̣ụṣḥẹṣ ḅẹf̣ọṛẹ ạ p̣ụṣḥ ṛẹçọṛḍẹḍ ẉḥạṭ ịṭ
+j̣ụḍg̣ẹḍ. Ṃịg̣ṛạṭịọṇ 118 ọf̣ ṭḥẹ çọṇṭẹṇṭ ṣṭọṛẹ ṇạṃẹṣ ẹạçḥ ọf̣ ṭḥẹṃ ọṇçẹ
+(<code>nameVerdicts</code>), ẉḥẹṛẹ <code>block_history</code> ṣḥọẉṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ṭḥẹ ṿẹṛḍịçṭ
+f̣ọụṇḍ. Ṭḥẹ ḥịṣṭọṛỵ ḥạṣ ạ ṛọẉ f̣ọṛ ẹạçḥ çḥạṇg̣ẹ ọf̣ ṭḥẹ ẉọṛḍṣ, ạṇḍ ṇọṇẹ f̣ọṛ ạ
+çḥạṇg̣ẹ ọf̣ ṭḥẹ çọḍẹṣ ạḷọṇẹ. Ṣọ ṭḥẹ ṃịg̣ṛạṭịọṇ ṇạṃẹṣ ṭḥẹ p̣ṛẹṣẹṇṭ ṭṛạṇṣḷạṭịọṇ ọṇḷỵ
+ẉḥẹṛẹ ṭḥẹ ṣṭọṛẹ ịṭṣẹḷf̣ ạg̣ṛẹẹṣ: ạṇ ạp̣p̣ṛọṿẹḍ ṭṛạṇṣḷạṭịọṇ ịṣ ṣṭịḷḷ ẹṣṭạḅḷịṣḥẹḍ,
+ạṇḍ ạ ṛẹj̣ẹçṭẹḍ ọṇẹ ḥạṣ ṇọ çụṛṛẹṇṭ ḍṛạf̣ṭ ṃạṛḳ. Ẉḥẹṛẹ ṭḥẹ ẉọṛḍṣ çḥạṇg̣ẹḍ
+ạf̣ṭẹṛẉạṛḍṣ, ịṭ ṇạṃẹṣ ṭḥẹ ẹạṛḷịẹṛ ṭṛạṇṣḷạṭịọṇ. Ịṭ ḷẹạṿẹṣ ạ ṛẹçọṛḍ ạṣ ịṭ ịṣ ẉḥẹṇ
+ṭḥẹ ṿẹṛḍịçṭ ịṣ ṇọṭ ịṇ ṭḥẹ ḥịṣṭọṛỵ, ọṛ ẉạṣ ṛẹçọṛḍẹḍ ạg̣ạịṇ ạf̣ṭẹṛ ṭḥẹ ẉọṛḍṣ
+çḥạṇg̣ẹḍ. Ịṭ ṇẹṿẹṛ f̣ịḷḷṣ ịṇ ṭḥẹ ṣọụṛçẹ, ḅẹçạụṣẹ ṭḥẹ ḥịṣṭọṛỵ ọf̣ ạ ṭṛạṇṣḷạṭịọṇ ḍọẹṣ
+ṇọṭ ṣḥọẉ ẹṿẹṛỵ çḥạṇg̣ẹ ọf̣ ịṭṣ ṣọụṛçẹ. Ạ ṛọẉ&#x27;ṣ ṭịṃẹ ṣṭạỵṣ ạṣ ịṭ ẉạṣ, ạṇḍ ịṭṣ
+<code>written_xid</code> ṃọṿẹṣ, ṣọ ṭḥẹ ṇẹx̣ṭ p̣ụḷḷ ḥạṇḍṣ ṭḥẹ ṛẹçọṛḍ ọụṭ ạg̣ạịṇ.</p>
+<p><strong>Ạ ḍẹçịḍẹḍ ḅḷọçḳ ịṣ ṛẹḍṛạf̣ṭẹḍ ọṇçẹ p̣ẹṛ ṣọụṛçẹ çḥạṇg̣ẹ.</strong> Ạ ṛẹḍṛạf̣ṭ çạṇṇọṭ ṃạḳẹ
+ạ ḍẹçịṣịọṇ. Ṣọ ạ ṣṭạḷẹ ḍẹçịṣịọṇ ṣṭạỵṣ ṣṭạḷẹ ụṇṭịḷ ạ p̣ẹṛṣọṇ ṛẹṿịẹẉṣ ịṭ ạg̣ạịṇ. Ạ
+ḷọọp̣ ṭḥạṭ ṛẹạḍ ọṇḷỵ ṭḥẹ ḍẹçịṣịọṇ ẉọụḷḍ ḍṛạf̣ṭ ṭḥẹ ḅḷọçḳ ạg̣ạịṇ ọṇ ẹṿẹṛỵ p̣ạṣṣ. Ṣọ
+ẹạçḥ ṣịḍẹ, ḷọçạḷ ạṇḍ ṛẹṃọṭẹ, ṛẹçọṛḍṣ ẉḥạṭ ịṭ ḷạṣṭ ḍṛạf̣ṭẹḍ. Ḷọçạḷḷỵ, ṭḥẹ çọṇṭẹṇṭ ṃẹṃọṛỵ ạḅṣọṛḅṣ
+ṭḥẹ ṛẹḍṛạf̣ṭẹḍ p̣ạịṛịṇg̣, ạṇḍ ṭḥẹ ṇẹx̣ṭ p̣ạṣṣ ṛẹçỵçḷẹṣ ịṭ ạṭ ṇọ çọṣṭ. Ọṇ ṭḥẹ
+ṣẹṛṿẹṛ, ṭḥẹ ḷẹḍg̣ẹṛ ṛọẉ ṣṭọṛẹṣ ṭḥẹ ṣọụṛçẹ ọf̣ ṭḥẹ p̣ḷạṭf̣ọṛṃ&#x27;ṣ ḷạṣṭ ḍṛạf̣ṭ ṇẹx̣ṭ ṭọ
+ṭḥẹ ḍẹçịṣịọṇ (<code>unit_decisions.draft_basis</code>). Ṭḥẹ ẉọṛḳẹṛ ẉṛịṭẹṣ ṭḥịṣ f̣ọṛ ẹṿẹṛỵ
+ḍẹçịḍẹḍ ḅḷọçḳ ṭḥạṭ ịṭ ḍṛạf̣ṭṣ, ạṇḍ ṇẹṿẹṛ ọṿẹṛẉṛịṭẹṣ ṭḥẹ ḍẹçịṣịọṇ ịṭṣẹḷf̣. Ạ
+ṭṛạṇṣḷạṭịọṇ ẉịṭḥ ṇọ ḍẹçịṣịọṇ ṣṭọṛẹṣ ịṭṣ ḅạṣịṣ ọṇ ṭḥẹ ẹḍịṭịọṇ. Ṭḥẹ ṣṭṛẹạṃ ḥọṃẹ
+ṛẹçọṛḍṣ ṭḥẹ ḍẹṛịṿạṭịọṇ (<code>Edition.Derived</code>) ẉḥẹṇ ạ çḥạṇg̣ẹ ṣẹṭ ẉṛịṭẹṣ ịṭ. Ṭḥẹ
+ẉọṛḳẹṛ ẉṛịṭẹṣ ṇọ ḷẹḍg̣ẹṛ ṛọẉ f̣ọṛ ịṭ, ạṇḍ ṭḥẹ g̣ṛọụp̣ẹḍ ṭạḷḷỵ g̣ṛạḍẹṣ ṭḥạṭ
+ḍẹṛịṿạṭịọṇ ṇẹx̣ṭ ṭọ ṭḥẹ ḍẹçịṣịọṇṣ. Ịf̣ ạ ṣṭạḷẹ ḅḷọçḳ&#x27;ṣ ṃạṛḳ ṛẹf̣ẹṛṣ ṭọ ṭḥẹ
+çụṛṛẹṇṭ ṣọụṛçẹ, ṭḥẹ ḷọọp̣ ḥạṣ ṇọ ẉọṛḳ f̣ọṛ ịṭ. Ṭḥẹ ḅḷọçḳ çọụṇṭṣ ạṣ p̣ṛọḍụçẹḍ
+ạg̣ạịṇ, ṭḥẹ ṛụṇ ḅṛịṇg̣ṣ ṭḥẹ p̣ṛọj̣ẹçṭ ụp̣ ṭọ ḍạṭẹ, ạṇḍ ṭḥẹ ḅḷọçḳ ẉạịṭṣ f̣ọṛ ạ ṛẹṿịẹẉẹṛ ẉịṭḥ ịṭṣ ṣḥịp̣
+ṣṭạṭẹ ẉịṭḥḥẹḷḍ. Ịf̣ ṭḥẹ ṣọụṛçẹ ịṣ ṛẹẉṛịṭṭẹṇ ạg̣ạịṇ, ịṭ ḍịf̣f̣ẹṛṣ f̣ṛọṃ ṭḥẹ
+ṃạṛḳ, ạṇḍ ṭḥẹ ḅḷọçḳ ṇẹẹḍṣ ạ ḍṛạf̣ṭ ạg̣ạịṇ.</p>
+<p><strong>Ṭḥẹ ṣṭạḷẹ çọụṇṭ ịṣ ṣp̣ḷịṭ ḅỵ ṭḥẹ ṇẹx̣ṭ ṣṭẹp̣ f̣ọṛ ṭḥẹ ḅḷọçḳ.</strong> Ạ ṣṭạḷẹ ḅḷọçḳ
+ṭḥạṭ ṭḥẹ ḷọọp̣ ḥạṣ ṇọṭ ỵẹṭ ḍṛạf̣ṭẹḍ ạg̣ạịṇṣṭ ṭḥẹ çụṛṛẹṇṭ ṣọụṛçẹ ṇẹẹḍṣ ạ
+p̣ạṣṣ ọf̣ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣. Ạ ṣṭạḷẹ ḅḷọçḳ ṭḥạṭ ṭḥẹ ḷọọp̣ ḥạṣ ḍṛạf̣ṭẹḍ ṇẹẹḍṣ ạ p̣ẹṛṣọṇ&#x27;ṣ
+ṛẹṿịẹẉ. Ḅọṭḥ ạṛẹ ṣṭạḷẹ ạṇḍ ḅọṭḥ ẉịṭḥḥọḷḍ ṭḥẹ ṣçọp̣ẹ, ḅụṭ ṭḥẹ ẉọṛḳ ịṣ ḍịf̣f̣ẹṛẹṇṭ.
+Ṣọ ṭḥẹ çọụṇṭ ịṣ p̣ụḅḷịṣḥẹḍ ạṣ ịṭṣ ṭẉọ ḥạḷṿẹṣ ạṇḍ ạṣ ạ ṭọṭạḷ:
+<code>convergence.LocaleCoverage.StaleAwaitingDraft</code> ạṇḍ <code>StaleAwaitingReview</code>
+ḷọçạḷḷỵ, ạṇḍ <code>stale_awaiting_draft_blocks</code> ạṇḍ <code>stale_awaiting_review_blocks</code>
+ịṇ ṭḥẹ ḍạṣḥḅọạṛḍ ṣṭạṭṣ. Ẹạçḥ ṣịḍẹ, ḷọçạḷ ạṇḍ ṛẹṃọṭẹ, çọṃp̣ụṭẹṣ ṭḥẹ ṣp̣ḷịṭ f̣ṛọṃ ḍạṭạ ịṭ ạḷṛẹạḍỵ
+ṣṭọṛẹṣ. Ḷọçạḷḷỵ, ṭḥẹ ṭẹṣṭ ịṣ ẉḥẹṭḥẹṛ ṭḥẹ ṛẹçọṛḍ ṣṭịḷḷ ḍẹṣçṛịḅẹṣ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ọṇ ḍịṣḳ. Ọṇ ṭḥẹ ṣẹṛṿẹṛ, ṭḥẹ ṭẹṣṭ ịṣ ẉḥẹṭḥẹṛ ṭḥẹ ṛọẉ&#x27;ṣ ḍṛạf̣ṭ ṃạṛḳ
+ṛẹf̣ẹṛṣ ṭọ ṭḥẹ ḅḷọçḳ&#x27;ṣ çụṛṛẹṇṭ ṣọụṛçẹ, ẉḥịçḥ ịṣ ṭḥẹ <code>Owed</code> ḥạḷf̣ ọf̣ ṭḥẹ g̣ṛọụp̣ẹḍ
+ṭạḷḷỵ. <code>Owed</code> ṣṭạỵṣ ạ ṣụḅṣẹṭ ọf̣ <code>Stale</code>. Ṣọ ṭḥẹ ḍẹṛịṿẹ ṣṭẹp̣ çạṇ ṣụḅṭṛạçṭ ịṭ
+f̣ṛọṃ ạ p̣ṛọḍụçẹḍ çọụṇṭ ṭḥạṭ ạḷṛẹạḍỵ ịṇçḷụḍẹṣ ṭḥẹ ṣṭạḷẹ ḅḷọçḳṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="pricing-the-plan">P̣ṛịçịṇg̣ ṭḥẹ p̣ḷạṇ<a href="#pricing-the-plan" class="hash-link" aria-label="Direct link to P̣ṛịçịṇg̣ ṭḥẹ p̣ḷạṇ" title="Direct link to P̣ṛịçịṇg̣ ṭḥẹ p̣ḷạṇ" translate="no">​</a></h2>
 <p>Ṣṭạḷẹṇẹṣṣ ịṣ ọṇẹ ṛẹạṣọṇ ẉḥỵ ạ p̣ṛọḍụçẹḍ ḅḷọçḳ ịṣ ẉọṛḳ. Ṭḥẹ p̣ḷạṇ ṭṛạçḳṣ ṭḥẹ
 ọṭḥẹṛ ṛẹạṣọṇṣ ṣẹp̣ạṛạṭẹḷỵ. Ṭḥẹ çọṇṭẹṇṭ ṃẹṃọṛỵ ḍẹṭẹṛṃịṇẹṣ ẉḥịçḥ ḅḷọçḳṣ ṇẹẹḍ ạ
 p̣ṛọṿịḍẹṛ çạḷḷ, ạṇḍ ṭḥẹ ṭạṛg̣ẹṭ f̣ịḷẹṣ ḍọ ṇọṭ. Ṭḥẹ p̣ịp̣ẹḷịṇẹ ṛẹạḍṣ ṭḥẹ ṣọụṛçẹ
@@ -546,25 +546,25 @@ p̣ṛọṿịḍẹṛ çạḷḷ f̣ọṛ ẹạçḥ ṭṛạṇṣḷạ
 ạṭ ọṇçẹ. Ṭḥẹ ḷọọp̣ çạṇṇọṭ ṃạḳẹ ḍẹçịṣịọṇṣ, ṣọ ạ ṛẹḍṛạf̣ṭ ṇẹṿẹṛ ṛẹṣṭọṛẹṣ ạ
 ẉịṭḥḍṛạẉṇ ạp̣p̣ṛọṿạḷ. Ṭḥẹ ḅḷọçḳ ṛẹṭụṛṇṣ ạṭ ịṭṣ p̣ṛẹṣẹṇçẹ ḅạṣẹḷịṇẹ, ịṇ ṭḥẹ ṛẹṿịẹẉ
 ẉọṛḳḷịṣṭ, ạṇḍ ṭḥẹ ṣçọp̣ẹ ṣṭạỵṣ ẉịṭḥḥẹḷḍ ụṇṭịḷ ṣọṃẹọṇẹ ṛẹṿịẹẉṣ ṭḥẹ ṇẹẉ p̣ạịṛịṇg̣.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-record-absorber">Record absorber<a href="#the-record-absorber" class="hash-link" aria-label="Direct link to Record absorber" title="Direct link to Record absorber" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-record-absorber">Ṛẹçọṛḍ ạḅṣọṛḅẹṛ<a href="#the-record-absorber" class="hash-link" aria-label="Direct link to Ṛẹçọṛḍ ạḅṣọṛḅẹṛ" title="Direct link to Ṛẹçọṛḍ ạḅṣọṛḅẹṛ" translate="no">​</a></h2>
 <p>Ṭḥẹ ṛẹçọṛḍ ạḅṣọṛḅẹṛ (<code>host/recordabsorb.go</code>) f̣ọḷḷọẉṣ ọṇẹ ṛụḷẹ f̣ọṛ ạ p̣ạịṛịṇg̣
 ṭḥạṭ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ọẉṇ ṛẹçọṛḍ çọṇṭṛạḍịçṭṣ. Ịṭ ạḅṣọṛḅṣ ạ çọṃṃịṭṭẹḍ ṭạṛg̣ẹṭ
 ạg̣ạịṇṣṭ ṭḥẹ ṣọụṛçẹ ṭḥạṭ ṭḥẹ ṭạṛg̣ẹṭ ṛẹạḷḷỵ ṭṛạṇṣḷạṭẹṣ:</p>
 <ul>
-<li class="">For a translation whose source is recorded, this is the wording recovered from
-that basis: the decision&#x27;s, or the write&#x27;s where nobody decided. It is found by
-its revision, or by its hash for a decision recorded before revisions.</li>
+<li class="">F̣ọṛ ạ ṭṛạṇṣḷạṭịọṇ ẉḥọṣẹ ṣọụṛçẹ ịṣ ṛẹçọṛḍẹḍ, ṭḥịṣ ịṣ ṭḥẹ ẉọṛḍịṇg̣ ṛẹçọṿẹṛẹḍ f̣ṛọṃ
+ṭḥạṭ ḅạṣịṣ: ṭḥẹ ḍẹçịṣịọṇ&#x27;ṣ, ọṛ ṭḥẹ ẉṛịṭẹ&#x27;ṣ ẉḥẹṛẹ ṇọḅọḍỵ ḍẹçịḍẹḍ. Ịṭ ịṣ f̣ọụṇḍ ḅỵ
+ịṭṣ ṛẹṿịṣịọṇ, ọṛ ḅỵ ịṭṣ ḥạṣḥ f̣ọṛ ạ ḍẹçịṣịọṇ ṛẹçọṛḍẹḍ ḅẹf̣ọṛẹ ṛẹṿịṣịọṇṣ.</li>
 <li class="">F̣ọṛ ạ ṣọụṛçẹ ṛẹẉṛịṭẹ ṭḥạṭ ạf̣f̣ẹçṭṣ ẹṿẹṛỵ ḷọçạḷẹ, ṭḥịṣ ịṣ ṭḥẹ ẉọṛḍịṇg̣ ịṇ ṭḥẹ
 ḅḷọçḳ ṣṭọṛẹ ẉḥẹṇ ṭḥẹ p̣ạṣṣ ḷạṣṭ ṛẹạḍ ṭḥẹ ẉọṛḳịṇg̣ ṭṛẹẹ.</li>
 </ul>
-<p>That wording is the text at the basis revision. So the content memory pairs the
-translation with it, and a later lookup classifies the current source against
-it (<code>edit.Classify</code>). If kapi cannot recover that wording, it does not write
-the pair. So the corpus never stores a translation of a sentence that the
-project has removed. Once the target has also changed, the record describes
-neither half of the content on disk. The absorber then absorbs the pair as it
-stands. So a person who rewrites a sentence and its translation together keeps
-the pairing they wrote.</p>
+<p>Ṭḥạṭ ẉọṛḍịṇg̣ ịṣ ṭḥẹ ṭẹx̣ṭ ạṭ ṭḥẹ ḅạṣịṣ ṛẹṿịṣịọṇ. Ṣọ ṭḥẹ çọṇṭẹṇṭ ṃẹṃọṛỵ p̣ạịṛṣ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ẉịṭḥ ịṭ, ạṇḍ ạ ḷạṭẹṛ ḷọọḳụp̣ çḷạṣṣịf̣ịẹṣ ṭḥẹ çụṛṛẹṇṭ ṣọụṛçẹ ạg̣ạịṇṣṭ
+ịṭ (<code>edit.Classify</code>). Ịf̣ kapi çạṇṇọṭ ṛẹçọṿẹṛ ṭḥạṭ ẉọṛḍịṇg̣, ịṭ ḍọẹṣ ṇọṭ ẉṛịṭẹ
+ṭḥẹ p̣ạịṛ. Ṣọ ṭḥẹ çọṛp̣ụṣ ṇẹṿẹṛ ṣṭọṛẹṣ ạ ṭṛạṇṣḷạṭịọṇ ọf̣ ạ ṣẹṇṭẹṇçẹ ṭḥạṭ ṭḥẹ
+p̣ṛọj̣ẹçṭ ḥạṣ ṛẹṃọṿẹḍ. Ọṇçẹ ṭḥẹ ṭạṛg̣ẹṭ ḥạṣ ạḷṣọ çḥạṇg̣ẹḍ, ṭḥẹ ṛẹçọṛḍ ḍẹṣçṛịḅẹṣ
+ṇẹịṭḥẹṛ ḥạḷf̣ ọf̣ ṭḥẹ çọṇṭẹṇṭ ọṇ ḍịṣḳ. Ṭḥẹ ạḅṣọṛḅẹṛ ṭḥẹṇ ạḅṣọṛḅṣ ṭḥẹ p̣ạịṛ ạṣ ịṭ
+ṣṭạṇḍṣ. Ṣọ ạ p̣ẹṛṣọṇ ẉḥọ ṛẹẉṛịṭẹṣ ạ ṣẹṇṭẹṇçẹ ạṇḍ ịṭṣ ṭṛạṇṣḷạṭịọṇ ṭọg̣ẹṭḥẹṛ ḳẹẹp̣ṣ
+ṭḥẹ p̣ạịṛịṇg̣ ṭḥẹỵ ẉṛọṭẹ.</p>
 <p><strong>Ạṇ ịḍẹṇṭịçạḷ ṭṛạṇṣḷạṭịọṇ çọụṇṭṣ ọṇḷỵ ẉịṭḥ ạṇ ạp̣p̣ṛọṿạḷ.</strong> Ṭḥẹ ạḅṣọṛḅẹṛ ḍṛọp̣ṣ
 ạ ṭạṛg̣ẹṭ ẹq̣ụạḷ ṭọ ịṭṣ ṣọụṛçẹ ẉḥẹṇ ịṭ ḥạṣ ṇọ ạp̣p̣ṛọṿạḷ. Ṣụçḥ ạ p̣ạịṛ ịṣ f̣ạṛ ṃọṛẹ
 ọf̣ṭẹṇ ạ çạṭạḷọg̣ ṭḥạṭ çọp̣ịẹṣ ịṭṣ ụṇṭṛạṇṣḷạṭẹḍ ẹṇṭṛịẹṣ ṭḥạṇ ạ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ
@@ -573,40 +573,40 @@ the pairing they wrote.</p>
 ṭṛẹạṭṣ ṭḥẹ p̣ạịṛ ḷịḳẹ ạṇỵ ọṭḥẹṛ p̣ạịṛ. Ạ p̣ẹṛṣọṇ ṛẹạḍ ṭḥẹ p̣ạịṛịṇg̣ ạṇḍ çọṇf̣ịṛṃẹḍ
 ṭḥẹ ẉọṛḍịṇg̣. P̣ṛọp̣ẹṛ ṇọụṇṣ, p̣ṛọḍụçṭ ṇạṃẹṣ ạṇḍ ṣḥọṛṭ ḷạḅẹḷṣ ạṛẹ ọf̣ṭẹṇ ịḍẹṇṭịçạḷ
 ẉḥẹṇ çọṛṛẹçṭ.</p>
-<p><strong>An approval resolves the <code>target-same-as-source</code> finding.</strong> The rule
-<code>target-same-as-source</code> is a heuristic for &quot;nobody translated this&quot;. An
-approval means that a person read that exact pairing and accepted it. So the
-check does not report an approved identical target, and the ship gate does
-not fail on it. The project&#x27;s terms resolve it in the same way, for a term
-marked do-not-translate and for an entry whose target equals its source. Both
-cases are one rule (<code>host.identicalTargetRule</code>), because three surfaces use it:
-the <code>kapi check</code> gate, the check exclusions that demote a block below
-<code>translated</code> during <code>kapi up</code>, and the findings that Review shows and marks its
-list with (<code>host.DocumentChecks</code>). This applies only to that one finding. A dropped placeholder on an
-approved block is still a defect, and the approval does not cover it.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="what-governed-the-decision">Governing context of a decision<a href="#what-governed-the-decision" class="hash-link" aria-label="Direct link to Governing context of a decision" title="Direct link to Governing context of a decision" translate="no">​</a></h2>
+<p><strong>Ạṇ ạp̣p̣ṛọṿạḷ ṛẹṣọḷṿẹṣ ṭḥẹ <code>target-same-as-source</code> f̣ịṇḍịṇg̣.</strong> Ṭḥẹ ṛụḷẹ
+<code>target-same-as-source</code> ịṣ ạ ḥẹụṛịṣṭịç f̣ọṛ &quot;ṇọḅọḍỵ ṭṛạṇṣḷạṭẹḍ ṭḥịṣ&quot;. Ạṇ
+ạp̣p̣ṛọṿạḷ ṃẹạṇṣ ṭḥạṭ ạ p̣ẹṛṣọṇ ṛẹạḍ ṭḥạṭ ẹx̣ạçṭ p̣ạịṛịṇg̣ ạṇḍ ạççẹp̣ṭẹḍ ịṭ. Ṣọ ṭḥẹ
+çḥẹçḳ ḍọẹṣ ṇọṭ ṛẹp̣ọṛṭ ạṇ ạp̣p̣ṛọṿẹḍ ịḍẹṇṭịçạḷ ṭạṛg̣ẹṭ, ạṇḍ ṭḥẹ ṣḥịp̣ g̣ạṭẹ ḍọẹṣ
+ṇọṭ f̣ạịḷ ọṇ ịṭ. Ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṭẹṛṃṣ ṛẹṣọḷṿẹ ịṭ ịṇ ṭḥẹ ṣạṃẹ ẉạỵ, f̣ọṛ ạ ṭẹṛṃ
+ṃạṛḳẹḍ ḍọ-ṇọṭ-ṭṛạṇṣḷạṭẹ ạṇḍ f̣ọṛ ạṇ ẹṇṭṛỵ ẉḥọṣẹ ṭạṛg̣ẹṭ ẹq̣ụạḷṣ ịṭṣ ṣọụṛçẹ. Ḅọṭḥ
+çạṣẹṣ ạṛẹ ọṇẹ ṛụḷẹ (<code>host.identicalTargetRule</code>), ḅẹçạụṣẹ ṭḥṛẹẹ ṣụṛf̣ạçẹṣ ụṣẹ ịṭ:
+ṭḥẹ <code>kapi check</code> g̣ạṭẹ, ṭḥẹ çḥẹçḳ ẹx̣çḷụṣịọṇṣ ṭḥạṭ ḍẹṃọṭẹ ạ ḅḷọçḳ ḅẹḷọẉ
+<code>translated</code> ḍụṛịṇg̣ <code>kapi up</code>, ạṇḍ ṭḥẹ f̣ịṇḍịṇg̣ṣ ṭḥạṭ Ṛẹṿịẹẉ ṣḥọẉṣ ạṇḍ ṃạṛḳṣ ịṭṣ
+ḷịṣṭ ẉịṭḥ (<code>host.DocumentChecks</code>). Ṭḥịṣ ạp̣p̣ḷịẹṣ ọṇḷỵ ṭọ ṭḥạṭ ọṇẹ f̣ịṇḍịṇg̣. Ạ ḍṛọp̣p̣ẹḍ p̣ḷạçẹḥọḷḍẹṛ ọṇ ạṇ
+ạp̣p̣ṛọṿẹḍ ḅḷọçḳ ịṣ ṣṭịḷḷ ạ ḍẹf̣ẹçṭ, ạṇḍ ṭḥẹ ạp̣p̣ṛọṿạḷ ḍọẹṣ ṇọṭ çọṿẹṛ ịṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="what-governed-the-decision">Ģọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ọf̣ ạ ḍẹçịṣịọṇ<a href="#what-governed-the-decision" class="hash-link" aria-label="Direct link to Ģọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ọf̣ ạ ḍẹçịṣịọṇ" title="Direct link to Ģọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ọf̣ ạ ḍẹçịṣịọṇ" translate="no">​</a></h2>
 <p>Ṭẉọ ẉṛịṭẹṛṣ ṣẹṭ ṭḥẹ g̣ọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ:</p>
 <ul>
-<li class="">A <strong>decision</strong> (<code>kapi apply</code>, the desktop&#x27;s approve action, an agent&#x27;s
-pre-review, an approval on a connected server) resolves the context that
-applies where the decision is made. It records the context next to the
-verdict. Each writer resolves the context from the data it has. A project
-reads the project manifest&#x27;s bindings at the block&#x27;s point. A server reads the voice
-profile from its own ladder and the term rules in its workspace. Both fold
-the result with the same function that every producer uses for its stamp, so
-the two values are comparable. The same verdict on the same pairing under a
-changed context is a new decision, and kapi records it again.</li>
+<li class="">Ạ <strong>ḍẹçịṣịọṇ</strong> (<code>kapi apply</code>, ṭḥẹ ḍẹṣḳṭọp̣&#x27;ṣ ạp̣p̣ṛọṿẹ ạçṭịọṇ, ạṇ ạg̣ẹṇṭ&#x27;ṣ
+p̣ṛẹ-ṛẹṿịẹẉ, ạṇ ạp̣p̣ṛọṿạḷ ọṇ ạ çọṇṇẹçṭẹḍ ṣẹṛṿẹṛ) ṛẹṣọḷṿẹṣ ṭḥẹ çọṇṭẹx̣ṭ ṭḥạṭ
+ạp̣p̣ḷịẹṣ ẉḥẹṛẹ ṭḥẹ ḍẹçịṣịọṇ ịṣ ṃạḍẹ. Ịṭ ṛẹçọṛḍṣ ṭḥẹ çọṇṭẹx̣ṭ ṇẹx̣ṭ ṭọ ṭḥẹ
+ṿẹṛḍịçṭ. Ẹạçḥ ẉṛịṭẹṛ ṛẹṣọḷṿẹṣ ṭḥẹ çọṇṭẹx̣ṭ f̣ṛọṃ ṭḥẹ ḍạṭạ ịṭ ḥạṣ. Ạ p̣ṛọj̣ẹçṭ
+ṛẹạḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ&#x27;ṣ ḅịṇḍịṇg̣ṣ ạṭ ṭḥẹ ḅḷọçḳ&#x27;ṣ p̣ọịṇṭ. Ạ ṣẹṛṿẹṛ ṛẹạḍṣ ṭḥẹ ṿọịçẹ
+p̣ṛọf̣ịḷẹ f̣ṛọṃ ịṭṣ ọẉṇ ḷạḍḍẹṛ ạṇḍ ṭḥẹ ṭẹṛṃ ṛụḷẹṣ ịṇ ịṭṣ ẉọṛḳṣp̣ạçẹ. Ḅọṭḥ f̣ọḷḍ
+ṭḥẹ ṛẹṣụḷṭ ẉịṭḥ ṭḥẹ ṣạṃẹ f̣ụṇçṭịọṇ ṭḥạṭ ẹṿẹṛỵ p̣ṛọḍụçẹṛ ụṣẹṣ f̣ọṛ ịṭṣ ṣṭạṃp̣, ṣọ
+ṭḥẹ ṭẉọ ṿạḷụẹṣ ạṛẹ çọṃp̣ạṛạḅḷẹ. Ṭḥẹ ṣạṃẹ ṿẹṛḍịçṭ ọṇ ṭḥẹ ṣạṃẹ p̣ạịṛịṇg̣ ụṇḍẹṛ ạ
+çḥạṇg̣ẹḍ çọṇṭẹx̣ṭ ịṣ ạ ṇẹẉ ḍẹçịṣịọṇ, ạṇḍ kapi ṛẹçọṛḍṣ ịṭ ạg̣ạịṇ.</li>
 <li class="">Ạ <strong>ḅạṣịṣ</strong> ṭḥạṭ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ẉṛịṭẹṣ f̣ọṛ ịṭṣ ọẉṇ ọụṭp̣ụṭ ṛẹçọṛḍṣ ṭḥẹ
 p̣ṛọḍụçẹṛ&#x27;ṣ ṣṭạṃp̣. Ṭḥẹ ṛụṇ ṭḥạṭ ẉṛọṭẹ ṭḥẹ ṭạṛg̣ẹṭ ịṣ ṭḥẹ ṛụṇ ṭḥạṭ ṛẹçọṛḍṣ ịṭ.</li>
 </ul>
-<p>A translation that a person or an agent writes through kapi records the context
-its commit check held it to (<code>CheckOutcome.Governing</code>), in the block history
-only. The next draft of the block then gets that wording as its earlier version.
-The staleness gate does not hold such a translation to a changed context, and a
-push does not send the value. A translation typed into the file outside kapi
-records no context, because nothing checked it. The server ledger has the same
-column for a decision, so a push and a pull agree on it. An undecided
-translation stores the stamp on its edition&#x27;s origin.</p>
+<p>Ạ ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ạ p̣ẹṛṣọṇ ọṛ ạṇ ạg̣ẹṇṭ ẉṛịṭẹṣ ṭḥṛọụg̣ḥ kapi ṛẹçọṛḍṣ ṭḥẹ çọṇṭẹx̣ṭ
+ịṭṣ çọṃṃịṭ çḥẹçḳ ḥẹḷḍ ịṭ ṭọ (<code>CheckOutcome.Governing</code>), ịṇ ṭḥẹ ḅḷọçḳ ḥịṣṭọṛỵ
+ọṇḷỵ. Ṭḥẹ ṇẹx̣ṭ ḍṛạf̣ṭ ọf̣ ṭḥẹ ḅḷọçḳ ṭḥẹṇ g̣ẹṭṣ ṭḥạṭ ẉọṛḍịṇg̣ ạṣ ịṭṣ ẹạṛḷịẹṛ ṿẹṛṣịọṇ.
+Ṭḥẹ ṣṭạḷẹṇẹṣṣ g̣ạṭẹ ḍọẹṣ ṇọṭ ḥọḷḍ ṣụçḥ ạ ṭṛạṇṣḷạṭịọṇ ṭọ ạ çḥạṇg̣ẹḍ çọṇṭẹx̣ṭ, ạṇḍ ạ
+p̣ụṣḥ ḍọẹṣ ṇọṭ ṣẹṇḍ ṭḥẹ ṿạḷụẹ. Ạ ṭṛạṇṣḷạṭịọṇ ṭỵp̣ẹḍ ịṇṭọ ṭḥẹ f̣ịḷẹ ọụṭṣịḍẹ kapi
+ṛẹçọṛḍṣ ṇọ çọṇṭẹx̣ṭ, ḅẹçạụṣẹ ṇọṭḥịṇg̣ çḥẹçḳẹḍ ịṭ. Ṭḥẹ ṣẹṛṿẹṛ ḷẹḍg̣ẹṛ ḥạṣ ṭḥẹ ṣạṃẹ
+çọḷụṃṇ f̣ọṛ ạ ḍẹçịṣịọṇ, ṣọ ạ p̣ụṣḥ ạṇḍ ạ p̣ụḷḷ ạg̣ṛẹẹ ọṇ ịṭ. Ạṇ ụṇḍẹçịḍẹḍ
+ṭṛạṇṣḷạṭịọṇ ṣṭọṛẹṣ ṭḥẹ ṣṭạṃp̣ ọṇ ịṭṣ ẹḍịṭịọṇ&#x27;ṣ ọṛịg̣ịṇ.</p>
 <p>Ṭḥẹ f̣ịṇg̣ẹṛp̣ṛịṇṭ ịṣ ịṇḍẹp̣ẹṇḍẹṇṭ ọf̣ ṭḥẹ ṛẹçọṛḍ&#x27;ṣ ịḍẹṇṭịṭỵ ṣịg̣ṇạḷṣ. Ṇẹịṭḥẹṛ çạṇ
 ḅẹ ḍẹṛịṿẹḍ f̣ṛọṃ ṭḥẹ ọṭḥẹṛ. <code>contextHash</code> ịḍẹṇṭịf̣ịẹṣ <em>ẉḥịçḥ ḅḷọçḳ</em> ṭḥịṣ ịṣ
 (<code>model.ComputeContextHash</code> ọṿẹṛ ṭḥẹ ḅḷọçḳ&#x27;ṣ ṇạṃẹ, ṭỵp̣ẹ ạṇḍ p̣ṛọp̣ẹṛṭịẹṣ). Ịṭ
@@ -625,7 +625,7 @@ g̣ọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ịṣ ịṇ ṭḥẹ ḅḷ�
 ṛẹçọṛḍ ṛọẉ ọf̣ ịṭṣ ḅḷọçḳ, ịf̣ ṭḥạṭ ṛọẉ ḥạṣ ṇọ ṿạḷụẹ ạṇḍ ṛẹf̣ẹṛṣ ṭọ ṭḥạṭ
 ṭṛạṇṣḷạṭịọṇ. Ạ ṛẹçọṛḍ ẉṛịṭṭẹṇ ḅẹf̣ọṛẹ ṭḥẹ f̣ịẹḷḍ ẹx̣ịṣṭẹḍ f̣ạḷḷṣ ḅạçḳ ṭọ ṭḥẹ
 p̣ṛọḍụçẹṛ&#x27;ṣ ṣṭạṃp̣ ọṇ ịṭṣ <code>origin</code>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="a-venue-answers-a-pushed-record">Responses to a pushed record<a href="#a-venue-answers-a-pushed-record" class="hash-link" aria-label="Direct link to Responses to a pushed record" title="Direct link to Responses to a pushed record" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="a-venue-answers-a-pushed-record">Ṛẹṣp̣ọṇṣẹṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ<a href="#a-venue-answers-a-pushed-record" class="hash-link" aria-label="Direct link to Ṛẹṣp̣ọṇṣẹṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ" title="Direct link to Ṛẹṣp̣ọṇṣẹṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ" translate="no">​</a></h2>
 <p>Ṭḥẹ p̣ṛọj̣ẹçṭ ṣṭọṛẹṣ ḍẹçịṣịọṇṣ ḷọçạḷḷỵ, ạṇḍ ẹạçḥ ṣẹṛṿẹṛ ẹṇf̣ọṛçẹṣ ịṭṣ ọẉṇ ṛẹṿịẹẉ
 p̣ọḷịçỵ. Ạ p̣ụṣḥ ṣẹṇḍṣ ṭḥẹ ẉḥọḷẹ ṛẹçọṛḍ, ṣọ ịṭ çạṇ ịṇçḷụḍẹ ạṇ ạp̣p̣ṛọṿạḷ ṭḥạṭ ṭḥẹ
 ṣẹṛṿẹṛ ṛẹj̣ẹçṭṣ. Ṭḥẹ p̣ụṣḥẹṛ ṃạỵ ḷạçḳ ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇ f̣ọṛ ṭḥạṭ ḷạṇg̣ụạg̣ẹ, ọṛ ṭḥẹ
@@ -703,7 +703,7 @@ f̣ṛọṃ ạ çḥẹçḳọụṭ ḍọẹṣ ṇọṭ çḥạṇg̣ẹ
 ạg̣ạịṇ ịṣ ạṭṭạçḥẹḍ ṭọ ṭḥạṭ ẹṇṭṛỵ, ẉịṭḥ ṭḥẹ ḍẹçịṣịọṇ ṣṭịḷḷ ṛẹçọṛḍẹḍ ạg̣ạịṇṣṭ ịṭ.
 Ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ çọṇṭẹṇṭ ṛẹp̣ọṛṭ ḷẹạṿẹṣ ṭḥạṭ ẹṇṭṛỵ ọụṭ, ṣọ ạ p̣ṛọj̣ẹçṭ ṇẹṿẹṛ ḥạṣ ṭọ
 ạççọụṇṭ f̣ọṛ ạ f̣ịḷẹ ṭḥạṭ ịṭ ḍọẹṣ ṇọṭ ḥạṿẹ.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-shards">Shards<a href="#the-shards" class="hash-link" aria-label="Direct link to Shards" title="Direct link to Shards" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-shards">Ṣḥạṛḍṣ<a href="#the-shards" class="hash-link" aria-label="Direct link to Ṣḥạṛḍṣ" title="Direct link to Ṣḥạṛḍṣ" translate="no">​</a></h2>
 <p>Ạ çḥẹçḳọụṭ çạṇ çạṛṛỵ ạ <a class="" href="/next/qpa/reference/serialization/project-state">ṣṇạp̣ṣḥọṭ</a>
 ịṇ <code>project.ExportLayout.UnitStateDir</code>. Ẹạçḥ ḍọçụṃẹṇṭ ḥạṣ ịṭṣ ọẉṇ f̣ịḷẹ.
 Ạ çḥạṇg̣ẹ ṭọ ọṇẹ ḅḷọçḳ ạf̣f̣ẹçṭṣ ọṇẹ ḷịṇẹ. Ṭḥẹ ḷẹḍg̣ẹṛ çạṇ ḥọḷḍ ḍẹçịṣịọṇṣ f̣ọṛ
@@ -733,7 +733,7 @@ p̣ạịṛ çạṇṇọṭ ḍịṣp̣ḷạçẹ ạ ṇẹẉẹṛ ḍ�
 <p>Ṭọ g̣ẹṭ ṭḥẹ ṛẹçọṛḍ <em>ọụṭ</em> ọf̣ kapi&#x27;ṣ ọẉṇ ḷạỵọụṭ, ụṣẹ ẹx̣çḥạṇg̣ẹ: <code>kapi merge</code>, X̣ḶỊF̣F̣
 <code>&lt;target state=…&gt;</code>, ọṛ ṭḥẹ <code>.kpz</code> ḅịḷịṇg̣ụạḷ p̣ṛọf̣ịḷẹ. Ẹx̣çḥạṇg̣ẹ çọṇṿẹṛṭṣ ṭḥẹ
 ṛẹçọṛḍ ịṇṭọ ạ f̣ọṛṃạṭ ṭḥạṭ ạ ṭḥịṛḍ p̣ạṛṭỵ çạṇ ṛẹạḍ. Ṃọṿịṇg̣ ṭḥẹ f̣ịḷẹṣ ḍọẹṣ ṇọṭ.</p>
-<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-corestate-surface">The <code>core/state</code> package<a href="#the-corestate-surface" class="hash-link" aria-label="Direct link to the-corestate-surface" title="Direct link to the-corestate-surface" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_K7IN" id="the-corestate-surface">Ṭḥẹ <code>core/state</code> p̣ạçḳạg̣ẹ<a href="#the-corestate-surface" class="hash-link" aria-label="Direct link to the-corestate-surface" title="Direct link to the-corestate-surface" translate="no">​</a></h2>
 <ul>
 <li class=""><code>UnitState</code>: ṣṭạṭụṣ, ṣọụṛçẹ ṣṭạṭụṣ, ọṛịg̣ịṇ, ṭḥẹ p̣ạịṛịṇg̣ ḅỵ ṛẹṿịṣịọṇ ạṇḍ ḅỵ
 ḥạṣḥ, g̣ọṿẹṛṇịṇg̣ f̣ịṇg̣ẹṛp̣ṛịṇṭ, ḍẹçịṣịọṇ ạṇḍ ṭḥẹ ṭịṃẹ ọf̣ ṭḥẹ ḷạṣṭ ụp̣ḍạṭẹ. Ịṭ
@@ -747,22 +747,22 @@ p̣ạịṛ çạṇṇọṭ ḍịṣp̣ḷạçẹ ạ ṇẹẉẹṛ ḍ�
 ạ p̣ẹṛṣọṇ ḍẹçḷạṛẹḍ. Ṭḥẹ ṇẹx̣ṭ ḍṛạf̣ṭ ọf̣ ạ ṛẹj̣ẹçṭẹḍ ḅḷọçḳ ṛẹçẹịṿẹṣ ṭḥẹ ṛẹạṣọṇṣ
 ạṇḍ ṭḥẹ ṇọṭẹ.</li>
 <li class=""><code>Key</code>, <code>Pairing</code>, <code>Reading</code>, <code>Entry</code>, <code>Adoption</code>.</li>
-<li class=""><code>WorkStore</code>, the ledger and this checkout&#x27;s view of it: <code>Lookup</code>, <code>Get</code>,
-<code>Put</code>, <code>RecordEntry</code>, <code>Delete</code>, <code>All</code>, <code>Priors</code>, <code>Entries</code> and
-<code>EntriesInScope</code>; <code>Ledger</code> for the whole of it and <code>OpenLedger</code> to open it
-without a checkout; <code>Commit</code>, <code>RecordDiff</code> and <code>Staged</code> for writing the
-shards; <code>Import</code> and <code>CommittedDigest</code> for reading them; <code>ClearView</code> for
-emptying this checkout&#x27;s view while every entry stands; <code>Documents</code>,
-<code>AdoptDocuments</code>, <code>AdoptedDocuments</code>, <code>DocumentKey</code> and <code>DocumentPaths</code> for
-document identity; <code>Refile</code> for filing the records of a document under the
-keys its texts have now; <code>RepeatedDrafts</code> and <code>NoteRepeatedDraft</code>, which count the
-drafts that repeated wording a reviewer had rejected; and <code>SetPolicy</code> for who
-may record what.</li>
-<li class=""><code>Follow</code> and <code>PairTranslations</code>, which match a document&#x27;s records and its
-translated file with its text.</li>
-<li class=""><code>Policy</code>, the one function that every write passes through, and
-<code>ErrDecidesNothing</code>, the error for an entry that records no decision.</li>
-<li class=""><code>AIReview</code>, an agent&#x27;s advisory pre-review bound to the translation it judged.</li>
+<li class=""><code>WorkStore</code>, ṭḥẹ ḷẹḍg̣ẹṛ ạṇḍ ṭḥịṣ çḥẹçḳọụṭ&#x27;ṣ ṿịẹẉ ọf̣ ịṭ: <code>Lookup</code>, <code>Get</code>,
+<code>Put</code>, <code>RecordEntry</code>, <code>Delete</code>, <code>All</code>, <code>Priors</code>, <code>Entries</code> ạṇḍ
+<code>EntriesInScope</code>; <code>Ledger</code> f̣ọṛ ṭḥẹ ẉḥọḷẹ ọf̣ ịṭ ạṇḍ <code>OpenLedger</code> ṭọ ọp̣ẹṇ ịṭ
+ẉịṭḥọụṭ ạ çḥẹçḳọụṭ; <code>Commit</code>, <code>RecordDiff</code> ạṇḍ <code>Staged</code> f̣ọṛ ẉṛịṭịṇg̣ ṭḥẹ
+ṣḥạṛḍṣ; <code>Import</code> ạṇḍ <code>CommittedDigest</code> f̣ọṛ ṛẹạḍịṇg̣ ṭḥẹṃ; <code>ClearView</code> f̣ọṛ
+ẹṃp̣ṭỵịṇg̣ ṭḥịṣ çḥẹçḳọụṭ&#x27;ṣ ṿịẹẉ ẉḥịḷẹ ẹṿẹṛỵ ẹṇṭṛỵ ṣṭạṇḍṣ; <code>Documents</code>,
+<code>AdoptDocuments</code>, <code>AdoptedDocuments</code>, <code>DocumentKey</code> ạṇḍ <code>DocumentPaths</code> f̣ọṛ
+ḍọçụṃẹṇṭ ịḍẹṇṭịṭỵ; <code>Refile</code> f̣ọṛ f̣ịḷịṇg̣ ṭḥẹ ṛẹçọṛḍṣ ọf̣ ạ ḍọçụṃẹṇṭ ụṇḍẹṛ ṭḥẹ
+ḳẹỵṣ ịṭṣ ṭẹx̣ṭṣ ḥạṿẹ ṇọẉ; <code>RepeatedDrafts</code> ạṇḍ <code>NoteRepeatedDraft</code>, ẉḥịçḥ çọụṇṭ ṭḥẹ
+ḍṛạf̣ṭṣ ṭḥạṭ ṛẹp̣ẹạṭẹḍ ẉọṛḍịṇg̣ ạ ṛẹṿịẹẉẹṛ ḥạḍ ṛẹj̣ẹçṭẹḍ; ạṇḍ <code>SetPolicy</code> f̣ọṛ ẉḥọ
+ṃạỵ ṛẹçọṛḍ ẉḥạṭ.</li>
+<li class=""><code>Follow</code> ạṇḍ <code>PairTranslations</code>, ẉḥịçḥ ṃạṭçḥ ạ ḍọçụṃẹṇṭ&#x27;ṣ ṛẹçọṛḍṣ ạṇḍ ịṭṣ
+ṭṛạṇṣḷạṭẹḍ f̣ịḷẹ ẉịṭḥ ịṭṣ ṭẹx̣ṭ.</li>
+<li class=""><code>Policy</code>, ṭḥẹ ọṇẹ f̣ụṇçṭịọṇ ṭḥạṭ ẹṿẹṛỵ ẉṛịṭẹ p̣ạṣṣẹṣ ṭḥṛọụg̣ḥ, ạṇḍ
+<code>ErrDecidesNothing</code>, ṭḥẹ ẹṛṛọṛ f̣ọṛ ạṇ ẹṇṭṛỵ ṭḥạṭ ṛẹçọṛḍṣ ṇọ ḍẹçịṣịọṇ.</li>
+<li class=""><code>AIReview</code>, ạṇ ạg̣ẹṇṭ&#x27;ṣ ạḍṿịṣọṛỵ p̣ṛẹ-ṛẹṿịẹẉ ḅọụṇḍ ṭọ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ịṭ j̣ụḍg̣ẹḍ.</li>
 </ul>
 <p>Ṭḥẹ ḷạḍḍẹṛ ṭỵp̣ẹṣ ạṇḍ ṛụṇg̣ ḥẹḷp̣ẹṛṣ ạṛẹ ịṇ <code>core/convergence</code>. Ọụṭṣịḍẹ ṭḥẹ
 p̣ạçḳạg̣ẹ:</p>
@@ -774,6 +774,6 @@ p̣ạçḳạg̣ẹ:</p>
 ḅẹçọṃẹ <code>decision.record</code> ọp̣ẹṛạṭịọṇṣ.</li>
 <li class=""><code>core/profile.GovernanceContext</code> çọṃp̣ụṭẹṣ ṭḥẹ g̣ọṿẹṛṇịṇg̣ f̣ịṇg̣ẹṛp̣ṛịṇṭ ṭḥạṭ ḅọṭḥ
 ạ ḍẹçịṣịọṇ ạṇḍ ạ p̣ṛọḍụçẹḍ ṭạṛg̣ẹṭ ṣṭọṛẹ.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">F̣ṛẹṣḥṇẹṣṣ ạṇḍ ṭḥẹ çọṃp̣ọṣịṭẹ ṛẹf̣</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Ẹṇṭṛỵ ạḍḍṛẹṣṣẹṣ</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">J̣ọụṛṇạḷ ạṇḍ ọp̣ẹṛạṭịọṇ</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Ẹṇṭṛỵ çọṇṭẹṇṭṣ</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Ạḍọp̣ṭịṇg̣ ḍọçụṃẹṇṭ ḳẹỵṣ</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Ḷọọḳịṇg̣ ụp̣ ạ ṛẹçọṛḍ</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Ḍọçụṃẹṇṭ ḳẹỵ ạṇḍ f̣ạḷḷḅạçḳ</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">P̣ạịṛịṇg̣ ḥạḷṿẹṣ</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 03:29 UTC · 3e141fb</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_L9B5"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_MY3e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HQzf"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/qpa/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/qpa/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">F̣ṛẹṣḥṇẹṣṣ ạṇḍ ṭḥẹ çọṃp̣ọṣịṭẹ ṛẹf̣</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_aJ9f thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Ẹṇṭṛỵ ạḍḍṛẹṣṣẹṣ</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">J̣ọụṛṇạḷ ạṇḍ ọp̣ẹṛạṭịọṇ</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Ẹṇṭṛỵ çọṇṭẹṇṭṣ</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Ạḍọp̣ṭịṇg̣ ḍọçụṃẹṇṭ ḳẹỵṣ</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Ḷọọḳịṇg̣ ụp̣ ạ ṛẹçọṛḍ</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Ḍọçụṃẹṇṭ ḳẹỵ ạṇḍ f̣ạḷḷḅạçḳ</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">P̣ạịṛịṇg̣ ḥạḷṿẹṣ</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">F̣ọḷḷọẉịṇg̣ ạ ṭẹx̣ṭ</a></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Ṣẹṛṿẹṛ g̣ṛạḍịṇg̣ ḅỵ ṛẹṿịṣịọṇ</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ṣḥịp̣ ṣṭạṭẹṣ</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Ṣṭạḷẹ ạṇḍ ṛẹj̣ẹçṭẹḍ ḅḷọçḳṣ ạṣ ẉọṛḳ</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">P̣ṛịçịṇg̣ ṭḥẹ p̣ḷạṇ</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Ṛẹçọṛḍ ạḅṣọṛḅẹṛ</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Ģọṿẹṛṇịṇg̣ çọṇṭẹx̣ṭ ọf̣ ạ ḍẹçịṣịọṇ</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Ṛẹṣp̣ọṇṣẹṣ ṭọ ạ p̣ụṣḥẹḍ ṛẹçọṛḍ</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Ṣḥạṛḍṣ</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">Ṭḥẹ <code>core/state</code> p̣ạçḳạg̣ẹ</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/qpa/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_7H_n"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 04:38 UTC · 30c6793</div></div></div></footer></div>
 </body>
 </html>
