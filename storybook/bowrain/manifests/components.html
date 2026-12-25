@@ -2363,7 +2363,7 @@ import { sampleArchivedProjects } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AuditLogView</h2>
       <div class="badges">
-        <label for="c-11-pages-audit-auditlogview-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-11-pages-audit-auditlogview-props" class="badge ok as-toggle">16 prop types</label>
         <label for="c-11-pages-audit-auditlogview-info" class="badge info as-toggle">1 info</label>
         <label for="c-11-pages-audit-auditlogview-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
@@ -2399,7 +2399,7 @@ import { sampleArchivedProjects } from './fixtures';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="badge ok">16 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/AuditLogView.tsx::AuditLogView</code></pre>
             <pre><code>Props:</code></pre>
@@ -2410,6 +2410,11 @@ activeSearch?: string = &quot;&quot;
 entries: AuditEntry[]
 
 hasMore?: boolean
+
+/**
+ * Draws a link to the text or document an entry is about, around `props.children`.
+ */
+link: (at: AuditPlace, projectId: string, props: AuditLinkProps) =&gt; ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt;
 
 loading?: boolean
 
@@ -2470,6 +2475,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Default = () =&gt; (
   &lt;AuditLogView
     title=&quot;Northsea · Audit log&quot;
+    link={({ doc, block }, _project, props) =&gt; &lt;a href={`#${doc}:${block ?? &quot;&quot;}`} {...props} /&gt;}
     entries={[
       {
         id: 1,
@@ -2491,6 +2497,7 @@ import { fn } from 'storybook/test';</code></pre>
         actor: &quot;alice@example.com&quot;,
         source: &quot;web&quot;,
         data: JSON.stringify({ item_name: &quot;locales/en.json&quot;, stream: &quot;main&quot;, format: &quot;json&quot; }),
+        at: { stream: &quot;main&quot;, doc: &quot;locales/en.json&quot; },
         created_at: ago(4),
       },
       {
@@ -2501,7 +2508,19 @@ import { fn } from 'storybook/test';</code></pre>
         event_type: &quot;block.updated&quot;,
         actor: &quot;bob@example.com&quot;,
         source: &quot;editor&quot;,
-        data: JSON.stringify({ block_id: &quot;abc12345-def6-7890&quot;, item_name: &quot;locales/en.json&quot; }),
+        data: JSON.stringify({ block_id: &quot;abc12345-def6-7890&quot;, locale: &quot;nb&quot; }),
+        at: { stream: &quot;main&quot;, doc: &quot;locales/en.json&quot;, block: &quot;greeting&quot;, edition: &quot;nb&quot; },
+        created_at: ago(3),
+      },
+      {
+        id: 6,
+        chain_key: &quot;ws-1&quot;,
+        workspace_id: &quot;ws-1&quot;,
+        project_id: &quot;proj-1&quot;,
+        event_type: &quot;block.updated&quot;,
+        actor: &quot;alice@example.com&quot;,
+        source: &quot;store&quot;,
+        data: JSON.stringify({ block_ids: &quot;a,b,c&quot;, block_count: &quot;3&quot;, item_name: &quot;locales/en.json&quot; }),
         created_at: ago(3),
       },
       {
@@ -2565,6 +2584,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const Empty = () =&gt; (
   &lt;AuditLogView
     title=&quot;Northsea · Audit log&quot;
+    link={({ doc, block }, _project, props) =&gt; &lt;a href={`#${doc}:${block ?? &quot;&quot;}`} {...props} /&gt;}
     entries={[]}
     projects={[
       {
@@ -2601,6 +2621,7 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const WithFilters = () =&gt; (
   &lt;AuditLogView
     title=&quot;Northsea · Audit log&quot;
+    link={({ doc, block }, _project, props) =&gt; &lt;a href={`#${doc}:${block ?? &quot;&quot;}`} {...props} /&gt;}
     entries={sampleEntries.filter((e) =&gt; e.event_type.startsWith(&quot;project&quot;))}
     projects={[
       {
