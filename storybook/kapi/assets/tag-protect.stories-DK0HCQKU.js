@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{fd as t}from"./iframe-B6nQoxrU.js";import{a as n,i as r}from"./schema-story-CwPZPoVK.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Text Processing/Tag Protect`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`tag-protect`,source:`builtIn`})},s=[`NativeConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  name: "Configuration",
-  render: () => <ToolConfig schemaName="tag-protect" source="builtIn" />,
-}`,...o.parameters?.docs?.source}}}})))()}c();export{o as NativeConfig,s as __namedExportsOrder,a as default};
