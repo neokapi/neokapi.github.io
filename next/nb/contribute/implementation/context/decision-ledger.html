@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Decision ledger | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Decision ledger | neokapi"><meta data-rh="true" name="description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" property="og:description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" name="keywords" content="decision ledger,core/state,WorkStore,document adoption,pairing,basis,revision,stale,rejected,record absorber,shards,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Block state and the decision record","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/block-state-and-decisions"},{"@type":"ListItem","position":2,"name":"Decision ledger","item":"https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.8d22f712.css">
-<script src="/next/nb/assets/js/runtime~main.d20c427a.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.38491a28.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.0efb0743.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.6a04c10c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -71,7 +71,12 @@ one under that key only when its <code>Updated</code> is later, compared as inst
 when it is the same decision and names the translation that the record in the
 checkout does not.
 Each pull first moves records an earlier pull filed under a path to the key
-(<code>WorkStore.RekeyAddresses</code>).</li>
+(<code>WorkStore.RekeyAddresses</code>). The later one of the two stands, and so does a
+withdrawal that is later than the record under the path. At the same time, a
+rejection stands over a withdrawal.</li>
+<li class="">A decision that can&#x27;t be read is an error (<code>state.UnreadableError</code>,
+<code>WorkStore.Held</code>) and never counts as no decision. The pull stops before it writes
+a file, names the document, and leaves the records as they are.</li>
 <li class="">kapi writes a governing fingerprint read back from a content-memory bundle
 only to a decision.</li>
 <li class="">If the server rejected a verdict, kapi withdraws it (a revocation entry),
@@ -230,8 +235,29 @@ the translation of each, as revisions and hashes. It is one row of <code>state_m
 for each checkout, document and variant (<code>equal_texts</code>), and a document without
 equal texts has none. <code>Follow</code> puts the noted texts beside the records, with no
 verdict. For this comparison, &quot;undecided&quot; is a verdict of its own.</p>
+<p>A decision names the translation it is about. The text can have another one since,
+for example after a rejection. <code>Follow</code> therefore looks for the text of a record by
+the translation in the note. The recorder of edits renews the note when kapi writes
+the translation of an equal text (<code>editRecorder.noteEqualTexts</code>). Before that, it
+files the records by what each text held before the write. Another text can still have
+the translation that the decision names, and can take the key when the document
+changes. The noted texts with that pair therefore stand beside the records as well.</p>
+<p>A record is spare too when its text was written anew and another text has the words
+and the translation the record names. Once the note no longer has the old words,
+nothing would tell the two texts apart, and the decision would pass to the other one.
+The ledger keeps the entry.</p>
+<p>A translation typed into the file outside kapi leaves the note as it is, because
+only the place of the block says whose translation it is. Two cases are then a guess:</p>
+<ul>
+<li class="">The texts moved, and the document has fewer blocks with the noted pair than
+records. One of the blocks with the same source can be any of theirs.</li>
+<li class="">More blocks with the source have no translation than the note knows of, beside
+others that have it (<code>reconcile.Text.Unsure</code>).</li>
+</ul>
 <p>A checkout that imports another committed record of a document drops its note,
-because the keys in it are those of the record it had. Without a note, <code>Follow</code>
+because the keys in it are those of the record it had. It also drops the note when a
+line of that record has another decision than its own row under the same key.
+<code>kapi store import</code> changes no document, so the note stays. Without a note, <code>Follow</code>
 asks the block history whether a text was added: it has the source of every
 translation kapi wrote, by the key the text had (<code>state.Document.Written</code>). The
 records keep their blocks when all of them are in place, the anchors around them
@@ -246,7 +272,8 @@ ledger, because a checkout of another branch may use that key. The checkout&#x27
 view points only at the new key, so a snapshot has one line per text, and a spare
 record leaves the view. <code>host.RefileDecisions</code> does this for a project. The
 callers are <code>kapi up</code>, a push (a preview files nothing), a pull, and each
-decision.</p>
+decision. The recorder of edits files the records of a document in the same way when
+kapi writes the translation of one of its <a href="#equal-texts" class="">equal texts</a>.</p>
 <p>The ledger has one answer for a key and a pair, for all checkouts and branches.
 <code>Refile</code> therefore writes nothing under a key where an entry on the same pair
 answers already. That entry is about an equal text that has the key on another
@@ -264,52 +291,95 @@ the equal text was removed in an earlier edit. <code>Refile</code> returns those
 and <code>host.DocumentRecords</code> writes a warning with the file, the block, the
 verdict, the person and the time.</li>
 </ul>
-<p>Every read of a view row answers with its pin first (<code>applies</code>, <code>resolveView</code>,
-<code>GoverningTallies</code>). A pin holds while the two entries it names still answer under
-their keys. A later entry with the same verdict changes nothing. After one with
-another verdict, or a withdrawal, the row holds no decision, because the ledger
-doesn&#x27;t say which of the equal texts it is about. It holds none either when the
-ledger doesn&#x27;t have the entry. <code>WorkStore.DropLost</code> takes such rows out of the
-view, and <code>host.RefileDecisions</code> names each.</p>
+<p>Every read of a view row answers with its pin first (<code>wording.applies</code>,
+<code>resolveView</code>, <code>GoverningTallies</code>). A pin holds until a later entry ends it:</p>
 <ul>
-<li class="">A decision made in this checkout on the pinned text replaces the pin.</li>
-<li class="">A decision made here on the other text also reaches its old keys. Where such a
-key has a pin, <code>over_entry</code> moves on to the new entry, so the pin holds.</li>
-<li class="">A withdrawal of a pinned decision is recorded under the keys of its own entry
-only.</li>
+<li class="">Where its own entry is filed, an entry with another verdict ends it, and so does
+every withdrawal. A withdrawal ends all earlier decisions in its place, so an older
+snapshot doesn&#x27;t bring one of them back.</li>
+<li class="">Under the key of the row, an entry with another verdict ends it, and so does the
+withdrawal of the same decision. The withdrawal of another decision says nothing
+about this text.</li>
 </ul>
-<p>A snapshot names each text by its key and has no pins. When a line of it says
-something else than the entry under its key, the import reads the entries on the
-same words and translation under every key (<code>arrivals</code>, <code>pinFor</code>):</p>
+<p>The row then holds no decision, because the ledger doesn&#x27;t say which of the equal
+texts the later entry is about. It holds none either when the ledger doesn&#x27;t have the
+pinned entry.
+<code>WorkStore.DropLost</code> takes such rows out of the view, and <code>host.RefileDecisions</code>
+names each.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="where-a-decision-is-filed">Where a decision is filed<a href="#where-a-decision-is-filed" class="hash-link" aria-label="Direkte lenke til Where a decision is filed" title="Direkte lenke til Where a decision is filed" translate="no">​</a></h3>
+<p>A key and a pair don&#x27;t say which of two equal texts an entry is about, and the same
+key can be the first text&#x27;s in one checkout and the second&#x27;s in another. Entries
+about different texts can therefore stand beside each other under one key. The column
+<code>unit_decision.beside</code> (store migration 11) is empty for the entries that answer
+under the key. For the others it has the id of the first entry of their text. Within
+one such place, the latest entry answers. A row reads an entry that stands beside the
+others only through a pin.</p>
+<p><code>wordings.placeOf</code> (<code>core/state/filing.go</code>) chooses the place of a decision or a
+withdrawal:</p>
+<table><thead><tr><th>What this checkout knows</th><th>Where the decision goes</th></tr></thead><tbody><tr><td>Its row has a pin that holds</td><td>Where the pinned entry is.</td></tr><tr><td>The entry under the key is on another of its texts</td><td>Beside that entry.</td></tr><tr><td>No checkout has or notes equal texts with this pair</td><td>Under the key.</td></tr><tr><td>Otherwise, nothing says which text the entry is about</td><td>See below.</td></tr></tbody></table>
+<p>In the last case (<code>inDoubt</code>), a decision with the same verdict takes the place under
+the key, and so does a rejection over an approval. Every other checkout with a row
+there is pinned to the entry it had (<code>WorkStore.doubt</code>). It keeps that entry when the
+verdicts are the same. When they differ, its text has no decision, and its next run
+names the one it lost. An approval over a rejection is filed beside it, and so is the
+withdrawal of a rejection. The withdrawal of an approval also ends it under every other
+key where it can be the same text&#x27;s, so no checkout keeps an approval that was withdrawn.</p>
+<p>When a decision replaces an entry that is known to be about the same text, the pins
+of all checkouts move on to the new entry (<code>replaceEntry</code>). So do the pins to that
+decision under another key, where somebody has decided later (<code>filing.named</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="reading-a-snapshot">Reading a snapshot<a href="#reading-a-snapshot" class="hash-link" aria-label="Direkte lenke til Reading a snapshot" title="Direkte lenke til Reading a snapshot" translate="no">​</a></h3>
+<p>A snapshot names each text by its key and has no pins. For each line,
+<code>wordings.arrive</code> reads every entry on the same words and translation, the rows of the
+checkouts, and the other lines:</p>
 <ul>
-<li class="">The line&#x27;s decision is still the latest one under another key. The import pins the
-row to it, so a checkout that changes to another branch and back has the same
-decisions as before. A rejection under the line&#x27;s key still answers over an
-approval, unless it is known to be about another text: the snapshot or a decision
-made here has it on that text, or the row was pinned over it already.</li>
-<li class="">A later decision or a withdrawal has replaced it under another key, and the line&#x27;s
-key never had it. The import pins the row to the replaced entry, so the text has
-no decision, and the next run names it.</li>
-<li class="">Otherwise the later decision answers, as for any other line.</li>
+<li class="">The entry under the line&#x27;s key has the line&#x27;s decision. It answers. Somebody can
+have decided several equal texts in one moment, though, and the entry can be another
+text&#x27;s. When another checkout has a pin over it for that decision, the row takes the
+same pin. The text then loses its decision when either of the two ends.</li>
+<li class="">Another checkout has a pin under the line&#x27;s key for the line&#x27;s decision, and it
+holds beside what was decided there later. The row takes the same pin.</li>
+<li class="">The line&#x27;s decision is in force in another place. The import pins the row to it, so
+a checkout that changes to another branch and back has the same decisions as before.
+A place beside the entry under the line&#x27;s key comes first. A later rejection under
+the line&#x27;s key still answers over an approval, unless it is known to be about another
+text. Where the text has equal ones and this checkout had no decision on it, nothing
+says that, and neither answers.</li>
+<li class="">The line&#x27;s decision was made on several texts in one moment, and it has ended on one
+of them. A snapshot from before that has more lines with it than it is in force for.
+Of these, a line under a key that the ledger doesn&#x27;t know has no decision, and the
+next run names it.</li>
+<li class="">A later decision or a withdrawal has replaced it there. The import pins the row to
+the replaced entry, so the text has no decision, and the next run names it.</li>
+<li class="">A later decision has replaced it under the line&#x27;s own key. That decision answers.
+Where the text has equal ones, nothing says which of them it is about, and the row
+is pinned to the line&#x27;s own entry in the same way.</li>
+<li class="">The ledger doesn&#x27;t have the decision. It is recorded beside an entry that is on an
+equal text. Where nothing says so, the rules of a decision made in a checkout hold.
+An approval that is older than a rejection under its key counts as lost.</li>
+<li class="">A decision that was withdrawn under the line&#x27;s key stays withdrawn, also where it stood
+beside another one there.</li>
 </ul>
 <p>An import of the checkout&#x27;s own record keeps the rows that the checkout hasn&#x27;t written
-out yet (<code>unit_view.exported</code>). Where a line has another decision on the text of such a
-row, the later of the two stands.</p>
+out yet (<code>unit_view.exported</code>), and <code>kapi store import</code> keeps all of them. Where a line
+has another decision on the text of a row that stays, the later of the two stands. The
+line is then filed like a decision made in this checkout.</p>
 <p>A rejection that comes in with a snapshot is also recorded under the other keys of
 the decision it replaces, so an older snapshot doesn&#x27;t bring the approval back. This
 doesn&#x27;t happen when the snapshot has the replaced decision on another text, because
 those keys can be that text&#x27;s.</p>
-<p>A key can thus hold entries about several texts, one after the other.
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="entries-under-several-keys">Entries under several keys<a href="#entries-under-several-keys" class="hash-link" aria-label="Direkte lenke til Entries under several keys" title="Direkte lenke til Entries under several keys" translate="no">​</a></h3>
+<p>A key can hold entries about several texts, one after the other or beside each other.
 <code>state.TextHistory</code> reads the ledger by text: it leaves out an entry that answers
 for a text whose record has another key now.</p>
 <p>A decision, a rejection or a withdrawal replaces the entry under its key. It
 is also recorded under every other key that holds the same entry: the same
 pair, decided in the same way by the same person at the same time
-(<code>WorkStore.underEveryName</code>). Two equal texts approved together look the same,
-so three limits apply. A key that this checkout&#x27;s view or the same batch uses
-is left alone. A key with a later decision is left alone. An approval is
-copied only over an approval, so a rejected text never becomes approved in
-this way.</p>
+(<code>wordings.underEveryName</code>). Two equal texts approved together look the same,
+so four limits apply. A key that this checkout&#x27;s view or the same batch uses for
+another text is left alone. So is a key that any checkout has beside the replaced
+entry, unless nothing says which of the texts that entry is about. A key with a later
+decision is left alone. An approval is copied only over an approval, so a rejected
+text never becomes approved in this way.</p>
 <p><code>state.PairTranslations</code> pairs the blocks of a translated file with the source,
 for <code>host.OverlayRecordedTargets</code>. The three cases are:</p>
 <ul>
@@ -888,6 +958,6 @@ package:</p>
 become <code>decision.record</code> operations.</li>
 <li class=""><code>core/profile.GovernanceContext</code> computes the governing fingerprint that both
 a decision and a produced target store.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a><ul><li><a href="#equal-texts" class="table-of-contents__link toc-highlight">Equal texts</a></li><li><a href="#filing" class="table-of-contents__link toc-highlight">Filing</a></li></ul></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 19:08 UTC · 2fc7a38</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a><ul><li><a href="#equal-texts" class="table-of-contents__link toc-highlight">Equal texts</a></li><li><a href="#filing" class="table-of-contents__link toc-highlight">Filing</a></li><li><a href="#where-a-decision-is-filed" class="table-of-contents__link toc-highlight">Where a decision is filed</a></li><li><a href="#reading-a-snapshot" class="table-of-contents__link toc-highlight">Reading a snapshot</a></li><li><a href="#entries-under-several-keys" class="table-of-contents__link toc-highlight">Entries under several keys</a></li></ul></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-25 19:33 UTC · fc5ce192</div></div></div></footer></div>
 </body>
 </html>
