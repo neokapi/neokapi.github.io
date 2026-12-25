@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-ChpW-F_g.js";e();
