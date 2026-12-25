@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/279 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/279 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/279 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">32/1267 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">136/1267 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/279 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/279 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/279 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">32/1268 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">136/1268 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -5087,7 +5087,7 @@ import { fn } from 'storybook/test';</code></pre>
       <div class="badges">
         <label for="c-28-editor-changes-changeprompts-err" class="badge err as-toggle">API error</label>
         <label for="c-28-editor-changes-changeprompts-info" class="badge info as-toggle">1 info</label>
-        <label for="c-28-editor-changes-changeprompts-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-28-editor-changes-changeprompts-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -5197,6 +5197,26 @@ export const DecideOnARemovedTranslation: Story = {
     const body = within(canvasElement);
     await expect(body.queryByTestId(&quot;stale-reapply&quot;)).toBeNull();
     await expect(body.getByTestId(&quot;stale-keep&quot;)).toHaveTextContent(&quot;Close&quot;);
+  },
+};
+
+/** An approval of a translation whose original changed after the reviewer read it. */
+export const ApproveBesideAChangedOriginal: Story = {
+  render: () =&gt; (
+    &lt;StalePrompt
+      original
+      current={{ rev: &quot;r:5d0b7e4418aa2c93&quot;, text: &quot;Welcome to Fernwell&quot; }}
+      locale=&quot;de-DE&quot;
+      translation={{ action: &quot;establish&quot;, language: &quot;German&quot; }}
+      onReapply={fn()}
+      onDiscard={fn()}
+    /&gt;
+  ),
+  play: async ({ canvasElement }) =&gt; {
+    const body = within(canvasElement);
+    await expect(await body.findByText(/Nothing was decided/)).toBeVisible();
+    await expect(body.getAllByRole(&quot;button&quot;)).toHaveLength(1);
+    await expect(body.getByRole(&quot;button&quot;)).toHaveTextContent(&quot;Close&quot;);
   },
 };
 
@@ -5332,6 +5352,25 @@ export const SaveBreaksInlineCodes: Story = {
     current={{ rev: &quot;absent&quot; }}
     locale=&quot;de-DE&quot;
     translation={{ action: &quot;reject&quot;, language: &quot;German&quot; }}
+    onReapply={fn()}
+    onDiscard={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Approve Beside A Changed Original</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">An approval of a translation whose original changed after the reviewer read it.</div>
+              <pre><code>const ApproveBesideAChangedOriginal = () =&gt; (
+  &lt;StalePrompt
+    original
+    current={{ rev: &quot;r:5d0b7e4418aa2c93&quot;, text: &quot;Welcome to Fernwell&quot; }}
+    locale=&quot;de-DE&quot;
+    translation={{ action: &quot;establish&quot;, language: &quot;German&quot; }}
     onReapply={fn()}
     onDiscard={fn()}
   /&gt;
@@ -61716,7 +61755,7 @@ export const WithoutAnnotations: Story = { args: { annotations: false } };
       <div class="badges">
         <label for="c-error-0-editor-changes-changeprompts-err" class="badge err as-toggle">API error</label>
         <label for="c-error-0-editor-changes-changeprompts-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-editor-changes-changeprompts-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-error-0-editor-changes-changeprompts-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -61826,6 +61865,26 @@ export const DecideOnARemovedTranslation: Story = {
     const body = within(canvasElement);
     await expect(body.queryByTestId(&quot;stale-reapply&quot;)).toBeNull();
     await expect(body.getByTestId(&quot;stale-keep&quot;)).toHaveTextContent(&quot;Close&quot;);
+  },
+};
+
+/** An approval of a translation whose original changed after the reviewer read it. */
+export const ApproveBesideAChangedOriginal: Story = {
+  render: () =&gt; (
+    &lt;StalePrompt
+      original
+      current={{ rev: &quot;r:5d0b7e4418aa2c93&quot;, text: &quot;Welcome to Fernwell&quot; }}
+      locale=&quot;de-DE&quot;
+      translation={{ action: &quot;establish&quot;, language: &quot;German&quot; }}
+      onReapply={fn()}
+      onDiscard={fn()}
+    /&gt;
+  ),
+  play: async ({ canvasElement }) =&gt; {
+    const body = within(canvasElement);
+    await expect(await body.findByText(/Nothing was decided/)).toBeVisible();
+    await expect(body.getAllByRole(&quot;button&quot;)).toHaveLength(1);
+    await expect(body.getByRole(&quot;button&quot;)).toHaveTextContent(&quot;Close&quot;);
   },
 };
 
@@ -61961,6 +62020,25 @@ export const SaveBreaksInlineCodes: Story = {
     current={{ rev: &quot;absent&quot; }}
     locale=&quot;de-DE&quot;
     translation={{ action: &quot;reject&quot;, language: &quot;German&quot; }}
+    onReapply={fn()}
+    onDiscard={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Approve Beside A Changed Original</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">An approval of a translation whose original changed after the reviewer read it.</div>
+              <pre><code>const ApproveBesideAChangedOriginal = () =&gt; (
+  &lt;StalePrompt
+    original
+    current={{ rev: &quot;r:5d0b7e4418aa2c93&quot;, text: &quot;Welcome to Fernwell&quot; }}
+    locale=&quot;de-DE&quot;
+    translation={{ action: &quot;establish&quot;, language: &quot;German&quot; }}
     onReapply={fn()}
     onDiscard={fn()}
   /&gt;

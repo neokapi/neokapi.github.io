@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{cu as t,lu as n}from"./iframe-BEDb_Sxe.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`chevron-left`,size:24,node:[[`path`,{d:`m15 18-6-6 6-6`,key:`1wnfg3`}]]}).node,i=t(r)})))()}export{a as n,i as t};
