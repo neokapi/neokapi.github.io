@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-D2ny2Jav.js";e();
