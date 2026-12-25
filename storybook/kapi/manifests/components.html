@@ -12729,7 +12729,7 @@ tabID: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ConvergenceRunView</h2>
       <div class="badges">
-        <label for="c-44-status-convergencerunview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-44-status-convergencerunview-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-44-status-convergencerunview-stories" class="badge ok as-toggle">6 stories · 1 incomplete</label>
         
@@ -12764,7 +12764,7 @@ the CLI&#39;s live renderer. Shared across kapi-desktop and bowrain.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: ../packages/status-views/src/ConvergenceRunView.tsx::ConvergenceRunView</code></pre>
             <pre><code>Props:</code></pre>
@@ -12792,15 +12792,10 @@ onOpenReview?: (scope: { collection?: string | undefined; locale?: string | unde
 /**
  * Optional structured terminal outcome, when the caller holds it out-of-band
  * from the model (kapi-desktop). Renders the converged / parked-scopes block.
- * When omitted, the view falls back to a compact done-footer from the model.
+ * When omitted, a footer counts what the model holds beyond its rows, and the
+ * host says how the run ended.
  */
 result?: ConvergenceOutcome
-
-/**
- * Optional run metadata — when present, renders a header with the run&#39;s
- * trigger, id, timestamp, and live/terminal badge (bowrain&#39;s Runs surface).
- */
-run?: ConvergenceRunHeader
 
 /**
  * Whether the run is still in flight (renders the working affordances).
@@ -13013,14 +13008,13 @@ running?: boolean</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">With Header And Logs</span>
+                <span class="ex-name">With Logs</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">bowrain&#39;s Runs surface: a run header, ship badges, logs, and done footer.</div>
-              <pre><code>const WithHeaderAndLogs = () =&gt; (
+              <div class="hint">A run on the server: ship badges, logs, and done footer.</div>
+              <pre><code>const WithLogs = () =&gt; (
   &lt;ConvergenceRunView
-    run={{ id: &quot;run-8f2a1c0e&quot;, trigger: &quot;manual&quot;, created_at: new Date().toISOString() }}
     model={{
       live: true,
       passes: settledModel.passes.map((p) =&gt; ({
@@ -13031,7 +13025,6 @@ running?: boolean</code></pre>
         })),
       })),
       done: true,
-      finalState: &quot;parked&quot;,
       materializedFiles: 3,
       logs: [&quot;Extracted 128 blocks from 4 files&quot;, &quot;Transport: streamed 2 passes&quot;],
     }}
