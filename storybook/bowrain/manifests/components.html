@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/275 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">170/275 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/275 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1260 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">135/1260 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/275 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">171/275 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/275 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1261 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">135/1261 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -48414,7 +48414,7 @@ import { fn } from 'storybook/test';</code></pre>
   id="streams-streamdiffview"
   class="card 
   no-error
-  no-info
+  has-info
   no-story-error
   no-story-warning
   
@@ -48425,22 +48425,22 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StreamDiffView</h2>
       <div class="badges">
-        <label for="c-221-streams-streamdiffview-props" class="badge ok as-toggle">1 prop type</label>
-        
-        <label for="c-221-streams-streamdiffview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-221-streams-streamdiffview-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-221-streams-streamdiffview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-221-streams-streamdiffview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
     </div>
     <div class="meta" title="../packages/ui/src/stories/components/StreamDiffView.stories.tsx">streams-streamdiffview · ../packages/ui/src/stories/components/StreamDiffView.stories.tsx</div>
     
-    <div class="hint">Displays the diff between a stream and its parent, grouped by change type.</div>
+    
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  
+  <input id="c-221-streams-streamdiffview-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-221-streams-streamdiffview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
@@ -48449,16 +48449,38 @@ import { fn } from 'storybook/test';</code></pre>
   <div class="panels">
     
     
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
     
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">1 prop type</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/StreamDiffView.tsx::StreamDiffView</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>diff: StreamDiffResult</code></pre>
+            <pre><code>diff: StreamDiffResult
+
+/**
+ * Draws the link to a place in the stream that has it.
+ */
+link: (place: PassageAddress, stream: string, props: StreamDiffLinkProps) =&gt; ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt;
+
+/**
+ * Reads the next part of a long comparison.
+ */
+onMore: () =&gt; void
+
+/**
+ * The language the documents are written in.
+ */
+sourceLocale: string</code></pre>
           </div>
         </div>
     
@@ -48471,7 +48493,7 @@ import { fn } from 'storybook/test';</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { StreamDiffView } from '@neokapi/ui';
-import { sampleDiff, emptyDiff } from './fixtures';</code></pre>
+import { sampleDiff, partOfADiff, emptyDiff } from './fixtures';</code></pre>
               </div>
           
           
@@ -48482,7 +48504,31 @@ import { sampleDiff, emptyDiff } from './fixtures';</code></pre>
               </div>
               
               
-              <pre><code>const WithChanges = () =&gt; &lt;StreamDiffView diff={sampleDiff} /&gt;;</code></pre>
+              <pre><code>const WithChanges = () =&gt; (
+  &lt;StreamDiffView
+    sourceLocale=&quot;en&quot;
+    link={(place, stream, props) =&gt; &lt;a href={`#${stream}/${place.doc}`} {...props} /&gt;}
+    onMore={() =&gt; {}}
+    diff={sampleDiff}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">First Part</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FirstPart = () =&gt; (
+  &lt;StreamDiffView
+    sourceLocale=&quot;en&quot;
+    link={(place, stream, props) =&gt; &lt;a href={`#${stream}/${place.doc}`} {...props} /&gt;}
+    onMore={() =&gt; {}}
+    diff={partOfADiff}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -48492,7 +48538,14 @@ import { sampleDiff, emptyDiff } from './fixtures';</code></pre>
               </div>
               
               
-              <pre><code>const NoDifferences = () =&gt; &lt;StreamDiffView diff={emptyDiff} /&gt;;</code></pre>
+              <pre><code>const NoDifferences = () =&gt; (
+  &lt;StreamDiffView
+    sourceLocale=&quot;en&quot;
+    link={(place, stream, props) =&gt; &lt;a href={`#${stream}/${place.doc}`} {...props} /&gt;}
+    onMore={() =&gt; {}}
+    diff={emptyDiff}
+  /&gt;
+);</code></pre>
               
             </div>
         </div>
