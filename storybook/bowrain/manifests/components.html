@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">29/1258 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">136/1258 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/278 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">175/278 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/278 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">31/1260 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">136/1260 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -41773,7 +41773,7 @@ testId?: string</code></pre>
       <div class="badges">
         <label for="c-191-review-queue-panes-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-191-review-queue-panes-stories" class="badge err as-toggle">27/27 story errors</label>
+        <label for="c-191-review-queue-panes-stories" class="badge err as-toggle">29/29 story errors</label>
         
         
       </div>
@@ -42039,6 +42039,47 @@ export const Term: StoryObj = story(term, {
 export const TermOwn: StoryObj = story(term, {
   contextCards: [{ ...termCard, actions: [&quot;reject&quot;], keep_refused: &quot;own_work&quot; }],
   contextUses: { blocks: 0, places: [], complete: true },
+});
+
+/** Two members who may not decide it have suggested a term. */
+export const TranslationSuggested: StoryObj = story(term, {
+  contextCards: [
+    {
+      ...termCard,
+      translation: {
+        ...termCard.translation!,
+        suggested: [
+          { by: &quot;Mai Berg&quot;, text: &quot;sporing&quot;, forms: [&quot;sporingen&quot;], at: &quot;2026-12-24T10:00:00Z&quot; },
+          { by: &quot;&quot;, text: &quot;sporingsside&quot;, at: &quot;2026-12-24T11:00:00Z&quot; },
+        ],
+      },
+    },
+  ],
+  contextUses: { blocks: 12, places: [shopPlace, ...morePlaces], complete: false },
+});
+
+/** The term applies in projects where the reader decides none, and they have suggested one. */
+export const TranslationSuggestedByReader: StoryObj = story(term, {
+  contextCards: [
+    {
+      ...termCard,
+      actions: [&quot;later&quot;],
+      keep_refused: &quot;suggested&quot;,
+      translation: {
+        ...termCard.translation!,
+        suggested: [
+          {
+            by: &quot;Mai Berg&quot;,
+            mine: true,
+            text: &quot;sporing&quot;,
+            forms: [&quot;sporingen&quot;],
+            at: &quot;2026-12-24T10:00:00Z&quot;,
+          },
+        ],
+      },
+    },
+  ],
+  contextUses: { blocks: 12, places: [shopPlace, ...morePlaces], complete: false },
 });
 
 /** A change to a term, from a member who may not write the terms. */
@@ -42431,6 +42472,36 @@ export const WordRuleNoProject: StoryObj = story(correction());
             </div>
             <div class="note err">
               <div class="row">
+                <span class="ex-name">Translation Suggested</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (237:46)
+&gt; 237 | export const TranslationSuggested: StoryObj = story(term, {
+      |                                               ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Translation Suggested By Reader</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (254:54)
+&gt; 254 | export const TranslationSuggestedByReader: StoryObj = story(term, {
+      |                                                       ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
                 <span class="ex-name">Term Suggested</span>
                 <span class="badge err">story error</span>
                 
@@ -42440,8 +42511,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (237:39)
-&gt; 237 | export const TermSuggested: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (278:39)
+&gt; 278 | export const TermSuggested: StoryObj = story(
       |                                        ^</code></pre>
             </div>
             <div class="note err">
@@ -42455,8 +42526,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (253:38)
-&gt; 253 | export const TermsRemoved: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (294:38)
+&gt; 294 | export const TermsRemoved: StoryObj = story(
       |                                       ^</code></pre>
             </div>
             <div class="note err">
@@ -42470,8 +42541,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (269:46)
-&gt; 269 | export const TermOfAnotherProject: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (310:46)
+&gt; 310 | export const TermOfAnotherProject: StoryObj = story(
       |                                               ^</code></pre>
             </div>
             <div class="note err">
@@ -42485,8 +42556,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (295:34)
-&gt; 295 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (336:34)
+&gt; 336 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
       |                                   ^</code></pre>
             </div>
             <div class="note err">
@@ -42500,8 +42571,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (300:43)
-&gt; 300 | export const WordRuleNoProject: StoryObj = story(correction());
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (341:43)
+&gt; 341 | export const WordRuleNoProject: StoryObj = story(correction());
       |                                            ^</code></pre>
             </div>
           
@@ -67295,7 +67366,7 @@ export const FilmOnTheWeb: Story = {
       <div class="badges">
         <label for="c-error-13-review-queue-panes-err" class="badge err as-toggle">API error</label>
         
-        <label for="c-error-13-review-queue-panes-stories" class="badge err as-toggle">27/27 story errors</label>
+        <label for="c-error-13-review-queue-panes-stories" class="badge err as-toggle">29/29 story errors</label>
         
         
       </div>
@@ -67561,6 +67632,47 @@ export const Term: StoryObj = story(term, {
 export const TermOwn: StoryObj = story(term, {
   contextCards: [{ ...termCard, actions: [&quot;reject&quot;], keep_refused: &quot;own_work&quot; }],
   contextUses: { blocks: 0, places: [], complete: true },
+});
+
+/** Two members who may not decide it have suggested a term. */
+export const TranslationSuggested: StoryObj = story(term, {
+  contextCards: [
+    {
+      ...termCard,
+      translation: {
+        ...termCard.translation!,
+        suggested: [
+          { by: &quot;Mai Berg&quot;, text: &quot;sporing&quot;, forms: [&quot;sporingen&quot;], at: &quot;2026-12-24T10:00:00Z&quot; },
+          { by: &quot;&quot;, text: &quot;sporingsside&quot;, at: &quot;2026-12-24T11:00:00Z&quot; },
+        ],
+      },
+    },
+  ],
+  contextUses: { blocks: 12, places: [shopPlace, ...morePlaces], complete: false },
+});
+
+/** The term applies in projects where the reader decides none, and they have suggested one. */
+export const TranslationSuggestedByReader: StoryObj = story(term, {
+  contextCards: [
+    {
+      ...termCard,
+      actions: [&quot;later&quot;],
+      keep_refused: &quot;suggested&quot;,
+      translation: {
+        ...termCard.translation!,
+        suggested: [
+          {
+            by: &quot;Mai Berg&quot;,
+            mine: true,
+            text: &quot;sporing&quot;,
+            forms: [&quot;sporingen&quot;],
+            at: &quot;2026-12-24T10:00:00Z&quot;,
+          },
+        ],
+      },
+    },
+  ],
+  contextUses: { blocks: 12, places: [shopPlace, ...morePlaces], complete: false },
 });
 
 /** A change to a term, from a member who may not write the terms. */
@@ -67953,6 +68065,36 @@ export const WordRuleNoProject: StoryObj = story(correction());
             </div>
             <div class="note err">
               <div class="row">
+                <span class="ex-name">Translation Suggested</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (237:46)
+&gt; 237 | export const TranslationSuggested: StoryObj = story(term, {
+      |                                               ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Translation Suggested By Reader</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected story to be csf factory, function or an object expression
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (254:54)
+&gt; 254 | export const TranslationSuggestedByReader: StoryObj = story(term, {
+      |                                                       ^</code></pre>
+            </div>
+            <div class="note err">
+              <div class="row">
                 <span class="ex-name">Term Suggested</span>
                 <span class="badge err">story error</span>
                 
@@ -67962,8 +68104,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (237:39)
-&gt; 237 | export const TermSuggested: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (278:39)
+&gt; 278 | export const TermSuggested: StoryObj = story(
       |                                        ^</code></pre>
             </div>
             <div class="note err">
@@ -67977,8 +68119,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (253:38)
-&gt; 253 | export const TermsRemoved: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (294:38)
+&gt; 294 | export const TermsRemoved: StoryObj = story(
       |                                       ^</code></pre>
             </div>
             <div class="note err">
@@ -67992,8 +68134,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (269:46)
-&gt; 269 | export const TermOfAnotherProject: StoryObj = story(
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (310:46)
+&gt; 310 | export const TermOfAnotherProject: StoryObj = story(
       |                                               ^</code></pre>
             </div>
             <div class="note err">
@@ -68007,8 +68149,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (295:34)
-&gt; 295 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (336:34)
+&gt; 336 | export const WordRule: StoryObj = story(correction({ projectId: &quot;p1&quot;, stream: &quot;main&quot; }), {
       |                                   ^</code></pre>
             </div>
             <div class="note err">
@@ -68022,8 +68164,8 @@ export const WordRuleNoProject: StoryObj = story(correction());
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-../packages/ui/src/stories/review/QueuePanes.stories.tsx: (300:43)
-&gt; 300 | export const WordRuleNoProject: StoryObj = story(correction());
+../packages/ui/src/stories/review/QueuePanes.stories.tsx: (341:43)
+&gt; 341 | export const WordRuleNoProject: StoryObj = story(correction());
       |                                            ^</code></pre>
             </div>
           
