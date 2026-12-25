@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{r as n,t as r}from"./ctrl-fixtures-Bl9BmNfq.js";import{n as i,t as a}from"./MetricsCards-DoN5tIpZ.js";var o,s,c,l,u;function d(){return(d=e((()=>{i(),r(),o=t(),s={title:`Ctrl/MetricsCards`,component:a,parameters:{layout:`padded`},decorators:[e=>o.jsx(`div`,{className:`w-full max-w-4xl`,children:o.jsx(e,{})})]},c={args:{metrics:n,loading:!1}},l={args:{metrics:null,loading:!0}},u=[`Default`,`Loading`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: { metrics: sampleMetrics, loading: false },
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: { metrics: null, loading: true },
+}`,...l.parameters?.docs?.source}}}})))()}d();export{c as Default,l as Loading,u as __namedExportsOrder,s as default};

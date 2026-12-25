@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{xd as t}from"./iframe-BJ0rX3oA.js";import{a as n,i as r}from"./schema-story-CZ9pa8BN.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Formats & Tools/Tools/Other/Properties Set`,parameters:{layout:`padded`}},o={name:`Configuration`,render:()=>i.jsx(r,{schemaName:`properties-set`,source:`builtIn`})},s=[`NativeConfig`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
-  name: "Configuration",
-  render: () => <ToolConfig schemaName="properties-set" source="builtIn" />,
-}`,...o.parameters?.docs?.source}}}})))()}c();export{o as NativeConfig,s as __namedExportsOrder,a as default};
