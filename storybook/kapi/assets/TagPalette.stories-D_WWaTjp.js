@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Jt as t,ef as n,qt as r,tf as i,xd as a}from"./iframe-zdMlrgit.js";import{a as o,c as s,d as c,f as l,i as u,m as d,n as f,o as p,r as m,s as h,t as g}from"./fixtures-BKAwlfA_.js";var _,v,y,b,x,S,C,w,T,E;function D(){return(D=e((()=>{n(),t(),o(),_=a(),i(),{fn:v}=__STORYBOOK_MODULE_TEST__,y={title:`Editor/Tags/TagPalette`,component:r,tags:[`autodocs`],args:{onInsert:v()},decorators:[e=>_.jsx(`div`,{style:{maxWidth:600,padding:16},children:_.jsx(e,{})})]},b={args:{sourceSpans:[f,g]}},x={args:{sourceSpans:[f,g,h,p,l,c]}},S={args:{sourceSpans:[u,m,s]}},C={args:{sourceSpans:d}},w={name:`Partially used (dimmed)`,args:{sourceSpans:[f,g,h,p],usedSpans:[f,g]}},T={args:{sourceSpans:[]}},E=[`BoldPair`,`MultiplePairs`,`WithCodeAndBreak`,`AllTags`,`PartiallyUsed`,`Empty`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{ args: { sourceSpans: [boldOpen, boldClose] } }`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  args: { sourceSpans: [boldOpen, boldClose, italicOpen, italicClose, linkOpen, linkClose] },
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  args: { sourceSpans: [codeOpen, codeClose, lineBreak] },
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{ args: { sourceSpans: richSpans } }`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  name: "Partially used (dimmed)",
+  args: {
+    sourceSpans: [boldOpen, boldClose, italicOpen, italicClose],
+    usedSpans: [boldOpen, boldClose],
+  },
+}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{ args: { sourceSpans: [] } }`,...T.parameters?.docs?.source}}}})))()}D();export{C as AllTags,b as BoldPair,T as Empty,x as MultiplePairs,w as PartiallyUsed,S as WithCodeAndBreak,E as __namedExportsOrder,y as default};
