@@ -1,0 +1,636 @@
+{
+  "components": {
+    "preview-passage-pictures": {
+      "id": "preview-passage-pictures",
+      "path": "../../packages/ui/src/stories/preview/PassagePictures.stories.tsx",
+      "name": "PassageView",
+      "description": "A place in its document: the text around it, laid out as the document has it,\nwith what is recorded about each part marked on the words it is about.\n\nWith no interaction a person reads the sentence in its paragraph, in its\nsection, under the document's name. The place asked for carries a bar and the\nfull ink, and the text around it is quieter. A mark opens on a click, a tap\nand the keyboard's focus.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PassageView",
+        "exportName": "PassageView",
+        "filePath": "../../packages/ui/src/components/passage/index.ts",
+        "props": {
+          "passage": {
+            "name": "passage",
+            "required": true,
+            "type": {
+              "name": "Passage"
+            },
+            "description": "The place in its document, as a checkout or a server answers it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "reading": {
+            "name": "reading",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"edition\" | \"source\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"edition\""
+                },
+                {
+                  "value": "\"source\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Which text to read. Left out, the view keeps its own choice and starts with\nthe edition asked for. With no `onReadingChange` the choice is the host's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "onReadingChange": {
+            "name": "onReadingChange",
+            "required": false,
+            "type": {
+              "name": "(reading: PassageReading) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "drawers": {
+            "name": "drawers",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<DrawnRung, (step: PassageStep, passage: Passage) => ReactNode>>"
+            },
+            "description": "Draws the running component or the rendered document, for a host that can.\nThe view uses the richest one the passage reaches, with the words of the\nplace and their marks beneath it. With none, it lays out the units.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "onShowMore": {
+            "name": "onShowMore",
+            "required": false,
+            "type": {
+              "name": "(side: PassageSide, cursor: string) => void"
+            },
+            "description": "Asks for more of the document at one end. The cursor is the one to request\nthe next page with; `growPassage` adds the answer. The view fetches\nnothing. Absent, it says that the document goes on and offers no button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "loadingMore": {
+            "name": "loadingMore",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<PassageSide, boolean>>"
+            },
+            "description": "The ends a page is being read for.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "onOpenDocument": {
+            "name": "onOpenDocument",
+            "required": false,
+            "type": {
+              "name": "(ref: PassageAddress) => void"
+            },
+            "description": "Opens the whole document at the place. The view passes the address, so the\ndocument can open on it. With only `passage.link`, the action follows that.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "onPlace": {
+            "name": "onPlace",
+            "required": false,
+            "type": {
+              "name": "(ref: PassageAddress) => void"
+            },
+            "description": "Makes another unit the place, on the page of a document. A click on a text\nchooses it, and so do the up and down arrows from the place. The host answers\nwith a passage whose `ref` names the new place. The page also reads on by\nitself, with `onShowMore`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "linkOf": {
+            "name": "linkOf",
+            "required": false,
+            "type": {
+              "name": "(ref: PassageAddress) => string | undefined"
+            },
+            "description": "The link that opens a place. With it the place has \"Copy link\", which names\nthe words the reader has selected there.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "fixes": {
+            "name": "fixes",
+            "required": false,
+            "type": {
+              "name": "PassageFixes"
+            },
+            "description": "Puts right what a mark reports, for a host that can. Beneath each text stand\nthe fixes its marks carry, for the reader who may send them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "renderPlace": {
+            "name": "renderPlace",
+            "required": false,
+            "type": {
+              "name": "(at: PlaceText, canGoOn: CanGoOn) => PlaceParts | undefined"
+            },
+            "description": "What the reader can do with the text at the place, for a host that takes changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "onOpenMark": {
+            "name": "onOpenMark",
+            "required": false,
+            "type": {
+              "name": "(mark: PassageMark) => void"
+            },
+            "description": "Opens the thing a mark stands for, from its details.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "nameOf": {
+            "name": "nameOf",
+            "required": false,
+            "type": {
+              "name": "(by: string) => string | undefined"
+            },
+            "description": "The display name of whoever made a mark, for a host that knows people.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "rev": {
+            "name": "rev",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The revision the text had when the place was recorded. The view says at the\nplace when the text has another one now.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "showStatus": {
+            "name": "showStatus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Says how far the text at the place has come: written, reviewed, approved. On\nunless a screen turns it off because it asks about something else there.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "titled": {
+            "name": "titled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the view names the document above the text. Off for a page whose\nown title does.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "reveal": {
+            "name": "reveal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Scroll the page to the place when the view opens. On for a whole document,\nand off for a container, which opens beside the thing that led to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassageViewProps",
+              "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassageViewProps",
+                "fileName": "../../packages/ui/src/components/passage/PassageView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "passage": {
+          "name": "passage",
+          "description": "The place in its document, as a checkout or a server answers it.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Passage"
+          },
+          "table": {
+            "type": {
+              "summary": "Passage"
+            }
+          }
+        },
+        "reading": {
+          "name": "reading",
+          "description": "Which text to read. Left out, the view keeps its own choice and starts with\nthe edition asked for. With no `onReadingChange` the choice is the host's.",
+          "type": {
+            "required": false,
+            "raw": "\"edition\" | \"source\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "edition",
+              "source",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"edition\" | \"source\" | \"both\""
+            }
+          }
+        },
+        "onReadingChange": {
+          "name": "onReadingChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(reading: PassageReading) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(reading: PassageReading) => void"
+            }
+          }
+        },
+        "drawers": {
+          "name": "drawers",
+          "description": "Draws the running component or the rendered document, for a host that can.\nThe view uses the richest one the passage reaches, with the words of the\nplace and their marks beneath it. With none, it lays out the units.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<DrawnRung, (step: PassageStep, passage: Passage) => ReactNode>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<DrawnRung, (step: PassageStep, passage: Passage) => ReactNode>>"
+            }
+          }
+        },
+        "onShowMore": {
+          "name": "onShowMore",
+          "description": "Asks for more of the document at one end. The cursor is the one to request\nthe next page with; `growPassage` adds the answer. The view fetches\nnothing. Absent, it says that the document goes on and offers no button.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(side: PassageSide, cursor: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(side: PassageSide, cursor: string) => void"
+            }
+          }
+        },
+        "loadingMore": {
+          "name": "loadingMore",
+          "description": "The ends a page is being read for.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<PassageSide, boolean>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<PassageSide, boolean>>"
+            }
+          }
+        },
+        "onOpenDocument": {
+          "name": "onOpenDocument",
+          "description": "Opens the whole document at the place. The view passes the address, so the\ndocument can open on it. With only `passage.link`, the action follows that.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(ref: PassageAddress) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(ref: PassageAddress) => void"
+            }
+          }
+        },
+        "onPlace": {
+          "name": "onPlace",
+          "description": "Makes another unit the place, on the page of a document. A click on a text\nchooses it, and so do the up and down arrows from the place. The host answers\nwith a passage whose `ref` names the new place. The page also reads on by\nitself, with `onShowMore`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(ref: PassageAddress) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(ref: PassageAddress) => void"
+            }
+          }
+        },
+        "linkOf": {
+          "name": "linkOf",
+          "description": "The link that opens a place. With it the place has \"Copy link\", which names\nthe words the reader has selected there.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(ref: PassageAddress) => string | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(ref: PassageAddress) => string | undefined"
+            }
+          }
+        },
+        "fixes": {
+          "name": "fixes",
+          "description": "Puts right what a mark reports, for a host that can. Beneath each text stand\nthe fixes its marks carry, for the reader who may send them.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PassageFixes"
+          },
+          "table": {
+            "type": {
+              "summary": "PassageFixes"
+            }
+          }
+        },
+        "renderPlace": {
+          "name": "renderPlace",
+          "description": "What the reader can do with the text at the place, for a host that takes changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(at: PlaceText, canGoOn: CanGoOn) => PlaceParts | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(at: PlaceText, canGoOn: CanGoOn) => PlaceParts | undefined"
+            }
+          }
+        },
+        "onOpenMark": {
+          "name": "onOpenMark",
+          "description": "Opens the thing a mark stands for, from its details.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(mark: PassageMark) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mark: PassageMark) => void"
+            }
+          }
+        },
+        "nameOf": {
+          "name": "nameOf",
+          "description": "The display name of whoever made a mark, for a host that knows people.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(by: string) => string | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(by: string) => string | undefined"
+            }
+          }
+        },
+        "rev": {
+          "name": "rev",
+          "description": "The revision the text had when the place was recorded. The view says at the\nplace when the text has another one now.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showStatus": {
+          "name": "showStatus",
+          "description": "Says how far the text at the place has come: written, reviewed, approved. On\nunless a screen turns it off because it asks about something else there.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "titled": {
+          "name": "titled",
+          "description": "Whether the view names the document above the text. Off for a page whose\nown title does.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "reveal": {
+          "name": "reveal",
+          "description": "Scroll the page to the place when the view opens. On for a whole document,\nand off for a container, which opens beside the thing that led to it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
