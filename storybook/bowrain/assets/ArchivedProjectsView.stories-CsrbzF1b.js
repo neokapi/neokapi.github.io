@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{lt as t,ut as n}from"./iframe-DhusunkE.js";import{n as r,t as i}from"./runtime-DrI35A4S.js";import{t as a}from"./jsx-runtime-tLXMZmm6.js";import{a as o,c as s}from"./fixtures-M9DErWB0.js";var c,l,u,d,f,p,m;function h(){return(h=e((()=>{i(),n(),o(),c=a(),r(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Components/ArchivedProjectsView`,component:t,tags:[`autodocs`],decorators:[e=>c.jsx(`div`,{style:{maxWidth:800,padding:24},children:c.jsx(e,{})})]},d={args:{projects:[],onRestoreProject:l(),onPermanentlyDelete:l()}},f={args:{projects:s,onRestoreProject:l(),onPermanentlyDelete:l()}},p={args:{projects:[],loading:!0,onRestoreProject:l(),onPermanentlyDelete:l()}},m=[`Empty`,`WithProjects`,`Loading`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { projects: [], onRestoreProject: fn(), onPermanentlyDelete: fn() },
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { projects: sampleArchivedProjects, onRestoreProject: fn(), onPermanentlyDelete: fn() },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: { projects: [], loading: true, onRestoreProject: fn(), onPermanentlyDelete: fn() },
+}`,...p.parameters?.docs?.source}}}})))()}h();export{d as Empty,p as Loading,f as WithProjects,m as __namedExportsOrder,u as default};
