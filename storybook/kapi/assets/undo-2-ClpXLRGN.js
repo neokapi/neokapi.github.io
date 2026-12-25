@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{cu as t,lu as n}from"./iframe-D2ny2Jav.js";var r,i;function a(){return(a=e((()=>{n(),(r={name:`undo-2`,size:24,node:[[`path`,{d:`M9 14 4 9l5-5`,key:`102s5s`}],[`path`,{d:`M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11`,key:`1hiwst`}]]}).node,i=t(r)})))()}export{a as n,i as t};
