@@ -4,12 +4,12 @@
       "id": "project-reviewpage",
       "name": "ReviewPage",
       "path": "../apps/kapi-desktop/frontend/src/stories/ReviewPage.stories.tsx",
-      "import": "import { ErrorProvider } from '../components/ErrorBanner';\nimport { QueryClientProvider } from '@tanstack/react-query';\nimport { ReviewPage } from '../components/ReviewPage';\nimport { TypedTextProvider } from '../context/TypedTextContext';\nimport { queueChanges } from './memoryChanges';",
+      "import": "import { ErrorProvider } from '../components/ErrorBanner';\nimport { QueryClientProvider } from '@tanstack/react-query';\nimport { ReviewPage } from '../components/ReviewPage';\nimport { TypedTextProvider } from '../context/TypedTextContext';\nimport { listedRow, queueChanges } from './memoryChanges';",
       "stories": {
         "project-reviewpage--everything": {
           "id": "project-reviewpage--everything",
           "name": "Everything",
-          "snippet": "const Everything = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={[...SOURCE_ROWS, ...QUEUE]}\n    loadUnit={loadUnit}\n    changes={queueChanges([...SOURCE_ROWS, ...QUEUE])}\n  />\n);",
+          "snippet": "const Everything = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={[...SOURCE_ROWS, ...QUEUE].map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges([...SOURCE_ROWS, ...QUEUE])}\n  />\n);",
           "template": [
             "const Everything = () => (\n  <ReviewPage",
             {
@@ -21,7 +21,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[...SOURCE_ROWS, ...QUEUE]}",
+              "text": "\n    items={[...SOURCE_ROWS, ...QUEUE].map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -57,7 +57,7 @@
         "project-reviewpage--translations": {
           "id": "project-reviewpage--translations",
           "name": "Translations",
-          "snippet": "const Translations = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={[\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Send lokalisert innhold uten slitet\",\n        has_findings: false,\n      },\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Kom i gang\",\n        has_findings: true,\n      },\n      {\n        locale: \"nb\",\n        file: \"docs/guide/nb/intro.md\",\n        relative: \"docs/guide/intro.md\",\n        source_locale: \"en-US\",\n        key: \"intro.p1\",\n        collection: \"Docs\",\n        source: \"KapiMart is a sample storefront used across the documentation.\",\n        target: \"KapiMart er en eksempelbutikk brukt i dokumentasjonen.\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Lokalisierte Inhalte ohne Mühsal ausliefern\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Loslegen mit {product}\",\n        has_findings: false,\n      },\n    ]}\n    loadUnit={loadUnit}\n    changes={queueChanges(QUEUE)}\n  />\n);",
+          "snippet": "const Translations = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={QUEUE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(QUEUE)}\n  />\n);",
           "template": [
             "const Translations = () => (\n  <ReviewPage",
             {
@@ -75,7 +75,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Send lokalisert innhold uten slitet\",\n        has_findings: false,\n      },\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Kom i gang\",\n        has_findings: true,\n      },\n      {\n        locale: \"nb\",\n        file: \"docs/guide/nb/intro.md\",\n        relative: \"docs/guide/intro.md\",\n        source_locale: \"en-US\",\n        key: \"intro.p1\",\n        collection: \"Docs\",\n        source: \"KapiMart is a sample storefront used across the documentation.\",\n        target: \"KapiMart er en eksempelbutikk brukt i dokumentasjonen.\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Lokalisierte Inhalte ohne Mühsal ausliefern\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Loslegen mit {product}\",\n        has_findings: false,\n      },\n    ]}",
+              "text": "\n    items={QUEUE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -107,12 +107,12 @@
             "\n  />\n);"
           ],
           "description": "The list narrowed to translations, where the ones that pass are approved together.",
-          "warning": "Incomplete snippet: `loadUnit`, `QUEUE` could not be resolved statically."
+          "warning": "Incomplete snippet: `QUEUE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--in-its-document": {
           "id": "project-reviewpage--in-its-document",
           "name": "In Its Document",
-          "snippet": "const InItsDocument = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={[\n      {\n        locale: \"fr\",\n        file: \"site/fr/about.html\",\n        relative: \"site/about.html\",\n        key: \"p3\",\n        source_locale: \"en\",\n        source: \"Join us\",\n        target: \"Rejoignez-nous\",\n        has_findings: false,\n      },\n    ]}\n    loadUnit={loadUnit}\n    changes={queueChanges(ABOUT)}\n    onOpenDocument={() => {}}\n  />\n);",
+          "snippet": "const InItsDocument = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={ABOUT.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(ABOUT)}\n    onOpenDocument={() => {}}\n  />\n);",
           "template": [
             "const InItsDocument = () => (\n  <ReviewPage",
             {
@@ -124,7 +124,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[\n      {\n        locale: \"fr\",\n        file: \"site/fr/about.html\",\n        relative: \"site/about.html\",\n        key: \"p3\",\n        source_locale: \"en\",\n        source: \"Join us\",\n        target: \"Rejoignez-nous\",\n        has_findings: false,\n      },\n    ]}",
+              "text": "\n    items={ABOUT.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -162,12 +162,12 @@
             "\n  />\n);"
           ],
           "description": "A translation where it stands in its document.",
-          "warning": "Incomplete snippet: `loadUnit`, `ABOUT` could not be resolved statically."
+          "warning": "Incomplete snippet: `ABOUT`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--scoped-to-collection": {
           "id": "project-reviewpage--scoped-to-collection",
           "name": "Scoped To Collection",
-          "snippet": "const ScopedToCollection = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={[\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Send lokalisert innhold uten slitet\",\n        has_findings: false,\n      },\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Kom i gang\",\n        has_findings: true,\n      },\n      {\n        locale: \"nb\",\n        file: \"docs/guide/nb/intro.md\",\n        relative: \"docs/guide/intro.md\",\n        source_locale: \"en-US\",\n        key: \"intro.p1\",\n        collection: \"Docs\",\n        source: \"KapiMart is a sample storefront used across the documentation.\",\n        target: \"KapiMart er en eksempelbutikk brukt i dokumentasjonen.\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Lokalisierte Inhalte ohne Mühsal ausliefern\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Loslegen mit {product}\",\n        has_findings: false,\n      },\n    ]}\n    scope={{ collection: \"Marketing\", locale: \"nb\" }}\n    loadUnit={loadUnit}\n    changes={queueChanges(QUEUE)}\n  />\n);",
+          "snippet": "const ScopedToCollection = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={QUEUE.map(listedRow)}\n    scope={{ collection: \"Marketing\", locale: \"nb\" }}\n    loadUnit={loadUnit}\n    changes={queueChanges(QUEUE)}\n  />\n);",
           "template": [
             "const ScopedToCollection = () => (\n  <ReviewPage",
             {
@@ -185,7 +185,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Send lokalisert innhold uten slitet\",\n        has_findings: false,\n      },\n      {\n        locale: \"nb\",\n        file: \"locales/nb.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Kom i gang\",\n        has_findings: true,\n      },\n      {\n        locale: \"nb\",\n        file: \"docs/guide/nb/intro.md\",\n        relative: \"docs/guide/intro.md\",\n        source_locale: \"en-US\",\n        key: \"intro.p1\",\n        collection: \"Docs\",\n        source: \"KapiMart is a sample storefront used across the documentation.\",\n        target: \"KapiMart er en eksempelbutikk brukt i dokumentasjonen.\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"hero.title\",\n        collection: \"Marketing\",\n        source: \"Ship every language without the toil\",\n        target: \"Lokalisierte Inhalte ohne Mühsal ausliefern\",\n        has_findings: false,\n      },\n      {\n        locale: \"de-DE\",\n        file: \"locales/de-DE.json\",\n        relative: \"locales/en-US.json\",\n        source_locale: \"en-US\",\n        key: \"cta.primary\",\n        collection: \"Marketing\",\n        source: \"Get started with {product}\",\n        target: \"Loslegen mit {product}\",\n        has_findings: false,\n      },\n    ]}",
+              "text": "\n    items={QUEUE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -223,7 +223,7 @@
             },
             "\n  />\n);"
           ],
-          "warning": "Incomplete snippet: `loadUnit`, `QUEUE` could not be resolved statically."
+          "warning": "Incomplete snippet: `QUEUE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--empty": {
           "id": "project-reviewpage--empty",
@@ -268,7 +268,7 @@
         "project-reviewpage--large-queue": {
           "id": "project-reviewpage--large-queue",
           "name": "Large queue",
-          "snippet": "const LargeQueue = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={(() => {\n      const locales = [\"nb\", \"de-DE\", \"fr-FR\", \"ja-JP\", \"es-ES\", \"pt-BR\"];\n      const out: ReviewItem[] = [];\n      for (let f = 0; f < 40; f++) {\n        const file = `locales/section-${String(f).padStart(2, \"0\")}.json`;\n        for (let k = 0; k < 12; k++) {\n          const locale = locales[(f + k) % locales.length];\n          out.push({\n            locale,\n            file,\n            key: `section${f}.item.${k}`,\n            collection: f % 2 === 0 ? \"Marketing\" : \"Docs\",\n            source_locale: \"en-US\",\n            source: `Source string ${f}.${k}: ship every language without the toil`,\n            target: `Target ${f}.${k}`,\n            has_findings: (f + k) % 5 === 0,\n          });\n        }\n      }\n      return out;\n    })()}\n    loadUnit={loadUnit}\n    changes={queueChanges(LARGE_QUEUE)}\n  />\n);",
+          "snippet": "const LargeQueue = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    kind=\"translation\"\n    items={LARGE_QUEUE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(LARGE_QUEUE)}\n  />\n);",
           "template": [
             "const LargeQueue = () => (\n  <ReviewPage",
             {
@@ -286,7 +286,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={(() => {\n      const locales = [\"nb\", \"de-DE\", \"fr-FR\", \"ja-JP\", \"es-ES\", \"pt-BR\"];\n      const out: ReviewItem[] = [];\n      for (let f = 0; f < 40; f++) {\n        const file = `locales/section-${String(f).padStart(2, \"0\")}.json`;\n        for (let k = 0; k < 12; k++) {\n          const locale = locales[(f + k) % locales.length];\n          out.push({\n            locale,\n            file,\n            key: `section${f}.item.${k}`,\n            collection: f % 2 === 0 ? \"Marketing\" : \"Docs\",\n            source_locale: \"en-US\",\n            source: `Source string ${f}.${k}: ship every language without the toil`,\n            target: `Target ${f}.${k}`,\n            has_findings: (f + k) % 5 === 0,\n          });\n        }\n      }\n      return out;\n    })()}",
+              "text": "\n    items={LARGE_QUEUE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -317,12 +317,12 @@
             },
             "\n  />\n);"
           ],
-          "warning": "Incomplete snippet: `loadUnit`, `LARGE_QUEUE` could not be resolved statically."
+          "warning": "Incomplete snippet: `LARGE_QUEUE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--source-language": {
           "id": "project-reviewpage--source-language",
           "name": "The source language",
-          "snippet": "const SourceLanguage = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={[\n      ...SOURCE_ROWS,\n      ...QUEUE.map((it) => ({ ...it, language: it.locale })),\n    ]}\n    loadUnit={loadUnitWithContext}\n    loadSourceContext={loadSourceContext}\n    changes={queueChanges(UNIFIED_QUEUE)}\n    kind=\"source\"\n  />\n);",
+          "snippet": "const SourceLanguage = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={UNIFIED_QUEUE.map(listedRow)}\n    loadUnit={loadUnitWithContext}\n    loadSourceContext={loadSourceContext}\n    changes={queueChanges(UNIFIED_QUEUE)}\n    kind=\"source\"\n  />\n);",
           "template": [
             "const SourceLanguage = () => (\n  <ReviewPage",
             {
@@ -334,7 +334,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[\n      ...SOURCE_ROWS,\n      ...QUEUE.map((it) => ({ ...it, language: it.locale })),\n    ]}",
+              "text": "\n    items={UNIFIED_QUEUE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -379,12 +379,12 @@
             "\n  />\n);"
           ],
           "description": "An original, which its translations wait for.",
-          "warning": "Incomplete snippet: `SOURCE_ROWS`, `QUEUE`, `loadUnitWithContext`, `loadSourceContext`, `UNIFIED_QUEUE` could not be resolved statically."
+          "warning": "Incomplete snippet: `UNIFIED_QUEUE`, `loadUnitWithContext`, `loadSourceContext` could not be resolved statically."
         },
         "project-reviewpage--what-is-known": {
           "id": "project-reviewpage--what-is-known",
           "name": "What Is Known",
-          "snippet": "const WhatIsKnown = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={[\n      ...SOURCE_ROWS,\n      ...QUEUE.map((it) => ({ ...it, language: it.locale })),\n    ]}\n    loadUnit={loadUnitWithContext}\n    loadSourceContext={loadSourceContext}\n    changes={queueChanges(UNIFIED_QUEUE)}\n    kind=\"translation\"\n    scope={{ locale: \"nb\", collection: \"Marketing\" }}\n  />\n);",
+          "snippet": "const WhatIsKnown = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={UNIFIED_QUEUE.map(listedRow)}\n    loadUnit={loadUnitWithContext}\n    loadSourceContext={loadSourceContext}\n    changes={queueChanges(UNIFIED_QUEUE)}\n    kind=\"translation\"\n    scope={{ locale: \"nb\", collection: \"Marketing\" }}\n  />\n);",
           "template": [
             "const WhatIsKnown = () => (\n  <ReviewPage",
             {
@@ -396,7 +396,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={[\n      ...SOURCE_ROWS,\n      ...QUEUE.map((it) => ({ ...it, language: it.locale })),\n    ]}",
+              "text": "\n    items={UNIFIED_QUEUE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -448,12 +448,12 @@
             "\n  />\n);"
           ],
           "description": "What is known about a text: its voice and terms, the checks, what was approved, who wrote it.",
-          "warning": "Incomplete snippet: `SOURCE_ROWS`, `QUEUE`, `loadUnitWithContext`, `loadSourceContext`, `UNIFIED_QUEUE` could not be resolved statically."
+          "warning": "Incomplete snippet: `UNIFIED_QUEUE`, `loadUnitWithContext`, `loadSourceContext` could not be resolved statically."
         },
         "project-reviewpage--formatted-edit": {
           "id": "project-reviewpage--formatted-edit",
           "name": "Edit: formatted translation",
-          "snippet": "const FormattedEdit = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}\n    loadUnit={loadUnit}\n    changes={queueChanges(ONE, {\n      \"de-DE:hero.title\": {\n        text: 'Lokalisierte Inhalte <x id=\"1\"/>ohne Mühsal<x id=\"/1\"/> ausliefern',\n        codes: { \"1\": { kind: \"paired\", type: \"fmt:bold\" } },\n      },\n    })}\n  />\n);",
+          "snippet": "const FormattedEdit = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={ONE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(ONE, {\n      \"de-DE:hero.title\": {\n        text: 'Lokalisierte Inhalte <x id=\"1\"/>ohne Mühsal<x id=\"/1\"/> ausliefern',\n        codes: { \"1\": { kind: \"paired\", type: \"fmt:bold\" } },\n      },\n    })}\n  />\n);",
           "template": [
             "const FormattedEdit = () => (\n  <ReviewPage",
             {
@@ -465,7 +465,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}",
+              "text": "\n    items={ONE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -496,12 +496,12 @@
             "\n  />\n);"
           ],
           "description": "A translation with inline codes in the editor: each code is a chip the\nreviewer types beside, and a save sends the text with the codes it read.",
-          "warning": "Incomplete snippet: `QUEUE`, `loadUnit`, `ONE` could not be resolved statically."
+          "warning": "Incomplete snippet: `ONE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--plural-edit": {
           "id": "project-reviewpage--plural-edit",
           "name": "Edit: plural translation",
-          "snippet": "const PluralEdit = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}\n    loadUnit={loadUnit}\n    changes={queueChanges(ONE, {\n      \"de-DE:hero.title\": {\n        text: '<x id=\"n/\"/> Artikel im Warenkorb',\n        codes: { \"n/\": { kind: \"placeholder\", type: \"jsx:var\", equiv: \"count\" } },\n        structures: [\n          {\n            path: [0],\n            kind: \"plural\",\n            pivot: \"count\",\n            branches: {\n              one: '<x id=\"n/\"/> Artikel im Warenkorb',\n              other: '<x id=\"n/\"/> Artikel im Warenkorb',\n            },\n          },\n        ],\n      },\n    })}\n  />\n);",
+          "snippet": "const PluralEdit = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={ONE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(ONE, {\n      \"de-DE:hero.title\": {\n        text: '<x id=\"n/\"/> Artikel im Warenkorb',\n        codes: { \"n/\": { kind: \"placeholder\", type: \"jsx:var\", equiv: \"count\" } },\n        structures: [\n          {\n            path: [0],\n            kind: \"plural\",\n            pivot: \"count\",\n            branches: {\n              one: '<x id=\"n/\"/> Artikel im Warenkorb',\n              other: '<x id=\"n/\"/> Artikel im Warenkorb',\n            },\n          },\n        ],\n      },\n    })}\n  />\n);",
           "template": [
             "const PluralEdit = () => (\n  <ReviewPage",
             {
@@ -513,7 +513,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}",
+              "text": "\n    items={ONE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -544,12 +544,12 @@
             "\n  />\n);"
           ],
           "description": "A plural translation, edited a form at a time; each changed form is saved by its path.",
-          "warning": "Incomplete snippet: `QUEUE`, `loadUnit`, `ONE` could not be resolved statically."
+          "warning": "Incomplete snippet: `ONE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--stale-on-save": {
           "id": "project-reviewpage--stale-on-save",
           "name": "Edit: changed since it was opened",
-          "snippet": "const StaleOnSave = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}\n    loadUnit={loadUnit}\n    changes={(() => {\n      const changes = queueChanges(ONE);\n      const read = changes.read.bind(changes);\n      let reads = 0;\n      changes.read = async (request) => {\n        const page = await read(request);\n        if (++reads === 1) {\n          changes.touch(\"locales/de-DE.json\", \"hero.title\", \"Lokalisierte Inhalte, ohne Mühe\");\n        }\n        return page;\n      };\n      return changes;\n    })()}\n  />\n);",
+          "snippet": "const StaleOnSave = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={ONE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={(() => {\n      const changes = queueChanges(ONE);\n      const read = changes.read.bind(changes);\n      let reads = 0;\n      changes.read = async (request) => {\n        const page = await read(request);\n        if (++reads === 1) {\n          changes.touch(\"locales/de-DE.json\", \"hero.title\", \"Lokalisierte Inhalte, ohne Mühe\");\n        }\n        return page;\n      };\n      return changes;\n    })()}\n  />\n);",
           "template": [
             "const StaleOnSave = () => (\n  <ReviewPage",
             {
@@ -561,7 +561,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}",
+              "text": "\n    items={ONE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -592,12 +592,12 @@
             "\n  />\n);"
           ],
           "description": "Another writer saved the translation after the page read it. Edit it and\nsave: nothing is written, and the editor shows the text as it stands and asks\nbefore applying the edit over it.",
-          "warning": "Incomplete snippet: `QUEUE`, `loadUnit`, `ONE` could not be resolved statically."
+          "warning": "Incomplete snippet: `ONE`, `loadUnit` could not be resolved statically."
         },
         "project-reviewpage--recorded-changes": {
           "id": "project-reviewpage--recorded-changes",
           "name": "Recorded changes",
-          "snippet": "const RecordedChanges = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}\n    loadUnit={loadUnit}\n    changes={queueChanges(\n      ONE,\n      {},\n      {\n        [JSON.stringify({ doc: \"locales/en-US.json\", block: \"hero.title\", edition: \"de-DE\" })]: [\n          {\n            record: \"op-3\",\n            before: \"r:1111111111111111\",\n            after: \"r:2222222222222222\",\n            actor: { kind: \"person\", name: \"Ingrid\" },\n            origin: \"desktop\",\n            at: \"2026-10-02T14:12:00Z\",\n          },\n          {\n            record: \"op-2\",\n            before: \"absent\",\n            after: \"r:1111111111111111\",\n            basis: \"r:0000000000000000\",\n            actor: { kind: \"tool\", name: \"translate\" },\n            origin: \"flow:up\",\n            at: \"2026-10-01T09:30:00Z\",\n          },\n        ],\n      },\n    )}\n  />\n);",
+          "snippet": "const RecordedChanges = () => (\n  <ReviewPage\n    tabID=\"storybook\"\n    items={ONE.map(listedRow)}\n    loadUnit={loadUnit}\n    changes={queueChanges(\n      ONE,\n      {},\n      {\n        [JSON.stringify({ doc: \"locales/en-US.json\", block: \"hero.title\", edition: \"de-DE\" })]: [\n          {\n            record: \"op-3\",\n            before: \"r:1111111111111111\",\n            after: \"r:2222222222222222\",\n            actor: { kind: \"person\", name: \"Ingrid\" },\n            origin: \"desktop\",\n            at: \"2026-10-02T14:12:00Z\",\n          },\n          {\n            record: \"op-2\",\n            before: \"absent\",\n            after: \"r:1111111111111111\",\n            basis: \"r:0000000000000000\",\n            actor: { kind: \"tool\", name: \"translate\" },\n            origin: \"flow:up\",\n            at: \"2026-10-01T09:30:00Z\",\n          },\n        ],\n      },\n    )}\n  />\n);",
           "template": [
             "const RecordedChanges = () => (\n  <ReviewPage",
             {
@@ -609,7 +609,7 @@
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n    items={QUEUE.filter((it) => it.locale === \"de-DE\" && it.key === \"hero.title\")}",
+              "text": "\n    items={ONE.map(listedRow)}",
               "space": "\n    "
             },
             {
@@ -640,7 +640,7 @@
             "\n  />\n);"
           ],
           "description": "The unit's recorded changes, open under its provenance.",
-          "warning": "Incomplete snippet: `QUEUE`, `loadUnit`, `ONE` could not be resolved statically."
+          "warning": "Incomplete snippet: `ONE`, `loadUnit` could not be resolved statically."
         }
       }
     }
