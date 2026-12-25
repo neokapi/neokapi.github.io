@@ -10344,9 +10344,9 @@ defaults for tone, formality and the rest to satisfy its state hooks.</div>
             <pre><code>draft: ContextScanDraft
 
 /**
- * Called with the created profile after a successful approve.
+ * Called with the stored profile after an approve, or null for one that is a suggestion.
  */
-onApproved: (profile: VoiceProfile) =&gt; void
+onApproved: (profile: VoiceProfile | null) =&gt; void
 
 /**
  * Re-runs the scan with the same request.
@@ -57125,7 +57125,7 @@ import { sampleProfile } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> VoiceProfileList</h2>
       <div class="badges">
-        <label for="c-268-brand-voiceprofilelist-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-268-brand-voiceprofilelist-props" class="badge ok as-toggle">10 prop types</label>
         <label for="c-268-brand-voiceprofilelist-info" class="badge info as-toggle">1 info</label>
         <label for="c-268-brand-voiceprofilelist-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -57161,13 +57161,16 @@ import { sampleProfile } from './fixtures';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/voice/VoiceProfileList.tsx::VoiceProfileList</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>onCreate: () =&gt; void
 
-onDelete: (profileId: string) =&gt; Promise&lt;void&gt;
+/**
+ * Answers false where the deletion stands as a suggestion.
+ */
+onDelete: (profileId: string) =&gt; Promise&lt;boolean&gt;
 
 /**
  * Opens the local-lane guidance (kapi Agent Skill).
@@ -57196,7 +57199,12 @@ onScanVoice?: () =&gt; void
 
 onSelect: (profile: VoiceProfile) =&gt; void
 
-profiles: VoiceProfile[]</code></pre>
+profiles: VoiceProfile[]
+
+/**
+ * The reader may only suggest a change to a voice.
+ */
+suggests?: boolean</code></pre>
           </div>
         </div>
     
