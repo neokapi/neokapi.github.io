@@ -1,7 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{o as i,t as a}from"./ctrl-fixtures-Bl9BmNfq.js";import{n as o,t as s}from"./WorkspaceTable-70CPicc9.js";var c,l,u,d,f,p,m;function h(){return(h=e((()=>{n(),o(),a(),c=r(),t(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Ctrl/WorkspaceTable`,component:s,parameters:{layout:`padded`},args:{onRowClick:l()},decorators:[e=>c.jsx(`div`,{className:`w-full max-w-5xl`,children:c.jsx(e,{})})]},d={args:{workspaces:i,loading:!1}},f={args:{workspaces:[],loading:!0}},p={args:{workspaces:[],loading:!1}},m=[`Default`,`Loading`,`Empty`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
-  args: { workspaces: sampleWorkspaces, loading: false },
-}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
-  args: { workspaces: [], loading: true },
-}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
-  args: { workspaces: [], loading: false },
-}`,...p.parameters?.docs?.source}}}})))()}h();export{d as Default,p as Empty,f as Loading,m as __namedExportsOrder,u as default};
