@@ -4,7 +4,7 @@
       "id": "components-apphome",
       "path": "../apps/kapi-desktop/frontend/src/stories/AppHome.stories.tsx",
       "name": "AppHome",
-      "description": "Home with \"All projects\" picked, in the overview shape (packages/ui/docs/page-patterns.md):\nthe context this machine account's projects write by, and what the\nassistants working in them suggested. A header, a row of labelled counts, then\ntwo lists of rows, each row leading to a project.\n\nEvery project kapi has run in is listed, whichever surface ran it. A\nrepository set up from a terminal appears without anyone opening it in the\napp, and a folder opened here joins the same list.",
+      "description": "Home with \"All projects\" picked, in the overview shape (packages/ui/docs/page-patterns.md):\nwhat needs the person, a row for each project with something waiting, what\nchanged in any of them, and the projects.\n\nEvery project kapi has run in is listed, whichever surface ran it. A\nrepository set up from a terminal appears without anyone opening it in the\napp, and a folder opened here joins the same list.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "AppHome",
@@ -49,16 +49,13 @@
               }
             ]
           },
-          "standings": {
-            "name": "standings",
+          "feed": {
+            "name": "feed",
             "required": false,
             "type": {
-              "name": "ContextProjectStanding[] | null | undefined",
-              "element": {
-                "name": "ContextProjectStanding"
-              }
+              "name": "ContextFeed"
             },
-            "description": "Every project's context in numbers. Absent reads them off the workspace's rows.",
+            "description": "Pre-loaded feed for Storybook and tests, which reach no backend.",
             "defaultValue": null,
             "parent": {
               "name": "AppHomeProps",
@@ -150,13 +147,32 @@
               }
             ]
           },
-          "onOpenWhatsNew": {
-            "name": "onOpenWhatsNew",
+          "onOpenReview": {
+            "name": "onOpenReview",
             "required": true,
             "type": {
-              "name": "(key: string) => void"
+              "name": "(project: WorkspaceProject) => void"
             },
-            "description": "Open a project on its What's new, by workspace key.",
+            "description": "Open Review on what waits in a project.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppHomeProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/AppHome.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AppHomeProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/AppHome.tsx"
+              }
+            ]
+          },
+          "onOpenActivity": {
+            "name": "onOpenActivity",
+            "required": true,
+            "type": {
+              "name": "(session?: string | undefined) => void"
+            },
+            "description": "Open Activity over every project: on one session, or on the newest.",
             "defaultValue": null,
             "parent": {
               "name": "AppHomeProps",
@@ -355,21 +371,17 @@
             }
           }
         },
-        "standings": {
-          "name": "standings",
-          "description": "Every project's context in numbers. Absent reads them off the workspace's rows.",
+        "feed": {
+          "name": "feed",
+          "description": "Pre-loaded feed for Storybook and tests, which reach no backend.",
           "type": {
             "required": false,
-            "raw": "ContextProjectStanding[] | null | undefined",
-            "name": "array",
-            "value": {
-              "name": "other",
-              "value": "ContextProjectStanding"
-            }
+            "name": "other",
+            "value": "ContextFeed"
           },
           "table": {
             "type": {
-              "summary": "ContextProjectStanding[] | null | undefined"
+              "summary": "ContextFeed"
             }
           }
         },
@@ -431,17 +443,31 @@
             }
           }
         },
-        "onOpenWhatsNew": {
-          "name": "onOpenWhatsNew",
-          "description": "Open a project on its What's new, by workspace key.",
+        "onOpenReview": {
+          "name": "onOpenReview",
+          "description": "Open Review on what waits in a project.",
           "type": {
             "required": true,
             "name": "function",
-            "value": "(key: string) => void"
+            "value": "(project: WorkspaceProject) => void"
           },
           "table": {
             "type": {
-              "summary": "(key: string) => void"
+              "summary": "(project: WorkspaceProject) => void"
+            }
+          }
+        },
+        "onOpenActivity": {
+          "name": "onOpenActivity",
+          "description": "Open Activity over every project: on one session, or on the newest.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(session?: string | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(session?: string | undefined) => void"
             }
           }
         },

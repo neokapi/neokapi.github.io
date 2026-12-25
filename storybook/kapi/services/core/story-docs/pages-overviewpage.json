@@ -4,14 +4,14 @@
       "id": "pages-overviewpage",
       "name": "OverviewPage",
       "path": "../apps/kapi-desktop/frontend/src/stories/OverviewPage.stories.tsx",
-      "import": "import { ConnectAICard } from '../components/ConnectAICard';\nimport { DeeperLookRow, OverviewPage } from '../components/OverviewPage';\nimport { OverviewView } from '@neokapi/project-screens';\nimport { QueryClientProvider } from '@tanstack/react-query';\nimport { MAP_PENDING } from '@neokapi/project-screens/fixtures';\nimport { fn } from 'storybook/test';",
+      "import": "import { ConnectAICard } from '../components/ConnectAICard';\nimport { DeeperLookRow, OverviewPage } from '../components/OverviewPage';\nimport { QueryClientProvider } from '@tanstack/react-query';\nimport { MAP_PENDING, MAP_ALL_KEPT, MAP_EMPTY } from '@neokapi/project-screens/fixtures';\nimport { WAITING, HOME_FEED, convergenceRead, NOTHING_WAITING } from './fixtures/home';\nimport { fn } from 'storybook/test';\nimport { EMPTY_FEED } from './fixtures/contextFeed';",
       "stories": {
-        "pages-overviewpage--suggestions-pending": {
-          "id": "pages-overviewpage--suggestions-pending",
-          "name": "Suggestions Pending",
-          "snippet": "const SuggestionsPending = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    summary={MAP_PENDING}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n  />\n);",
+        "pages-overviewpage--something-waits": {
+          "id": "pages-overviewpage--something-waits",
+          "name": "Something Waits",
+          "snippet": "const SomethingWaits = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
           "template": [
-            "const SuggestionsPending = () => (\n  <OverviewPage",
+            "const SomethingWaits = () => (\n  <OverviewPage",
             {
               "kind": "attr",
               "arg": "tabID",
@@ -26,8 +26,14 @@
             },
             {
               "kind": "attr",
-              "arg": "summary",
-              "text": "\n    summary={MAP_PENDING}",
+              "arg": "languages",
+              "text": "\n    languages",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
               "space": "\n    "
             },
             {
@@ -43,14 +49,22 @@
               "space": "\n    "
             },
             {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "tabID",
                 "projectName",
-                "summary",
+                "languages",
+                "given",
                 "deeperLookModel",
-                "onNavigate"
+                "onNavigate",
+                "onOpenReview"
               ],
               "separator": "\n    ",
               "text": "",
@@ -58,50 +72,390 @@
             },
             "\n  />\n);"
           ],
-          "description": "An assistant suggested names, words and a way of writing; one disagreement waits."
+          "description": "Suggestions and translations wait; the first steps are not hidden yet."
+        },
+        "pages-overviewpage--something-waits-dark": {
+          "id": "pages-overviewpage--something-waits-dark",
+          "name": "Something Waits Dark",
+          "snippet": "const SomethingWaitsDark = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const SomethingWaitsDark = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "pages-overviewpage--nothing-waits": {
+          "id": "pages-overviewpage--nothing-waits",
+          "name": "Nothing Waits",
+          "snippet": "const NothingWaits = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: { ...MAP_ALL_KEPT, steps: [] },\n      waiting: NOTHING_WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const NothingWaits = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: { ...MAP_ALL_KEPT, steps: [] },\n      waiting: NOTHING_WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Nothing waits, and the first steps are hidden.",
+          "warning": "Incomplete snippet: `...MAP_ALL_KEPT` could not be resolved statically."
+        },
+        "pages-overviewpage--work-stands-still": {
+          "id": "pages-overviewpage--work-stands-still",
+          "name": "Work Stands Still",
+          "snippet": "const WorkStandsStill = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead({\n        lastRunError: { kind: \"failed\", message: \"the provider refused the request\" } as never,\n        plan: { plan: { no_targets: true } } as never,\n      }),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const WorkStandsStill = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead({\n        lastRunError: { kind: \"failed\", message: \"the provider refused the request\" } as never,\n        plan: { plan: { no_targets: true } } as never,\n      }),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The last run failed and no target folder is set, so the translations stand still."
+        },
+        "pages-overviewpage--one-language": {
+          "id": "pages-overviewpage--one-language",
+          "name": "One Language",
+          "snippet": "const OneLanguage = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages={false}\n    given={{\n      summary: MAP_PENDING,\n      waiting: {\n        kinds: WAITING.kinds.map((k) => (k.kind === \"translation\" ? { ...k, waiting: 0 } : k)),\n        languages: [],\n      },\n      feed: HOME_FEED,\n      convergence: undefined,\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const OneLanguage = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: {\n        kinds: WAITING.kinds.map((k) => (k.kind === \"translation\" ? { ...k, waiting: 0 } : k)),\n        languages: [],\n      },\n      feed: HOME_FEED,\n      convergence: undefined,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A project in one language has no languages at the side."
+        },
+        "pages-overviewpage--no-files": {
+          "id": "pages-overviewpage--no-files",
+          "name": "No Files",
+          "snippet": "const NoFiles = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages={false}\n    given={{ summary: MAP_EMPTY, waiting: NOTHING_WAITING, feed: EMPTY_FEED }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const NoFiles = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{ summary: MAP_EMPTY, waiting: NOTHING_WAITING, feed: EMPTY_FEED }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "No files yet: the page leads to adding them."
         },
         "pages-overviewpage--deeper-look-no-model": {
           "id": "pages-overviewpage--deeper-look-no-model",
           "name": "Deeper Look No Model",
-          "snippet": "const DeeperLookNoModel = () => (\n  <DeeperLookMap\n    state={{ model: null }}\n    connectAI={\n      <ConnectAICard\n        detection={{ detected: [], configured: false }}\n        description=\"Pick the model kapi reads your files with. You can change it any time in App settings.\"\n      />\n    }\n  />\n);",
+          "snippet": "const DeeperLookNoModel = () => (\n  <DeeperLook\n    state={{ model: null }}\n    connectAI={\n      <ConnectAICard\n        detection={{ detected: [], configured: false }}\n        description=\"Pick the model kapi reads your files with. You can change it any time in App settings.\"\n      />\n    }\n  />\n);",
           "template": [
-            "const DeeperLookNoModel = () => (\n  <DeeperLookMap\n    state={{ model: null }}\n    connectAI={\n      <ConnectAICard\n        detection={{ detected: [], configured: false }}\n        description=\"Pick the model kapi reads your files with. You can change it any time in App settings.\"\n      />\n    }\n  />\n);"
+            "const DeeperLookNoModel = () => (\n  <DeeperLook\n    state={{ model: null }}\n    connectAI={\n      <ConnectAICard\n        detection={{ detected: [], configured: false }}\n        description=\"Pick the model kapi reads your files with. You can change it any time in App settings.\"\n      />\n    }\n  />\n);"
           ],
           "description": "No model connected: the deeper look's button opened the Connect your AI card."
         },
         "pages-overviewpage--deeper-look-running": {
           "id": "pages-overviewpage--deeper-look-running",
           "name": "Deeper Look Running",
-          "snippet": "const DeeperLookRunning = () => <DeeperLookMap state={{ model: \"demo-stub\", running: true }} />;",
+          "snippet": "const DeeperLookRunning = () => <DeeperLook state={{ model: \"demo-stub\", running: true }} />;",
           "template": [
-            "const DeeperLookRunning = () => <DeeperLookMap state={{ model: \"demo-stub\", running: true }} />;"
+            "const DeeperLookRunning = () => <DeeperLook state={{ model: \"demo-stub\", running: true }} />;"
           ],
           "description": "The connected model reads the files: the quiet progress state, with its name."
         },
         "pages-overviewpage--deeper-look-done": {
           "id": "pages-overviewpage--deeper-look-done",
           "name": "Deeper Look Done",
-          "snippet": "const DeeperLookDone = () => (\n  <DeeperLookMap\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 3,\n        asked: 251,\n        blocks: 251,\n        tokens: 1200,\n      },\n    }}\n  />\n);",
+          "snippet": "const DeeperLookDone = () => (\n  <DeeperLook\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 3,\n        asked: 251,\n        blocks: 251,\n        tokens: 1200,\n      },\n    }}\n  />\n);",
           "template": [
-            "const DeeperLookDone = () => (\n  <DeeperLookMap\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 3,\n        asked: 251,\n        blocks: 251,\n        tokens: 1200,\n      },\n    }}\n  />\n);"
+            "const DeeperLookDone = () => (\n  <DeeperLook\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 3,\n        asked: 251,\n        blocks: 251,\n        tokens: 1200,\n      },\n    }}\n  />\n);"
           ],
           "description": "The run filed three suggestions, which appear as rows; the line says so for a few seconds."
         },
         "pages-overviewpage--deeper-look-nothing-more": {
           "id": "pages-overviewpage--deeper-look-nothing-more",
           "name": "Deeper Look Nothing More",
-          "snippet": "const DeeperLookNothingMore = () => (\n  <DeeperLookMap\n    summary={MAP_ALL_KEPT}\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 0,\n        asked: 251,\n        blocks: 251,\n        tokens: 900,\n      },\n    }}\n  />\n);",
+          "snippet": "const DeeperLookNothingMore = () => (\n  <DeeperLook\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 0,\n        asked: 251,\n        blocks: 251,\n        tokens: 900,\n      },\n    }}\n  />\n);",
           "template": [
-            "const DeeperLookNothingMore = () => (\n  <DeeperLookMap\n    summary={MAP_ALL_KEPT}\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 0,\n        asked: 251,\n        blocks: 251,\n        tokens: 900,\n      },\n    }}\n  />\n);"
+            "const DeeperLookNothingMore = () => (\n  <DeeperLook\n    state={{\n      model: \"demo-stub\",\n      result: {\n        provider: \"demo\",\n        model: \"demo-stub\",\n        filed: 0,\n        asked: 251,\n        blocks: 251,\n        tokens: 900,\n      },\n    }}\n  />\n);"
           ],
           "description": "The run found nothing the queue does not hold already."
         },
         "pages-overviewpage--deeper-look-failed": {
           "id": "pages-overviewpage--deeper-look-failed",
           "name": "Deeper Look Failed",
-          "snippet": "const DeeperLookFailed = () => (\n  <DeeperLookMap\n    state={{\n      model: \"claude-sonnet-4-5-20250929\",\n      error: new Error(\"anthropic: API error 401: the API key was not accepted\"),\n    }}\n  />\n);",
+          "snippet": "const DeeperLookFailed = () => (\n  <DeeperLook\n    state={{\n      model: \"claude-sonnet-4-5-20250929\",\n      error: new Error(\"anthropic: API error 401: the API key was not accepted\"),\n    }}\n  />\n);",
           "template": [
-            "const DeeperLookFailed = () => (\n  <DeeperLookMap\n    state={{\n      model: \"claude-sonnet-4-5-20250929\",\n      error: new Error(\"anthropic: API error 401: the API key was not accepted\"),\n    }}\n  />\n);"
+            "const DeeperLookFailed = () => (\n  <DeeperLook\n    state={{\n      model: \"claude-sonnet-4-5-20250929\",\n      error: new Error(\"anthropic: API error 401: the API key was not accepted\"),\n    }}\n  />\n);"
           ],
           "description": "A long model name, and a run that failed."
         }

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/280 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/280 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/280 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1284 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">139/1284 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">34/280 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/280 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">8/280 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1283 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">139/1283 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -36384,18 +36384,17 @@ origins: OriginDTO[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> OverviewView</h2>
       <div class="badges">
-        <label for="c-166-project-screens-overview-props" class="badge ok as-toggle">21 prop types</label>
+        <label for="c-166-project-screens-overview-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-166-project-screens-overview-stories" class="badge ok as-toggle">9 stories · 1 incomplete</label>
+        <label for="c-166-project-screens-overview-stories" class="badge ok as-toggle">8 stories · 1 incomplete</label>
         
         
       </div>
     </div>
     <div class="meta" title="../../packages/project-screens/src/stories/Overview.stories.tsx">project-screens-overview · ../../packages/project-screens/src/stories/Overview.stories.tsx</div>
     
-    <div class="hint">The Overview, the page a project opens on: the files, what applies to them, and
-four counts. A suggestion&#39;s Decide opens Decide on that row; a file&#39;s Open
-opens it as a document.</div>
+    <div class="hint">The Overview of a project as a preview shows it: four counts, the suggestions
+and the files. A suggestion opens its question; a file opens as a document.</div>
     
   </div>
 
@@ -36415,97 +36414,18 @@ opens it as a document.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">21 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: ../../packages/project-screens/src/OverviewView.tsx::OverviewView</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * The action in the empty files list, such as adding files.
- */
-addFiles?: ReactNode
-
-/**
  * Whether the host opens a target. Absent, it opens every one.
  */
 canNavigate?: (target: ScreenTarget) =&gt; boolean
 
-/**
- * The Connect your AI card, drawn under the deeper look&#39;s row when open.
- */
-connectAI?: ReactNode
-
-/**
- * The deeper look&#39;s row under &quot;Suggestions&quot;; absent draws none.
- */
-deeperLook?: ReactNode
-
-/**
- * The file preview, drawn after the page.
- */
-filePreview?: ReactNode
-
-/**
- * Where the content files are listed. &quot;listed&quot; draws them here; &quot;elsewhere&quot;
- * leaves them to a page of their own, and only a project with none yet still
- * shows the section, whose empty state says what to do first.
- */
-files?: &quot;listed&quot; | &quot;elsewhere&quot; = &quot;listed&quot;
-
-filesRef?: Ref&lt;HTMLElement&gt; | undefined
-
 navigate: (target: ScreenTarget) =&gt; void
 
-/**
- * Hide the first steps for this project; absent, they cannot be dismissed.
- */
-onDismissSteps?: () =&gt; void
-
-/**
- * Show a file that opens as no document: one with no blocks, or any when the host opens none.
- */
-onPreviewFile?: (row: OverviewFileRow) =&gt; void
-
-/**
- * Run the checks over the whole project. Absent, the page draws no check action.
- */
-onRun?: () =&gt; void
-
-onShowFiles?: () =&gt; void
-
-/**
- * Start the host&#39;s tour of the first steps; it wins over `stepsGuideHref`.
- */
-onStepsGuide?: () =&gt; void
-
 projectName: string
-
-runError?: unknown
-
-/**
- * A checks run over the whole project is in progress.
- */
-running?: boolean
-
-/**
- * The project waits to be set up: the files&#39; empty state leads to setting it up.
- */
-setupPending?: boolean
-
-/**
- * What the host draws between the counts and &quot;Suggestions&quot;, such as
- * the desktop&#39;s notices and its language standing; absent draws nothing.
- */
-standing?: ReactNode
-
-/**
- * The guide that walks through the first steps, opened outside the app.
- */
-stepsGuideHref?: string
-
-/**
- * The action in the empty suggestions list; absent, Connect an assistant when the host opens it.
- */
-suggestionsAction?: ReactNode
 
 summary: OverviewSummary</code></pre>
           </div>
@@ -36519,8 +36439,7 @@ summary: OverviewSummary</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button } from '@neokapi/ui-primitives';
-import { OverviewScreen, OverviewView } from '@neokapi/project-screens';
+                <pre><code>import { OverviewScreen, OverviewView } from '@neokapi/project-screens';
 import {
   MAP_PENDING,
   MAP_SUGGESTED_ONLY,
@@ -36541,16 +36460,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               <div class="hint">An assistant suggested names, words and a way of writing; one disagreement waits.</div>
               <pre><code>const SuggestionsPending = () =&gt; (
-  &lt;OverviewView
-    projectName=&quot;Fernwell&quot;
-    summary={MAP_PENDING}
-    onRun={fn()}
-    navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-  /&gt;
+  &lt;OverviewView projectName=&quot;Fernwell&quot; summary={MAP_PENDING} navigate={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -36565,12 +36475,7 @@ import { fn } from 'storybook/test';</code></pre>
   &lt;OverviewView
     projectName=&quot;Fernwell&quot;
     summary={MAP_SUGGESTED_ONLY}
-    onRun={fn()}
     navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
   /&gt;
 );</code></pre>
               
@@ -36586,12 +36491,7 @@ import { fn } from 'storybook/test';</code></pre>
   &lt;OverviewView
     projectName=&quot;Fernwell&quot;
     summary={MAP_PARTLY_READ}
-    onRun={fn()}
     navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
   /&gt;
 );</code></pre>
               
@@ -36604,16 +36504,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               <div class="hint">A new project whose collections match no file yet.</div>
               <pre><code>const Empty = () =&gt; (
-  &lt;OverviewView
-    projectName=&quot;Untitled&quot;
-    summary={MAP_EMPTY}
-    onRun={fn()}
-    navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-  /&gt;
+  &lt;OverviewView projectName=&quot;Untitled&quot; summary={MAP_EMPTY} navigate={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -36625,16 +36516,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               <div class="hint">Every suggestion kept: the rules hold and no file has a finding.</div>
               <pre><code>const AllKept = () =&gt; (
-  &lt;OverviewView
-    projectName=&quot;Fernwell&quot;
-    summary={MAP_ALL_KEPT}
-    onRun={fn()}
-    navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-  /&gt;
+  &lt;OverviewView projectName=&quot;Fernwell&quot; summary={MAP_ALL_KEPT} navigate={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -36649,34 +36531,7 @@ import { fn } from 'storybook/test';</code></pre>
   &lt;OverviewView
     projectName=&quot;Fernwell&quot;
     summary={MAP_SOURCE_ONLY_UNCHECKED}
-    onRun={fn()}
     navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Checking</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              <div class="hint">A checks run over the whole project in progress.</div>
-              <pre><code>const Checking = () =&gt; (
-  &lt;OverviewView
-    projectName=&quot;Fernwell&quot;
-    summary={MAP_PENDING}
-    onRun={fn()}
-    navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-    running
   /&gt;
 );</code></pre>
               
@@ -36701,14 +36556,7 @@ import { fn } from 'storybook/test';</code></pre>
         { id: &quot;share&quot;, done: false },
       ],
     }}
-    onRun={fn()}
     navigate={fn()}
-    onPreviewFile={fn()}
-    addFiles={&lt;Button size=&quot;sm&quot; variant=&quot;outline&quot;&gt;
-      Add files
-    &lt;/Button&gt;}
-    onStepsGuide={fn()}
-    onDismissSteps={fn()}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...MAP_PENDING` could not be resolved statically.</div>

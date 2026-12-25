@@ -4,7 +4,7 @@
       "id": "pages-overviewpage",
       "path": "../apps/kapi-desktop/frontend/src/stories/OverviewPage.stories.tsx",
       "name": "OverviewPage",
-      "description": "The Overview in a project tab: the project screens' Overview with the parts only the\ndesktop has, the deeper look with AI and adding files. The Overview's own states\nare under Project screens/Overview.",
+      "description": "A project's Home: what needs the person, what changed, and the numbers at the side.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "OverviewPage",
@@ -49,13 +49,32 @@
               }
             ]
           },
-          "summary": {
-            "name": "summary",
+          "languages": {
+            "name": "languages",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the project declares a target language. One without has no languages block.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/OverviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OverviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/OverviewPage.tsx"
+              }
+            ]
+          },
+          "given": {
+            "name": "given",
             "required": false,
             "type": {
-              "name": "OverviewSummary"
+              "name": "GivenOverview"
             },
-            "description": "Pre-loaded summary for Storybook and tests, which reach no backend.",
+            "description": "",
             "defaultValue": null,
             "parent": {
               "name": "OverviewPageProps",
@@ -93,7 +112,26 @@
             "type": {
               "name": "(view: string) => void"
             },
-            "description": "Go to another page of the project: \"content:checks\", \"context:rules\", …",
+            "description": "Go to another page of the project: \"content:checks\", \"home:activity\", …",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverviewPageProps",
+              "fileName": "../apps/kapi-desktop/frontend/src/components/OverviewPage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OverviewPageProps",
+                "fileName": "../apps/kapi-desktop/frontend/src/components/OverviewPage.tsx"
+              }
+            ]
+          },
+          "onOpenReview": {
+            "name": "onOpenReview",
+            "required": true,
+            "type": {
+              "name": "(to: QueueFilter) => void"
+            },
+            "description": "Open Review on what waits, narrowed to a kind and a language.",
             "defaultValue": null,
             "parent": {
               "name": "OverviewPageProps",
@@ -125,13 +163,13 @@
               }
             ]
           },
-          "standing": {
-            "name": "standing",
+          "notices": {
+            "name": "notices",
             "required": false,
             "type": {
               "name": "ReactNode"
             },
-            "description": "Drawn under the counts: the Overview's notices and one line on the languages.",
+            "description": "What stops work on the project, drawn above the rest (OverviewNotices).",
             "defaultValue": null,
             "parent": {
               "name": "OverviewPageProps",
@@ -173,17 +211,30 @@
             }
           }
         },
-        "summary": {
-          "name": "summary",
-          "description": "Pre-loaded summary for Storybook and tests, which reach no backend.",
+        "languages": {
+          "name": "languages",
+          "description": "Whether the project declares a target language. One without has no languages block.",
           "type": {
-            "required": false,
-            "name": "other",
-            "value": "OverviewSummary"
+            "required": true,
+            "name": "boolean"
           },
           "table": {
             "type": {
-              "summary": "OverviewSummary"
+              "summary": "boolean"
+            }
+          }
+        },
+        "given": {
+          "name": "given",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "GivenOverview"
+          },
+          "table": {
+            "type": {
+              "summary": "GivenOverview"
             }
           }
         },
@@ -203,7 +254,7 @@
         },
         "onNavigate": {
           "name": "onNavigate",
-          "description": "Go to another page of the project: \"content:checks\", \"context:rules\", …",
+          "description": "Go to another page of the project: \"content:checks\", \"home:activity\", …",
           "type": {
             "required": true,
             "name": "function",
@@ -212,6 +263,20 @@
           "table": {
             "type": {
               "summary": "(view: string) => void"
+            }
+          }
+        },
+        "onOpenReview": {
+          "name": "onOpenReview",
+          "description": "Open Review on what waits, narrowed to a kind and a language.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(to: QueueFilter) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(to: QueueFilter) => void"
             }
           }
         },
@@ -228,9 +293,9 @@
             }
           }
         },
-        "standing": {
-          "name": "standing",
-          "description": "Drawn under the counts: the Overview's notices and one line on the languages.",
+        "notices": {
+          "name": "notices",
+          "description": "What stops work on the project, drawn above the rest (OverviewNotices).",
           "type": {
             "required": false,
             "name": "other",
