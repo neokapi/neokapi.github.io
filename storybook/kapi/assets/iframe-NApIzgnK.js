@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-DAbGGu4_.js";e();
