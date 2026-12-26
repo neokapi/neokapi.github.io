@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-DrI35A4S.js";import{n as r,t as i}from"./AddMemberDialog-BR_lyBT_.js";var a,o,s,c;function l(){return(l=e((()=>{n(),r(),t(),{fn:a}=__STORYBOOK_MODULE_TEST__,o={title:`Ctrl/AddMemberDialog`,component:i,parameters:{layout:`fullscreen`},args:{onOpenChange:a(),workspaceId:`ws_acme`}},s={args:{open:!0}},c=[`Open`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  args: { open: true },
+}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Open,c as __namedExportsOrder,o as default};
