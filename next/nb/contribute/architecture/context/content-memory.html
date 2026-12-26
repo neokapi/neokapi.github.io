@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Content memory | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/context/content-memory"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Content memory | neokapi"><meta data-rh="true" name="description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup. An automatic run reuses an approved translation only for an exact match or a cosmetic edit. A substantive change goes to the AI with the block&#x27;s own prior version, when the governance is unchanged. Fuzzy search is for a person. The memory is state in the project&#x27;s store."><meta data-rh="true" property="og:description" content="Architecture decision: the content memory stores multilingual entries as Run sequences with inline markup. An automatic run reuses an approved translation only for an exact match or a cosmetic edit. A substantive change goes to the AI with the block&#x27;s own prior version, when the governance is unchanged. Fuzzy search is for a person. The memory is state in the project&#x27;s store."><meta data-rh="true" name="keywords" content="content memory,runs,multilingual,matching keys,cosmetic edit,prior version,version chain,governed reuse,recycle,TMX,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/context/content-memory"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/context/content-memory" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/context/content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/context/content-memory" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/context/content-memory" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Content memory","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/content-memory"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9641cf4d.css">
-<script src="/next/nb/assets/js/runtime~main.ade98d63.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.0b4b66e9.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.87846d4d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.1e33ce95.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -60,30 +60,30 @@ the target was made (the target&#x27;s origin kind: <code>human</code>, <code>ag
 <code>mt</code> or <code>ai</code>) and the path of the file the block sat in. An approval records
 both, so the memory keeps them after the block itself is deleted.</p>
 <p>An entry can hold several languages, and texts approved with the same pair share
-its entry, in several projects or in one. So an origin says what it stands for:
-the language, the project, the text and its point. Each language keeps the
+its entry, in several projects or in one. So each origin records what it belongs
+to: the language, the project, the text and its point. Each language keeps the
 governing context it was approved under when another one is approved again. Each
 text keeps its own approval when the pair is rejected on another, and the entry
-goes with the last approval. An origin that names no language, no project or no
-text counts only where one alone can have written it.</p>
+goes with the last approval. An origin without a language, a project or a text
+counts only where one alone can have written it.</p>
 <p>An entry also has a review history: every approval and rejection of the pair,
 with who decided, when, the note and the reason codes, the block and its file.
 The history is filed under the entry id and is never removed with the entry, so a
-rejection that evicts a pair leaves the record of who rejected it. Each
-decision is bound to the content of the pair it judged, and an entry shows
+rejection that evicts a pair leaves the record of who rejected it. Each decision
+is bound to the content of the pair at that time, and an entry shows
 only the decisions about the pair it holds now. Only the server&#x27;s review path
 records a decision as its own; a decision carried in by a bundle or a push is
-kept marked as imported, with the decider it claims, and one that names
-another pair than the one written is dropped. A decision delivered
+kept marked as imported, with the decider that the bundle or push gives, and one
+about another pair than the one written is dropped. A decision delivered
 twice is recorded once. The server records a verdict as its decision ledger
 holds it: the time is the one the server stamped on the verdict, and a push
 that sends again a verdict the ledger already holds changes none of the
 ledger&#x27;s attribution (decider, time, note, reasons, agent host, governing
 context) and adds no history. Reading one entry, or every entry for an
 export, returns its history; a lookup does not. One
-translation is one entry. Each path that learns it adds an origin to that entry instead of a
-second entry. Locales are stored in canonical BCP-47 form, so <code>nb_NO</code> and
-<code>nb-NO</code> find the same row.</p>
+translation is one entry. Each path that stores it again adds an origin to that
+entry instead of a second entry. Locales are stored in canonical BCP-47 form, so
+<code>nb_NO</code> and <code>nb-NO</code> find the same row.</p>
 <p>The field list, the copy semantics and the entry-id schemes are in the
 <a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#the-entry">matching note</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="derived-matching-keys">Derived matching keys<a href="#derived-matching-keys" class="hash-link" aria-label="Direkte lenke til Derived matching keys" title="Direkte lenke til Derived matching keys" translate="no">​</a></h3>
@@ -136,7 +136,7 @@ saved again with other numbers for its links. The words are the translation&#x27
 and the codes are the file&#x27;s.</p>
 <p>An entry pairs each source with a translation that has the same links, except
 one a person changed for the language. A project&#x27;s memory holds one entry for a
-source text at a point, with the links of one of the texts that say it. The
+source text at a point, with the links of one of the texts with those words. The
 server&#x27;s memory holds one entry for each pair a person approved, and two pairs
 with the same words and other links are two entries.</p>
 <p>Three guards apply to every fill. A target whose inline codes do not balance
@@ -165,12 +165,13 @@ the entry nearest the caller&#x27;s point wins. Nearness is a prefix comparison
 down that ladder. An entry with no point (a seed or an import) sits at the
 project default, which is farthest from every point that includes a profile.
 A source translated the same way everywhere stays one entry with no point.</p>
-<p>The memory answers for a text wherever it occurs, so it can&#x27;t tell two files of
-one collection apart. A run therefore asks it only for a text that has no
-approved translation in its own file. An approved one stays as the file holds it,
-with its codes and plural forms, as long as its approval fits the source and the
-wording there and it breaks no term rule. A text that a reviewer rejected, or that
-a person asked to have drafted again, goes to the drafter.</p>
+<p>The memory returns the same match for a text wherever the text occurs, so it
+can&#x27;t distinguish two files of one collection. A run therefore looks up only a
+text that has no approved translation in its own file. An approved one stays as
+the file holds it, with its codes and plural forms, as long as its approval fits
+the source and the wording there and it breaks no term rule. A text that a
+reviewer rejected, or that a person asked to have drafted again, goes to the
+drafter.</p>
 <p>Two rules keep the outcome reproducible:</p>
 <ul>
 <li class=""><strong>The translation&#x27;s own text breaks a tie.</strong> The smallest byte sequence
@@ -187,18 +188,18 @@ once per binding group, so a recycle lookup uses its group&#x27;s point
 (<a class="" href="/next/nb/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="version-chains-and-governed-reuse">Version chains and the prior version<a href="#version-chains-and-governed-reuse" class="hash-link" aria-label="Direkte lenke til Version chains and the prior version" title="Direkte lenke til Version chains and the prior version" translate="no">​</a></h3>
 <p>When a block&#x27;s source is rewritten, a new entry is written beside the old one,
-because the key is the text. What says that the two entries are successive
-translations of one block depends on what a block is known by:</p>
+because the key is the text. How kapi finds that the two entries are successive
+translations of one block depends on how the block is identified:</p>
 <ul>
 <li class=""><strong>In a project on disk</strong>, a block has a name in its file. Another file has a
 block of the same name, and in many formats a text takes another name when one
-is added above it. So the project&#x27;s own record says what a text said before:
-the decision on a translation, or the write that left it. Each names the
-document and the source the translation was made from. The memory has the words.
-An entry counts only when it holds the source and the translation that the
-record names. A new text has no prior version, and a text that moves keeps its
-own. Where the record cannot say which of several texts a translation belonged
-to, there is none.</li>
+is added above it. So the earlier version of a text comes from the project&#x27;s
+own record: the decision on a translation, or the write that left it. Each
+record has the document and the source the translation was made from. The
+memory has the words. An entry counts only when it holds the source and the
+translation of that record. A new text has no prior version, and a text that
+moves keeps its own. Where the record does not show which of several texts a
+translation belonged to, there is none.</li>
 <li class=""><strong>On a server</strong>, a block has a history key, which stays the same when an edit
 rewrites the source or a reorder moves it. The entry&#x27;s unit holds that key.</li>
 </ul>
@@ -209,42 +210,42 @@ projects share a memory, a chain is one project&#x27;s: two projects that hold t
 same file can give its blocks the same history key, and what the one approved is
 no history of the other. A match can come from any project. An earlier version
 comes from the block&#x27;s own. A text approved with a pair another text brought in
-finds that pair in its own chain, at its own point. A chain can also be asked for one language. Its
-newest version is then the newest one in that language, whatever another
-language approved after it.</p>
+finds that pair in its own chain, at its own point. A chain can also be read for
+one language. Its newest version is then the newest one in that language,
+whatever another language approved after it.</p>
 <p>A chain is not a matcher. A lookup ranks candidates. A chain returns the
 block&#x27;s earlier text and has no score.</p>
 <p>The provider returns the last translation of a block in the target language,
 with the source it was made from. It returns it only when
 that translation&#x27;s context fingerprint equals the current one. An empty
 fingerprint on either side returns nothing. The check is inside the lookup,
-because callers can forget a check that each of them must apply. That failure is silent: wording approved
-under superseded rules steers a translation that looks fresh. The source and
-target are returned as a pair, because a target without its source cannot be
-read as an edit.</p>
+because a caller could omit a check that each of them must apply. That failure
+is silent: wording approved under superseded rules steers a translation that
+looks fresh. The source and target are returned as a pair, because a target
+without its source cannot be read as an edit.</p>
 <p>The translate tool sends the prior version under <code>reuse: prior</code>, its default.
 <code>reuse: none</code> sends nothing, which suits a run that re-translates after a
 voice change. The reference is per block. It is sent beside the block in a
 batch, never in the shared preamble. It is part of the prompt&#x27;s context
 digest, so a cached translation is not served after the chain changes.</p>
 <p>The record absorber (<a class="" href="/next/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>)
-writes the unit and the fingerprint when it learns a committed target. It
-reads the fingerprint from the target&#x27;s own stamp or from the decision record.
-A server approval that promotes a translation into the memory writes the same
-two fields, and on its origin the target&#x27;s origin kind and the item path. A
-pushed approval promotes only when the platform&#x27;s review gate accepted it,
-and its origin names the authenticated pusher. An approval the gate refused
-moves no wording into the memory. The memory follows the decisions record as
-it stands after the write, and an approval promotes only for the source it
-was given for: one re-sent after the source changed promotes nothing. Each
-edition&#x27;s approval holds its own origin on the pair, so rejecting one edition
-of a language leaves another edition&#x27;s approval of the same wording in place, and
-rejecting a pair in one project leaves another project&#x27;s approval of it. The
-<code>.kmb</code> bundle contains <code>point</code>, <code>unit</code>, everything each origin records, and the
-entry&#x27;s review history, so a seed keeps its chain and its provenance on a round
-trip. A server approval or rejection whose
-revision matches the stored translation appends to the history. Entries approved
-before chains existed belong to no chain.</p>
+writes the unit and the fingerprint when it adds a committed target to the
+memory. It reads the fingerprint from the target&#x27;s own stamp or from the
+decision record. A server approval that promotes a translation into the memory
+writes the same two fields, and on its origin the target&#x27;s origin kind and the
+item path. A pushed approval promotes only when the platform&#x27;s review gate
+accepted it, and its origin records the authenticated pusher. An approval that
+the gate rejected moves no wording into the memory. The memory follows the
+decisions record as it stands after the write, and an approval promotes only for
+the source it was given for: one re-sent after the source changed promotes
+nothing. Each edition&#x27;s approval holds its own origin on the pair, so rejecting
+one edition of a language leaves another edition&#x27;s approval of the same wording
+in place, and rejecting a pair in one project leaves another project&#x27;s approval
+of it. The <code>.kmb</code> bundle contains <code>point</code>, <code>unit</code>, everything each origin
+records, and the entry&#x27;s review history, so a seed keeps its chain and its
+provenance on a round trip. A server approval or rejection whose revision
+matches the stored translation appends to the history. Entries approved before
+chains existed belong to no chain.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="one-interface-for-producers">One interface for producers<a href="#one-interface-for-producers" class="hash-link" aria-label="Direkte lenke til One interface for producers" title="Direkte lenke til One interface for producers" translate="no">​</a></h3>
 <p>The <code>Provider</code> interface is the full set of operations a producer can perform
 on a content memory. It has two methods. The lookup returns what is approved
@@ -262,10 +263,11 @@ generalized and structural keys need. A segment lookup uses one segment of a
 segmentation overlay as its key
 (<a class="" href="/next/nb/contribute/architecture/multilingual/bilingual-interop">Bilingual format interop</a>). A text
 lookup uses flattened text, for entries that a block lookup cannot reach. A
-lookup can be limited to the entries of no project and of the projects it
-names. A memory that several projects share then answers a person from the
-projects they may read. The interface is in the
-<a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#the-lookup-interface">matching note</a>.</p>
+lookup can be limited to a list of projects. It then returns the entries of
+those projects and the entries of no project. In a memory that several projects
+share, a person therefore gets matches only from the projects they may read. The
+interface is in the <a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm#the-lookup-interface">matching
+note</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="fuzzy-search-is-for-a-person">Fuzzy search<a href="#fuzzy-search-is-for-a-person" class="hash-link" aria-label="Direkte lenke til Fuzzy search" title="Direkte lenke til Fuzzy search" translate="no">​</a></h3>
 <p>Similarity search is still available to a person: <code>kapi memory lookup</code>,
 <code>kapi memory search</code>, and the memory panels of the interfaces. It scores
@@ -281,11 +283,11 @@ is adapted only where the stored target contains it unambiguously: as its
 placeholder run, or as the single whole-word occurrence of its value. The
 recycle step applies the adaptations, so the filled target contains the
 block&#x27;s own values.</p>
-<p>An answer that would still name what the other text names is no answer: it
-fills no target. This holds where the stored target gives a name in an
-inflected form, gives it more than once in its text, or belongs to an entry
-that records no names. Review and the ready-made fixes are stricter. They
-offer a stored translation only when both texts name the same things.</p>
+<p>A match whose result would still contain a name from the other text fills no
+target. This holds where the stored target gives a name in an inflected form,
+gives it more than once in its text, or belongs to an entry that records no
+names. Review and the ready-made fixes are stricter. They offer a stored
+translation only when both texts contain the same names.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-memory-is-state-not-source">Memory as state<a href="#the-memory-is-state-not-source" class="hash-link" aria-label="Direkte lenke til Memory as state" title="Direkte lenke til Memory as state" translate="no">​</a></h3>
 <p>The content memory is accumulated machine memory. It is not authored content.
 The terms store (<a class="" href="/next/nb/contribute/architecture/context/terms">Terms</a>) keeps its decisions as source. The memory
@@ -355,6 +357,6 @@ and entity annotations.</li>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direkte lenke til Implementation notes" title="Direkte lenke til Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/nb/contribute/implementation/context/memory-matching-algorithm">Content memory matching algorithm</a>: the entry, the keys, the tiers, retrieval, absorption and TMX mapping.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/content-memory.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/context/terminology-data-model"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Terminology Data Model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/context/memory-matching-algorithm"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Content Memory Matching Algorithm</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#content-aware-multilingual-entries" class="table-of-contents__link toc-highlight">Content-aware, multilingual entries</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#automatic-reuse-exact-or-cosmetic-then-the-prior-version" class="table-of-contents__link toc-highlight">Automatic reuse: exact or cosmetic, then the prior version</a></li><li><a href="#where-an-answer-was-approved" class="table-of-contents__link toc-highlight">Approval points</a></li><li><a href="#version-chains-and-governed-reuse" class="table-of-contents__link toc-highlight">Version chains and the prior version</a></li><li><a href="#one-interface-for-producers" class="table-of-contents__link toc-highlight">One interface for producers</a></li><li><a href="#fuzzy-search-is-for-a-person" class="table-of-contents__link toc-highlight">Fuzzy search</a></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity adaptation</a></li><li><a href="#the-memory-is-state-not-source" class="table-of-contents__link toc-highlight">Memory as state</a></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#interchange" class="table-of-contents__link toc-highlight">Interchange</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/nb/contribute/implementation/context/memory-matching-algorithm">Content Memory Matching Algorithm</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:03 UTC · 7e1e7dd7</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/content-memory.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/context/terminology-data-model"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Terminology Data Model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/context/memory-matching-algorithm"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Content Memory Matching Algorithm</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#content-aware-multilingual-entries" class="table-of-contents__link toc-highlight">Content-aware, multilingual entries</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#automatic-reuse-exact-or-cosmetic-then-the-prior-version" class="table-of-contents__link toc-highlight">Automatic reuse: exact or cosmetic, then the prior version</a></li><li><a href="#where-an-answer-was-approved" class="table-of-contents__link toc-highlight">Approval points</a></li><li><a href="#version-chains-and-governed-reuse" class="table-of-contents__link toc-highlight">Version chains and the prior version</a></li><li><a href="#one-interface-for-producers" class="table-of-contents__link toc-highlight">One interface for producers</a></li><li><a href="#fuzzy-search-is-for-a-person" class="table-of-contents__link toc-highlight">Fuzzy search</a></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity adaptation</a></li><li><a href="#the-memory-is-state-not-source" class="table-of-contents__link toc-highlight">Memory as state</a></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#interchange" class="table-of-contents__link toc-highlight">Interchange</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/nb/contribute/implementation/context/memory-matching-algorithm">Content Memory Matching Algorithm</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:28 UTC · 1eb03574</div></div></div></footer></div>
 </body>
 </html>

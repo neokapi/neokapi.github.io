@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Checks | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/framework/checks"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Checks | neokapi"><meta data-rh="true" name="description" content="Checks are tests for AI output: read-only verifiers that inspect content against rules and return one machine-readable Report (verdict, score, located findings that fail or report) without modifying it. A content-first checkset (hygiene, length, patterns, voice) plus opt-in bilingual checks, all one family."><meta data-rh="true" property="og:description" content="Checks are tests for AI output: read-only verifiers that inspect content against rules and return one machine-readable Report (verdict, score, located findings that fail or report) without modifying it. A content-first checkset (hygiene, length, patterns, voice) plus opt-in bilingual checks, all one family."><meta data-rh="true" name="keywords" content="checks,content verification,tests for AI,findings,voice profile,terminology,gate,CI"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/framework/checks"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/framework/checks" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/framework/checks" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/framework/checks" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/framework/checks" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/framework/checks" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Checks","item":"https://neokapi.github.io/next/nb/framework/checks/"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9641cf4d.css">
-<script src="/next/nb/assets/js/runtime~main.ade98d63.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.0b4b66e9.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.87846d4d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.1e33ce95.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -48,20 +48,20 @@ compare a translated target against its source) are an opt-in: pass
 Each diagnostic carries a stable <code>rule</code> id, <code>fails</code> (true or false), a human
 <code>message</code>, an optional <code>suggestion</code>, a <code>location</code> (the block, plus a run-range
 when the checker pinpointed one), and <code>suggested: true</code> when a rule nobody has
-confirmed raised it. A finding whose rule names a replacement, such as a term
+confirmed raised it. A finding whose rule has a replacement, such as a term
 rule&#x27;s <code>replacement</code>, carries a <code>fix</code>: the <code>replace_text</code> operation of a
-<code>kapi.change/v1</code> change set that puts the replacement in place of the words the
-finding objects to, addressed to the block and naming the revision the check
-read. Each fix names its words by their place in the text the check read, so
+<code>kapi.change/v1</code> change set that puts the replacement in place of the flagged
+words. The operation is addressed to the block and contains the revision the
+check read. Each fix gives the place of its words in the text the check read, so
 the fixes for one block are sent as one operation, their edits together; a second
 operation on the same block would read the text the first one left. The command
 below applies every fix in a report. kapi rejects a fix whose block changed
 since the check as stale:</p>
 <div class="language-bash codeBlockContainer_RAxh theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_b1p4"><pre tabindex="0" class="prism-code language-bash codeBlock_wHi8 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_V5XO"><div class="token-line" style="color:#393A34"><span class="token plain">kapi check docs/guide.md </span><span class="token parameter variable" style="color:#36acaa">--json</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">\</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token operator" style="color:#393A34">|</span><span class="token plain"> jq </span><span class="token string" style="color:#e3116c">&#x27;{ops: [.findings[] | select(.fix) | .fix] | group_by(.at) | map(.[0] + {edits: [.[].edits[]]})}&#x27;</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">\</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token operator" style="color:#393A34">|</span><span class="token plain"> kapi apply -</span><br></div></code></pre></div></div>
-<p>A fix names its document by its path from the project root, so <code>kapi apply</code>
+<p>A fix contains the path of its document from the project root, so <code>kapi apply</code>
 finds it from any directory of the project. Two findings over the same words,
 such as a term and a longer term that contains it, make one operation with
-overlapping edits, which is refused as a whole; apply one of them and check
+overlapping edits, which kapi rejects as a whole; apply one of them and check
 again.</p>
 <p>Some findings carry no fix. A replacement is plain text, so a finding whose
 words have an inline code among them (a link, a bold span, a placeholder) has
@@ -97,12 +97,12 @@ made of it in <code>execution.analyzers[].canary</code>: <code>caught</code>, <c
 An analyzer that misses its canary has status <code>invalid</code>, and the run did not
 run, whatever else it reported. An analyzer whose configuration gives it nothing
 to catch, such as a voice profile with no deterministic rules, has status
-<code>did_not_run</code>; when the invocation asked for it by name, the run did not run
-either. A voice profile that contains comment limits and no term or pattern gives
+<code>did_not_run</code>; when you requested it by name, the run did not run either. A
+voice profile that contains comment limits and no term or pattern gives
 <code>voice.rules</code> no rule for a file&#x27;s comments, and the comment analyzers check
 them against those limits. <code>voice.rules</code> then has status <code>not_applicable</code>, with
-the reason, and never counts as a pass, so the comment analyzers decide the
-verdict. The same profile over content holding no comment did not run. A run
+the reason, and never counts as a pass, so the verdict depends on the comment
+analyzers. The same profile over content holding no comment did not run. A run
 that checked no content did not run. The top-level <code>did_not_run</code>
 field lists the reasons. <code>kapi check</code> exits <code>4</code> for this verdict, and
 <code>--no-fail</code> leaves that unchanged.</p>
@@ -115,7 +115,7 @@ other files such a file leaves the verdict and the exit code to them, so read
 the list before you rely on a pass:</p>
 <div class="language-json codeBlockContainer_RAxh theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_b1p4"><pre tabindex="0" class="prism-code language-json codeBlock_wHi8 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_V5XO"><div class="token-line" style="color:#393A34"><span class="token property" style="color:#36acaa">&quot;target&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;kind&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;file&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;file&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;4 files&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;blocks&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">12</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;no_content&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;path&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;revenue.pptx&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;properties&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">true</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;path&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;draft.md&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;empty&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">true</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"> </span><span class="token property" style="color:#36acaa">&quot;path&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;limits.json&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
 <p><code>empty</code> marks a file of no bytes, and <code>properties</code> a file whose properties were
-checked. The text output names the same files, each on a line that starts with
+checked. The text output lists the same files, each on a line that starts with
 <code>no content:</code>. A code file kapi reads for its comments is never listed. With
 <code>--ship</code>, each gate has its own list, under <code>coverage.no_content</code>, and one gate
 whose files all lack content makes the whole run exit <code>4</code>, also when the other
@@ -129,8 +129,8 @@ broken, and nothing this run reported can be trusted, including its findings.</l
 that touches no content block, or a file with no text kapi can read. For such
 a file, <code>did_not_run</code> gives its name: its content was not checked.</li>
 <li class=""><code>content_not_checked</code>: content in scope was not checked, such as a changed
-file whose blocks could not be located, an analyzer the invocation asked for
-with nothing to catch, or declared content in a format with no installed
+file whose blocks could not be located, an analyzer you requested by name with
+nothing to catch, or declared content in a format with no installed
 reader when the check read nothing else.</li>
 </ul>
 <p><code>execution.contexts</code> records the effective guidance for each checked input.
@@ -147,7 +147,7 @@ resolved at: the <code>profile</code> and <code>channel</code>, and <code>commen
 comments sit at. A file whose comments sit apart from its other content has one
 entry for each point. Each finding carries the <code>point</code> its block was checked at,
 and an analyzer that ran once for each point carries its point too.</p>
-<p>The optional <code>warnings</code> array names problems in the configuration a check ran
+<p>The optional <code>warnings</code> array lists problems in the configuration a check ran
 under, apart from the findings about content. Each entry has a stable <code>code</code>, a
 <code>message</code>, the <code>source</code> it came from (a profile file&#x27;s path, or <code>pack:&lt;name&gt;</code> or
 <code>store:&lt;name&gt;</code>) and, when the warning concerns one key, its dotted <code>key</code>. A run
@@ -163,13 +163,13 @@ rendered into the voice guide as written.</li>
 a channel or persona supplies its own style.</li>
 <li class=""><code>format.no_reader</code>: a file the project declares as content, in a format no
 installed reader handles, usually one a plugin supplies. <code>source</code> is the file,
-and the message names the plugin to install. A check over the project&#x27;s
+and the message includes the plugin to install. A check over the project&#x27;s
 content leaves the file out, checks the rest and prints the same warning on
 stderr. A check of a directory or a glob does the same for each file it
-finds, including a file no format claims, such as <code>go.mod</code>. A file named on
+finds, including a file no format matches, such as <code>go.mod</code>. A file named on
 the command line in such a format fails the check instead.</li>
 <li class=""><code>target.other_language</code>: a translated file in another language than the
-project asks for there, or a target without <code>{lang}</code> that several languages
+project sets for it, or a target without <code>{lang}</code> that several languages
 share. <code>source</code> is the source file. kapi neither counts nor writes that
 language of the file. The ship gate fails for it, and <code>kapi check --ship</code> then
 reports a finding in place of the warning. See
@@ -200,7 +200,7 @@ at all, and neither does a <code>check_text</code> draft with no <code>context_p
 project governed.</li>
 <li class=""><code>tool</code>: the <code>name</code>, <code>version</code> and <code>commit</code> of the build that ran the check.</li>
 <li class=""><code>plugins</code>: each plugin that served the run, with the <code>version</code> its manifest
-declares and a sorted <code>serves</code> list naming what it did, such as <code>format:pdf</code>,
+declares and a sorted <code>serves</code> list of what it did, such as <code>format:pdf</code>,
 <code>comments:python</code> or <code>analyzer:voice.similarity</code>. A run every part of which
 kapi handled itself carries no <code>plugins</code>.</li>
 <li class=""><code>analyzers</code>: coverage, one entry per analyzer, sorted by <code>id</code>. <code>ran</code> counts
@@ -213,10 +213,10 @@ status <code>invalid</code>, because what it reported cannot be read as a result
 from human-readable output. Every producer of a <code>kapi.check/v2</code> Report carries the
 record. <code>kapi check --ship</code> reports gates rather than a Report and carries the
 same record once, at the top level of its output, for the whole run: <code>analyzers</code>
-covers what every gate recorded, and <code>plugins</code> names every plugin any gate
+covers what every gate recorded, and <code>plugins</code> lists every plugin any gate
 reached. The ship gate is the form of the check that runs in CI, where a verdict
-is read later against a context that has changed since, so the record states which
-project, which revision and which build the gates were evaluated against.</p>
+is read later against a context that has changed since, so the record includes
+the project, the revision and the build the gates were evaluated against.</p>
 <p>For a project file, omit MCP <code>profile_file</code> and <code>profile_pack</code> to retain its
 applicable profile and channel. An explicit profile replaces that voice
 selection, while project terms still apply. Check the reported scope before
@@ -245,8 +245,8 @@ still contains it. An index with an unresolved merge conflict is rejected.
 with <code>-</code>. Named files narrow the scope.</p>
 <p><code>kapi check --diff-range A..B</code> checks the change between two commits, and
 <code>A...B</code> the change B made since its merge base with A, which is the form a pull
-request check uses (<code>origin/main...HEAD</code>). An empty side names <code>HEAD</code>, as it
-does to git. Each file is read from B and nothing from the working tree, so
+request check uses (<code>origin/main...HEAD</code>). An empty side means <code>HEAD</code>, as in
+git. Each file is read from B and nothing from the working tree, so
 untracked files and uncommitted edits never count, a finding&#x27;s lines are the
 lines in B, and the range checks the same from any checkout, including one
 at another commit.</p>
@@ -259,7 +259,7 @@ content when that <code>kapi.yaml</code> declares its path.
 <a class="" href="/next/nb/kapi/recipes/verify-content#check-changes-in-git">Check changes in git</a> has a
 pre-commit hook, a pull request check, a sweep for the commits that added
 findings and a <code>git bisect run</code> wrapper built on these flags.</p>
-<p>A diff names lines, and kapi widens each changed line to the content block it
+<p>A diff lists lines, and kapi widens each changed line to the content block it
 belongs to: a one-line edit inside a seven-line paragraph checks the whole
 paragraph. A finding&#x27;s <code>location.lines</code> gives the lines of its block, and a
 finding on a comment also gives <code>location.comment_sha256</code>, the SHA-256 of the
@@ -282,20 +282,20 @@ block the deletion only borders, kapi rebuilds the file as it was before the
 change from the diff, and drops the block from the scope when the earlier file
 holds the same block on the same lines: removing one key of a JSON catalog
 checks neither the key before it nor the key after it.</p>
-<p>The report&#x27;s <code>scope</code> lists every file the diff names with a status:</p>
+<p>The report&#x27;s <code>scope</code> lists every file in the diff with a status:</p>
 <ul>
 <li class=""><code>checked</code>, with the blocks checked and their lines;</li>
 <li class=""><code>untouched</code>, when the change touched no content block, as with markup, a
 rename or a mode change;</li>
-<li class=""><code>no_content</code>, <code>no_reader</code> or <code>deleted</code>, where the reason of a <code>no_reader</code>
-file the project declares in a plugin&#x27;s format names the plugin to install;</li>
+<li class=""><code>no_content</code>, <code>no_reader</code> or <code>deleted</code>, where the reason of a <code>no_reader</code> file
+the project declares in a plugin&#x27;s format includes the plugin to install;</li>
 <li class=""><code>out_of_scope</code>, for a file a project&#x27;s <code>kapi.yaml</code> does not declare as content, or
 one outside the files named;</li>
 <li class=""><code>did_not_run</code>, with the reason, for a changed file whose touched content
 cannot be located: a format that keeps no record of where its content sits, a
 binary change, or a change on lines where the file&#x27;s structure leaves a
-block&#x27;s position ambiguous. The reason names that block and the lines it could
-sit on. A change elsewhere in the same file is checked as usual, and the
+block&#x27;s position ambiguous. The reason includes that block and the lines it
+could sit on. A change elsewhere in the same file is checked as usual, and the
 touched blocks kapi can place are checked and listed either way.</li>
 </ul>
 <p>A <code>did_not_run</code> file leaves the whole check <code>did_not_run</code>, and so does a diff
@@ -378,7 +378,7 @@ finding agree.</p>
 <p><strong>Word rules</strong>: the forbidden, competitor and retired terms that govern the
 content, from the terms store, the rules established across the workspace, and
 a starter pack bound as the voice. They are one analyzer, <code>terms</code>, with rule id
-<code>terms.vocabulary</code>, and a finding from a pack or a workspace rule names its
+<code>terms.vocabulary</code>, and a finding from a pack or a workspace rule has its
 source in <code>metadata.from</code>.</p>
 </li>
 <li class="">
@@ -426,8 +426,8 @@ the <code>term-check</code> tool.</li>
 <li class=""><strong>Link targets</strong>: the <code>links.target</code> analyzer compares where the links and
 pictures of a translation lead with the ones of the source. A translation of
 one page that was used again on another page with the same words can still lead
-to the first page. That is a <code>links.wrong-address</code> finding, which names the
-right address and the file the other text stands in. It reports and never
+to the first page. That is a <code>links.wrong-address</code> finding, which includes the
+right address and the file that contains the other text. It reports and never
 fails. The other texts are those in the files of the run and those the
 <a class="" href="/next/nb/kapi/project-store">project store</a> holds, so a check of one file reads no
 other file. An address that no text with the same words has, such as a page in
@@ -447,7 +447,7 @@ a major one fail. Coverage tracks each reader&#x27;s own strictness. Validate so
 separately; reader validation cannot be combined with <code>--target</code>.</p>
 <p>A file the reader cannot parse at all is a <code>structure.unreadable</code> finding
 when the check found the file through the project, a directory, a glob or a
-diff. The finding fails the check and names the file and the parse error, and
+diff. The finding fails the check and shows the file and the parse error, and
 the check goes on to the other files. A file named on the command line that
 cannot be parsed ends the check with the error.</p>
 </blockquote>
@@ -473,6 +473,6 @@ for the edit loop and its release checks.</p>
 <li class=""><a class="" href="/next/nb/kapi/recipes/ship-gates-and-ci">Ship gates &amp; CI</a>: gate a pull request on a project&#x27;s bound checks with GitHub Actions.</li>
 <li class=""><a class="" href="/next/nb/framework/checks/rule-checks">Rule-based checks</a>: the full rule-based family.</li>
 <li class=""><a class="" href="/next/nb/reference/checks">Check reference</a>: every rule id and its fix.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/framework/checks/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/framework/prompts"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Prompts</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/framework/checks/rule-checks"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Rule-based checks</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#checks-are-tests-for-ai-output" class="table-of-contents__link toc-highlight">Checks are tests for AI output</a></li><li><a href="#the-report" class="table-of-contents__link toc-highlight">The Report</a><ul><li><a href="#what-the-run-was-evaluated-against" class="table-of-contents__link toc-highlight">What the run was evaluated against</a></li></ul></li><li><a href="#checking-a-change" class="table-of-contents__link toc-highlight">Checking a change</a></li><li><a href="#one-model-findings" class="table-of-contents__link toc-highlight">One model: findings</a><ul><li><a href="#what-fails" class="table-of-contents__link toc-highlight">What fails</a></li></ul></li><li><a href="#the-check-families" class="table-of-contents__link toc-highlight">The check families</a></li><li><a href="#composing-and-gating" class="table-of-contents__link toc-highlight">Composing and gating</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:03 UTC · 7e1e7dd7</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/framework/checks/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/framework/prompts"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Prompts</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/framework/checks/rule-checks"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Rule-based checks</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#checks-are-tests-for-ai-output" class="table-of-contents__link toc-highlight">Checks are tests for AI output</a></li><li><a href="#the-report" class="table-of-contents__link toc-highlight">The Report</a><ul><li><a href="#what-the-run-was-evaluated-against" class="table-of-contents__link toc-highlight">What the run was evaluated against</a></li></ul></li><li><a href="#checking-a-change" class="table-of-contents__link toc-highlight">Checking a change</a></li><li><a href="#one-model-findings" class="table-of-contents__link toc-highlight">One model: findings</a><ul><li><a href="#what-fails" class="table-of-contents__link toc-highlight">What fails</a></li></ul></li><li><a href="#the-check-families" class="table-of-contents__link toc-highlight">The check families</a></li><li><a href="#composing-and-gating" class="table-of-contents__link toc-highlight">Composing and gating</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:28 UTC · 1eb03574</div></div></div></footer></div>
 </body>
 </html>
