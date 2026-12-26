@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">The update loop on the server | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/architecture/server/server-convergence"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The update loop on the server | neokapi"><meta data-rh="true" name="description" content="Architecture decision: how kapi observes the update loop a server runs. kapi up dispatches to the server. The server starts or reuses one run per stream. A run emits one event protocol and ends up to date, parked, failed or canceled. The server reports each stream&#x27;s outstanding work and the reasons work is held, including AI gates that pause and release work automatically."><meta data-rh="true" property="og:description" content="Architecture decision: how kapi observes the update loop a server runs. kapi up dispatches to the server. The server starts or reuses one run per stream. A run emits one event protocol and ends up to date, parked, failed or canceled. The server reports each stream&#x27;s outstanding work and the reasons work is held, including AI gates that pause and release work automatically."><meta data-rh="true" name="keywords" content="update loop,kapi up,server run,run events,SSE,stall reason,needs work,held,needs person,ai_unavailable,needs_credits,quota_exceeded,provider_quota,needs_ai_key,drafting_off,recheck,prompt contract,redraft,remote server,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/architecture/server/server-convergence"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/server-convergence" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/server/server-convergence" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/server/server-convergence" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/server/server-convergence" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/server/server-convergence" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The update loop on the server","item":"https://neokapi.github.io/next/contribute/architecture/server/server-convergence"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.9641cf4d.css">
-<script src="/next/assets/js/runtime~main.200b3128.js" defer="defer"></script>
-<script src="/next/assets/js/main.8f9e5f35.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.25595a97.js" defer="defer"></script>
+<script src="/next/assets/js/main.bc6ad4f3.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -34,19 +34,20 @@ work waiting for a person, and held work with its reasons.</p>
 while it waits. The other is a stream state it can read at any time.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="where-kapi-up-runs">Where <code>kapi up</code> runs<a href="#where-kapi-up-runs" class="hash-link" aria-label="Direct link to where-kapi-up-runs" title="Direct link to where-kapi-up-runs" translate="no">​</a></h3>
-<p><code>host.App.ResolveUpVenue</code> decides whether <code>kapi up</code> runs locally or remotely,
-once, for every surface that offers the verb. The loop runs on the server when
+<p><code>host.App.ResolveUpVenue</code> determines whether <code>kapi up</code> runs locally or remotely,
+once, for every surface that has the command. The loop runs on the server when
 <code>kapi.yaml</code> binds a server, and locally when it binds none. The server half comes from an
 installed plugin that reads the project manifest&#x27;s server block. When no installed plugin
-does, the run fails. The error names the plugin and the version to install. A
-local run in its place would spend the developer&#x27;s provider and leave the
-server without the results. <code>kapi push</code> and <code>kapi pull</code> fail the same way, and
-<code>kapi status</code> reports the cause.</p>
+does, the run fails. The error message includes the plugin and the version to
+install. A local run in its place would spend the developer&#x27;s provider and leave
+the server without the results. <code>kapi push</code> and <code>kapi pull</code> fail the same way,
+and <code>kapi status</code> reports the cause.</p>
 <p>In a connected project, <code>--local</code> runs the loop on this machine and then
 pushes, so the server&#x27;s copy is current. Without a plugin that serves the
-project, <code>--local</code> still runs the loop, and a warning says that nothing is
-pushed. <code>--server</code> fails in a project that binds no server. A plan (<code>--plan</code>) never dispatches. The local plan over the working
-tree previews the server&#x27;s actions.</p>
+project, <code>--local</code> still runs the loop, and a warning states that nothing is
+pushed. <code>--server</code> fails in a project that binds no server. A plan (<code>--plan</code>)
+never dispatches. The local plan over the working tree previews the server&#x27;s
+actions.</p>
 <p>Both a server run and a <code>--local</code> one push, so <code>kapi up</code> fails before the first
 request in a connected project that enables a redaction policy
 (<a class="" href="/next/contribute/architecture/context/redaction#the-policy-and-its-readers">Redaction and clearance</a>).</p>
@@ -146,7 +147,7 @@ language whether it passed or is behind, and identifies the latest run.
 <code>kapi status</code> and <code>kapi up</code> print this as one line when the stream has
 outstanding work.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="gates-that-hold-work">Hold reasons<a href="#gates-that-hold-work" class="hash-link" aria-label="Direct link to Hold reasons" title="Direct link to Hold reasons" translate="no">​</a></h3>
-<table><thead><tr><th>Hold reason</th><th>Holds work when</th><th>Released when</th></tr></thead><tbody><tr><td><code>source_not_ready</code></td><td>the source is below the project&#x27;s <code>translate_after</code> level</td><td>the source settles, a word rule or the voice changes, or the level is lowered</td></tr><tr><td><code>ai_unavailable</code></td><td>the AI provider fails</td><td>the provider responds again</td></tr><tr><td><code>needs_credits</code></td><td>the workspace has no credits for the shared key</td><td>its balance changes</td></tr><tr><td><code>quota_exceeded</code></td><td>the workspace is over its AI limit</td><td>the limit resets or rises</td></tr><tr><td><code>provider_quota</code></td><td>the workspace&#x27;s own AI provider refuses because its quota is used up</td><td>the workspace changes its AI provider settings</td></tr><tr><td><code>needs_ai_key</code></td><td>the workspace&#x27;s own AI provider refuses its key, model or account</td><td>the workspace changes its AI provider settings</td></tr><tr><td><code>drafting_off</code></td><td>a preview stream&#x27;s work needs a draft (<a class="" href="/next/contribute/architecture/server/streams-and-previews#drafting-in-a-preview-stream">Streams and previews</a>)</td><td>a member turns drafting on</td></tr></tbody></table>
+<table><thead><tr><th>Hold reason</th><th>Holds work when</th><th>Released when</th></tr></thead><tbody><tr><td><code>source_not_ready</code></td><td>the source is below the project&#x27;s <code>translate_after</code> level</td><td>the source settles, a word rule or the voice changes, or the level is lowered</td></tr><tr><td><code>ai_unavailable</code></td><td>the AI provider fails</td><td>the provider responds again</td></tr><tr><td><code>needs_credits</code></td><td>the workspace has no credits for the shared key</td><td>its balance changes</td></tr><tr><td><code>quota_exceeded</code></td><td>the workspace is over its AI limit</td><td>the limit resets or rises</td></tr><tr><td><code>provider_quota</code></td><td>the workspace&#x27;s own AI provider rejects requests because its quota is used up</td><td>the workspace changes its AI provider settings</td></tr><tr><td><code>needs_ai_key</code></td><td>the workspace&#x27;s own AI provider rejects its key, model or account</td><td>the workspace changes its AI provider settings</td></tr><tr><td><code>drafting_off</code></td><td>a preview stream&#x27;s work needs a draft (<a class="" href="/next/contribute/architecture/server/streams-and-previews#drafting-in-a-preview-stream">Streams and previews</a>)</td><td>a member turns drafting on</td></tr></tbody></table>
 <p>When the AI provider fails during a run, the server holds the run&#x27;s remaining
 work with <code>ai_unavailable</code>. It cancels the jobs that had not started and parks
 the run. It then probes the provider. Once the provider responds, the server
@@ -154,11 +155,11 @@ releases held work one stream at a time. Each release opens a run or joins
 the stream&#x27;s active run. Work released after that run&#x27;s final read remains
 unread. With <code>on-push</code> the server can pick it up automatically. With <code>manual</code>
 the client can request another run if the stream is behind.</p>
-<p>During the outage the client sees a parked run with stall reason
+<p>During the outage the client receives a parked run with stall reason
 <code>ai_unavailable</code> and a stream held for the same reason.</p>
 <p>A job that fails on an account rather than on its item stops the run the same
-way. The worker records whose account refused and whether the refusal was a
-used-up quota, read from the provider&#x27;s typed error and never from its text.
+way. The worker records whose account failed and whether the cause was a used-up
+quota, read from the provider&#x27;s typed error and never from its text.
 The platform&#x27;s own key gives <code>ai_unavailable</code>. The workspace&#x27;s own provider
 gives <code>provider_quota</code> for a quota and <code>needs_ai_key</code> otherwise. The
 workspace&#x27;s usage limit and credits give <code>quota_exceeded</code> and
@@ -166,12 +167,12 @@ workspace&#x27;s usage limit and credits give <code>quota_exceeded</code> and
 the work is held until its release. The server returns
 503 with <code>Retry-After</code> to any request that needs the provider.</p>
 <p>Before work is held on an AI budget (<code>ai_unavailable</code>, <code>needs_credits</code>,
-<code>quota_exceeded</code> or <code>provider_quota</code>), content memory answers what it can.
-Only exact and cosmetic matches are used, as in every recycle. Recycling calls
-no provider, records no AI usage and is charged no credits. When a gate
-refuses drafting before any job is queued, the server queues recycle-only
-jobs for the refused items and waits for them. When a job is refused during
-a run, each job of the push has already recycled before its AI step. In both
+<code>quota_exceeded</code> or <code>provider_quota</code>), the server fills what it can from content
+memory. Only exact and cosmetic matches are used, as in every recycle. Recycling
+calls no provider, records no AI usage and is charged no credits. When a gate
+blocks drafting before any job is queued, the server queues recycle-only jobs
+for the blocked items and waits for them. When a job is blocked during a run,
+each job of the push has already recycled before its AI step. In both
 cases the server holds only the items content memory did not finish, so the
 held count is what still needs a draft. When content memory finishes every
 item, nothing is held and the run continues.</p>
@@ -179,30 +180,30 @@ item, nothing is held and the run continues.</p>
 a pull writes the translations the server has.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="governing-a-draft">What governs a draft<a href="#governing-a-draft" class="hash-link" aria-label="Direct link to What governs a draft" title="Direct link to What governs a draft" translate="no">​</a></h3>
 <p>A draft is written under the voice, the terms and the constraints in force where
-its item sits. A job drafts one item in one language, and reads them once, before
-it asks a model, into one value. The prompt, the wording taken from content
-memory, the check of the draft and the fingerprint recorded on it all come from
-that value, so none of them names a context that another did not have. A change
-to a term or a voice while a job drafts takes effect with the next job.</p>
+its item sits. A job drafts one item in one language, and reads them once,
+before it calls a model, into one value. The prompt, the wording taken from
+content memory, the check of the draft and the fingerprint recorded on it all
+come from that value, so none of them uses a context that another did not have.
+A change to a term or a voice while a job drafts takes effect with the next job.</p>
 <p>The value is complete, or the draft is not made:</p>
 <ul>
 <li class=""><strong>There is nothing to read.</strong> A project without terms, an item in no
-collection and a point with no voice are answers. The draft is made without
-them.</li>
-<li class=""><strong>It could not be read.</strong> The job stops before a model is asked, waits, and
-is tried again a bounded number of times. After the last attempt it says what
+collection and a point with no voice are valid results. The draft is made
+without them.</li>
+<li class=""><strong>It could not be read.</strong> The job stops before it calls a model, waits, and is
+tried again a bounded number of times. After the last attempt it reports what
 could not be read, and for which project. The translations already written
 stay. A person who asks for a translation in the editor reads the same
 sentence at once.</li>
 <li class=""><strong>It is bound and cannot be used.</strong> The workspace no longer holds the voice, a
 rule in it is invalid, or a point of the project manifest does not resolve.
-Another attempt would answer the same, so the draft is made without that part.
-The run says so once, in a log line that names the part and what puts it right,
-however many files and languages it drafts. The checks name a voice that is
-missing as well.</li>
+Another attempt would have the same result, so the draft is made without that
+part. The run reports this once, in a log line with the part and its remedy,
+however many files and languages it drafts. The checks also report a voice
+that is missing.</li>
 </ul>
-<p>Whoever shows or judges a translation keeps the last two apart as well: a voice
-that could not be read never counts as no voice.</p>
+<p>Every surface that shows a translation, and every check of one, keeps the last
+two apart as well: a voice that could not be read never counts as no voice.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="rechecks">Rechecks<a href="#rechecks" class="hash-link" aria-label="Direct link to Rechecks" title="Direct link to Rechecks" translate="no">​</a></h3>
 <p>A change to terms, a voice profile or a decision can change the check results
 for existing translations. The server marks those translations for a
@@ -210,13 +211,13 @@ for existing translations. The server marks those translations for a
 run checks every marked translation without AI.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="check-redrafts">Redrafts of failing translations<a href="#check-redrafts" class="hash-link" aria-label="Direct link to Redrafts of failing translations" title="Direct link to Redrafts of failing translations" translate="no">​</a></h3>
 <p>A run checks the translations of each fully translated language at their
-point. A translation that fails and that a model wrote is drafted once more,
-and the draft is told which check failed and what it found. A translation a
-person, an agent or the content memory wrote is never drafted again: it stays
-failing until a person reviews it. A check that only binding the voice again
-can fix is no reason to draft. Neither is a translation that is its source&#x27;s
-text: a model that returned the source once mostly returns it again, and a name
-or a number is its own translation.</p>
+point. A translation that fails and that a model wrote is drafted once more, and
+the prompt of that draft contains the failed check and its finding. A
+translation a person, an agent or the content memory wrote is never drafted
+again: it stays failing until a person reviews it. A check that only binding the
+voice again can fix is no reason to draft. Neither is a translation that is its
+source&#x27;s text: a model that returned the source once mostly returns it again,
+and a name or a number is its own translation.</p>
 <p>Each translation gets one redraft per revision of its source. The server
 records the redraft, by item, unit, language and source revision, before it
 drafts. A redraft that fails again waits for review, and the loop drafts that
@@ -259,6 +260,6 @@ unknown value and continues.</li>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/contribute/implementation/server/server-wire#convergence">The server protocol wire</a>: the estimate, run, event and stream-state routes.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/server-convergence.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/streams-and-previews"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Streams and previews</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/server/content-delivery"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Content delivery</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#where-kapi-up-runs" class="table-of-contents__link toc-highlight">Where <code>kapi up</code> runs</a></li><li><a href="#the-loop" class="table-of-contents__link toc-highlight">Server loop</a></li><li><a href="#a-run" class="table-of-contents__link toc-highlight">Runs</a></li><li><a href="#run-events" class="table-of-contents__link toc-highlight">Run events</a></li><li><a href="#stream-state" class="table-of-contents__link toc-highlight">Stream state</a></li><li><a href="#gates-that-hold-work" class="table-of-contents__link toc-highlight">Hold reasons</a></li><li><a href="#governing-a-draft" class="table-of-contents__link toc-highlight">What governs a draft</a></li><li><a href="#rechecks" class="table-of-contents__link toc-highlight">Rechecks</a></li><li><a href="#check-redrafts" class="table-of-contents__link toc-highlight">Redrafts of failing translations</a></li><li><a href="#prompt-contract" class="table-of-contents__link toc-highlight">Prompt contract changes</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/contribute/implementation/server/server-wire">The server protocol wire</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:23 UTC · 1eb03574</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/server-convergence.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/server/streams-and-previews"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Streams and previews</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/server/content-delivery"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Content delivery</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#where-kapi-up-runs" class="table-of-contents__link toc-highlight">Where <code>kapi up</code> runs</a></li><li><a href="#the-loop" class="table-of-contents__link toc-highlight">Server loop</a></li><li><a href="#a-run" class="table-of-contents__link toc-highlight">Runs</a></li><li><a href="#run-events" class="table-of-contents__link toc-highlight">Run events</a></li><li><a href="#stream-state" class="table-of-contents__link toc-highlight">Stream state</a></li><li><a href="#gates-that-hold-work" class="table-of-contents__link toc-highlight">Hold reasons</a></li><li><a href="#governing-a-draft" class="table-of-contents__link toc-highlight">What governs a draft</a></li><li><a href="#rechecks" class="table-of-contents__link toc-highlight">Rechecks</a></li><li><a href="#check-redrafts" class="table-of-contents__link toc-highlight">Redrafts of failing translations</a></li><li><a href="#prompt-contract" class="table-of-contents__link toc-highlight">Prompt contract changes</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/contribute/implementation/server/server-wire">The server protocol wire</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:51 UTC · a3214e10</div></div></div></footer></div>
 </body>
 </html>

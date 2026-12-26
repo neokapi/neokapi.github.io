@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Kapi Desktop | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Kapi Desktop | neokapi"><meta data-rh="true" name="description" content="Kapi Desktop uses the shared host runtime for project management, context review and content processing, with a Wails v3 backend and a React frontend."><meta data-rh="true" property="og:description" content="Kapi Desktop uses the shared host runtime for project management, context review and content processing, with a Wails v3 backend and a React frontend."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,Kapi Desktop,Wails,desktop app,module isolation,workspace,places,review,context operations,sharing,context backend,agent wiring,rules files,point map,governance,review,credential vault"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/architecture/surfaces/kapi-desktop" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/architecture/surfaces/kapi-desktop" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kapi Desktop","item":"https://neokapi.github.io/next/nb/contribute/architecture/surfaces/kapi-desktop"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.9641cf4d.css">
-<script src="/next/nb/assets/js/runtime~main.87846d4d.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.1e33ce95.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.5167364d.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.f13131f6.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -16,7 +16,7 @@
 <p>Kapi Desktop is a Wails v3 application at <code>apps/kapi-desktop/</code> (module
 <code>github.com/neokapi/neokapi/kapi-desktop</code>). Its rail has five places:</p>
 <ul>
-<li class=""><strong>Home</strong> says where things stand, and lists what was recorded.</li>
+<li class=""><strong>Home</strong> shows the current state, and lists what was recorded.</li>
 <li class=""><strong>Review</strong> is one list of what waits for a person: suggestions about how the
 project writes, source texts and translations.</li>
 <li class=""><strong>Content</strong> holds the documents, the languages and what the checks found.</li>
@@ -25,7 +25,7 @@ the rules, the voice profile and the content memory.</li>
 <li class=""><strong>Settings</strong> holds <code>kapi.yaml</code>, the assistants, the flows and where the
 context is shared.</li>
 </ul>
-<p>A row of tabs at the top of the window says which project the places are about.
+<p>A row of tabs at the top of the window shows which project the places are about.
 Several projects can be open at a time. The first tab, <strong>All projects</strong>, is
 always there. With it picked, Home covers the workspace:</p>
 <ul>
@@ -50,7 +50,7 @@ easier ways to do it:</p>
 <ul>
 <li class="">the whole resolved voice profile on one page, instead of a YAML file to read</li>
 <li class="">a map of where each collection is governed, instead of a <code>kapi.yaml</code> to trace</li>
-<li class="">a form generated from a tool&#x27;s JSON Schema, instead of a flag to remember</li>
+<li class="">a form generated from a tool&#x27;s JSON Schema, instead of a flag on a command</li>
 <li class="">a progress view, instead of a log tail</li>
 <li class="">a place to paste an API key that is not shell history</li>
 </ul>
@@ -151,8 +151,8 @@ the change and returns the current edition. The surface shows that text under
 again, with the editor&#x27;s current content, over that text.</p>
 <p>If an applicable rule fails on the wording a person saves, the change service
 rejects the change as <code>gate_failed</code> and returns the findings. The editor shows
-them under &quot;This wording fails a project rule&quot; and offers &quot;Save anyway&quot;. Save
-anyway sends the rejected change set again under <code>gate: report</code>. The edit
+them under &quot;This wording fails a project rule&quot;, with the button &quot;Save anyway&quot;.
+Save anyway sends the rejected change set again under <code>gate: report</code>. The edit
 lands with its findings, and its record lists them as overridden
 (<a class="" href="/next/nb/contribute/architecture/engine/the-change-contract">the change contract</a>). If the person
 changes the wording, the prompt closes, and the next save is checked again.
@@ -164,7 +164,7 @@ language, as <code>kapi apply</code> does. A PO catalog that contains its transl
 edited in place. The French of a catalog whose collection specifies a target
 lands in the target&#x27;s file (<code>po/fr.po</code>), never in the source catalog. When a
 check&#x27;s fix is sent again, it finds its words by the text the finding quotes.
-The app offers it only while those words are plain text in the current text.
+The app shows the fix only while those words are plain text in the current text.
 The Review page lists the edition&#x27;s recorded changes under its provenance,
 read from the block history through <code>History</code>. The provenance shows the
 person or the agent whose recorded change produced the current text.</p>
@@ -182,8 +182,8 @@ workspace has a rule</li>
 </ul>
 <p>The header shows the last segment of the workspace directory, with the full
 path in the tooltip.</p>
-<p><strong>Needs you</strong> answers one question: where does something wait for me? The
-number of a project is the number Review shows for its suggestions. Home does
+<p><strong>Needs you</strong> shows where something waits for the person. The number of a
+project is the number Review shows for its suggestions. Home does
 not count the translations that wait, because that means reading the files of
 every project; a project&#x27;s own Home counts them. A click opens the project&#x27;s tab
 in Review, on the suggestions.</p>
@@ -248,7 +248,8 @@ would delete the only record of where the checkout was. A project with no
 checkout on this machine opens as a <strong>context-only tab</strong>. It has no <code>kapi.yaml</code>
 and no files. Its terms and content memory are bound directly to the
 workspace&#x27;s context store as borrowed handles. Its places show the pages that
-read the context alone, and Content says in words why it is empty.</p>
+read the context alone, and Content shows a text with the reason why it is
+empty.</p>
 <p><code>Workspace.Forget</code> deletes the project registration, the checkout records and
 the context store after confirmation. The confirmation shows the database to
 delete and the checkout folders to keep. Closing a tab, deleting a checkout or
@@ -268,13 +269,13 @@ projects</strong>. <code>frontend/src/lib/places.ts</code> declares every place 
 rail, the tabs, the page view counts and the guided tours read that table. The
 session file records which projects were open and not which page, so no address
 is persisted.</p>
-<p>What a project has decides which tabs it shows. Without a target language,
+<p>The tabs of a project depend on what the project has. Without a target language,
 Review lists suggestions alone, and Content memory is hidden. <strong>Languages</strong> then
-offers the languages section of Settings in place. A context-only tab shows the
+shows the languages section of Settings in place. A context-only tab shows the
 pages that read no checkout.</p>
 <p>Review, Content and Context are about one project. With All projects picked,
-their entries stay usable, and the page asks the person to open a project and
-lists them. When one project is open, the entry opens that project&#x27;s place.
+their entries stay usable, and the page lists the projects with the request to
+open one. When one project is open, the entry opens that project&#x27;s place.
 Settings holds the app&#x27;s own settings while All projects is picked. The
 formats, with the presets saved for each, are a page there, because presets
 belong to the user and not to a project.</p>
@@ -289,7 +290,7 @@ at the text they are about. The page draws the document as a
 <a class="" href="/next/nb/contribute/architecture/surfaces/passages">passage</a> and lets the person fix, edit and decide a text at its
 place, each as a <a href="#every-edit-is-a-change-set" class="">change set</a>.</p>
 <ul>
-<li class=""><strong>An address names the place and the way back.</strong> It holds the document, the
+<li class=""><strong>An address contains the place and the way back.</strong> It holds the document, the
 text and its edition, and the page the way back leads to. It holds no words of
 a text.</li>
 <li class=""><strong>The counts of the other pages follow.</strong> After a change the backend checks the
@@ -303,8 +304,8 @@ document waits until the words are saved or dropped.</li>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-rail-and-the-overview">Home for one project<a href="#the-rail-and-the-overview" class="hash-link" aria-label="Direkte lenke til Home for one project" title="Direkte lenke til Home for one project" translate="no">​</a></h3>
 <p>A project opens on Home. A project that still needs setup, such as an empty
 folder or one that matches a preset, opens there too. Its empty files list leads
-to the setup page, which offers the setup and the preset.</p>
-<p>Home answers what the project needs from the person and what changed in it:</p>
+to the setup page, with the setup and the preset.</p>
+<p>Home shows what the project needs from the person and what changed in it:</p>
 <ul>
 <li class=""><strong>Needs you</strong> counts what Review lists, a row for each kind, with the
 languages of the translations. It is the <code>NeedsYou</code> block of
@@ -337,8 +338,8 @@ page match until a run under a filter that leaves out files or languages.</p>
 <a class="" href="/next/nb/contribute/architecture/surfaces/passages">passage</a>: the text around it in its
 document, with the marks a check records. A finding carries its address and the
 revision of the text the check read. When the text has changed since, or is gone,
-the page says so. A finding on a comment in code has no place in a document&#x27;s
-text, so the page quotes the comment and names its lines.</p>
+the page shows this. A finding on a comment in code has no place in a document&#x27;s
+text, so the page quotes the comment and gives its line numbers.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="content-and-the-point-map">Files and the point map<a href="#content-and-the-point-map" class="hash-link" aria-label="Direkte lenke til Files and the point map" title="Direkte lenke til Files and the point map" translate="no">​</a></h3>
 <p><strong>Files</strong>, under Settings, shows the project&#x27;s <strong>standing</strong>, in
 the two-axis shape that <code>kapi status</code> prints. Content is on one row and
@@ -399,8 +400,8 @@ Terms, Rules, Voice and Content memory. Suggestions, Activity, Assistants and
 Sharing read the same context from Review, Home and Settings.
 <a class="" href="/next/nb/contribute/implementation/surfaces/kapi-desktop#pages-that-read-the-context">The Kapi Desktop note</a>
 describes what each shows and the bound calls that return its data.</p>
-<p>A page that does the work of a command names it at the end of the row of tabs,
-where a click copies it: <code>kapi rules</code>, <code>kapi context atlas</code>,
+<p>A page that does the work of a command shows that command at the end of the row
+of tabs, where a click copies it: <code>kapi rules</code>, <code>kapi context atlas</code>,
 <code>kapi context log</code>, <code>kapi context sync</code> and <code>kapi connect</code>.</p>
 <p>The voice page resolves every point <code>kapi.yaml</code> declares twice: as
 declared, and at the governance instant. If a binding&#x27;s window excluded the
@@ -514,20 +515,21 @@ and keys in both.</p>
 translations language by language, the ones with findings first. <code>kapi status --review</code> lists the texts in the same order.</li>
 <li class=""><strong>A person narrows the list and is in one place.</strong> The filters are the kind, one
 language, the translations with findings, and one collection. An address can
-name a kind (<code>review:suggestions</code>, <code>review:source</code>, <code>review:translations</code>), and
-a ship-gate cell or a run opens the list on its collection and language.</li>
-<li class=""><strong>A decision is about the words on screen.</strong> Approve and Reject name the
+contain a kind (<code>review:suggestions</code>, <code>review:source</code>, <code>review:translations</code>),
+and a ship-gate cell or a run opens the list on its collection and language.</li>
+<li class=""><strong>A decision is about the words on screen.</strong> Approve and Reject send the
 revision of the text as the pane shows it, and of the original beside it. When
 the files hold another of either by then, nothing is recorded. The pane shows
-the text as it stands and asks again. When the original changed, it shows the
-new one, and the person decides anew.</li>
+the text as it stands, and the person decides again. When the original
+changed, the pane also shows the new original.</li>
 <li class=""><strong>After an answer the next item is open.</strong> Later records nothing. The item
 comes back when the person opens Review again.</li>
 <li class=""><strong>The way back is kept.</strong> The filters and the item stay while the app runs, so
 the <a href="#the-page-of-a-document" class="">document</a> opened from an item leads back to it.</li>
-<li class=""><strong>Approving many asks first.</strong> <em>Approve all that pass</em> is there when the list
-shows translations alone. It takes the ones without findings, names how many
-it approves and how many stay, and checks each again as it approves it.</li>
+<li class=""><strong>Approving many needs a confirmation.</strong> <em>Approve all that pass</em> is there when
+the list shows translations alone. It takes the ones without findings, shows
+how many it approves and how many stay, and checks each again as it approves
+it.</li>
 </ul>
 <p>A text is shown in its document, as a <a class="" href="/next/nb/contribute/architecture/surfaces/passages">passage</a>, with what the
 checks found and what was approved before for the same words. When a server
@@ -561,7 +563,7 @@ the sentence that led to the suggestion. <strong>Open the document</strong> open
 <a href="#the-page-of-a-document" class="">document</a> at the text, and <strong>Back to Review</strong>
 returns to the same question. When the place of a suggestion is not known, the
 page shows the text that was quoted, the name of the file and the reason. The
-last line names who filed the suggestion.</p>
+last line shows who filed the suggestion.</p>
 <p><strong>Keep</strong> (<code>a</code>), <strong>Not a rule</strong> (<code>r</code>) and <strong>Later</strong> (<code>l</code>) answer the question.
 The option numbers select an option. <code>DecideRule(tabID, id, answer, form)</code>
 records the answer through <code>host.App.DecideRule</code>. It makes the same calls that
@@ -625,14 +627,14 @@ assistant&#x27;s own files. It plans no rules files, resolves no context and ope
 no store, so the page can be read on every workspace change.</p>
 <p>An assistant is connected when that run would leave each of its files
 unchanged and the project has its rules files (<code>host.HasRulesFiles</code>). If the
-files are in place and the rules files are missing, the row reads &quot;rules files
-missing&quot; and offers Connect. The Claude Code row reports the plugin&#x27;s check as
-on or pending. While it is pending, the row shows the two commands that
-<code>host.ClaudePluginCommands</code> returns. <code>ConnectAssistant</code> runs <code>ConnectHosts</code>
-for one assistant, as <code>kapi connect &lt;assistant&gt;</code> does. Before that, the
-desktop writes the <code>kapi.yaml</code> of a folder opened without one. So it writes the
-same files as the CLI: the rules files, the assistant&#x27;s MCP entry and its
-skill.</p>
+files are in place and the rules files are missing, the row reads &quot;Not
+connected: rules files missing&quot; and has the button Connect. The Claude Code row
+reports the plugin&#x27;s check as on or pending. While it is pending, the row shows
+the two commands that <code>host.ClaudePluginCommands</code> returns. <code>ConnectAssistant</code>
+runs <code>ConnectHosts</code> for one assistant, as <code>kapi connect &lt;assistant&gt;</code> does.
+Before that, the desktop writes the <code>kapi.yaml</code> of a folder opened without one.
+So it writes the same files as the CLI: the rules files, the assistant&#x27;s MCP
+entry and its skill.</p>
 <p>Claude Desktop reads one user-level file, <code>claude_desktop_config.json</code>, in its
 application-support directory. The host layer writes only inside a project,
 so the desktop backend writes that entry, through <code>ConnectAgentHost</code>. After
@@ -675,10 +677,10 @@ calls it when a project tab becomes active and after the file watcher reports
 a change. It returns without extracting while a run has the project, because
 <code>kapi up</code> extracts before each pass.</p>
 <p><strong>Languages</strong>, under Content, holds the hero: the button that runs the project,
-named after the work, and <strong>Plan…</strong>. Both appear only while the saved <code>kapi.yaml</code>
-declares a target language. <code>declaresTargetLanguages</code> in
+labelled with the work, and <strong>Plan…</strong>. Both appear only while the saved
+<code>kapi.yaml</code> declares a target language. <code>declaresTargetLanguages</code> in
 <code>frontend/src/lib/languages.ts</code> makes this check. Review also uses it to
-decide whether it lists translations. On a project without a target
+determine whether it lists translations. On a project without a target
 language, the runner shows no view of a run to the ship gates either.</p>
 <p>The app shows the cache only through its effect. While the cache catches
 up, the hero reads &quot;Reading the project&#x27;s files…&quot;. A failed read appears as an
@@ -756,7 +758,7 @@ call. Seeding is idempotent.
 lists what the seed records.</p>
 <p>A scaffolded sample records the revision it was written at in
 <code>.kapi/sample.json</code>. <code>sample.Revision</code> is the revision this build ships. For
-an older copy that still loads, the home offers the upgrade. An older copy
+an older copy that still loads, the home shows the upgrade. An older copy
 whose <code>kapi.yaml</code> this build rejects is refreshed when it is opened, from Try the
 sample or from the workspace home. The app keeps the old directory beside it
 as <code>&lt;name&gt; (backup rN)</code> and scaffolds the current sample in its place. For a
@@ -798,10 +800,9 @@ See
 <a class="" href="/next/nb/contribute/implementation/repo/docs-palette">Brand tokens and the documentation palette</a>.</p>
 <p>The desktop also uses <code>@neokapi/i18n-react</code>
 (<a class="" href="/next/nb/contribute/architecture/surfaces/i18n-runtime">the i18n runtime for React</a>) for its own interface
-languages. The desktop&#x27;s UI strings go through the same extraction and
-runtime that the framework offers to any React application. The
-target-language catalogs are build artefacts. They are regenerated and never
-written by hand.</p>
+languages. The desktop&#x27;s UI strings go through the same extraction and runtime
+that any React application can use. The target-language catalogs are build
+artefacts. They are regenerated and never written by hand.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="configuration-lives-in-two-roots">Configuration roots<a href="#configuration-lives-in-two-roots" class="hash-link" aria-label="Direkte lenke til Configuration roots" title="Direkte lenke til Configuration roots" translate="no">​</a></h3>
 <p>Provider configuration and installed plugins are under the kapi config home,
 shared with the CLI. <code>providers.json</code> is there, API keys are in the OS
@@ -823,8 +824,8 @@ form is generated from its JSON Schema
 the desktop with no desktop change beyond registration. Formats, plugins,
 providers, block stores, the context graph and the executor also come from the
 framework, and the desktop uses them directly without copies. A project that
-declares a different block store opens without the desktop needing to know
-which one. Resolution goes through the <code>BlockStore</code> interface in the project
+declares a different block store opens without a change in the desktop.
+Resolution goes through the <code>BlockStore</code> interface in the project
 machinery.</p>
 <p>The differences from the CLI are in presentation only: dynamic forms, event
 streaming, live progress and tabbed state. The desktop has no fork of
@@ -892,6 +893,6 @@ overwrites it.</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/surfaces/kapi-desktop">Kapi Desktop: implementation</a>: module layout, what Home reads, page addresses, the Overview regions, the pages that read the context, the map, the sample seed</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/repo/docs-palette">Brand tokens and the documentation palette</a>: the palette the desktop imports</li>
 <li class=""><a class="" href="/next/nb/contribute/implementation/repo/markdown-in-ui">Markdown in the UI</a>: the typeset primitive for markdown-bearing metadata</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/kapi-desktop.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/surfaces/browser-labs"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Browser labs and the learning player</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/repo/markdown-in-ui"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Markdown in the UI</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#stack-and-module-boundary" class="table-of-contents__link toc-highlight">Stack and module boundary</a></li><li><a href="#one-bound-service-many-open-projects" class="table-of-contents__link toc-highlight">One bound service for many open projects</a></li><li><a href="#every-edit-is-a-change-set" class="table-of-contents__link toc-highlight">Edits as change sets</a></li><li><a href="#the-app-opens-on-the-workspace" class="table-of-contents__link toc-highlight">Home for all projects</a></li><li><a href="#the-places" class="table-of-contents__link toc-highlight">Places and pages</a></li><li><a href="#the-page-of-a-document" class="table-of-contents__link toc-highlight">The page of a document</a></li><li><a href="#the-rail-and-the-overview" class="table-of-contents__link toc-highlight">Home for one project</a></li><li><a href="#content-and-the-point-map" class="table-of-contents__link toc-highlight">Files and the point map</a></li><li><a href="#conflicts" class="table-of-contents__link toc-highlight">Conflicts</a></li><li><a href="#the-context-hub" class="table-of-contents__link toc-highlight">Pages that read the context</a></li><li><a href="#exploring-the-context" class="table-of-contents__link toc-highlight">Exploring the context</a></li><li><a href="#the-feed-of-recorded-context-operations" class="table-of-contents__link toc-highlight">Feed of recorded context operations</a></li><li><a href="#review" class="table-of-contents__link toc-highlight">Review</a></li><li><a href="#decide" class="table-of-contents__link toc-highlight">Suggestions in Review</a></li><li><a href="#sharing-and-the-ladder-of-reach" class="table-of-contents__link toc-highlight">Sharing and the ladder of reach</a></li><li><a href="#connecting-an-assistant" class="table-of-contents__link toc-highlight">Connecting an assistant</a></li><li><a href="#governance-editing" class="table-of-contents__link toc-highlight">Governance editing</a></li><li><a href="#the-block-cache-follows-the-files" class="table-of-contents__link toc-highlight">Block cache sync</a></li><li><a href="#runs-go-through-the-up-venue" class="table-of-contents__link toc-highlight">Local or remote runs</a></li><li><a href="#tools-are-described-in-the-flow-editor-flows-run-through-the-runner" class="table-of-contents__link toc-highlight">Tools in the flow editor and flows in the runner</a></li><li><a href="#the-sample-project" class="table-of-contents__link toc-highlight">Sample project</a></li><li><a href="#three-faces-one-record" class="table-of-contents__link toc-highlight">Face parity record</a></li><li><a href="#the-frontend-consumes-the-workspace-packages" class="table-of-contents__link toc-highlight">Shared frontend packages</a></li><li><a href="#configuration-lives-in-two-roots" class="table-of-contents__link toc-highlight">Configuration roots</a></li><li><a href="#it-reuses-framework-primitives-rather-than-re-deriving-them" class="table-of-contents__link toc-highlight">Reuse of framework primitives</a></li><li><a href="#distribution" class="table-of-contents__link toc-highlight">Distribution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/nb/contribute/implementation/repo/markdown-in-ui">Markdown in the UI</a></li><li><a href="/next/nb/contribute/implementation/repo/docs-palette">Brand tokens and the documentation palette</a></li><li><a href="/next/nb/contribute/implementation/surfaces/kapi-desktop">Kapi Desktop: implementation</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:28 UTC · 1eb03574</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/kapi-desktop.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/implementation/surfaces/browser-labs"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Browser labs and the learning player</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/implementation/repo/markdown-in-ui"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Markdown in the UI</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#stack-and-module-boundary" class="table-of-contents__link toc-highlight">Stack and module boundary</a></li><li><a href="#one-bound-service-many-open-projects" class="table-of-contents__link toc-highlight">One bound service for many open projects</a></li><li><a href="#every-edit-is-a-change-set" class="table-of-contents__link toc-highlight">Edits as change sets</a></li><li><a href="#the-app-opens-on-the-workspace" class="table-of-contents__link toc-highlight">Home for all projects</a></li><li><a href="#the-places" class="table-of-contents__link toc-highlight">Places and pages</a></li><li><a href="#the-page-of-a-document" class="table-of-contents__link toc-highlight">The page of a document</a></li><li><a href="#the-rail-and-the-overview" class="table-of-contents__link toc-highlight">Home for one project</a></li><li><a href="#content-and-the-point-map" class="table-of-contents__link toc-highlight">Files and the point map</a></li><li><a href="#conflicts" class="table-of-contents__link toc-highlight">Conflicts</a></li><li><a href="#the-context-hub" class="table-of-contents__link toc-highlight">Pages that read the context</a></li><li><a href="#exploring-the-context" class="table-of-contents__link toc-highlight">Exploring the context</a></li><li><a href="#the-feed-of-recorded-context-operations" class="table-of-contents__link toc-highlight">Feed of recorded context operations</a></li><li><a href="#review" class="table-of-contents__link toc-highlight">Review</a></li><li><a href="#decide" class="table-of-contents__link toc-highlight">Suggestions in Review</a></li><li><a href="#sharing-and-the-ladder-of-reach" class="table-of-contents__link toc-highlight">Sharing and the ladder of reach</a></li><li><a href="#connecting-an-assistant" class="table-of-contents__link toc-highlight">Connecting an assistant</a></li><li><a href="#governance-editing" class="table-of-contents__link toc-highlight">Governance editing</a></li><li><a href="#the-block-cache-follows-the-files" class="table-of-contents__link toc-highlight">Block cache sync</a></li><li><a href="#runs-go-through-the-up-venue" class="table-of-contents__link toc-highlight">Local or remote runs</a></li><li><a href="#tools-are-described-in-the-flow-editor-flows-run-through-the-runner" class="table-of-contents__link toc-highlight">Tools in the flow editor and flows in the runner</a></li><li><a href="#the-sample-project" class="table-of-contents__link toc-highlight">Sample project</a></li><li><a href="#three-faces-one-record" class="table-of-contents__link toc-highlight">Face parity record</a></li><li><a href="#the-frontend-consumes-the-workspace-packages" class="table-of-contents__link toc-highlight">Shared frontend packages</a></li><li><a href="#configuration-lives-in-two-roots" class="table-of-contents__link toc-highlight">Configuration roots</a></li><li><a href="#it-reuses-framework-primitives-rather-than-re-deriving-them" class="table-of-contents__link toc-highlight">Reuse of framework primitives</a></li><li><a href="#distribution" class="table-of-contents__link toc-highlight">Distribution</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/next/nb/contribute/implementation/repo/markdown-in-ui">Markdown in the UI</a></li><li><a href="/next/nb/contribute/implementation/repo/docs-palette">Brand tokens and the documentation palette</a></li><li><a href="/next/nb/contribute/implementation/surfaces/kapi-desktop">Kapi Desktop: implementation</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 22:55 UTC · a3214e10</div></div></div></footer></div>
 </body>
 </html>
