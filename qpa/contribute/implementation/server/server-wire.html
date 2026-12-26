@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/implementation/server/server-wire" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/qpa/contribute/implementation/server/server-wire"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ | neokapi"><meta data-rh="true" name="description" content="Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹ ọṇ ṭḥẹ ḤṬṬP̣ ẉịṛẹ ḅẹṭẉẹẹṇ kapi&#x27;ṣ ṣẹṛṿẹṛ çḷịẹṇṭ (ḥọṣṭ/ṿẹṇụẹ/çḷịẹṇṭ, ḥọṣṭ/ṿẹṇụẹ/ạụṭḥ) ạṇḍ ạ ṣẹṛṿẹṛ: ṛọụṭẹ p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ, ṣịg̣ṇ-ịṇ, p̣ṛọj̣ẹçṭṣ ạṇḍ ẉọṛḳṣp̣ạçẹṣ, ṭḥẹ p̣ụṣḥ ạṇḍ p̣ụḷḷ ṛọụṭẹṣ ạṇḍ ṭḥẹịṛ ḅọḍịẹṣ, ṣṭṛẹạṃṣ, ṛụṇṣ ọf̣ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣, çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ, ṭḥẹ ṛẹạḍ ṿịẹẉṣ, ẹṛṛọṛ ḅọḍịẹṣ, ạṇḍ ṭḥẹ f̣ạḷḷḅạçḳṣ kapi ụṣẹṣ ẉịṭḥ ạṇ ọḷḍẹṛ ṣẹṛṿẹṛ."><meta data-rh="true" property="og:description" content="Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹ ọṇ ṭḥẹ ḤṬṬP̣ ẉịṛẹ ḅẹṭẉẹẹṇ kapi&#x27;ṣ ṣẹṛṿẹṛ çḷịẹṇṭ (ḥọṣṭ/ṿẹṇụẹ/çḷịẹṇṭ, ḥọṣṭ/ṿẹṇụẹ/ạụṭḥ) ạṇḍ ạ ṣẹṛṿẹṛ: ṛọụṭẹ p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ, ṣịg̣ṇ-ịṇ, p̣ṛọj̣ẹçṭṣ ạṇḍ ẉọṛḳṣp̣ạçẹṣ, ṭḥẹ p̣ụṣḥ ạṇḍ p̣ụḷḷ ṛọụṭẹṣ ạṇḍ ṭḥẹịṛ ḅọḍịẹṣ, ṣṭṛẹạṃṣ, ṛụṇṣ ọf̣ ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣, çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ, ṭḥẹ ṛẹạḍ ṿịẹẉṣ, ẹṛṛọṛ ḅọḍịẹṣ, ạṇḍ ṭḥẹ f̣ạḷḷḅạçḳṣ kapi ụṣẹṣ ẉịṭḥ ạṇ ọḷḍẹṛ ṣẹṛṿẹṛ."><meta data-rh="true" name="keywords" content="server protocol,wire,REST,host/venue/client,push init,push commit,upload grant,tree,ref,pull,streams,tags,update loop,runs,SSE,context objects,error envelope,implementation note"><link data-rh="true" rel="icon" href="/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/qpa/contribute/implementation/server/server-wire"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/implementation/server/server-wire" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ","item":"https://neokapi.github.io/qpa/contribute/architecture/server/server-protocol"},{"@type":"ListItem","position":2,"name":"Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ","item":"https://neokapi.github.io/qpa/contribute/implementation/server/server-wire"}]}</script><link rel="stylesheet" href="/qpa/assets/css/styles.947a7c26.css">
+<script src="/qpa/assets/js/runtime~main.b4e106b6.js" defer="defer"></script>
+<script src="/qpa/assets/js/main.839f3da1.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/qpa/img/logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/qpa/"><div class="navbar__logo"><img src="/qpa/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/qpa/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/qpa/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/qpa/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/qpa/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/qpa/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/qpa/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/implementation/server/server-wire" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/implementation/server/server-wire">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/implementation/server/server-wire">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qpa/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/qpa/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qpa/contribute/architecture/server/server-protocol"><span class="linkLabel_KJ0M">Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qpa/contribute/architecture/server/push-and-pull"><span class="linkLabel_KJ0M">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qpa/contribute/architecture/server/streams-and-previews"><span class="linkLabel_KJ0M">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qpa/contribute/architecture/server/server-convergence"><span class="linkLabel_KJ0M">Ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ọṇ ṭḥẹ ṣẹṛṿẹṛ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qpa/contribute/architecture/server/content-delivery"><span class="linkLabel_KJ0M">Çọṇṭẹṇṭ ḍẹḷịṿẹṛỵ</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qpa/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Server</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/qpa/contribute/architecture/server/server-protocol"><span>Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</h1></header>
+<p>Ịṃp̣ḷẹṃẹṇṭṣ <a class="" href="/qpa/contribute/architecture/server/server-protocol">ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</a>, <a class="" href="/qpa/contribute/architecture/server/push-and-pull">p̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</a>, <a class="" href="/qpa/contribute/architecture/server/streams-and-previews">ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</a> ạṇḍ <a class="" href="/qpa/contribute/architecture/server/server-convergence">ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ọṇ ṭḥẹ ṣẹṛṿẹṛ</a>.</p>
+<p>Ṭḥịṣ ṇọṭẹ ḷịṣṭṣ ẉḥạṭ ṭḥẹ ṣẹṛṿẹṛ çḷịẹṇṭ ịṇ <code>host/venue/client</code> ạṇḍ
+<code>host/venue/auth</code> ṣẹṇḍṣ ṭọ ạ ṣẹṛṿẹṛ ạṇḍ ẉḥạṭ ịṭ ṛẹạḍṣ ḅạçḳ, ạṭ f̣ịẹḷḍ ḷẹṿẹḷ. Ṭḥẹ
+Ģọ ṭỵp̣ẹṣ ḷịṣṭẹḍ ḥẹṛẹ ạṛẹ ṭḥẹ ṣọụṛçẹ ọf̣ ṭṛụṭḥ. Ẹṿẹṛỵ ḅọḍỵ ịṣ J̣ṢỌṆ ụṇḷẹṣṣ
+ṣṭạṭẹḍ ọṭḥẹṛẉịṣẹ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="base">Ḅạṣẹ, p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ<a href="#base" class="hash-link" aria-label="Direct link to Ḅạṣẹ, p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ" title="Direct link to Ḅạṣẹ, p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ" translate="no">​</a></h2>
+<p>Ẹṿẹṛỵ ṛọụṭẹ ịṣ ụṇḍẹṛ <code>&lt;server&gt;/api/v1</code>. Ạ p̣ṛọj̣ẹçṭ ṛọụṭẹ ḥạṣ ọṇẹ ọf̣ ṭẉọ
+p̣ṛẹf̣ịx̣ẹṣ:</p>
+<table><thead><tr><th>P̣ṛẹf̣ịx̣</th><th>Ụṣẹḍ f̣ọṛ</th><th>Ạụṭḥọṛịẓạṭịọṇ</th></tr></thead><tbody><tr><td><code>/api/v1/&lt;ws&gt;/&lt;project&gt;</code></td><td>ạ p̣ṛọj̣ẹçṭ ịṇ ạ ẉọṛḳṣp̣ạçẹ (<code>&lt;ws&gt;</code> ịṣ ṭḥẹ ẉọṛḳṣp̣ạçẹ ṣḷụg̣)</td><td><code>Authorization: Bearer &lt;access token or API token&gt;</code></td></tr><tr><td><code>/api/v1/projects/&lt;project&gt;</code></td><td>ạ p̣ṛọj̣ẹçṭ ịṇ ṇọ ẉọṛḳṣp̣ạçẹ, ọṛ ạ ṭọḳẹṇ ḥọḷḍẹṛ ẉịṭḥọụṭ ṭḥẹ ẉọṛḳṣp̣ạçẹ ṣḷụg̣</td><td><code>Authorization: ClaimToken &lt;claim token&gt;</code>, ọṛ ạ ḅẹạṛẹṛ ṭọḳẹṇ</td></tr></tbody></table>
+<p>Ḅẹḷọẉ, <code>&lt;P&gt;</code> ịṣ ṭḥẹ p̣ṛọj̣ẹçṭ p̣ṛẹf̣ịx̣ ạṇḍ <code>&lt;ref&gt;</code> ịṣ ṭḥẹ ṣṭṛẹạṃ ṇạṃẹ, p̣ạṭḥ-ẹṣçạp̣ẹḍ,
+<code>main</code> ḅỵ ḍẹf̣ạụḷṭ. Ṣỵṇç ṛọụṭẹṣ ạṛẹ ụṇḍẹṛ <code>&lt;P&gt;/sync/&lt;ref&gt;</code> ạṇḍ ạṣṣẹṭ ṛọụṭẹṣ ụṇḍẹṛ
+<code>&lt;P&gt;/assets/&lt;ref&gt;</code>. Ạ ṣṭṛẹạṃ ịṣ ạḷẉạỵṣ ạ p̣ạṭḥ ṣẹg̣ṃẹṇṭ. Ịṭ ịṣ ṇẹṿẹṛ ṣẹṇṭ ạṣ ạ ḥẹạḍẹṛ.</p>
+<p>Ẉḥẹṇ ạ ṛẹq̣ụẹṣṭ g̣ẹṭṣ ạ 401 ṛẹṣp̣ọṇṣẹ, kapi ṛẹf̣ṛẹṣḥẹṣ ṭḥẹ ṭọḳẹṇ ọṇçẹ (ṣẹẹ
+<a href="#sign-in" class="">Ṣịg̣ṇ-ịṇ</a>) ạṇḍ ṣẹṇḍṣ ṭḥẹ ṛẹq̣ụẹṣṭ ạg̣ạịṇ ẉịṭḥ ịṭṣ ḅọḍỵ. Ẉḥịḷẹ kapi ḥạṣ ạ
+ṭọḳẹṇ, ịṭ ṛẹj̣ẹçṭṣ ạ ṛẹḍịṛẹçṭ ṭọ ạṇọṭḥẹṛ ṣçḥẹṃẹ ọṛ ḥọṣṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="sign-in">Ṣịg̣ṇ-ịṇ<a href="#sign-in" class="hash-link" aria-label="Direct link to Ṣịg̣ṇ-ịṇ" title="Direct link to Ṣịg̣ṇ-ịṇ" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>/api/v1/auth/device/start</code></td><td>P̣ỌṢṬ, f̣ọṛṃ</td><td><code>client_id=kapi-cli</code> → <code>{device_code, user_code, verification_uri, expires_in, interval}</code> (ṚF̣Ç 8628)</td></tr><tr><td><code>/api/v1/auth/device/poll</code></td><td>P̣ỌṢṬ, f̣ọṛṃ</td><td><code>client_id</code>, <code>device_code</code>, <code>grant_type=urn:ietf:params:oauth:grant-type:device_code</code> → <code>{access_token, token_type, refresh_token, expires_in, id_token}</code>; <code>error</code> = <code>authorization_pending</code>, <code>slow_down</code> ọṛ <code>expired_token</code> ẉḥịḷẹ ṇọṭ ḍọṇẹ</td></tr><tr><td><code>/api/v1/auth/desktop/login</code></td><td>ĢẸṬ, ḅṛọẉṣẹṛ</td><td>q̣ụẹṛỵ <code>redirect_uri</code> (ḷọọp̣ḅạçḳ), <code>code_challenge</code>, <code>code_challenge_method=S256</code>, <code>state</code>, <code>response_mode=code</code>; ṭḥẹ ṣẹṛṿẹṛ ṛẹḍịṛẹçṭṣ ṭọ <code>redirect_uri</code> ẉịṭḥ <code>code</code> ạṇḍ <code>state</code>, ọṛ <code>error</code></td></tr><tr><td><code>/api/v1/auth/desktop/token</code></td><td>P̣ỌṢṬ</td><td><code>{code, code_verifier, redirect_uri}</code> → ṭḥẹ ṭọḳẹṇ ṛẹṣp̣ọṇṣẹ ạḅọṿẹ</td></tr><tr><td><code>/api/v1/auth/refresh</code></td><td>P̣ỌṢṬ</td><td><code>{refresh_token}</code> → <code>{access_token, refresh_token}</code>; ạṇỵ ṇọṇ-200 ẹṇḍṣ ṭḥẹ ṣịg̣ṇ-ịṇ</td></tr><tr><td><code>/api/v1/auth/me</code></td><td>ĢẸṬ</td><td><code>{id, email, name, avatar_url}</code></td></tr></tbody></table>
+<p>Ṭḥẹ ṛẹf̣ṛẹṣḥ ṭọḳẹṇ ịṣ ṣịṇg̣ḷẹ ụṣẹ. Ẉḥẹṇ ṣẹṿẹṛạḷ çọṇçụṛṛẹṇṭ ṛẹq̣ụẹṣṭṣ f̣ịṇḍ ạṇ
+ẹx̣p̣ịṛẹḍ ṭọḳẹṇ, kapi ṛẹf̣ṛẹṣḥẹṣ ọṇçẹ f̣ọṛ ạḷḷ ọf̣ ṭḥẹṃ. Ịṭ ṛẹṛẹạḍṣ ṭḥẹ ḳẹỵçḥạịṇ
+ḅẹf̣ọṛẹ ịṭ ṛẹf̣ṛẹṣḥẹṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="projects">P̣ṛọj̣ẹçṭṣ, ẉọṛḳṣp̣ạçẹṣ ạṇḍ ṭọḳẹṇṣ<a href="#projects" class="hash-link" aria-label="Direct link to P̣ṛọj̣ẹçṭṣ, ẉọṛḳṣp̣ạçẹṣ ạṇḍ ṭọḳẹṇṣ" title="Direct link to P̣ṛọj̣ẹçṭṣ, ẉọṛḳṣp̣ạçẹṣ ạṇḍ ṭọḳẹṇṣ" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>/api/v1/workspaces</code></td><td>ĢẸṬ</td><td><code>[{id, name, slug, type}]</code> ṭḥẹ çạḷḷẹṛ ṃạỵ ụṣẹ</td></tr><tr><td><code>/api/v1/workspaces</code></td><td>P̣ỌṢṬ</td><td><code>{name, slug}</code> → ạ ẉọṛḳṣp̣ạçẹ</td></tr><tr><td><code>/api/v1/join/&lt;invite code&gt;</code></td><td>P̣ỌṢṬ</td><td>j̣ọịṇṣ ạ ẉọṛḳṣp̣ạçẹ</td></tr><tr><td><code>/api/v1/projects/anonymous</code></td><td>P̣ỌṢṬ, ṇọ ạụṭḥ</td><td><code>{id?, context_key?, name, default_source_language, target_languages?, email?}</code> → <code>{project_id, context_key, claim_token}</code></td></tr><tr><td><code>/api/v1/&lt;ws&gt;/projects</code></td><td>P̣ỌṢṬ</td><td>ṭḥẹ ṣạṃẹ f̣ịẹḷḍṣ → <code>{id, workspace_slug, context_key}</code></td></tr><tr><td><code>/api/v1/projects/claim</code></td><td>P̣ỌṢṬ</td><td><code>{claim_token}</code> → <code>{project_id, workspace_slug}</code>; ṣẹẹ <a href="#claim" class="">Çḷạịṃịṇg̣ ạ p̣ṛọj̣ẹçṭ</a></td></tr><tr><td><code>/api/v1/projects/&lt;project&gt;</code></td><td>ĢẸṬ, ḌẸḶẸṬẸ</td><td><code>{id, name, default_source_language, target_languages, workspace_id}</code></td></tr><tr><td><code>&lt;P&gt;</code></td><td>ĢẸṬ</td><td><code>{id, name, default_source_language, target_languages, properties}</code></td></tr><tr><td><code>/api/v1/&lt;ws&gt;/&lt;project&gt;?view=summary</code></td><td>ĢẸṬ</td><td>çọṇṭạịṇṣ <code>context_key</code>, ṭḥẹ ḳẹỵ ṭḥẹ çḥẹçḳọụṭ ạḍọp̣ṭṣ</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/tokens</code></td><td>ĢẸṬ, P̣ỌṢṬ</td><td><code>{name, expire_days?, tool_name?}</code> → <code>{id, name, tool_name, token_prefix, token, scopes, expires_at, created_at}</code>; ṭḥẹ p̣ḷạịṇṭẹx̣ṭ ṭọḳẹṇ ịṣ ịṇ ṭḥẹ çṛẹạṭẹ ṛẹṣp̣ọṇṣẹ ọṇḷỵ</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/tokens/&lt;id&gt;</code></td><td>ḌẸḶẸṬẸ</td><td></td></tr></tbody></table>
+<p>Ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ạççẹp̣ṭṣ ṭḥẹ <code>id</code> ịṇ ạ p̣ṛọj̣ẹçṭ çṛẹạṭẹ ṛẹq̣ụẹṣṭ, ṭḥẹ ṇẹẉ p̣ṛọj̣ẹçṭ
+ḳẹẹp̣ṣ ịṭ. Ạ ṣịg̣ṇẹḍ-ịṇ ṛẹq̣ụẹṣṭ çạṇ ṛẹçọṿẹṛ ṭḥẹ çạḷḷẹṛ&#x27;ṣ p̣ṛọj̣ẹçṭ ịṇ ṭḥẹ ṣạṃẹ
+ẉọṛḳṣp̣ạçẹ. Ạṇọṇỵṃọụṣ çṛẹạṭịọṇ ẉịṭḥ ạṇ ẹx̣ịṣṭịṇg̣ ịḍ ṛẹṭụṛṇṣ ạ çọṇf̣ḷịçṭ.</p>
+<p>Ạṇ ạṇọṇỵṃọụṣ ṛẹṣp̣ọṇṣẹ ịṇçḷụḍẹṣ ạ <code>context_key</code>. Ṭḥẹ çḥẹçḳọụṭ ạḍọp̣ṭṣ ịṭ ạṇḍ
+ṣṭọṛẹṣ ṭḥẹ çḷạịṃ ṭọḳẹṇ ịṇ ịṭṣ ṣỵṇç ṣṭạṭẹ. Ṭḥẹ ḍịṛẹçṭ ỤṚḶ
+<code>&lt;server&gt;/projects/&lt;project&gt;</code> ḥạṣ ṇọ ẉọṛḳṣp̣ạçẹ f̣ọṛ ṭḥẹ çọṇṭẹx̣ṭ ọḅj̣ẹçṭ ṛọụṭẹṣ.
+Ṭḥẹ f̣ịṛṣṭ çọṇṇẹçṭịọṇ ṣḳịp̣ṣ ṭḥạṭ ṛẹạḍ. Ạf̣ṭẹṛ ạ ṣụççẹṣṣf̣ụḷ <code>kapi auth claim</code> ịṇ
+ṭḥẹ p̣ṛọj̣ẹçṭ, <code>kapi.yaml</code> p̣ọịṇṭṣ ṭọ <code>&lt;server&gt;/&lt;ws&gt;/&lt;project&gt;</code> ạṇḍ ṭḥẹ çḥẹçḳọụṭ
+çạṇ p̣ụḷḷ ṭḥẹ ḷọg̣ ọṇ ṭḥẹ ṇẹx̣ṭ ṣỵṇç.</p>
+<p><code>properties</code> çọṇṭạịṇṣ ṣẹṭṭịṇg̣ṣ ạ p̣ẹṛṣọṇ ṣẹṭṣ ọṇ ṭḥẹ ṣẹṛṿẹṛ, ṣụçḥ ạṣ
+<code>redraft_on_contract_change</code> (<code>venue.PropertyRedraftOnContractChange</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="claim">Çḷạịṃịṇg̣ ạ p̣ṛọj̣ẹçṭ<a href="#claim" class="hash-link" aria-label="Direct link to Çḷạịṃịṇg̣ ạ p̣ṛọj̣ẹçṭ" title="Direct link to Çḷạịṃịṇg̣ ạ p̣ṛọj̣ẹçṭ" translate="no">​</a></h3>
+<p>Ṭḥẹ p̣ṛọj̣ẹçṭ ạṇḍ ịṭṣ çḷạịṃ ṭọḳẹṇ ạṛẹ ịṇ ṭẉọ ṣṭọṛẹṣ, ṣọ ạ çḷạịṃ ṛụṇṣ ịṇ ṣṭẹp̣ṣ ṭḥạṭ
+çạṇ ẹạçḥ ḅẹ ṛẹp̣ẹạṭẹḍ:</p>
+<ol>
+<li class="">Ṛẹạḍ ṭḥẹ ṭọḳẹṇ, ạṇḍ ṭḥẹ p̣ẹṛṣọṇ&#x27;ṣ ọẉṇ ẉọṛḳṣp̣ạçẹ.</li>
+<li class="">Ṃọṿẹ ṭḥẹ p̣ṛọj̣ẹçṭ ṭḥẹṛẹ. Ṭḥẹ ẹḍịṭ ḥọḷḍṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṛọẉ, ṣọ ọf̣ ṭẉọ p̣ẹọp̣ḷẹ
+ẉịṭḥ ọṇẹ ṭọḳẹṇ ṭḥẹ f̣ịṛṣṭ g̣ẹṭṣ ṭḥẹ p̣ṛọj̣ẹçṭ.</li>
+<li class="">Ṛẹçọṛḍ ẉḥọ ṛẹḍẹẹṃẹḍ ṭḥẹ çḷạịṃ. Ṭḥạṭ p̣ẹṛṣọṇ çọṇṭịṇụẹṣ ṭḥẹ ẉṛịṭẹṛ ịḍṣ ṭḥẹ
+çḥẹçḳọụṭ p̣ụṣḥẹḍ ụṇḍẹṛ.</li>
+<li class="">Ạḍḍ ẉḥạṭ ạ p̣ṛọj̣ẹçṭ çṛẹạṭẹḍ ịṇ ạ ẉọṛḳṣp̣ạçẹ ḥạṣ: ṭḥẹ ḍẹf̣ạụḷṭ çọḷḷẹçṭịọṇ, ạṇḍ
+ṭḥẹ p̣ẹṛṣọṇ ạṣ ạ ṃẹṃḅẹṛ ẉḥọ çạṇ ṛẹṿịẹẉ.</li>
+<li class="">Ḍẹḷẹṭẹ ṭḥẹ ṭọḳẹṇ.</li>
+</ol>
+<p>Ạ ṣṭẹp̣ ṭḥạṭ f̣ạịḷṣ g̣ịṿẹṣ <code>project_claim_failed</code>, ạṇḍ ṭḥẹ ṇẹx̣ṭ ạṭṭẹṃp̣ṭ g̣ọẹṣ
+ṭḥṛọụg̣ḥ ṭḥẹ ṣṭẹp̣ṣ ạg̣ạịṇ. <code>Server.openClaim</code> ṛẹṣọḷṿẹṣ ṭḥẹ ṭọḳẹṇ f̣ọṛ ẹṿẹṛỵ ọṭḥẹṛ
+ṛẹq̣ụẹṣṭ. Ịṭ ṛẹf̣ụṣẹṣ ạ ṭọḳẹṇ ẉḥọṣẹ p̣ṛọj̣ẹçṭ ịṣ ịṇ ạ ẉọṛḳṣp̣ạçẹ, ṣọ ạ çḷạịṃ ṭḥạṭ
+ṣṭọp̣p̣ẹḍ ạf̣ṭẹṛ ṣṭẹp̣ 2 ḷẹạṿẹṣ ṇọṭḥịṇg̣ ọp̣ẹṇ.</p>
+<p><code>kapi auth claim</code> ṛẹạḍṣ ṭḥẹ ạṇṣẉẹṛ:</p>
+<table><thead><tr><th>Ạṇṣẉẹṛ</th><th>Ṣṭạṭụṣ</th><th>Ẉḥạṭ kapi ḍọẹṣ</th></tr></thead><tbody><tr><td><code>invalid claim token</code>, <code>claim token expired</code></td><td>400</td><td>ḷọọḳṣ f̣ọṛ ṭḥẹ p̣ṛọj̣ẹçṭ ịṇ ṭḥẹ p̣ẹṛṣọṇ&#x27;ṣ ẉọṛḳṣp̣ạçẹṣ ạṇḍ çọṇṇẹçṭṣ ṭḥẹ çḥẹçḳọụṭ ṭọ ịṭ, ọṛ ṣạỵṣ ḥọẉ ṭọ ṣṭạṛṭ ạg̣ạịṇ</td></tr><tr><td><code>project_claimed_by_another</code></td><td>409</td><td>ṣạỵṣ ṭọ ạṣḳ ṭḥẹ p̣ẹṛṣọṇ ẉḥọ çḷạịṃẹḍ ịṭ</td></tr><tr><td><code>no personal workspace found</code></td><td>400</td><td>p̣ṛịṇṭṣ ṭḥẹ ṣẹṇṭẹṇçẹ ọf̣ ṭḥẹ ạṇṣẉẹṛ</td></tr><tr><td><code>project_claim_failed</code></td><td>503</td><td>p̣ṛịṇṭṣ ṭḥẹ ṣẹṇṭẹṇçẹ ọf̣ ṭḥẹ ạṇṣẉẹṛ</td></tr></tbody></table>
+<p>Ṭḥẹ çḥẹçḳọụṭ ḳẹẹp̣ṣ ịṭṣ ṭọḳẹṇ ịṇ ẹṿẹṛỵ çạṣẹ ẹx̣çẹp̣ṭ ạ çḷạịṃ ṭḥạṭ ịṣ ḍọṇẹ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="tree-and-ref">Ṭḥẹ ṭṛẹẹ ạṇḍ ṭḥẹ ṛẹf̣<a href="#tree-and-ref" class="hash-link" aria-label="Direct link to Ṭḥẹ ṭṛẹẹ ạṇḍ ṭḥẹ ṛẹf̣" title="Direct link to Ṭḥẹ ṭṛẹẹ ạṇḍ ṭḥẹ ṛẹf̣" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/tree</code></td><td>GET, or POST with <code>{scope: [...], languages: [...]}</code></td><td><code>{ref, root_hash, languages, refused_languages, items: [{path, id, keys, content, record, context, ordered, decided, lacks}]}</code> (<code>client.TreeResponse</code>, <code>venue.TreeItem</code>)</td></tr><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/tree?overlay=1</code></td><td>ạṣ ạḅọṿẹ</td><td>ṭḥẹ p̣ṛẹṿịẹẉ ṭṛẹẹ: ṃạịṇ&#x27;ṣ ịṭẹṃṣ ẉịṭḥ ṭḥẹ p̣ṛẹṿịẹẉ ṣṭṛẹạṃ&#x27;ṣ ịṭẹṃṣ ọṿẹṛ ṭḥẹṃ</td></tr><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/ref</code></td><td>ĢẸṬ</td><td><code>{content, context, terms, decisions}</code> (<code>ref.Ref</code>)</td></tr></tbody></table>
+<p>The lists of an item have one entry for each block, in document order. <code>ordered</code>
+is true when the server knows the place of every block (<code>blocks.position</code>), and is
+left out otherwise. <code>decided</code> names the verdicts on each block in a form that is
+equal for blocks with the same verdicts, with an empty string for a block without
+one. It is left out when no block of the item has a verdict. The ETag covers the
+content, the order, the verdicts and the missing translations
+(<code>bowsync.TreeTag</code>).</p>
+<p><code>languages</code> in the request asks which blocks have no translation in each of them.
+The response repeats the languages it answers for. It names in
+<code>refused_languages</code> those the caller may not translate into. <code>lacks</code> maps a
+language to positions in <code>keys</code>, written as pairs: the first and the last
+position of each unbroken stretch. For example, <code>{&quot;nb&quot;: [0, 3, 7, 7]}</code> stands for
+the blocks 0 to 3 and 7. After 20,000 stretches, the server answers with one
+stretch per item and language, from the first such block to the last. That
+stretch can cover a block that has a translation, and the server compares again
+when it applies the push. An overlay has no translations of its own, so its tree
+answers for no language. A client sends no translations into a language the
+response does not name.</p>
+<p>A client that does not send or read these fields matches equal texts by their
+names alone.</p>
+<p>The scope is sent in the body because a long scope exceeds URL length limits.
+If the server returns 404 or 405 to the POST, kapi sends the scope as repeated
+<code>scope</code> query parameters.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="push">P̣ụṣḥ<a href="#push" class="hash-link" aria-label="Direct link to P̣ụṣḥ" title="Direct link to P̣ụṣḥ" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-init">Ịṇịṭ<a href="#push-init" class="hash-link" aria-label="Direct link to Ịṇịṭ" title="Direct link to Ịṇịṭ" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/init</code> ẉịṭḥ <code>client.PushInitRequest</code>:</p>
+<table><thead><tr><th>F̣ịẹḷḍ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>project_id</code>, <code>stream</code></td><td>ṭḥẹ ṭạṛg̣ẹṭ</td></tr><tr><td><code>item_hashes</code>, <code>root_hash</code></td><td>çḥạṇg̣ẹ ịṇḍịçạṭọṛṣ ọṿẹṛ ṭḥẹ çḥạṇg̣ẹḍ ṣụḅṣẹṭ, ṇẹṿẹṛ ạ ẉḥọḷẹ-p̣ṛọj̣ẹçṭ Ṃẹṛḳḷẹ ṛọọṭ</td></tr><tr><td><code>context_hash</code></td><td><code>venue.ContextHashOf</code> ṭḥẹ ḍẹçḷạṛẹḍ çọḷḷẹçṭịọṇṣ; ẹṃp̣ṭỵ ẉḥẹṇ ṭḥẹ p̣ụṣḥ ḍọẹṣ ṇọṭ ṛẹp̣ọṛṭ ṭḥẹṃ</td></tr><tr><td><code>collections</code></td><td>ṭḥẹ çọḷḷẹçṭịọṇ ṇạṃẹṣ <code>kapi.yaml</code> ḍẹçḷạṛẹṣ</td></tr><tr><td><code>content_model_epoch</code>, <code>allow_model_downgrade</code></td><td>ṭḥẹ p̣ṛọḍụçẹṛ&#x27;ṣ ẹp̣ọçḥ, ạṇḍ <code>--force</code></td></tr><tr><td><code>source_language</code></td><td>ṭḥẹ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ ạṭ ṭḥẹ ṭịṃẹ ṭḥẹ ṣọụṛçẹ ṛẹṿịṣịọṇṣ ẉẹṛẹ ṭạḳẹṇ</td></tr><tr><td><code>preview</code>, <code>origin</code></td><td>ạ p̣ṛẹṿịẹẉ p̣ụṣḥ ạṇḍ ịṭṣ ọṛịg̣ịṇ <code>{kind, ref}</code></td></tr></tbody></table>
+<p>Ṭḥẹ ṛẹṣp̣ọṇṣẹ, <code>client.PushInitResponse</code>:</p>
+<table><thead><tr><th>F̣ịẹḷḍ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>upload_id</code></td><td>ịḍẹṇṭịf̣ịẹṣ ṭḥẹ p̣ụṣḥ ịṇ ṭḥẹ ṛọụṭẹṣ ṭḥạṭ f̣ọḷḷọẉ</td></tr><tr><td><code>status</code></td><td><code>unchanged</code> ọṛ <code>diff_computed</code></td></tr><tr><td><code>context_changed</code></td><td>ṭḥẹ ḍẹçḷạṛẹḍ çọṇṭẹx̣ṭ ḍịf̣f̣ẹṛṣ f̣ṛọṃ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ</td></tr><tr><td><code>undeclared_collections</code></td><td><code>kapi.yaml</code>-ọẉṇẹḍ çọḷḷẹçṭịọṇṣ ṃịṣṣịṇg̣ f̣ṛọṃ ṭḥẹ p̣ụṣḥ; ṛẹp̣ọṛṭẹḍ ọṇḷỵ</td></tr><tr><td><code>transport</code></td><td><code>direct</code> (p̣ṛẹṣịg̣ṇẹḍ ụp̣ḷọạḍṣ) ọṛ <code>proxy</code> (ṭḥṛọụg̣ḥ ṭḥẹ ẠP̣Ị)</td></tr><tr><td><code>ref</code></td><td>ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ f̣ṛẹṣḥṇẹṣṣ ṛẹf̣; ṭḥẹ çọṃṃịṭ çḥẹçḳṣ ịṭ</td></tr><tr><td><code>parts</code></td><td>ṭḥẹ p̣ạṛṭṣ ạp̣p̣ḷịẹḍ ḅẹṣịḍẹ çọṇṭẹṇṭ: <code>terms</code>, <code>context_objects</code></td></tr></tbody></table>
+<p><code>changed_items</code>, <code>new_items</code>, <code>deleted_items</code> ạṇḍ <code>unchanged_item_count</code> ṃạỵ ḅẹ
+p̣ṛẹṣẹṇṭ. Ṭḥẹ çḷịẹṇṭ ṛẹạḍṣ ṇọṇẹ ọf̣ ṭḥẹṃ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-upload">Ụp̣ḷọạḍ<a href="#push-upload" class="hash-link" aria-label="Direct link to Ụp̣ḷọạḍ" title="Direct link to Ụp̣ḷọạḍ" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/uploads</code> ẉịṭḥ <code>{hashes: [...]}</code> ṛẹṭụṛṇṣ
+<code>{transport, urls: {hash: url}, have: [hash]}</code>. Ạ ḥạṣḥ ịṇ <code>have</code> ịṣ ṇọṭ ṣẹṇṭ
+ạg̣ạịṇ. Ạ ḥạṣḥ ịṇ <code>urls</code> ịṣ ṣẹṇṭ ẉịṭḥ <code>PUT &lt;url&gt;</code>, <code>Content-Type: application/octet-stream</code> ạṇḍ ṇọ ạụṭḥọṛịẓạṭịọṇ ḥẹạḍẹṛ. Ẉịṭḥ p̣ṛọx̣ỵ ṭṛạṇṣp̣ọṛṭ,
+ọṛ ẉḥẹṇ ṭḥẹ g̣ṛạṇṭ ṛọụṭẹ ịṣ ṃịṣṣịṇg̣, ẹạçḥ çḥụṇḳ g̣ọẹṣ ṭọ
+<code>PUT &lt;P&gt;/sync/&lt;ref&gt;/push/chunks/&lt;upload id&gt;/&lt;index&gt;</code>.</p>
+<p>A chunk is a protobuf <code>SyncChunk</code> (<code>core/proto/sync/v1</code>) with <code>content_type</code>
+<code>blocks</code> or <code>translations</code> and at most 500 records, optionally zstd-compressed.
+Its hash is the SHA-256 of the bytes sent. Through the proxy a chunk stays under
+2 MiB.</p>
+<p>A record of a <code>translations</code> chunk is a <code>SyncTranslation</code>
+(<code>venue.FileTranslation</code>): <code>item_name</code>, <code>unit</code> (the block key), <code>variant</code> (the
+language) and <code>content</code> (the segments of a translation in a <code>SyncBlock</code>, with
+status and derivation). A record without one of the first three fails the push. A
+record of a block the server does not know is left out.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-commit">Çọṃṃịṭ<a href="#push-commit" class="hash-link" aria-label="Direct link to Çọṃṃịṭ" title="Direct link to Çọṃṃịṭ" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/commit</code> ẉịṭḥ <code>client.PushCommitRequest</code>:</p>
+<table><thead><tr><th>F̣ịẹḷḍ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>upload_id</code>, <code>project_id</code>, <code>stream</code>, <code>workspace_slug</code>, <code>actor_id</code></td><td>ṭḥẹ p̣ụṣḥ</td></tr><tr><td><code>chunks</code></td><td><code>[{index, content_type, hash, record_count, byte_size}]</code></td></tr><tr><td><code>items</code></td><td><code>[{name, format, block_index_json, preview_html, collection}]</code>, ạḷịg̣ṇẹḍ ẉịṭḥ <code>SyncItemMeta</code></td></tr><tr><td><code>scope</code>, <code>tree</code></td><td><code>venue.Scope</code> ạṇḍ <code>venue.Tree</code> (<a class="" href="/qpa/contribute/architecture/server/push-and-pull#the-scope">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</a>)</td></tr><tr><td><code>whole_recipe</code></td><td>ṭḥẹ ṣçọp̣ẹ ịṣ ṭḥẹ ẉḥọḷẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ ṛạṭḥẹṛ ṭḥạṇ ṇạṃẹḍ p̣ạṭḥṣ, ṣọ ṭḥẹ ṣẹṛṿẹṛ ṛẹp̣ọṛṭṣ ṭḥẹ ịṭẹṃṣ ịṭ ḷẹạṿẹṣ ọụṭ</td></tr><tr><td><code>block_property_keys</code></td><td>ṭḥẹ p̣ṛọp̣ẹṛṭỵ ḳẹỵṣ ṭḥịṣ p̣ṛọḍụçẹṛ&#x27;ṣ ṛẹạḍẹṛṣ ẹṃịṭ</td></tr><tr><td><code>contexts</code></td><td><code>SyncContextEntry</code> ḷịṣṭ, ṣẹṇṭ ọṇḷỵ ẉḥẹṇ <code>context_changed</code></td></tr><tr><td><code>decisions</code></td><td><code>venue.UnitDecision</code> ḷịṣṭ</td></tr><tr><td><code>writes</code></td><td><code>venue.EditionWrite</code> ḷịṣṭ</td></tr><tr><td><code>terms</code></td><td><code>client.TermsEdits</code>: çọṇçẹp̣ṭ ạṇḍ ṛẹḷạṭịọṇ ẹḍịṭṣ, ạṇḍ ạ g̣ọṿẹṛṇẹḍ <code>proposal</code> ẉịṭḥ <code>expected_terms_ref</code>. Ạ ṇẹẉ çọṇçẹp̣ṭ ọṛ ṛẹḷạṭịọṇ ṇạṃẹṣ ịṭṣ <code>id</code></td></tr><tr><td><code>context_objects</code></td><td><code>[{name, data}]</code>, ḍạṭạ ḅạṣẹ64</td></tr><tr><td><code>expected_ref</code></td><td>ṭḥẹ çọṃp̣ạṛẹ-ạṇḍ-ṣẉạp̣ ṛẹf̣</td></tr><tr><td><code>content_model_epoch</code></td><td>ṛẹçọṛḍẹḍ ọṇ ṭḥẹ ṣṭṛẹạṃ, ịṇ ṭḥẹ ṭṛạṇṣạçṭịọṇ ṭḥạṭ ṣṭọṛẹṣ ṭḥẹ çọṇṭẹṇṭ</td></tr><tr><td><code>preview</code>, <code>origin</code>, <code>head</code></td><td>ạ p̣ṛẹṿịẹẉ p̣ụṣḥ</td></tr></tbody></table>
+<p>Ṭḥẹ ṛẹṣp̣ọṇṣẹ ịṣ 202 ẉịṭḥ <code>{stored, new_cursor, push_id, governance}</code>.
+<code>governance</code> ịṣ <code>venue.PushGovernance</code>: ṭḥẹ ṛẹj̣ẹçṭịọṇṣ ṭḥẹ ṣẹṛṿẹṛ çạṇ ạḷṛẹạḍỵ
+ḍẹṭẹṛṃịṇẹ ạṭ çọṃṃịṭ ṭịṃẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-status">Ṣṭạṭụṣ<a href="#push-status" class="hash-link" aria-label="Direct link to Ṣṭạṭụṣ" title="Direct link to Ṣṭạṭụṣ" translate="no">​</a></h3>
+<p><code>GET &lt;P&gt;/sync/&lt;ref&gt;/status?push_id=&lt;id&gt;</code> returns <code>client.PushStatusResponse</code>:
+<code>status</code> (<code>no_jobs</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>), job counts,
+<code>reason</code> for a failure, <code>governance</code> (<code>venue.PushGovernance</code>: <code>refusals</code>,
+<code>units</code>, <code>units_truncated</code>, <code>proposed</code>), and <code>terms</code>, <code>translations</code> and <code>ledger</code>
+(the outcomes of the push&#x27;s parts) once applied. <code>translations</code>
+(<code>venue.PushTranslations</code>) is <code>{taken, refused}</code>, two counts by language. In <code>terms</code>
+(<code>venue.PushTermsOutcome</code>), <code>keeps_ids</code> says the server holds the direct edits
+under the ids the push named, except those listed in <code>suggested</code>. The push id
+<code>unchanged</code> identifies a
+push that ended at negotiation. It has no status to query.</p>
+<p>kapi ạṣḳṣ ẹṿẹṛỵ ṣẹçọṇḍ, ạṇḍ ẹṿẹṛỵ f̣ịṿẹ ṣẹçọṇḍṣ ạf̣ṭẹṛ ṭḥẹ f̣ịṛṣṭ ṃịṇụṭẹ. Ịṭ
+ṣṭọp̣ṣ ạf̣ṭẹṛ 15 ṃịṇụṭẹṣ, ạf̣ṭẹṛ ọṇẹ ṃịṇụṭẹ ẉịṭḥọụṭ ạṇ ạṇṣẉẹṛ, ạṇḍ ạf̣ṭẹṛ ạ f̣ẹẉ
+ṣẹçọṇḍṣ ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ḷịṣṭṣ ṇọ j̣ọḅ f̣ọṛ ṭḥẹ p̣ụṣḥ. Ạṇ ạṇṣẉẹṛ ṭḥạṭ ạ ṛẹp̣ẹạṭẹḍ
+q̣ụẹṣṭịọṇ çạṇṇọṭ çḥạṇg̣ẹ, ṣụçḥ ạṣ 403, ẹṇḍṣ ṭḥẹ ẉạịṭ ạṭ ọṇçẹ. Ṭḥẹ p̣ụṣḥ ịṭ ṣṭịḷḷ
+ẉạịṭṣ f̣ọṛ ịṣ <code>open_push</code> ịṇ ṭḥẹ ṣỵṇç çạçḥẹ. Ṭḥẹ ṂÇP̣ ṭọọḷ <code>project_push</code> ṣṭọp̣ṣ 45
+ṣẹçọṇḍṣ ạf̣ṭẹṛ ịṭ ẉạṣ çạḷḷẹḍ, ḅẹçạụṣẹ ṣẹṿẹṛạḷ ạg̣ẹṇṭṣ ẹṇḍ ạ çạḷḷ ạf̣ṭẹṛ 60.</p>
+<p>Ṭḥṛẹẹ ṃọṛẹ f̣ịẹḷḍṣ ṛẹp̣ọṛṭ ṭḥẹ <a class="" href="/qpa/contribute/architecture/server/push-and-pull#retired-items">ṛẹṭịṛẹḍ ịṭẹṃṣ</a>.
+<code>retired</code> ạṇḍ <code>returned</code> ḷịṣṭ ịṭẹṃ p̣ạṭḥṣ ịṇ p̣ạṭḥ ọṛḍẹṛ. <code>outside_recipe</code> ịṣ
+<code>{count, items}</code> f̣ọṛ ạ <code>whole_recipe</code> p̣ụṣḥ, ẉḥẹṛẹ <code>items</code> ḥọḷḍṣ ṭḥẹ f̣ịṛṣṭ 20
+p̣ạṭḥṣ.</p>
+<p>Ṭḥẹ ṣçọp̣ẹ çạṛṛịẹṣ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ḍẹçḷạṛạṭịọṇ ọf̣ ẉḥạṭ ịṭ ṛẹạḍ. <code>kapi push</code> ṣẹṇḍṣ
+ạ p̣ạṭṭẹṛṇ ṭḥạṭ ṃạṭçḥẹḍ ṇọ f̣ịḷẹ, ạṇḍ ẹạçḥ ṃịṣṣịṇg̣ f̣ịḷẹ g̣ịṭ ṣṭịḷḷ ṭṛạçḳṣ, ạṣ ạṇ
+ẹx̣çḷụṣịọṇ (<code>!&lt;path&gt;</code>). Ṭḥẹ ṣẹṛṿẹṛ ạp̣p̣ḷịẹṣ ṭḥẹ ṣạṃẹ ṛụḷẹ ṭọ ṭḥẹ p̣ạṭṭẹṛṇṣ ọf̣ ạ
+çḷịẹṇṭ ṭḥạṭ ḍọẹṣ ṇọṭ (<code>venue.Scope.Enumerated</code>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="bases-and-merges">Ḅạṣẹṣ ạṇḍ çọṇf̣ḷịçṭṣ<a href="#bases-and-merges" class="hash-link" aria-label="Direct link to Ḅạṣẹṣ ạṇḍ çọṇf̣ḷịçṭṣ" title="Direct link to Ḅạṣẹṣ ạṇḍ çọṇf̣ḷịçṭṣ" translate="no">​</a></h2>
+<p>Ṭḥịṣ ṣẹçṭịọṇ ịṃp̣ḷẹṃẹṇṭṣ
+<a class="" href="/qpa/contribute/architecture/server/push-and-pull#concurrent-edits">çọṇçụṛṛẹṇṭ ẹḍịṭṣ</a>.</p>
+<p><strong>Ṭḥẹ ḅạṣẹṣ.</strong> <code>pushed_blocks</code> ḥọḷḍṣ ọṇẹ ṛọẉ p̣ẹṛ ḅḷọçḳ ọf̣ ạ ṣṭṛẹạṃ, ḳẹỵẹḍ ḅỵ
+<code>project_id</code>, <code>stream</code> ạṇḍ <code>block_id</code>. Ạ ṛọẉ ḥọḷḍṣ ḥạṣḥẹṣ, ṇọṭ ṭẹx̣ṭ:</p>
+<table><thead><tr><th>Çọḷụṃṇ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>source_revision</code></td><td>ṭḥẹ ṣọụṛçẹ ṛụṇṣ ẉịṭḥ ṭḥẹịṛ çọḍẹṣ (<code>venue.SourceRevision</code>), ụṇḍẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ</td></tr><tr><td><code>content_hash</code>, <code>context_hash</code>, <code>translatable</code></td><td>ṭḥẹ ṛẹṣṭ ọf̣ ẉḥạṭ ṭḥẹ ḅḷọçḳ&#x27;ṣ ṛẹçọṛḍ ḥạṣḥ çọṿẹṛṣ, ṣọ ṭḥẹ ṣẹṛṿẹṛ çạṇ çọṃp̣ụṭẹ ṭḥẹ ṛẹçọṛḍ ạ f̣ịḷẹ ṭḥạṭ ḥọḷḍṣ ṭḥẹ ḅạṣẹ ẉọụḷḍ ṣẹṇḍ. Ṭḥẹ ḥạṣḥ ọf̣ ṭḥẹ p̣ḷạçẹ ịṇ ạ ṭạḅḷẹ, ọf̣ ṭḥẹ ḷọọḳ ạṇḍ ọf̣ ẉḥạṭ ịṣ ṇọṭ ṣḥọẉṇ ịṣ ṭḥẹ <code>@layout</code> p̣ṛọp̣ẹṛṭỵ ọf̣ ṭḥẹ ṣṭọṛẹḍ ḅḷọçḳ.</td></tr><tr><td><code>gone</code></td><td>ṭḥẹ f̣ịḷẹ ṇọ ḷọṇg̣ẹṛ ḥọḷḍṣ ṭḥẹ ḅḷọçḳ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ḳẹẹp̣ṣ ịṭ ḅẹçạụṣẹ ọf̣ ạ çḥạṇg̣ẹ ṃạḍẹ ṭḥẹṛẹ</td></tr></tbody></table>
+<p>Ṭẉọ ṣọụṛçẹ ṭẹx̣ṭṣ ạṛẹ ṭḥẹ ṣạṃẹ ṭẹx̣ṭ ẉḥẹṇ ṭḥẹịṛ <code>source_revision</code> ịṣ. Ṭḥẹ ḍịg̣ẹṣṭ
+ḷẹạṿẹṣ ọụṭ ṭḥẹ ḅḷọçḳ&#x27;ṣ ṇạṃẹ, p̣ṛọp̣ẹṛṭịẹṣ ạṇḍ ọṿẹṛḷạỵṣ. Ạ ṛẹạḍẹṛ ṭḥạṭ ṣṭạṛṭṣ ṭọ
+ṛẹp̣ọṛṭ ạṇ ịṇḷịṇẹ çọḍẹ ḍịf̣f̣ẹṛẹṇṭḷỵ g̣ịṿẹṣ ạ ḅḷọçḳ ạṇọṭḥẹṛ ḍịg̣ẹṣṭ ṭḥọụg̣ḥ ṇọḅọḍỵ
+ẹḍịṭẹḍ ṭḥẹ f̣ịḷẹ. F̣ọṛ ạ çọṛṛẹçṭẹḍ ḅḷọçḳ ṭḥạṭ ọp̣ẹṇṣ ạ çọṇf̣ḷịçṭ, ạṇḍ ẹṿẹṛỵ ọṭḥẹṛ
+ḅḷọçḳ ṭạḳẹṣ ṭḥẹ ṇẹẉ ṛẹạḍịṇg̣.</p>
+<p><strong>Ṭḥẹ ṣẹṛṿẹḍ ṭṛẹẹ.</strong> <code>POST …/tree</code> ḷịṣṭṣ ạ ḅḷọçḳ ẉịṭḥ ạ çọṛṛẹçṭịọṇ ṭẉịçẹ ụṇḍẹṛ
+ọṇẹ ḳẹỵ: ạṣ ịṭ ịṣ ṣṭọṛẹḍ, ṭḥẹṇ ạṣ ịṭṣ f̣ịḷẹ ḷạṣṭ p̣ụṣḥẹḍ ịṭ. Ạ p̣ṛọḍụçẹṛ ṭḥẹṛẹf̣ọṛẹ
+ṛẹçọg̣ṇịṣẹṣ ạ f̣ịḷẹ ṭḥạṭ ḥọḷḍṣ ẹịṭḥẹṛ ṭẹx̣ṭ ạṇḍ ṣẹṇḍṣ ṇẹịṭḥẹṛ. Ịṭ ṛẹṣọḷṿẹṣ ṭḥẹ
+ḅḷọçḳ&#x27;ṣ ḳẹỵ ạg̣ạịṇṣṭ ḅọṭḥ ṭẹx̣ṭṣ, ṣọ ạ ḅḷọçḳ ẉḥọṣẹ ḳẹỵ çọṃẹṣ f̣ṛọṃ ịṭṣ ṭẹx̣ṭ, ṣụçḥ
+ạṣ ạ Ṃạṛḳḍọẉṇ p̣ạṛạg̣ṛạp̣ḥ, ṣṭạỵṣ ọṇẹ ḅḷọçḳ. Ạ ḅḷọçḳ ṃạṛḳẹḍ <code>gone</code> ịṣ ṇọṭ ḷịṣṭẹḍ.</p>
+<p><strong>Ạp̣p̣ḷỵ.</strong> Ṭḥẹ ẉọṛḳẹṛ ṣẹṭṭḷẹṣ ṭḥẹ ṣọụṛçẹṣ (<code>jobs.mergeSources</code>) ạf̣ṭẹṛ ịṭ ḥạṣ ṛẹạḍ
+ṭḥẹ ṣṭọṛẹḍ ṛọẉṣ ạṇḍ ḅẹf̣ọṛẹ ṭḥẹ ṛẹṿịẹẉ g̣ạṭẹ. Ẉḥẹṇ ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ ṣṭạỵṣ, ṭḥẹ
+ẉọṛḳẹṛ p̣ụṭṣ ịṭ ịṇṭọ ṭḥẹ p̣ụṣḥẹḍ ḅḷọçḳ ẉịṭḥ ịṭṣ ṣṭạṭụṣ, ịṭṣ ọṛịg̣ịṇ ạṇḍ ịṭṣ ṣọụṛçẹ
+ọṿẹṛḷạỵṣ, ṣọ ṭḥẹ g̣ạṭẹ j̣ụḍg̣ẹṣ ṭḥẹ ṣọụṛçẹ ṭḥẹ ṣṭṛẹạṃ ẉịḷḷ ḥọḷḍ. Ạ ṣṭọṛẹḍ
+ṭṛạṇṣḷạṭịọṇ ṛẹp̣ḷạçẹṣ ṭḥẹ p̣ụṣḥẹḍ ọṇẹ, ẉịṭḥ ịṭṣ ḍẹçịṣịọṇ ạṇḍ ịṭṣ ẹḍịṭịọṇ ẉṛịṭẹ,
+ẉḥẹṇ ịṭ ẉạṣ ḍẹṛịṿẹḍ f̣ṛọṃ ṭḥạṭ ṭẹx̣ṭ, ẉḥẹṇ ịṭ ṣṭạṇḍṣ ạp̣p̣ṛọṿẹḍ, ọṛ ẉḥẹṇ ḅọṭḥ ḥạṿẹ
+ṭḥẹ ṣạṃẹ ẉọṛḍṣ. Ạṇỵ ọṭḥẹṛ p̣ụṣḥẹḍ ṭṛạṇṣḷạṭịọṇ g̣ẹṭṣ ṭḥẹ f̣ịḷẹ&#x27;ṣ <code>source_revision</code>
+ạṣ ịṭṣ ḍẹṛịṿạṭịọṇ, ạṇḍ ạ ṣṭạṭụṣ ạḅọṿẹ <code>translated</code> ịṣ ḷọẉẹṛẹḍ. Ṭḥẹ <code>basis</code> ọf̣ ạ
+ḍẹçịṣịọṇ ṭḥạṭ ḥạṣ ṇọṇẹ ḅẹçọṃẹṣ ṭḥẹ f̣ịḷẹ&#x27;ṣ <code>source_revision</code>, ạḷṣọ f̣ọṛ ạ ḍẹçḷạṛẹḍ
+ḅḷọçḳ ṭḥẹ p̣ụṣḥ ḍịḍ ṇọṭ ṣẹṇḍ. Ạ ḍẹçịṣịọṇ ọṇ ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ ịṭṣẹḷf̣ ịṣ ḷẹf̣ṭ ọụṭ,
+ḅẹçạụṣẹ ṭḥẹ ṣṭṛẹạṃ ḍọẹṣ ṇọṭ ḥọḷḍ ṭḥẹ ṭẹx̣ṭ ịṭ ạp̣p̣ṛọṿẹṣ.</p>
+<p>Ṭḥẹ ṇụṃḅẹṛ ọf̣ ṣṭạṭẹṃẹṇṭṣ ḍọẹṣ ṇọṭ g̣ṛọẉ ẉịṭḥ ṭḥẹ p̣ụṣḥ: ọṇẹ ṛẹạḍ ọf̣ ṭḥẹ ḅḷọçḳṣ ṭọ
+ṣẹṭṭḷẹ, ọṇẹ ọf̣ ṭḥẹ ḥịṣṭọṛỵ f̣ọṛ ṭḥẹ ḅḷọçḳṣ ẉịṭḥọụṭ ạ ḅạṣẹ, ọṇẹ ọf̣ ṭḥẹ ạṇṣẉẹṛẹḍ
+çọṇf̣ḷịçṭṣ, ạṇḍ ọṇẹ ẉṛịṭẹ ẹạçḥ f̣ọṛ ḅạṣẹṣ, ṇẹẉ çọṇf̣ḷịçṭṣ ạṇḍ ẹṇḍẹḍ ọṇẹṣ.</p>
+<p>Ṭḥẹ ṛẹạḍ ọf̣ ṭḥẹ ḅḷọçḳṣ ṭọ ṣẹṭṭḷẹ (<code>HeldSources</code>) çọṃp̣ạṛẹṣ ẹạçḥ ṣṭọṛẹḍ ḅḷọçḳ ọf̣
+ṭḥẹ ḍẹçḷạṛẹḍ f̣ịḷẹṣ ẉịṭḥ ịṭṣ ḅạṣẹ ịṇ ṭḥẹ ḍạṭạḅạṣẹ. Ịṭ ṛẹṭụṛṇṣ ṭḥẹ ḅḷọçḳṣ ṭḥẹ p̣ụṣḥ
+ṣẹṇṭ, ṭḥọṣẹ ẉịṭḥọụṭ ạ ḅạṣẹ, ṭḥọṣẹ ẉḥọṣẹ ṭẹx̣ṭ ḍịf̣f̣ẹṛṣ f̣ṛọṃ ṭḥẹ ḅạṣẹ, ṭḥọṣẹ ṃạṛḳẹḍ
+<code>gone</code>, ạṇḍ ṭḥọṣẹ ẉịṭḥ ạṇ ọp̣ẹṇ çọṇf̣ḷịçṭ. Ẹṿẹṛỵ ọṭḥẹṛ ḅḷọçḳ ḥọḷḍṣ ẉḥạṭ ịṭṣ f̣ịḷẹ
+ḷạṣṭ p̣ụṣḥẹḍ ạṇḍ ṇẹṿẹṛ ṛẹạçḥẹṣ ṭḥẹ ẉọṛḳẹṛ, ṣọ ạ p̣ụṣḥ ṭḥạṭ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ḅṛịṇg̣ṣ
+ḅạçḳ ṇọ ṛọẉṣ.</p>
+<ul>
+<li class=""><strong>Ạ p̣ụṣḥẹḍ ḅḷọçḳ</strong> ịṣ çọṃp̣ạṛẹḍ ḅỵ <code>source_revision</code>. Ạ ḅḷọçḳ ṭḥạṭ ṇạṃẹṣ ṭḥẹ
+ṣṭọṛẹḍ ḥạṣḥ ịṇ <code>expected_hash</code> ṣṭạṭẹṣ ṭḥạṭ ịṭṣ ṭẹx̣ṭ ẉạṣ ẉṛịṭṭẹṇ ọṿẹṛ ṭḥẹ
+ṣṭọṛẹḍ ọṇẹ, ṣọ ịṭ ḷạṇḍṣ.</li>
+<li class=""><strong>Ạ ḍẹçḷạṛẹḍ ḅḷọçḳ ṭḥẹ p̣ụṣḥ ḍịḍ ṇọṭ ṣẹṇḍ</strong> ḥạṣ ọṇḷỵ ṭḥẹ çọṇṭẹṇṭ ḥạṣḥ ọf̣ ịṭṣ
+ṭẹx̣ṭ ịṇ ṭḥẹ ṃạṇịf̣ẹṣṭ. Ṭḥạṭ ḥạṣḥ ḍọẹṣ ṇọṭ çọṿẹṛ ịṇḷịṇẹ çọḍẹṣ. Ịf̣ ṭḥẹ ṣṭọṛẹḍ
+ṭẹx̣ṭ ạṇḍ ṭḥẹ ḅạṣẹ ḍịf̣f̣ẹṛ ịṇ ạ çọḍẹ ạḷọṇẹ, ṭḥẹ f̣ịḷẹ çọụṇṭṣ ạṣ ḥọḷḍịṇg̣ ṭḥẹ ḅạṣẹ
+ụṇṭịḷ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ṭḥạṭ ṣẹṇḍṣ ṭḥẹ ḅḷọçḳ.</li>
+<li class=""><strong>Ạ ḅḷọçḳ ṭḥẹ ḍẹçḷạṛẹḍ ṭṛẹẹ ṇọ ḷọṇg̣ẹṛ ḷịṣṭṣ</strong> ịṣ ḳẹp̣ṭ ẉḥẹṇ ịṭṣ ṣṭọṛẹḍ ṭẹx̣ṭ
+ḍịf̣f̣ẹṛṣ f̣ṛọṃ ṭḥẹ ḅạṣẹ.</li>
+</ul>
+<p><strong>Ạ ḅḷọçḳ ẉịṭḥọụṭ ạ ḅạṣẹ.</strong> Ṭḥẹ ẉọṛḳẹṛ ṛẹạḍṣ ṭḥẹ ḷạṣṭ ṣọụṛçẹ ṛọẉ ọf̣ ṭḥẹ ḅḷọçḳ ịṇ
+<code>change_log</code>, ạṇḍ ṭḥẹ <code>audit_log</code> ṛẹçọṛḍ ẉịṭḥ ṭḥẹ ṣạṃẹ <code>correlation_id</code>. Ạ
+ṛẹçọṛḍ ọf̣ ṭḥẹ ṭỵp̣ẹ <code>content.changed</code> ṃẹạṇṣ ạṇ ẹḍịṭ ọṇ ṭḥẹ ṣẹṛṿẹṛ. Ạ ṛọḷḷḅạçḳ
+ọf̣ ạ ṭṛạṇṣḷạṭịọṇ ẉṛịṭẹṣ ṇọ ṣọụṛçẹ ṛọẉ, ṣọ ịṭ ḍọẹṣ ṇọṭ ḥịḍẹ ạṇ ẹạṛḷịẹṛ ẹḍịṭ.
+Ṇẹịṭḥẹṛ ḷọg̣ ṃạỵ ḷọṣẹ ṭḥọṣẹ ṛọẉṣ ḅẹf̣ọṛẹ ṭḥẹ f̣ịṛṣṭ p̣ụṣḥ ạf̣ṭẹṛ ṭḥẹ ụp̣g̣ṛạḍẹ.
+Ạ ṣẹṛṿẹṛ&#x27;ṣ ạụḍịṭ ṛẹṭẹṇṭịọṇ çụṭṣ <code>audit_log</code>, ṣọ ạṇ ẹḍịṭ ọḷḍẹṛ ṭḥạṇ ṭḥẹ ṛẹṭẹṇṭịọṇ
+ṛẹạḍṣ ạṣ ạ p̣ụṣḥ ạṇḍ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ ṛẹp̣ḷạçẹṣ ịṭ. Ẹḍịṭṣ ṃạḍẹ ḅẹf̣ọṛẹ
+ṭḥẹ çḥạṇg̣ẹ ḷọg̣ ṛẹçọṛḍẹḍ çọṛṛẹḷạṭịọṇ ịḍṣ ṛẹạḍ ṭḥẹ ṣạṃẹ ẉạỵ.</p>
+<p><strong>Ṭḥẹ ạṇṣẉẹṛ.</strong> <code>PushStatusResponse</code> ḥạṣ <code>merges</code>, ạ <code>venue.PushMerges</code>, p̣ṛẹṣẹṇṭ
+ẉḥẹṇ ṭḥẹ p̣ụṣḥ ṃẹṭ ạ çọṛṛẹçṭịọṇ:</p>
+<table><thead><tr><th>F̣ịẹḷḍ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>kept</code></td><td>ḥọẉ ṃạṇỵ ḅḷọçḳṣ ḳẹẹp̣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ẉḥịḷẹ ṭḥẹ f̣ịḷẹ ḥọḷḍṣ ṭḥẹ ḅạṣẹ</td></tr><tr><td><code>kept_units</code></td><td><code>[{item, unit}]</code>, ṭḥọṣẹ ḅḷọçḳṣ, ụp̣ ṭọ <code>venue.MergedUnitLimit</code></td></tr><tr><td><code>conflicts</code></td><td>ḥọẉ ṃạṇỵ ḅḷọçḳṣ ḥạṿẹ ạṇ ọp̣ẹṇ çọṇf̣ḷịçṭ</td></tr><tr><td><code>conflict_units</code></td><td><code>[{item, unit, id, field}]</code>, ṭḥọṣẹ ḅḷọçḳṣ, ụp̣ ṭọ ṭḥẹ ṣạṃẹ ḷịṃịṭ</td></tr></tbody></table>
+<p><strong>Ṭḥẹ çọṇf̣ḷịçṭṣ.</strong> <code>block_conflicts</code> ḥọḷḍṣ <code>id</code>, <code>project_id</code>, <code>stream</code>,
+<code>block_id</code>, <code>field</code> (<code>source</code>, ọṛ <code>removed</code> f̣ọṛ ạ ḅḷọçḳ ịṭṣ f̣ịḷẹ ḍṛọp̣p̣ẹḍ),
+<code>server_revision</code>, <code>pushed_revision</code>, <code>pushed_content_hash</code>, <code>pushed_source</code>
+(ṭḥẹ f̣ịḷẹ&#x27;ṣ ṛụṇṣ), <code>pushed_by</code>, <code>push_id</code>, <code>status</code> (<code>open</code>, <code>resolved</code>, <code>ended</code>),
+<code>resolution</code> (<code>server</code>, <code>pushed</code>, <code>text</code>), <code>resolved_by</code> ạṇḍ ṭḥẹ ṭịṃẹṣ. Ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ịṣ ṭḥẹ ṣṭọṛẹḍ ḅḷọçḳ&#x27;ṣ, ṣọ ṭḥẹ ṛọẉ ḥọḷḍṣ ọṇḷỵ ṭḥẹ p̣ụṣḥẹḍ ọṇẹ. Ṭḥẹ
+ṭẹx̣ṭ ọf̣ ṭḥẹ ḅạṣẹ ịṣ ṇọṭ ḳẹp̣ṭ ạṇỵẉḥẹṛẹ. Ạ ụṇịq̣ụẹ ịṇḍẹx̣ ọṇ ṭḥẹ ọp̣ẹṇ ṛọẉṣ ḳẹẹp̣ṣ
+ọṇẹ ọp̣ẹṇ çọṇf̣ḷịçṭ p̣ẹṛ ḅḷọçḳ. Ạ p̣ụṣḥ ṭḥạṭ ṛẹp̣ẹạṭṣ ạ p̣ạịṛ ọf̣ ṛẹṿịṣịọṇṣ ạ p̣ẹṛṣọṇ
+ạṇṣẉẹṛẹḍ ẉịṭḥ <code>server</code> ḍọẹṣ ṇọṭ ọp̣ẹṇ ịṭ ạg̣ạịṇ.</p>
+<p><strong>Ṛẹạḍịṇg̣ ạṇḍ ạṇṣẉẹṛịṇg̣.</strong> <code>platstore.ConflictStore</code> çọụṇṭṣ, p̣ạg̣ẹṣ ạṇḍ ạṇṣẉẹṛṣ
+ṭḥẹ ọp̣ẹṇ çọṇf̣ḷịçṭṣ. <code>GET …/review/queue</code> ḷịṣṭṣ ṭḥẹṃ ạṣ ẹṇṭṛịẹṣ ọf̣ ṭḥẹ ḳịṇḍ
+<code>conflict</code> f̣ọṛ ạ ṃẹṃḅẹṛ ẉḥọ ṃạỵ ẹḍịṭ ṭḥẹ ṣọụṛçẹ, ẹạçḥ ẉịṭḥ ḅọṭḥ ṭẹx̣ṭṣ ạṣ ṛụṇṣ
+(<code>server_runs</code>, <code>pushed_runs</code>) ạṇḍ ạ <code>revision</code> ṭḥạṭ ṇạṃẹṣ ṭḥẹ ṭẉọ ṭọg̣ẹṭḥẹṛ. Ạ
+çọṇf̣ḷịçṭ ẉḥọṣẹ ḅḷọçḳ ḥạṣ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ ḅỵ ṇọẉ ịṣ ḷẹf̣ṭ ọụṭ ụṇṭịḷ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ
+ẹṇḍṣ ịṭ. <code>POST /:ws/:id/conflicts/:conflict/decide</code> ṭạḳẹṣ
+<code>{answer, runs, shown}</code>:</p>
+<table><thead><tr><th><code>answer</code></th><th>Ẉḥạṭ ịṣ ṣṭọṛẹḍ</th></tr></thead><tbody><tr><td><code>server</code></td><td>ṇọ çọṇṭẹṇṭ. Ṭḥẹ ṛẹṣọḷṿẹḍ ṛọẉ ịṣ ṭḥẹ ṛẹçọṛḍ ọf̣ ṭḥẹ ḍẹçịṣịọṇ.</td></tr><tr><td><code>pushed</code></td><td>ṭḥẹ f̣ịḷẹ&#x27;ṣ ṛụṇṣ, ạṣ ṭḥẹ ṃẹṃḅẹṛ&#x27;ṣ ẹḍịṭ ṭḥṛọụg̣ḥ ṭḥẹ çḥạṇg̣ẹ ṣẹṛṿịçẹ, ẉịṭḥ <code>gate: report</code>. F̣ọṛ ạ <code>removed</code> çọṇf̣ḷịçṭ, ṭḥẹ ḅḷọçḳ ịṣ ḍẹḷẹṭẹḍ ạṇḍ <code>block.deleted</code> ịṣ ạṇṇọụṇçẹḍ.</td></tr><tr><td><code>text</code></td><td><code>runs</code>, ạṣ ṭḥẹ ṃẹṃḅẹṛ&#x27;ṣ ẹḍịṭ, ẉịṭḥ <code>gate: enforce</code>. Ạ çọḍẹ ịṣ ṇạṃẹḍ ḅỵ ịṭṣ ịḍ ịṇ ọṇẹ ọf̣ ṭḥẹ ṭẉọ ṭẹx̣ṭṣ, ạṇḍ ịṭṣ ṇạṭịṿẹ f̣ọṛṃ ịṣ ṭạḳẹṇ f̣ṛọṃ ṭḥẹṛẹ. Ạ ṭẹx̣ṭ ṭḥạṭ ịṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ạḷṛẹạḍỵ ịṣ ṣṭọṛẹḍ ạṣ ṭḥẹ ạṇṣẉẹṛ <code>server</code>.</td></tr></tbody></table>
+<p><code>shown</code> ịṣ ṭḥẹ <code>revision</code> ṭḥẹ ṃẹṃḅẹṛ ṛẹạḍ. Ịf̣ ạ ṭẹx̣ṭ çḥạṇg̣ẹḍ ṣịṇçẹ, ṭḥẹ ạṇṣẉẹṛ
+ịṣ <code>409</code> ẉịṭḥ ṭḥẹ çọḍẹ <code>stale</code> ạṇḍ ṭḥẹ ẹṇṭṛỵ ạṣ ịṭ ṛẹạḍṣ ṇọẉ. Ạ ṣẹṭṭḷẹḍ çọṇf̣ḷịçṭ
+ạṇṣẉẹṛṣ <code>404</code> ẉịṭḥ ṭḥẹ çọḍẹ <code>conflict_ended</code>, ṭḥẹ ṣẹçọṇḍ ọf̣ ṭẉọ ẹq̣ụạḷ ạṇṣẉẹṛṣ
+ṭọọ. Ạ p̣ụṣḥ ṭḥạṭ ịṣ ḅẹịṇg̣ ạp̣p̣ḷịẹḍ ṃạḳẹṣ ṭḥẹ ạṇṣẉẹṛ ẉạịṭ, ụp̣ ṭọ ṭḥẹ ḷịṃịṭ ọf̣ ạ
+ṛẹq̣ụẹṣṭ&#x27;ṣ ẉṛịṭẹ, ạṇḍ ṭḥẹṇ <code>503</code> ẉịṭḥ <code>Retry-After</code>.</p>
+<p>Ọṇẹ ẹx̣p̣ṛẹṣṣịọṇ, <code>sourceEditable</code>, ḥọḷḍṣ ṭḥẹ ṛụḷẹṣ ọf̣ ạ ṛẹṣṭṛịçṭẹḍ ạṇḍ ọf̣ ạ
+p̣ụḅḷịṣḥẹḍ ḅḷọçḳ. Ṭḥẹ q̣ụẹụẹ&#x27;ṣ çọụṇṭ ạṇḍ ịṭṣ p̣ạg̣ẹṣ ạp̣p̣ḷỵ ịṭ, ṣọ ṭḥẹỵ ḥọḷḍ ọṇḷỵ
+ẉḥạṭ ṭḥẹ ṃẹṃḅẹṛ çạṇ ạṇṣẉẹṛ. Ṭḥẹ ṛọụṭẹ ạp̣p̣ḷịẹṣ ịṭ ṭọ ṭḥẹ çọṇf̣ḷịçṭ&#x27;ṣ ọẉṇ ḅḷọçḳ
+ṭẉịçẹ: ẉḥẹṇ ịṭ ṛẹạḍṣ ṭḥẹ çọṇf̣ḷịçṭ, ạṇḍ ịṇ <code>answerConflictTx</code>, ẉḥịçḥ ḥọḷḍṣ ṭḥẹ
+ṛọẉ ụṇṭịḷ ṭḥẹ ạṇṣẉẹṛ çọṃṃịṭṣ. Ạṇ ạṇṣẉẹṛ ṭḥạṭ ẉṛịṭẹṣ ạ ṣọụṛçẹ ạḷṣọ p̣ạṣṣẹṣ ṭḥẹ
+ṣṭṛẹạṃ p̣ọḷịçỵ, ạṣ ẹṿẹṛỵ ẹḍịṭ ḍọẹṣ. Ṭḥẹṛẹ, <code>streamPolicy.settlesPush</code> ḷịf̣ṭṣ ṭḥẹ
+ṛụḷẹ f̣ọṛ ạ ṣỵṇçẹḍ ṣọụṛçẹ. Ḅọṭḥ ṭḥẹ q̣ụẹụẹ ạṇḍ ṭḥẹ ṛọụṭẹ ạṣḳ f̣ọṛ p̣ẹṛṃịṣṣịọṇ ṭọ
+ṿịẹẉ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ çọṇṭẹṇṭ ṭọọ.</p>
+<p><code>store.WithConflictAnswer</code> p̣ụṭṣ ṭḥẹ ạṇṣẉẹṛ ọṇ ṭḥẹ ḅḷọçḳ ẉṛịṭẹ ṭḥạṭ çạṛṛịẹṣ ịṭ
+ọụṭ. <code>BeginBlockWrite</code> ṭạḳẹṣ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṣḥạṛẹḍ ẉṛịṭẹ ḷọçḳ, çḥẹçḳṣ ḅọṭḥ
+ṛẹṿịṣịọṇṣ, ṛẹṣọḷṿẹṣ ṭḥẹ çọṇf̣ḷịçṭ ạṇḍ ṣẹṭṣ ṭḥẹ ḅạṣẹ ṭọ <code>pushed_revision</code>. Ṭḥẹ
+ẹḍịṭ f̣ọḷḷọẉṣ ọṇ ṭḥẹ ṣạṃẹ ṭṛạṇṣạçṭịọṇ, ạṇḍ ạ ṛẹf̣ụṣẹḍ ẹḍịṭ ṭạḳẹṣ ṭḥẹ ạṇṣẉẹṛ ḅạçḳ.
+<code>AnswerConflict</code> ḍọẹṣ ṭḥẹ ṣạṃẹ f̣ọṛ ạṇ ạṇṣẉẹṛ ṭḥạṭ ẉṛịṭẹṣ ṇọ ṣọụṛçẹ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="retired-items">Ṛẹṭịṛẹḍ ịṭẹṃṣ ịṇ ṭḥẹ ṣṭọṛẹ<a href="#retired-items" class="hash-link" aria-label="Direct link to Ṛẹṭịṛẹḍ ịṭẹṃṣ ịṇ ṭḥẹ ṣṭọṛẹ" title="Direct link to Ṛẹṭịṛẹḍ ịṭẹṃṣ ịṇ ṭḥẹ ṣṭọṛẹ" translate="no">​</a></h2>
+<p>Ṭḥẹ P̣ọṣṭg̣ṛẹṢQ̣Ḷ ḅạçḳẹṇḍ ḳẹẹp̣ṣ ạ ṛẹṭịṛẹḍ ịṭẹṃ&#x27;ṣ ṛọẉ ọṇ ṃạịṇ ẉịṭḥ
+<code>items.retired_at</code> ṣẹṭ, ḅẹçạụṣẹ ḍẹçịṣịọṇṣ ạṛẹ ḳẹỵẹḍ ọṇ ṭḥẹ ịṭẹṃ. Ṭḥẹ ṛọẉṣ ọf̣ ịṭṣ
+ḅḷọçḳṣ ṃọṿẹ ṭọ ṭḥẹ ṛẹṣẹṛṿẹḍ ṣṭṛẹạṃ ṿạḷụẹ <code>~retired</code> (<code>store.StreamRetired</code>):
+<code>blocks</code>, <code>translations</code>, <code>annotations</code>, <code>overlays_ext</code>, <code>block_history</code>,
+<code>proposed_source_changes</code> ạṇḍ <code>pre_reviews</code>. Ạ ṛẹạḍ ọf̣ çọṇṭẹṇṭ ṇạṃẹṣ ịṭṣ
+ṣṭṛẹạṃ, ṣọ ịṭ ṇẹṿẹṛ ṃẹẹṭṣ ṭḥẹṃ. Ạ ṛẹạḍ ọf̣ <code>items</code> çạṛṛịẹṣ ṭḥẹ çọṇḍịṭịọṇ
+<code>retired_at IS NULL</code>.
+<code>TestEveryStoreReadLeavesARetiredItemOut</code> çạḷḷṣ ẹṿẹṛỵ ṛẹạḍ ṃẹṭḥọḍ ọf̣ ṭḥẹ ṣṭọṛẹ
+ạṇḍ f̣ạịḷṣ ẉḥẹṇ ọṇẹ ṛẹṭụṛṇṣ ạ ṛẹṭịṛẹḍ ịṭẹṃ.</p>
+<p>Ạ ṛẹṭụṛṇịṇg̣ f̣ịḷẹ ṭạḳẹṣ ịṭṣ ḅḷọçḳṣ ḅạçḳ ḅỵ ḳẹỵ, ṭḥẹṇ ḅỵ çọṇṭẹṇṭ ạṇḍ çọṇṭẹx̣ṭ. Ạ
+ṛẹṭịṛẹḍ ḅḷọçḳ ṭḥạṭ ṇọṭḥịṇg̣ ṃạṭçḥẹṣ ṣṭạỵṣ ụṇḍẹṛ <code>~retired</code>, ẉḥẹṛẹ ạ ḷạṭẹṛ p̣ụṣḥ
+ọf̣ ṭḥẹ ṣạṃẹ ẉọṛḍṣ f̣ịṇḍṣ ịṭ. Ịf̣ ṃạịṇ ạḷṛẹạḍỵ ḥọḷḍṣ ạ ḅḷọçḳ ạṭ ṭḥẹ ḳẹỵ, ịṭṣ
+ṭṛạṇṣḷạṭịọṇ ọf̣ ạ ḷạṇg̣ụạg̣ẹ ṣṭạṇḍṣ, ạṇḍ ṭḥẹ ṛẹṭịṛẹḍ ọṇẹ f̣ịḷḷṣ ạ ṃịṣṣịṇg̣ ḷạṇg̣ụạg̣ẹ.</p>
+<p><code>store.PlanReturn</code> ṃạḳẹṣ ṭḥẹṣẹ ḍẹçịṣịọṇṣ. Ṭḥẹ p̣ụṣḥ ẉọṛḳẹṛ ṛẹṭụṛṇṣ ẹṿẹṛỵṭḥịṇg̣ ạ
+p̣ụṣḥ ḅṛịṇg̣ṣ ḅạçḳ (<code>PushApplier.ReturnItem</code>) ṛịg̣ḥṭ ạf̣ṭẹṛ ịṭṣ ṛẹṇạṃẹṣ, ạṇḍ ḅẹf̣ọṛẹ
+ṭḥẹ ṛẹṿịẹẉ g̣ạṭẹ. Ạ ḅḷọçḳ ẉṛịṭṭẹṇ ḷạṭẹṛ ṭḥạṭ ẉọụḷḍ ṣṭịḷḷ ḅṛịṇg̣ ṛẹṭịṛẹḍ çọṇṭẹṇṭ
+ḅạçḳ f̣ạịḷṣ ṭḥẹ p̣ụṣḥ (<code>StoreBlocksForItem</code>). Ạ ṛẹṭịṛẹḍ ṛọẉ ṭḥạṭ f̣ịḷḷṣ ạ ṛọẉ ṃạịṇ
+ḥọḷḍṣ ṭạḳẹṣ, f̣ọṛ ẹạçḥ ḷạṇg̣ụạg̣ẹ ịṭ f̣ịḷḷṣ, ịṭṣ ḥịṣṭọṛỵ ạṇḍ, ụṇḍẹṛ ạ çḥạṇg̣ẹḍ ḳẹỵ,
+ịṭṣ ḍẹçịṣịọṇ ạṇḍ ṭḥẹ ṛẹçọṛḍ ọf̣ ẉḥọ ẉṛọṭẹ ịṭ ḅỵ ḥạṇḍ.</p>
+<p>Ḅẹf̣ọṛẹ ṭḥẹ g̣ạṭẹ, ṭḥẹ ẉọṛḳẹṛ ṛẹạḍṣ ẹạçḥ p̣ụṣḥẹḍ f̣ịḷẹ&#x27;ṣ ṛọẉṣ ọṇ ṭḥẹ ṣạṃẹ
+ṭṛạṇṣạçṭịọṇ, ụṇḍẹṛ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ḷọçḳ. Ạ ḅḷọçḳ&#x27;ṣ <code>expected_hash</code> ịṣ çọṃp̣ạṛẹḍ ẉịṭḥ
+ṭḥẹ ḥạṣḥ ọf̣ ịṭṣ ṛọẉ, f̣ọụṇḍ ḅỵ ṭḥẹ ṛọẉ ịḍ ọṛ ḅỵ ṭḥẹ ḳẹỵ ṭḥẹ ṣṭọṛẹ f̣ịḷẹṣ ṭḥẹ ṛọẉ
+ụṇḍẹṛ (<code>source_id</code>: ṭḥẹ ḅḷọçḳ&#x27;ṣ ụṇịṭ, ṭḥẹṇ ịṭṣ ṇạṃẹ, ṭḥẹṇ ịṭṣ ịḍ). Ạ ṃịṣṃạṭçḥ
+f̣ạịḷṣ ṭḥẹ p̣ụṣḥ. Ṣṭọṛẹḍ p̣ṛọp̣ẹṛṭịẹṣ ṭḥạṭ ṭḥẹ p̣ụṣḥ ḍọẹṣ ṇọṭ ḷịṣṭ ịṇ
+<code>block_property_keys</code> ạṛẹ çọp̣ịẹḍ ọṇṭọ ṭḥẹ ḅḷọçḳ, ṣọ ạ ṛọẉ ṭḥạṭ ṛẹṭụṛṇṣ ḳẹẹp̣ṣ ịṭṣ
+p̣ṛọp̣ẹṛṭịẹṣ. Ạ ḅḷọçḳ ọf̣ ṇọ ịṭẹṃ ṇạṃẹṣ ịṭṣ ṛọẉ ḅỵ ịḍ ạḷọṇẹ.</p>
+<p>Ṭḥẹ g̣ạṭẹ ṭḥẹṇ ṛẹạḍṣ, ọṇ ṭḥẹ p̣ụṣḥ&#x27;ṣ ṭṛạṇṣạçṭịọṇ (<code>PushApplier.GetBlocks</code>,
+<code>UnitDecisionsOf</code>, <code>EditionWriters</code> ạṇḍ <code>LastTargetAuthors</code>): ṭḥẹ ḷịṿẹ ạṇḍ ṭḥẹ
+ṛẹṭịṛẹḍ ṛọẉṣ ọf̣ ẹạçḥ f̣ịḷẹ ạ p̣ụṣḥ çạṛṛịẹṣ, ṭḥẹ ḷẹḍg̣ẹṛ ẹṇṭṛỵ ọf̣ ẹạçḥ ụṇịṭ ạ
+ḍẹçịṣịọṇ ṇạṃẹṣ, ạṇḍ ẉḥọ ẉṛọṭẹ ẹạçḥ ṭṛạṇṣḷạṭịọṇ. Ạ ẉịṭḥḍṛạẉạḷ ịṣ ṛẹf̣ụṣẹḍ ẹṿẹṇ
+ẉḥẹṇ ṇọ ṛọẉ ọf̣ ṭḥẹ ḅḷọçḳ ẹx̣ịṣṭṣ. Ạ ḅḷọçḳ ọf̣ ṇọ ịṭẹṃ ṇạṃẹṣ ịṭṣ ṛọẉ ḅỵ ịḍ. Ọṇ
+ṃạịṇ, ạ ṛẹṭịṛẹḍ ṛọẉ ẉịṭḥ ṭḥạṭ ịḍ ịṣ j̣ụḍg̣ẹḍ ạṣ ṭḥẹ ṛọẉ ṭḥẹ ḅḷọçḳ ẉṛịṭẹṣ, ẉịṭḥ ṭḥẹ
+ṣṭạṭụṣ ṭḥẹ ḷẹḍg̣ẹṛ g̣ạṿẹ ịṭ ẉḥịḷẹ ịṭ ẉạṣ ṛẹṭịṛẹḍ, ụṇḷẹṣṣ ṃạịṇ ḥọḷḍṣ ṭḥẹ ịḍ ọṛ ạ
+f̣ịḷẹ&#x27;ṣ ṛọẉṣ ịṇçḷụḍẹ ịṭ. P̣ẹṛṃịṣṣịọṇṣ ạṇḍ ṭḥẹ ṣẹp̣ạṛạṭịọṇ-ọf̣-ḍụṭịẹṣ ṃọḍẹ ạṛẹ
+ḷọọḳẹḍ ụp̣ ḅẹf̣ọṛẹ ṭḥẹ ṭṛạṇṣạçṭịọṇ (<code>review.LanguagePermits.Prepare</code>).</p>
+<p>Ṇọ ṣṭṛẹạṃ çạṇ ḅẹ ṇạṃẹḍ <code>~retired</code>. Ṭḥẹ ẠP̣Ị, ṭḥẹ ṂÇP̣ ṣẹṛṿẹṛ, ṭḥẹ p̣ụṣḥ ẉọṛḳẹṛ ạṇḍ
+ṭḥẹ ṣṭọṛẹ ṛẹf̣ụṣẹ ịṭ, ạṇḍ ṭḥẹ <code>streams</code> ṭạḅḷẹ ḥạṣ ạ çḥẹçḳ çọṇṣṭṛạịṇṭ. Ģịṭ ṛẹf̣ụṣẹṣ
+<code>~</code> ịṇ ạ ḅṛạṇçḥ ṇạṃẹ, ṣọ ṇọ ḅṛạṇçḥ p̣ṛọḍụçẹṣ ịṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="pull">P̣ụḷḷ<a href="#pull" class="hash-link" aria-label="Direct link to P̣ụḷḷ" title="Direct link to P̣ụḷḷ" translate="no">​</a></h2>
+<p>Ṭḥẹ <a href="https://github.com/neokapi/neokapi/blob/main/host/venue/client/client.go" target="_blank" rel="noopener noreferrer" class="">çḷịẹṇṭ</a>
+ṣẹṇḍṣ <code>GET &lt;P&gt;/sync/&lt;ref&gt;/pull?cursor=&lt;n&gt;</code> ẉịṭḥ <code>Accept-Encoding: zstd, gzip</code>.
+Ọp̣ṭịọṇạḷ <code>limit</code> çạp̣ṣ ṭḥẹ p̣ạg̣ẹ ṣịẓẹ ạṇḍ <code>locales</code> ḷịṣṭṣ ṛẹq̣ụẹṣṭẹḍ ḷạṇg̣ụạg̣ẹṣ,
+ṣẹp̣ạṛạṭẹḍ ḅỵ çọṃṃạṣ. Ṭḥẹ ṭḥṛẹẹ ṃẹṭḥọḍṣ ṣẹḷẹçṭ ḍịf̣f̣ẹṛẹṇṭ ṛẹạḍṣ.</p>
+<table><thead><tr><th>Ṃẹṭḥọḍ</th><th>Ạḍḍịṭịọṇạḷ q̣ụẹṛỵ</th><th>Ṛẹṣụḷṭ</th></tr></thead><tbody><tr><td><code>PullSince</code></td><td><code>decisions_since=&lt;n&gt;</code></td><td>Ạ ḷịṿẹ p̣ạg̣ẹ ẉịṭḥ ḍẹçịṣịọṇṣ f̣ṛọṃ ṭḥẹ g̣ịṿẹṇ ḷẹḍg̣ẹṛ p̣ọṣịṭịọṇ. Ẓẹṛọ ṛẹq̣ụẹṣṭṣ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ.</td></tr><tr><td><code>Pull</code></td><td>Ṇọṇẹ</td><td>Ạ ḷịṿẹ p̣ạg̣ẹ ẉịṭḥ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ ẉḥẹṇ ạṿạịḷạḅḷẹ.</td></tr><tr><td><code>PullAt</code></td><td><code>at=&lt;tag&gt;</code></td><td>Ạ p̣ạg̣ẹ ọf̣ ṭḥẹ ṭạg̣&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ. Ṭḥẹ çụṛṣọṛ ṣṭạṛṭṣ ạṭ ẓẹṛọ ẉịṭḥịṇ ṭḥẹ ṭạg̣.</td></tr></tbody></table>
+<p><a href="https://github.com/neokapi/neokapi/blob/main/host/venue/client/sync_types.go" target="_blank" rel="noopener noreferrer" class=""><code>client.RichPullResponse</code></a>
+ḥạṣ ṭḥẹ f̣ọḷḷọẉịṇg̣ f̣ịẹḷḍṣ.</p>
+<table><thead><tr><th>F̣ịẹḷḍ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>cursor</code>, <code>has_more</code></td><td>Ṭḥẹ ṇẹx̣ṭ çọṇṭẹṇṭ çụṛṣọṛ ạṇḍ ẉḥẹṭḥẹṛ ṭḥẹṛẹ ịṣ ạṇọṭḥẹṛ p̣ạg̣ẹ.</td></tr><tr><td><code>blocks</code></td><td><code>SyncBlock</code> ṛẹçọṛḍṣ ẉịṭḥ ṛụṇṣ, ṭạṛg̣ẹṭṣ p̣ẹṛ ḷọçạḷẹ, ọṿẹṛḷạỵṣ, ṣḳẹḷẹṭọṇ, p̣ṛọp̣ẹṛṭịẹṣ ạṇḍ <code>unit</code>.</td></tr><tr><td><code>terms</code>, <code>media</code></td><td>Ṭẹṛṃịṇọḷọg̣ỵ ạṇḍ ạṣṣẹṭ ẹṇṭṛịẹṣ.</td></tr><tr><td><code>contexts</code></td><td>Ạṿạịḷạḅḷẹ çọḷḷẹçṭịọṇṣ ẉịṭḥ ṭḥẹịṛ <code>owner</code>, ọṇ ẹṿẹṛỵ ḷịṿẹ p̣ạg̣ẹ.</td></tr><tr><td><code>decisions</code></td><td>Ṭḥẹ ṛẹçọṛḍṣ f̣ọṛ ṭḥịṣ ṛẹạḍ, ẉḥịçḥ çạṇ ịṇçḷụḍẹ ṛẹçọṛḍṣ ạḷṛẹạḍỵ ṣẹẹṇ.</td></tr><tr><td><code>decisions_position</code></td><td>Ạṇ ọp̣ạq̣ụẹ p̣ọṣịṭịṿẹ <code>int64</code> ṭọ p̣ạṣṣ ạṣ <code>decisions_since</code> ọṇ ṭḥẹ ṇẹx̣ṭ ṛẹq̣ụẹṣṭ.</td></tr><tr><td><code>ref</code></td><td>Ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṛẹf̣ ọṇ ṭḥẹ ḷạṣṭ ḷịṿẹ p̣ạg̣ẹ ẉḥẹṇ ạṿạịḷạḅḷẹ. Ạṇ ạḅṣẹṇṭ ṛẹf̣ ḷẹạṿẹṣ p̣ṛịọṛ ọḅṣẹṛṿạṭịọṇṣ ạḷọṇẹ. Ạṇ ẹṃp̣ṭỵ çọṇṭẹx̣ṭ ọṛ ḍẹçịṣịọṇṣ çọṃp̣ọṇẹṇṭ ọf̣ ạ ṣụp̣p̣ḷịẹḍ ṛẹf̣ çḷẹạṛṣ ṭḥạṭ ọḅṣẹṛṿạṭịọṇ.</td></tr><tr><td><code>at</code></td><td>Ṭḥẹ ṛẹq̣ụẹṣṭẹḍ ṭạg̣. <code>PullAt</code> ṛẹj̣ẹçṭṣ ạ ṃịṣṣịṇg̣ ọṛ ḍịf̣f̣ẹṛẹṇṭ ṿạḷụẹ.</td></tr></tbody></table>
+<p>Ṭḥẹ P̣ọṣṭg̣ṛẹṢQ̣Ḷ ṛẹạḍẹṛ ṣẹḷẹçṭṣ ṛọẉṣ ẉịṭḥ <code>written_xid &gt;= decisions_since</code>
+ạṇḍ ṛẹṭụṛṇṣ ṭḥẹ ṣṇạp̣ṣḥọṭ&#x27;ṣ <code>xmin</code>. Ạ ṭṛạṇṣạçṭịọṇ ṣṭịḷḷ ọp̣ẹṇ ạṭ ṭḥẹ ṛẹạḍ
+çạṇ çọṃṃịṭ ạf̣ṭẹṛẉạṛḍṣ ạṇḍ ạp̣p̣ẹạṛ ịṇ ṭḥẹ ṇẹx̣ṭ ṛẹạḍ. Ṭḥịṣ ịṇçḷụṣịṿẹ ḅọụṇḍ
+çạṇ ṛẹp̣ẹạṭ ṛọẉṣ. Ạ ṃạḷf̣ọṛṃẹḍ ọṛ ṇẹg̣ạṭịṿẹ ịṇp̣ụṭ, ẓẹṛọ, ọṛ ạ p̣ọṣịṭịọṇ ḅẹỵọṇḍ
+ṭḥẹ ṣṇạp̣ṣḥọṭ&#x27;ṣ <code>xmax</code> ṛẹq̣ụẹṣṭṣ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ.</p>
+<p>Ẉḥẹṇ ạ çḷịẹṇṭ ọṃịṭṣ <code>decisions_since</code> ọṛ ạ ṣṭọṛẹ ṣụp̣p̣ọṛṭṣ ọṇḷỵ ẉḥọḷẹ-ḷẹḍg̣ẹṛ
+ṛẹạḍṣ, ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇṣ ṭḥẹ ạṿạịḷạḅḷẹ ḷẹḍg̣ẹṛ ẉịṭḥọụṭ ạ p̣ọṣịṭịọṇ. Ạ
+f̣ạịḷẹḍ ḷẹḍg̣ẹṛ ṛẹạḍ ḷẹạṿẹṣ ḅọṭḥ ḍẹçịṣịọṇ f̣ịẹḷḍṣ ạḅṣẹṇṭ. Ṭḥẹ ṣẹṛṿẹṛ çạṇ
+ṣṭịḷḷ ḍẹḷịṿẹṛ ṭḥẹ çọṇṭẹṇṭ. Ṭḥẹ <a class="" href="/qpa/contribute/implementation/context/checkout-state#resuming-a-live-pull">çḥẹçḳọụṭ</a>
+ṭḥẹṇ ạṣḳṣ f̣ọṛ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ ọṇ ịṭṣ ṇẹx̣ṭ p̣ụḷḷ.</p>
+<p><code>GET &lt;P&gt;/sync/&lt;ref&gt;/blocks?item_name=&lt;path&gt;</code> ṛẹạḍṣ ọṇẹ ịṭẹṃ&#x27;ṣ ḅḷọçḳṣ.</p>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/wordings</code> says which wordings the server never had, for the
+<a class="" href="/qpa/contribute/architecture/server/push-and-pull#the-pull-gate">pull gate</a>.</p>
+<table><thead><tr><th>Part</th><th>Shape</th></tr></thead><tbody><tr><td>Request</td><td><code>{language, wordings: [{item, unit, hash}]}</code>, at most <code>venue.MaxAskedWordings</code> wordings</td></tr><tr><td>Response</td><td><code>{never: [&lt;position&gt;, ...]}</code>, positions in the request, from zero</td></tr></tbody></table>
+<p><code>hash</code> is <code>venue.WordingHash</code>: the SHA-256 of the text with every run of spaces as
+one space. The client takes the text with its character references read as
+characters, and the server compares it with both readings.</p>
+<p>The server first looks in the named text&#x27;s own rows of <code>block_history</code>, on every
+stream, and reads them for each request. It answers that it had the wording when
+the text has a translation the history does not show. Only a wording that is not
+there is looked for in the whole project. No index leads to a wording, so the
+server reads every translation of the project into the language once and keeps the
+first 8 bytes of each hash in memory for five minutes. Requests that need the same
+read share it. A project with more than a million translations into the language is
+not searched, and the text&#x27;s own history answers alone.</p>
+<p>A request that has waited 40 seconds for the read gets the code
+<code>wordings_pending</code>. The read goes on, and the client asks again up to five times.</p>
+<p>Changes to <code>kapi.yaml</code> approved on the server:</p>
+<table><thead><tr><th>Route</th><th>Method</th><th>Response</th></tr></thead><tbody><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes</code></td><td>GET</td><td><code>[{id, path, value, was, status, created_by, created_at}]</code>, oldest first; 404 means none</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes/&lt;id&gt;/applied</code></td><td>POST</td><td>200 or 204; marking twice is harmless</td></tr></tbody></table>
+<p><code>was</code> is what the field held before the change, or before the first of several
+that no pull took in between. It is absent where nobody recorded it. Once a
+push has written the project&#x27;s governance, a change to <code>kapi.yaml</code> that the
+project no longer runs by is left out of the list.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="assets">Ạṣṣẹṭṣ<a href="#assets" class="hash-link" aria-label="Direct link to Ạṣṣẹṭṣ" title="Direct link to Ạṣṣẹṭṣ" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/upload-url</code></td><td>P̣ỌṢṬ</td><td><code>{blob_key, content_type, size}</code> → <code>{upload_url, exists}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;</code></td><td>P̣ỌṢṬ</td><td><code>client.AssetInput</code> → <code>client.AssetResponse</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;?item_name=&lt;path&gt;</code></td><td>ĢẸṬ</td><td><code>{assets: [...]}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/&lt;asset id&gt;/variants</code></td><td>ĢẸṬ</td><td><code>{variants: [...]}</code></td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="streams">Ṣṭṛẹạṃṣ<a href="#streams" class="hash-link" aria-label="Direct link to Ṣṭṛẹạṃṣ" title="Direct link to Ṣṭṛẹạṃṣ" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/streams</code></td><td>ĢẸṬ, <code>?include_archived=true</code></td><td><code>[{name, parent, base_cursor, archived, description, created_at, created_by}]</code></td></tr><tr><td><code>&lt;P&gt;/streams</code></td><td>P̣ỌṢṬ</td><td><code>{name, parent?, description?}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;/diff?offset=&lt;n&gt;</code></td><td>ĢẸṬ</td><td><code>{stream_name, parent_name, added, modified, removed, changes: [{change_type, place: {doc, block, edition?}, locale?, source, text?, was?}]}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;/merge</code></td><td>P̣ỌṢṬ</td><td><code>{dry_run}</code> → <code>{merged_blocks, added_blocks, modified_blocks, removed_blocks}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;</code></td><td>ḌẸḶẸṬẸ</td><td>ạṛçḥịṿẹṣ ṭḥẹ ṣṭṛẹạṃ; ịṭṣ ḥịṣṭọṛỵ ṣṭạỵṣ</td></tr><tr><td><code>&lt;P&gt;/tags</code></td><td>P̣ỌṢṬ</td><td><code>{name, stream, kind: &quot;release&quot;}</code> → <code>{name, stream, kind, cursor, snapshot, created_by, created_at}</code>; kapi ṛẹp̣ọṛṭṣ ạ ṭạg̣ ẉịṭḥ <code>snapshot: false</code></td></tr></tbody></table>
+<p>A comparison names each text and each translation that reads differently, or
+that only one of the two streams has. <code>change_type</code> is <code>added</code> for what only the
+stream has, <code>removed</code> for what only its parent has, and <code>modified</code>. <code>source</code>,
+<code>text</code> and <code>was</code> are lists of runs: the original, the translation that <code>locale</code>
+names, and what the parent says. The changes come by document, in reading order.
+<code>added</code>, <code>modified</code> and <code>removed</code> count all of them. An answer can list fewer, so
+a client asks again from the <code>offset</code> after the last one it has.</p>
+<p>A server removes a preview stream when its pull request closes, and after a
+period with no preview push. The reference server that kapi is developed against
+uses 14 days.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="convergence">Ṛụṇṣ<a href="#convergence" class="hash-link" aria-label="Direct link to Ṛụṇṣ" title="Direct link to Ṛụṇṣ" translate="no">​</a></h2>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/convergence/estimate?stream=&lt;s&gt;</code></td><td>ĢẸṬ</td><td><code>{source: {gate, total, ready, held}, locales: [{locale, pending, via_memory, via_ai, token_estimate}], totals, credits, note}</code></td></tr><tr><td><code>&lt;P&gt;/convergence/runs</code></td><td>P̣ỌṢṬ</td><td><code>{trigger, locales?, stream?, scope?, confirmed?}</code> → ạ ṛụṇ; 201 ẉḥẹṇ ṣṭạṛṭẹḍ, 200 ẉịṭḥ ṭḥẹ ṛụṇ ạḷṛẹạḍỵ g̣ọịṇg̣</td></tr><tr><td><code>&lt;P&gt;/convergence/runs?limit=&lt;n&gt;</code></td><td>ĢẸṬ</td><td>ṛụṇṣ, ṇẹẉẹṣṭ f̣ịṛṣṭ</td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;</code></td><td>ĢẸṬ</td><td>ạ ṛụṇ</td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;/cancel</code></td><td>P̣ỌṢṬ</td><td></td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;/events</code></td><td>ĢẸṬ, <code>Accept: text/event-stream</code></td><td>ṭḥẹ ṛụṇ&#x27;ṣ ẹṿẹṇṭṣ; ṣẹẹ ḅẹḷọẉ</td></tr><tr><td><code>&lt;P&gt;/convergence/streams/&lt;stream&gt;?limit=1</code></td><td>ĢẸṬ</td><td>ṭḥẹ ṣṭṛẹạṃ ṣṭạṭẹ; 404 f̣ṛọṃ ạ ṣẹṛṿẹṛ ẉịṭḥọụṭ ịṭ</td></tr></tbody></table>
+<p>Ạ ṛụṇ (<code>client.ConvergenceRun</code>) çọṇṭạịṇṣ <code>id</code>, <code>project_id</code>, <code>stream</code>,
+<code>trigger</code>, <code>state</code> (<code>running</code>, <code>converged</code>, <code>parked</code>, <code>canceled</code>, <code>failed</code>),
+<code>passes</code>, <code>locales</code> (<code>convergence.LocaleStanding</code>), <code>failing_checks</code>, <code>error</code>,
+<code>stall_reason</code>, <code>current_stage</code>, <code>current_locale</code>, <code>blocked_on_source</code>,
+<code>created_at</code> ạṇḍ <code>finished_at</code>.</p>
+<p>Each entry of <code>locales</code> contains <code>locale</code>, <code>state</code> (<code>shippable</code>, <code>parked</code> or
+<code>pending</code>), <code>units</code>, <code>produced</code>, <code>via_memory</code>, <code>via_ai</code>, <code>via_drafts</code> and
+<code>failing_checks</code>, over all passes of the run. In the events the same counts are
+those of one pass, and <code>pass_done</code> contains <code>failing_by_locale</code> beside
+<code>failing_checks</code>. An earlier pass that recycled a text leaves it to the next one
+as a draft it finds, so a server counts it under <code>via_drafts</code> there. A local run
+recycles every text again in each pass and counts it under <code>via_memory</code> again.
+<code>Standing</code> accounts for both.</p>
+<p>The event stream is server-sent events. Each frame is <code>id: &lt;seq&gt;</code> and
+<code>data: &lt;convergence.Event JSON&gt;</code>. A client that reconnects sends
+<code>Last-Event-ID</code> with the last id it saw, and the server replays the events
+after it. Comment frames keep an idle connection open. The stream ends after
+the event whose <code>type</code> is <code>done</code>. A clean close before that event counts as a
+dropped connection, and the client reconnects. A stream may also end with a
+frame that contains only <code>event: closed</code>: the caller may no longer read the run,
+and a new request receives the refusal.</p>
+<p>A stream state (<code>client.ConvergenceStream</code>) contains <code>state</code> (<code>working</code>,
+<code>held</code>, <code>needs_person</code>, <code>behind</code>, <code>converged</code>), <code>hold_reason</code>, <code>work</code>
+(<code>needs_work</code>, <code>unread</code>, <code>held</code>, <code>held_reasons</code>, <code>needs_person</code>), <code>languages</code>
+(<code>[{locale, state}]</code>, <code>passed</code> or <code>behind</code>) and <code>latest_run</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context-objects">Çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ<a href="#context-objects" class="hash-link" aria-label="Direct link to Çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ" title="Direct link to Çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ" translate="no">​</a></h2>
+<p>Ṭḥẹ ṣḥạṛẹḍ çọṇṭẹx̣ṭ ḅạçḳẹṇḍ
+(<a class="" href="/qpa/contribute/architecture/context/context-store-and-graph#sharing-through-a-backend-and-a-remote">ṭḥẹ çọṇṭẹx̣ṭ ṣṭọṛẹ ạṇḍ g̣ṛạp̣ḥ</a>)
+ṣṭọṛẹṣ ṭḥẹ çọṇṭẹx̣ṭ ḷạỵọụṭ&#x27;ṣ ọḅj̣ẹçṭṣ ạṭ <code>/api/v1/&lt;ws&gt;/&lt;project&gt;/context/objects</code>:</p>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṃẹṭḥọḍ</th><th>Ḅọḍỵ ạṇḍ ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>…/context/objects?dir=&lt;dir&gt;</code></td><td>ĢẸṬ</td><td><code>{names: [...]}</code>, ṣọṛṭẹḍ</td></tr><tr><td><code>…/context/objects?dir=&lt;dir&gt;&amp;since=&lt;position&gt;</code></td><td>ĢẸṬ</td><td><code>{names: [...], position, changes}</code></td></tr><tr><td><code>…/context/objects/&lt;name&gt;</code></td><td>ĢẸṬ</td><td>ṭḥẹ ọḅj̣ẹçṭ&#x27;ṣ ḅỵṭẹṣ</td></tr><tr><td><code>…/context/objects/read?names=&lt;a,b,…&gt;</code></td><td>ĢẸṬ</td><td>f̣ṛạṃẹḍ ọḅj̣ẹçṭṣ, <code>Content-Type: application/vnd.kapi.context-objects</code></td></tr><tr><td><code>…/context/authors?entries=&lt;id,id,…&gt;</code></td><td>ĢẸṬ</td><td><code>{authors: {&lt;id&gt;: &lt;display name&gt;}}</code>, f̣ọṛ ạṭ ṃọṣṭ 200 ẹṇṭṛịẹṣ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ḷọg̣</td></tr><tr><td><code>…/context/objects</code></td><td>P̣ỌṢṬ</td><td><code>{objects: [{name, data}]}</code>, data base64; one transaction per batch. 204, or 200 <code>{terms, left_to_review, outside_region, in_effect}</code> when the batch left something to a reviewer, or an owner decided something in it alone</td></tr></tbody></table>
+<p>Ạ ḷịṣṭ ẉịṭḥ <code>since</code>, ẹṃp̣ṭỵ ọṛ ṇọṭ, ṛẹṭụṛṇṣ ṭḥẹ <code>position</code> ṭọ ṣẹṇḍ ṇẹx̣ṭ ṭịṃẹ.
+Ẉịṭḥ <code>changes: true</code>, <code>names</code> çọṇṭạịṇṣ ọṇḷỵ ṭḥẹ ọḅj̣ẹçṭṣ çṛẹạṭẹḍ ṣịṇçẹ ṭḥẹ
+p̣ọṣịṭịọṇ ịṇ ṭḥẹ ṛẹq̣ụẹṣṭ. Ẉịṭḥọụṭ ịṭ, <code>names</code> ịṣ ṭḥẹ ẉḥọḷẹ ḍịṛẹçṭọṛỵ: <code>since</code>
+ẉạṣ ẹṃp̣ṭỵ, ọṛ ṭḥẹ ṣẹṛṿẹṛ ḍọẹṣ ṇọṭ ṛẹçọg̣ṇịṣẹ ṭḥẹ p̣ọṣịṭịọṇ. Ạ p̣ọṣịṭịọṇ ịṣ ọp̣ạq̣ụẹ
+ṭọ ṭḥẹ çḷịẹṇṭ. Ṭḥẹ P̣ọṣṭg̣ṛẹṢQ̣Ḷ ṣṭọṛẹ ụṣẹṣ ạ ṭṛạṇṣạçṭịọṇ ịḍ
+(<code>context_objects.written_xid</code>), ạṣ ịṭ ḍọẹṣ f̣ọṛ ṭḥẹ ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ, ṣọ ạ ẉṛịṭẹ
+ṭḥạṭ çọṃṃịṭṣ ḷạṭẹ ịṣ ṣṭịḷḷ ḷịṣṭẹḍ. Ạṇ ọḅj̣ẹçṭ çạṇ ḅẹ ḷịṣṭẹḍ ṭẉịçẹ.</p>
+<p>In a 200 answer to a write, <code>terms</code> is the push&#x27;s terms outcome
+(<code>venue.PushTermsOutcome</code>), or null when nothing of the pusher&#x27;s waits for
+review. Its <code>changeset_id</code> names the pusher&#x27;s open change-set for the project and
+<code>waiting</code> names every governed term of theirs that waits in it, not only those
+of this batch. The client keeps the latest answer of a sync
+(<code>contextremote.Remote.WaitingForReview</code>), and the review page is
+<code>&lt;server&gt;/&lt;ws&gt;/context/changes/&lt;changeset_id&gt;</code>. The change-set holds the
+release as one <code>log.release</code> operation, <code>{project_id, ops, changes, digest, terms}</code>, where <code>terms</code> says that <code>changes</code> holds the terms its approval writes. A
+change is <code>{kind, id, locale, text, before, after, stated}</code>. <code>stated</code> marks a term
+that a rule among the changes states in full, and a client shows every change
+without it.
+Only the server writes one: a client operation of that type is refused.</p>
+<p><code>POST /:ws/changesets/:id/approve</code> takes <code>{comment, shown}</code>. <code>shown</code> lists the
+digest of every <code>log.release</code> in the change-set as the client displayed it. For a
+change-set that holds one, an approval without <code>shown</code> gets 428 <code>update_app</code>, and
+one with other digests 409 <code>change_edited</code>. A merge of a release whose difference
+moved since the approval gets 409 <code>stale</code>: the server stores the new difference in
+the operation, and the change-set goes back to <code>in_review</code>. So does a change-set
+with a release whose other operations conflict with an edit since.</p>
+<p><code>left_to_review</code> names, by what they say, the rules that a decision in this
+batch was about when the server recorded that decision as a suggestion because
+<a class="" href="/qpa/contribute/architecture/context/terms#governed-writes-in-a-shared-log">somebody else&#x27;s change to the rule waits</a>.
+The ledger outcome of a content push (<code>venue.PushLedgerOutcome</code>) carries the
+same list. <code>kapi context sync</code>, <code>kapi push</code> and <code>kapi up</code> print it.</p>
+<p><code>outside_region</code> names, by its first term, each concept of the batch at a point
+<a class="" href="/qpa/contribute/architecture/context/context-operations#effect-reach">outside the region</a>
+its pusher manages terms in. The server recorded the change that holds it as a
+suggestion. <code>venue.PushLedgerOutcome</code> and <code>venue.PushTermsOutcome</code> carry the
+same list, for the context log and for the terminology edits of a content push.</p>
+<p><code>in_effect</code> names, by what they say, the terms and rules that the batch put in
+force without a reviewer, because its pusher
+<a class="" href="/qpa/contribute/architecture/context/terms#an-owner-who-decides-alone">owns the workspace and nobody else may approve them</a>.
+<code>venue.PushLedgerOutcome</code> carries the same list.</p>
+<p>A read requests at most 200 names and about 6 KiB of query. The response is a
+sequence of frames in name order: a 4-byte big-endian name length, the name, an
+8-byte big-endian data length, the data. A frame with name length 0 ends the
+response. A name that does not exist in the project has no frame.</p>
+<p>Rejections contain a <code>code</code>: <code>object_exists</code> (409, the name exists with other bytes),
+<code>no_object</code> (404), <code>invalid_name</code> (400), <code>no_project</code> (404),
+<code>project_key_mismatch</code> (409), <code>checkout_key</code> (422), <code>outside_reach</code> (403),
+<code>invalid_segment</code> (400), <code>operation_conflict</code> (409), <code>governance_moved</code>
+(409) and <code>both_changed</code> (409, somebody else changed a field that the push
+changes too).</p>
+<p>The authors route names who pushed an entry, so that a checkout can say who
+wrote the other version of a field. It needs the permission to view the project&#x27;s
+content, leaves out an entry the project&#x27;s log does not hold, and never returns
+an email address.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="read-views">Ṛẹạḍ ṿịẹẉṣ<a href="#read-views" class="hash-link" aria-label="Direct link to Ṛẹạḍ ṿịẹẉṣ" title="Direct link to Ṛẹạḍ ṿịẹẉṣ" translate="no">​</a></h2>
+<p>Kapi Ḍẹṣḳṭọp̣ ṣḥọẉṣ ạ çọṇṇẹçṭẹḍ p̣ṛọj̣ẹçṭ ạṣ ịṭ ịṣ ọṇ ṭḥẹ ṣẹṛṿẹṛ, ṭḥṛọụg̣ḥ f̣ọụṛ
+ṛọụṭẹṣ ṭḥạṭ ṛẹṭụṛṇ ṭḥẹ ṣçṛẹẹṇ ṭỵp̣ẹṣ ịṇ <code>host/screens</code>, ạṇḍ ọṇẹ ṭḥạṭ ṛẹṭụṛṇṣ ạ
+p̣ạṣṣạg̣ẹ:</p>
+<table><thead><tr><th>Ṛọụṭẹ</th><th>Ṛẹṣp̣ọṇṣẹ</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/map/&lt;ref&gt;</code></td><td>ṭḥẹ Ọṿẹṛṿịẹẉ (<code>OverviewSummaryDTO</code>)</td></tr><tr><td><code>&lt;P&gt;/reader/&lt;ref&gt;?item=&lt;path&gt;</code></td><td>ọṇẹ ịṭẹṃ ịṇ ṭḥẹ Ṛẹạḍẹṛ (<code>ReaderFileDTO</code>), ẉịṭḥ ṭḥẹ ṛụḷẹṣ f̣ọṛ ṭẹx̣ṭ ịṇ ṭḥẹ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ, ọṛ ịṇ ṭḥẹ ọṇẹ <code>language=</code> ṇạṃẹṣ</td></tr><tr><td><code>&lt;P&gt;/rules/&lt;ref&gt;/decide</code></td><td>q̣ụẹṣṭịọṇṣ ẉạịṭịṇg̣ f̣ọṛ ạ ḍẹçịṣịọṇ (<code>RulesDecideViewDTO</code>)</td></tr><tr><td><code>&lt;P&gt;/rules/&lt;ref&gt;/kept</code></td><td>ṭḥẹ ṛụḷẹṣ ịṇ f̣ọṛçẹ ạṇḍ ẉḥọ ḳẹp̣ṭ ẹạçḥ (<code>KeptRuleDTO</code> ḷịṣṭ)</td></tr><tr><td><code>POST</code> <a class="" href="/qpa/contribute/implementation/surfaces/passages#a-stream">ṭḥẹ p̣ạṣṣạg̣ẹ ṛọụṭẹ</a></td><td>ạ p̣ḷạçẹ ịṇ ịṭṣ ḍọçụṃẹṇṭ (<code>passage.Passage</code>)</td></tr></tbody></table>
+<p>Ṭḥẹ ẉẹḅ ạp̣p̣ḷịçạṭịọṇ ạḷṣọ çọụṇṭṣ ẉḥạṭ ạ f̣ọṛṃ ạ p̣ẹṛṣọṇ ṭỵp̣ẹṣ ẉọụḷḍ ṭụṛṇ ịṇṭọ ạ
+f̣ịṇḍịṇg̣: <code>POST &lt;P&gt;/rules/&lt;ref&gt;/decide/consequence</code> ẉịṭḥ <code>{&quot;id&quot;, &quot;form&quot;}</code> ịṇ ṭḥẹ
+ḅọḍỵ.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vfwQ" id="decide-counts">Çọụṇṭ ọṿẹṛ ạ ṣṭṛẹạṃ<a href="#decide-counts" class="hash-link" aria-label="Direct link to Çọụṇṭ ọṿẹṛ ạ ṣṭṛẹạṃ" title="Direct link to Çọụṇṭ ọṿẹṛ ạ ṣṭṛẹạṃ" translate="no">​</a></h4>
+<p>Ạ çọụṇṭ ṛẹạḍṣ ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ ọf̣ ẹṿẹṛỵ ḅḷọçḳ ọf̣ ṭḥẹ ṣṭṛẹạṃ, ọṇẹ ṛọẉ ạṭ ạ ṭịṃẹ,
+ạṇḍ p̣ịçḳṣ ṭḥẹ ṭẹx̣ṭṣ ṭḥạṭ ṃạỵ ẉṛịṭẹ ọṇẹ ọf̣ ṭḥẹ ẉọṛḍịṇg̣ṣ ạṣḳẹḍ ạḅọụṭ. Ẉịṭḥ
+<code>?counts=false</code> ṭḥẹ <code>decide</code> ṛọụṭẹ ạṇṣẉẹṛṣ ẉịṭḥọụṭ ịṭ. Ịṭ ṭḥẹṇ ṛẹạḍṣ ṭḥẹ f̣ịṛṣṭ
+50 f̣ịḷẹṣ ṭḥẹ ṣụg̣g̣ẹṣṭịọṇṣ ẉẹṛẹ ṣẹẹṇ ịṇ, ạṇḍ ṃạṛḳṣ ẹạçḥ q̣ụẹṣṭịọṇ ẉịṭḥ ạ çọụṇṭ ṭọ
+çọṃẹ <code>uncounted</code>.</p>
+<p>Ṛẹq̣ụẹṣṭṣ ṭḥạṭ ạṣḳ ạḅọụṭ ṭḥẹ ṣạṃẹ ẉọṛḍịṇg̣ṣ ọf̣ ṭḥẹ ṣạṃẹ ṣṭṛẹạṃ ẉḥịḷẹ ṭḥẹ ṭẹx̣ṭṣ ạṛẹ
+ḅẹịṇg̣ ṛẹạḍ ṣḥạṛẹ ọṇẹ ṛẹạḍ. Ạ ṣẹṛṿẹṛ p̣ṛọçẹṣṣ ṛụṇṣ ṭẉọ ṣụçḥ ṛẹạḍṣ ạṭ ạ ṭịṃẹ, ạṇḍ
+ṭḥẹ ọṭḥẹṛṣ ẉạịṭ. Ṭḥẹ ṛẹạḍ ḥọḷḍṣ ṭẹx̣ṭṣ ạṇḍ ṇọ ạṇṣẉẹṛ: ẉḥạṭ ạ ṃẹṃḅẹṛ ṃạỵ ṣẹẹ ịṣ
+ḍẹçịḍẹḍ f̣ọṛ ẹạçḥ ṛẹq̣ụẹṣṭ. Ịṭ ẹṇḍṣ ẉḥẹṇ ṭḥẹ ḷạṣṭ ṛẹq̣ụẹṣṭ ṭḥạṭ ẉạịṭṣ f̣ọṛ ịṭ ḍọẹṣ,
+ạṇḍ ạ ṛẹq̣ụẹṣṭ ịṭṣ çḷịẹṇṭ çḷọṣẹḍ ịṣ ḷọg̣g̣ẹḍ ẉịṭḥ ṣṭạṭụṣ 499. Ạ ṛẹq̣ụẹṣṭ ṭḥạṭ j̣ọịṇẹḍ
+ạ ṛẹạḍ ụṇḍẹṛ ẉạỵ ạṣḳṣ f̣ọṛ ṭḥẹ ṃạṛḳ ḅẹḷọẉ ẉḥẹṇ ṭḥẹ ṛẹạḍ ẹṇḍṣ, ạṇḍ ṛẹạḍṣ ạg̣ạịṇ ẉḥẹṇ
+ạ ṭẹx̣ṭ ẉạṣ ẉṛịṭṭẹṇ ịṇ ḅẹṭẉẹẹṇ.</p>
+<p>Ṭḥẹ p̣ịçḳẹḍ ṭẹx̣ṭṣ ṣṭạỵ ịṇ ṭḥẹ p̣ṛọçẹṣṣ f̣ọṛ ṭḥẹ ṇẹx̣ṭ çọụṇṭ. Ḅẹf̣ọṛẹ ẹạçḥ çọụṇṭ ṭḥẹ
+ḍạṭạḅạṣẹ ạṇṣẉẹṛṣ ạ ṃạṛḳ ọf̣ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṣọụṛçẹ ṭẹx̣ṭṣ (<code>SourceTextMark</code>), ạṇḍ ṭḥẹ
+ḳẹp̣ṭ ṭẹx̣ṭṣ ạṛẹ ụṣẹḍ ọṇḷỵ ụṇḍẹṛ ṭḥẹ ṃạṛḳ ṭḥẹỵ ẉẹṛẹ ṛẹạḍ ẉịṭḥ. Ṭḥẹ ṃạṛḳ ịṣ ạ ḥạṣḥ ọf̣ ṭḥẹ çọḷụṃṇṣ ạ ṭẹx̣ṭ ịṣ
+ṛẹạḍ f̣ṛọṃ ạṇḍ ọf̣ ịṭṣ p̣ḷạçẹ ịṇ ṭḥẹ ọṛḍẹṛ, ọṿẹṛ ṭḥẹ ṣạṃẹ ṛọẉṣ ạṣ ṭḥẹ ṛẹạḍ. Ịṭ ịṣ
+ṭḥẹ ṣạṃẹ ạf̣ṭẹṛ ạ ṭṛạṇṣḷạṭịọṇ, ạṇ ạp̣p̣ṛọṿạḷ ọṛ ạ çḥạṇg̣ẹ ọf̣ ạ ḅḷọçḳ&#x27;ṣ ạççẹṣṣ, ṣọ ạ
+ḍṛạf̣ṭịṇg̣ ṛụṇ ṛẹạḍṣ ṇọ ṭẹx̣ṭ ạg̣ạịṇ. Ṭḥẹ ḍạṭạḅạṣẹ g̣ọẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ṛọẉṣ f̣ọṛ ịṭ ạṇḍ
+ṣẹṇḍṣ ṇọṇẹ. Ạ q̣ụẹṣṭịọṇ ẉịṭḥ ạ ẉọṛḍịṇg̣ ṭḥẹ ḳẹp̣ṭ ṭẹx̣ṭṣ ẉẹṛẹ ṇọṭ ṛẹạḍ f̣ọṛ ịṣ ṛẹạḍ
+f̣ọṛ, ẉḥạṭẹṿẹṛ ịṭṣ ṣp̣ẹḷḷịṇg̣ ḥạṣ ịṇ çọṃṃọṇ ẉịṭḥ ṭḥẹịṛṣ.</p>
+<p>Ạ p̣ṛọçẹṣṣ ḳẹẹp̣ṣ 32 ṂḄ ọf̣ ṭẹx̣ṭṣ ịṇ ạḷḷ ạṇḍ 8 ṂḄ f̣ọṛ ọṇẹ ṣṭṛẹạṃ. Ṭḥẹ ṣṭṛẹạṃ ḷọṇg̣ẹṣṭ
+ẉịṭḥọụṭ ụṣẹ ṃạḳẹṣ ṛọọṃ, ạ ṣṭṛẹạṃ ọṿẹṛ ịṭṣ ṣḥạṛẹ ịṣ ṛẹạḍ f̣ọṛ ẹạçḥ çọụṇṭ, ạṇḍ ṭẹx̣ṭṣ
+ṇọḅọḍỵ çọụṇṭẹḍ ọṿẹṛ f̣ọṛ ṭẹṇ ṃịṇụṭẹṣ ạṛẹ ḍṛọp̣p̣ẹḍ.</p>
+<p>Ṭḥẹ ẉọṛḳṣp̣ạçẹ&#x27;ṣ ṭẹṛṃṣ ạṛẹ ṛẹạḍ ạṇḍ çụṛạṭẹḍ ụṇḍẹṛ <code>/api/v1/&lt;ws&gt;/concepts</code>,
+<code>/api/v1/&lt;ws&gt;/changesets</code> ạṇḍ <code>/api/v1/&lt;ws&gt;/graph</code>. <code>client/knowledge.go</code> ḷịṣṭṣ
+ẹạçḥ ṛọụṭẹ ḅẹṣịḍẹ ṭḥẹ ṃẹṭḥọḍ ṭḥạṭ çạḷḷṣ ịṭ. Ạ g̣ọṿẹṛṇẹḍ ẹḍịṭ ṣẹṇṭ ṭọ ạṇ
+ọṛḍịṇạṛỵ ṛọụṭẹ g̣ẹṭṣ ạ 409 ṛẹṣp̣ọṇṣẹ. Ģọṿẹṛṇẹḍ ẹḍịṭṣ g̣ọ ịṇ ạ çḥạṇg̣ẹ ṣẹṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="errors">Ẹṛṛọṛṣ<a href="#errors" class="hash-link" aria-label="Direct link to Ẹṛṛọṛṣ" title="Direct link to Ẹṛṛọṛṣ" translate="no">​</a></h2>
+<p>Ạ ṛẹj̣ẹçṭịọṇ ḥạṣ ạ J̣ṢỌṆ ḅọḍỵ <code>{&quot;error&quot;: &lt;code&gt;, &quot;message&quot;: &lt;sentence&gt;, &quot;reference&quot;: &lt;request id&gt;, …}</code>. <code>client.StatusError</code> ḍẹçọḍẹṣ ịṭ, ạṇḍ ṭṛẹạṭṣ ạ
+4x̣x̣ ọṭḥẹṛ ṭḥạṇ 408 ạṇḍ 429 ạṣ p̣ẹṛṃạṇẹṇṭ. Çọḍẹṣ ạ çḷịẹṇṭ çạṇ ṛẹçẹịṿẹ:</p>
+<table><thead><tr><th>Çọḍẹ</th><th>Ṣṭạṭụṣ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>client_too_old</code></td><td>426</td><td>ṭḥẹ ṛọụṭẹ ḅẹḷọṇg̣ṣ ṭọ ạ ṛẹṭịṛẹḍ p̣ṛọṭọçọḷ; ṭḥẹ ḅọḍỵ ṇạṃẹṣ <code>minimum_version</code> ạṇḍ <code>install</code></td></tr><tr><td><code>governance_moved</code></td><td>409</td><td>ạ çọṃp̣ạṛẹ-ạṇḍ-ṣẉạp̣ f̣ạịḷẹḍ; ṭḥẹ ḅọḍỵ çọṇṭạịṇṣ <code>component</code></td></tr><tr><td><code>stream_lookup_failed</code></td><td>503</td><td>ṭḥẹ ṣẹṛṿẹṛ çọụḷḍ ṇọṭ ṛẹạḍ ṭḥẹ ṣṭṛẹạṃ ṭḥẹ ṛẹq̣ụẹṣṭ ṭụṛṇṣ ọṇ; ṭḥẹ ṛẹq̣ụẹṣṭ çạṇ ḅẹ ṣẹṇṭ ạg̣ạịṇ</td></tr><tr><td><code>source_owner_lookup_failed</code></td><td>503</td><td>ṭḥẹ ṣẹṛṿẹṛ çọụḷḍ ṇọṭ ṛẹạḍ ẉḥọ ọẉṇṣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣọụṛçẹ, ṣọ ịṭ ṭạḳẹṣ ṇọ çḥạṇg̣ẹ ọf̣ ịṭ; ṭḥẹ ṛẹq̣ụẹṣṭ çạṇ ḅẹ ṣẹṇṭ ạg̣ạịṇ</td></tr><tr><td><code>claim_lookup_failed</code></td><td>503</td><td>ṭḥẹ ṣẹṛṿẹṛ çọụḷḍ ṇọṭ çḥẹçḳ ṭḥẹ çḷạịṃ ṭọḳẹṇ ọf̣ ṭḥẹ ṛẹq̣ụẹṣṭ, ẉḥịçḥ ṃạỵ ṣṭịḷḷ ẉọṛḳ; ṭḥẹ ṛẹq̣ụẹṣṭ çạṇ ḅẹ ṣẹṇṭ ạg̣ạịṇ</td></tr><tr><td><code>project_claim_failed</code></td><td>503</td><td>ạ çḷạịṃ ḍịḍ ṇọṭ f̣ịṇịṣḥ; ṭḥẹ ṣạṃẹ ṭọḳẹṇ ṣṭịḷḷ çḷạịṃṣ ṭḥẹ p̣ṛọj̣ẹçṭ</td></tr><tr><td><code>project_claimed_by_another</code></td><td>409</td><td>ṭḥẹ p̣ṛọj̣ẹçṭ ọf̣ ṭḥẹ çḷạịṃ ṭọḳẹṇ ịṣ ịṇ ṣọṃẹḅọḍỵ ẹḷṣẹ&#x27;ṣ ẉọṛḳṣp̣ạçẹ</td></tr><tr><td><code>wordings_pending</code></td><td>503</td><td>the server is still reading the project&#x27;s translations; the same question gets its answer later</td></tr><tr><td><code>ai_unavailable</code></td><td>503</td><td>the AI provider is down; <code>Retry-After</code> gives the time to retry</td></tr><tr><td><code>authorization_pending</code>, <code>slow_down</code>, <code>expired_token</code></td><td>4xx</td><td>device-grant polling, as defined in RFC 8628</td></tr><tr><td>the context object codes</td><td>as listed</td><td>see <a href="#context-objects" class="">Context objects</a></td></tr></tbody></table>
+<p>Ạ ṛẹạḍ ọṛ ạ ẉṛịṭẹ ṭḥạṭ f̣ạịḷṣ ọṇ ṭḥẹ ṣẹṛṿẹṛ ịṣ ạ 500 ẉịṭḥ ṭḥẹ ṛẹq̣ụẹṣṭ ṛẹf̣ẹṛẹṇçẹ,
+ọṛ ạ 503 ẉḥẹṛẹ ṭḥẹ ṭạḅḷẹ ṇạṃẹṣ ạ çọḍẹ.</p>
+<p>Ạ p̣ụṣḥ çạṇ ḅẹ ṛẹj̣ẹçṭẹḍ f̣ọṛ ạṇ ọḷḍẹṛ çọṇṭẹṇṭ-ṃọḍẹḷ ẹp̣ọçḥ, ạ ṣọụṛçẹ-ḷạṇg̣ụạg̣ẹ
+ṃịṣṃạṭçḥ, ọṛ ạ p̣ṛẹṿịẹẉ ịṇṭọ ṭḥẹ ẉṛọṇg̣ ṣṭṛẹạṃ ḳịṇḍ. Ṭḥẹṣẹ ṛẹj̣ẹçṭịọṇṣ ạṛẹ 400 ọṛ
+409 ẉịṭḥ ạ ṃẹṣṣạg̣ẹ f̣ọṛ ạ p̣ẹṛṣọṇ ṭọ ṛẹạḍ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="fallbacks">F̣ạḷḷḅạçḳṣ f̣ọṛ ọḷḍẹṛ ṣẹṛṿẹṛṣ<a href="#fallbacks" class="hash-link" aria-label="Direct link to F̣ạḷḷḅạçḳṣ f̣ọṛ ọḷḍẹṛ ṣẹṛṿẹṛṣ" title="Direct link to F̣ạḷḷḅạçḳṣ f̣ọṛ ọḷḍẹṛ ṣẹṛṿẹṛṣ" translate="no">​</a></h2>
+<table><thead><tr><th>Ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ</th><th>kapi</th></tr></thead><tbody><tr><td>ṛẹṭụṛṇṣ 404 ọṛ 405 ṭọ <code>POST …/tree</code></td><td>ṣẹṇḍṣ ṭḥẹ ṣçọp̣ẹ ịṇ ṭḥẹ q̣ụẹṛỵ</td></tr><tr><td>f̣ạịḷṣ ṭḥẹ ụp̣ḷọạḍ g̣ṛạṇṭ</td><td>ụp̣ḷọạḍṣ ṭḥṛọụg̣ḥ ṭḥẹ p̣ṛọx̣ỵ ṛọụṭẹ</td></tr><tr><td>ṛẹṭụṛṇṣ ṇọ <code>parts</code> ạṭ ịṇịṭ</td><td>ṛẹj̣ẹçṭṣ ạ p̣ụṣḥ ṭḥạṭ çọṇṭạịṇṣ ṭẹṛṃṣ ọṛ çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ</td></tr><tr><td>ọṃịṭṣ <code>keeps_ids</code> f̣ọṛ ṭḥẹ ṭẹṛṃṣ ịṭ ạp̣p̣ḷịẹḍ</td><td>ṣẹṇḍṣ ṭḥẹ ṇẹẉ çọṇçẹp̣ṭṣ ạṇḍ ṛẹḷạṭịọṇṣ ạg̣ạịṇ ụṇṭịḷ ạ p̣ụḷḷ</td></tr><tr><td>ṛẹṭụṛṇṣ 404 ọṛ 405 ṭọ <code>…/context/objects/read</code></td><td>ṛẹạḍṣ ọḅj̣ẹçṭṣ ọṇẹ ạṭ ạ ṭịṃẹ</td></tr><tr><td>returns 404, 405 or 501 to <code>POST …/wordings</code></td><td>pulls without the <code>unsent</code> rule</td></tr><tr><td>returns no <code>position</code> for a list with <code>since</code></td><td>compares the whole list on every pull</td></tr><tr><td>returns 404 to <code>…/recipe-changes</code></td><td>treats it as nothing pending</td></tr><tr><td>returns 404 to <code>…/convergence/streams/&lt;s&gt;</code></td><td>reads the run list instead</td></tr><tr><td>omits <code>ref</code></td><td>treats the ref as not reported, and never as empty</td></tr><tr><td>omits <code>at</code> on a pull at a tag</td><td>rejects the page</td></tr><tr><td>makes a tag with <code>snapshot: false</code></td><td>reports that a pull at that tag cannot be read</td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/server/server-wire.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/qpa/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/qpa/contribute/architecture/server/push-and-pull"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#base" class="table-of-contents__link toc-highlight">Ḅạṣẹ, p̣ṛẹf̣ịx̣ẹṣ ạṇḍ ạụṭḥọṛịẓạṭịọṇ</a></li><li><a href="#sign-in" class="table-of-contents__link toc-highlight">Ṣịg̣ṇ-ịṇ</a></li><li><a href="#projects" class="table-of-contents__link toc-highlight">P̣ṛọj̣ẹçṭṣ, ẉọṛḳṣp̣ạçẹṣ ạṇḍ ṭọḳẹṇṣ</a><ul><li><a href="#claim" class="table-of-contents__link toc-highlight">Çḷạịṃịṇg̣ ạ p̣ṛọj̣ẹçṭ</a></li></ul></li><li><a href="#tree-and-ref" class="table-of-contents__link toc-highlight">Ṭḥẹ ṭṛẹẹ ạṇḍ ṭḥẹ ṛẹf̣</a></li><li><a href="#push" class="table-of-contents__link toc-highlight">P̣ụṣḥ</a><ul><li><a href="#push-init" class="table-of-contents__link toc-highlight">Ịṇịṭ</a></li><li><a href="#push-upload" class="table-of-contents__link toc-highlight">Ụp̣ḷọạḍ</a></li><li><a href="#push-commit" class="table-of-contents__link toc-highlight">Çọṃṃịṭ</a></li><li><a href="#push-status" class="table-of-contents__link toc-highlight">Ṣṭạṭụṣ</a></li></ul></li><li><a href="#bases-and-merges" class="table-of-contents__link toc-highlight">Ḅạṣẹṣ ạṇḍ çọṇf̣ḷịçṭṣ</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Ṛẹṭịṛẹḍ ịṭẹṃṣ ịṇ ṭḥẹ ṣṭọṛẹ</a></li><li><a href="#pull" class="table-of-contents__link toc-highlight">P̣ụḷḷ</a></li><li><a href="#assets" class="table-of-contents__link toc-highlight">Ạṣṣẹṭṣ</a></li><li><a href="#streams" class="table-of-contents__link toc-highlight">Ṣṭṛẹạṃṣ</a></li><li><a href="#convergence" class="table-of-contents__link toc-highlight">Ṛụṇṣ</a></li><li><a href="#context-objects" class="table-of-contents__link toc-highlight">Çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ</a></li><li><a href="#read-views" class="table-of-contents__link toc-highlight">Ṛẹạḍ ṿịẹẉṣ</a></li><li><a href="#errors" class="table-of-contents__link toc-highlight">Ẹṛṛọṛṣ</a></li><li><a href="#fallbacks" class="table-of-contents__link toc-highlight">F̣ạḷḷḅạçḳṣ f̣ọṛ ọḷḍẹṛ ṣẹṛṿẹṛṣ</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decisions</p><ul><li><a href="/qpa/contribute/architecture/server/server-protocol">Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</a></li><li><a href="/qpa/contribute/architecture/server/push-and-pull">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</a></li><li><a href="/qpa/contribute/architecture/server/streams-and-previews">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</a></li><li><a href="/qpa/contribute/architecture/server/server-convergence">Ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ọṇ ṭḥẹ ṣẹṛṿẹṛ</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:54 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

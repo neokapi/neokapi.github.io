@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkneokapi_docs=globalThis.webpackChunkneokapi_docs||[]).push([[40097],{86442(s){s.exports=JSON.parse('{"labId":"northsea-context"}')}}]);

@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/architecture/server/push-and-pull" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/qpa/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/qpa/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/qpa/contribute/architecture/server/push-and-pull"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qpa"><meta data-rh="true" name="docsearch:language" content="qpa"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ | neokapi"><meta data-rh="true" name="description" content="Ạṛçḥịṭẹçṭụṛẹ ḍẹçịṣịọṇ: ḥọẉ ạ çḥẹçḳọụṭ ạṇḍ ạ ṣẹṛṿẹṛ ẹx̣çḥạṇg̣ẹ ạ p̣ṛọj̣ẹçṭ. Ạ p̣ụṣḥ çọṃp̣ạṛẹṣ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ṣçạṇ ẉịṭḥ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭṛẹẹ, ụp̣ḷọạḍṣ çọṇṭẹṇṭ-ạḍḍṛẹṣṣẹḍ çḥụṇḳṣ ạṇḍ çọṃṃịṭṣ ọṇẹ ṃạṇịf̣ẹṣṭ. Ṭḥẹ ṃạṇịf̣ẹṣṭ çọṇṭạịṇṣ çọṇṭẹṇṭ, ḍẹçḷạṛẹḍ çọṇṭẹx̣ṭ, ḍẹçịṣịọṇṣ, ṭẹṛṃṣ ạṇḍ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇṣ. Ạ p̣ụḷḷ ṛẹạḍṣ ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ḍẹçịṣịọṇṣ ḅạçḳ ịṇ p̣ạg̣ẹṣ ạṇḍ ẉṛịṭẹṣ ṭḥẹṃ ṭḥṛọụg̣ḥ ṭḥẹ p̣ụḷḷ g̣ạṭẹ."><meta data-rh="true" property="og:description" content="Ạṛçḥịṭẹçṭụṛẹ ḍẹçịṣịọṇ: ḥọẉ ạ çḥẹçḳọụṭ ạṇḍ ạ ṣẹṛṿẹṛ ẹx̣çḥạṇg̣ẹ ạ p̣ṛọj̣ẹçṭ. Ạ p̣ụṣḥ çọṃp̣ạṛẹṣ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ṣçạṇ ẉịṭḥ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭṛẹẹ, ụp̣ḷọạḍṣ çọṇṭẹṇṭ-ạḍḍṛẹṣṣẹḍ çḥụṇḳṣ ạṇḍ çọṃṃịṭṣ ọṇẹ ṃạṇịf̣ẹṣṭ. Ṭḥẹ ṃạṇịf̣ẹṣṭ çọṇṭạịṇṣ çọṇṭẹṇṭ, ḍẹçḷạṛẹḍ çọṇṭẹx̣ṭ, ḍẹçịṣịọṇṣ, ṭẹṛṃṣ ạṇḍ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇṣ. Ạ p̣ụḷḷ ṛẹạḍṣ ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ḍẹçịṣịọṇṣ ḅạçḳ ịṇ p̣ạg̣ẹṣ ạṇḍ ẉṛịṭẹṣ ṭḥẹṃ ṭḥṛọụg̣ḥ ṭḥẹ p̣ụḷḷ g̣ạṭẹ."><meta data-rh="true" name="keywords" content="push,pull,sync tree,record hash,scope,manifest,chunk,ingest,freshness ref,compare-and-swap,pull gate,last known,release tag,server protocol,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/qpa/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/qpa/contribute/architecture/server/push-and-pull"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/server/push-and-pull" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/server/push-and-pull" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/server/push-and-pull" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ","item":"https://neokapi.github.io/qpa/contribute/architecture/server/push-and-pull"}]}</script><link rel="stylesheet" href="/qpa/assets/css/styles.947a7c26.css">
+<script src="/qpa/assets/js/runtime~main.b4e106b6.js" defer="defer"></script>
+<script src="/qpa/assets/js/main.839f3da1.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/qpa/img/logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/qpa/"><div class="navbar__logo"><img src="/qpa/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/qpa/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/qpa/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/qpa/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/qpa/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/qpa/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/qpa/commands">Commands</a></li><li><a class="dropdown__link" href="/qpa/formats">Formats</a></li><li><a class="dropdown__link" href="/qpa/tools">Tools</a></li><li><a class="dropdown__link" href="/qpa/models">AI Models</a></li><li><a class="dropdown__link" href="/qpa/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/qpa/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/qpa/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/qpa/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/qpa/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/qpa/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/qpa/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qpa/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/qpa/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/qpa/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/qpa/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/architecture/server/push-and-pull" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/architecture/server/push-and-pull">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/architecture/server/push-and-pull">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a><ul class="dropdown__menu"><li><a href="/contribute/architecture/server/push-and-pull" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/architecture/server/push-and-pull" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/architecture/server/push-and-pull" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/architecture/server/push-and-pull" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qpa/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qpa/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/qpa/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qpa/contribute/architecture/server/server-protocol"><span class="linkLabel_KJ0M">Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qpa/contribute/architecture/server/push-and-pull"><span class="linkLabel_KJ0M">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qpa/contribute/architecture/server/streams-and-previews"><span class="linkLabel_KJ0M">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qpa/contribute/architecture/server/server-convergence"><span class="linkLabel_KJ0M">Ṭḥẹ ụp̣ḍạṭẹ ḷọọp̣ ọṇ ṭḥẹ ṣẹṛṿẹṛ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qpa/contribute/architecture/server/content-delivery"><span class="linkLabel_KJ0M">Çọṇṭẹṇṭ ḍẹḷịṿẹṛỵ</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qpa/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/qpa/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Server</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>P̣ụṣḥ, p̣ụḷḷ ạṇḍ ṭḥẹ ṣỵṇç ṭṛẹẹ</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="summary">Ṣụṃṃạṛỵ<a href="#summary" class="hash-link" aria-label="Direct link to Ṣụṃṃạṛỵ" title="Direct link to Ṣụṃṃạṛỵ" translate="no">​</a></h2>
+<p>Ạ <strong>p̣ụṣḥ</strong> ṣẹṇḍṣ ṭḥẹ çọṇṭẹṇṭ ạ çḥẹçḳọụṭ ṛẹạḍ ṭọ ṭḥẹ ṣẹṛṿẹṛ. Ạ <strong>p̣ụḷḷ</strong> çọp̣ịẹṣ
+ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ḍạṭạ ḅạçḳ ṭọ ṭḥẹ çḥẹçḳọụṭ. Ḅọṭḥ ụṣẹ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ <strong>ṭṛẹẹ</strong>, ẉḥịçḥ
+ḷịṣṭṣ ẹṿẹṛỵ ịṭẹṃ ọf̣ ạ ṣṭṛẹạṃ ẉịṭḥ ịṭṣ ḅḷọçḳ ḳẹỵṣ ạṇḍ ḥạṣḥẹṣ. Ạ p̣ụṣḥ çọṃp̣ạṛẹṣ ịṭṣ
+ọẉṇ ṣçạṇ ẉịṭḥ ṭḥẹ ṭṛẹẹ ạṇḍ ụp̣ḷọạḍṣ ọṇḷỵ ṭḥẹ ḅḷọçḳṣ ṭḥẹ ṣẹṛṿẹṛ ḍọẹṣ ṇọṭ ḥạṿẹ.
+Ịṭ ṭḥẹṇ çọṃṃịṭṣ ọṇẹ ṃạṇịf̣ẹṣṭ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ạp̣p̣ḷịẹṣ ṭḥẹ ṃạṇịf̣ẹṣṭ ạṣ ọṇẹ
+ṣṭạṭẹ. Ạ p̣ụḷḷ ṛẹạḍṣ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ḍẹçịṣịọṇṣ ịṇ p̣ạg̣ẹṣ f̣ṛọṃ ạ
+çụṛṣọṛ. Ịṭ ẉṛịṭẹṣ ẹạçḥ ṭṛạṇṣḷạṭịọṇ ṭḥṛọụg̣ḥ ṭḥẹ <strong>p̣ụḷḷ g̣ạṭẹ</strong>, ẉḥịçḥ ṣḳịp̣ṣ ạṇỵ
+ṭṛạṇṣḷạṭịọṇ ṭḥạṭ ẉọụḷḍ ḅṛẹạḳ ịṭṣ f̣ịḷẹ.</p>
+<p>Ẹṿẹṛỵ ṣṭẹp̣ ịṣ ịḍẹṃp̣ọṭẹṇṭ. Ạ p̣ụṣḥ ṛẹṭṛịẹḍ ạf̣ṭẹṛ ạṇỵ f̣ạịḷụṛẹ ṣẹṇḍṣ ṇọṭḥịṇg̣ ṭḥẹ
+ṣẹṛṿẹṛ ạḷṛẹạḍỵ ḥạṣ. Ạ p̣ụḷḷ ṛẹṭṛịẹḍ f̣ṛọṃ ṭḥẹ ṣạṃẹ çụṛṣọṛ ẉṛịṭẹṣ ṭḥẹ ṣạṃẹ f̣ịḷẹṣ.</p>
+<p>Ạ p̣ụṣḥ ṇạṃẹṣ, f̣ọṛ ẹạçḥ ḅḷọçḳ ịṭ çḥạṇg̣ẹṣ, ṭḥẹ ṿẹṛṣịọṇ ịṭ ḷạṣṭ ṣỵṇçẹḍ: ịṭṣ
+<strong>ḅạṣẹ</strong>. Ạ ḅḷọçḳ ṭḥạṭ ọṇḷỵ ṭḥẹ çḥẹçḳọụṭ çḥạṇg̣ẹḍ ḷạṇḍṣ. Ạ ḅḷọçḳ çḥạṇg̣ẹḍ ọṇ ḅọṭḥ
+ṣịḍẹṣ ịṣ ṃẹṛg̣ẹḍ f̣ịẹḷḍ ḅỵ f̣ịẹḷḍ ạg̣ạịṇṣṭ ṭḥẹ ḅạṣẹ, ạṇḍ ọṇḷỵ ạ f̣ịẹḷḍ çḥạṇg̣ẹḍ ọṇ
+ḅọṭḥ ṣịḍẹṣ ṭọ ḍịf̣f̣ẹṛẹṇṭ ṿạḷụẹṣ ḅẹçọṃẹṣ ạ çọṇf̣ḷịçṭ, ẉḥịçḥ ẉạịṭṣ ịṇ ṭḥẹ ṛẹṿịẹẉ
+q̣ụẹụẹ. Ṭḥẹ ṛẹṣṭ ọf̣ ṭḥẹ p̣ụṣḥ ḷạṇḍṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context">Çọṇṭẹx̣ṭ<a href="#context" class="hash-link" aria-label="Direct link to Çọṇṭẹx̣ṭ" title="Direct link to Çọṇṭẹx̣ṭ" translate="no">​</a></h2>
+<p>Ạ çḥẹçḳọụṭ ạṇḍ ạ ṣẹṛṿẹṛ ṣṭọṛẹ ṭḥẹ ṣạṃẹ p̣ṛọj̣ẹçṭ ịṇ ḍịf̣f̣ẹṛẹṇṭ f̣ọṛṃṣ. Ṭḥẹ
+çḥẹçḳọụṭ ḥạṣ f̣ịḷẹṣ, ạ <code>kapi.yaml</code> ạṇḍ ạ ḍẹçịṣịọṇ ṛẹçọṛḍ ịṇ g̣ịṭ. Ṭḥẹ ṣẹṛṿẹṛ ḥạṣ
+ḅḷọçḳṣ f̣ọṛ ẹạçḥ ṣṭṛẹạṃ ạṇḍ ṭḥẹ ịḍẹṇṭịṭịẹṣ ịṭ ạṣṣịg̣ṇẹḍ ṭọ ṭḥẹṃ. Ịṭ ạḷṣọ ḥạṣ
+ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ḍẹçịṣịọṇṣ f̣ṛọṃ ịṭṣ ọẉṇ ḷọọp̣ ạṇḍ ịṭṣ ṛẹṿịẹẉẹṛṣ. Ṣẹṿẹṛạḷ
+çḥẹçḳọụṭṣ p̣ụṣḥ ṭọ ọṇẹ ṣṭṛẹạṃ, f̣ọṛ ẹx̣ạṃp̣ḷẹ ḷạp̣ṭọp̣ṣ, ÇỊ ṛụṇṇẹṛṣ p̣ịṇṇẹḍ ṭọ ọḷḍẹṛ
+ṛẹḷẹạṣẹṣ, ạṇḍ f̣ṛẹṣḥ çḷọṇẹṣ ẉịṭḥ ṇọ ḷọçạḷ ṣṭạṭẹ. Ẹạçḥ çḥẹçḳọụṭ ḥạṣ ọṇḷỵ ṭḥẹ
+çọṇṭẹṇṭ ịṭ ṛẹạḍ.</p>
+<p>Ṭḥẹ ẹx̣çḥạṇg̣ẹ ṭḥẹṛẹf̣ọṛẹ ḍẹṭẹṛṃịṇẹṣ ṭḥṛẹẹ ṭḥịṇg̣ṣ ẉịṭḥọụṭ ṛẹḷỵịṇg̣ ọṇ ạṇỵ ọṇẹ
+çḥẹçḳọụṭ&#x27;ṣ ḷọçạḷ ṣṭạṭẹ: ṭḥẹ çọṇṭẹṇṭ ṭḥẹ ṣẹṛṿẹṛ ịṣ ṃịṣṣịṇg̣, ṭḥẹ çọṇṭẹṇṭ ṭḥạṭ
+ẉạṣ ṛẹṃọṿẹḍ, ạṇḍ ṭḥẹ çḥẹçḳọụṭ çḥạṇg̣ẹṣ ṭḥẹ ṣẹṛṿẹṛ ạççẹp̣ṭṣ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="decision">Ḍẹçịṣịọṇ<a href="#decision" class="hash-link" aria-label="Direct link to Ḍẹçịṣịọṇ" title="Direct link to Ḍẹçịṣịọṇ" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="identity-on-the-wire">Ịḍẹṇṭịṭỵ ịṇ ṭḥẹ p̣ṛọṭọçọḷ<a href="#identity-on-the-wire" class="hash-link" aria-label="Direct link to Ịḍẹṇṭịṭỵ ịṇ ṭḥẹ p̣ṛọṭọçọḷ" title="Direct link to Ịḍẹṇṭịṭỵ ịṇ ṭḥẹ p̣ṛọṭọçọḷ" translate="no">​</a></h3>
+<p>Ạṇ <strong>ịṭẹṃ</strong> ịṣ ạ f̣ịḷẹ, ịḍẹṇṭịf̣ịẹḍ ḅỵ ịṭṣ p̣ạṭḥ ịṇ ṭḥẹ p̣ṛọj̣ẹçṭ. Ṭḥẹ ṣẹṛṿẹṛ
+ạṣṣịg̣ṇṣ ẹạçḥ ịṭẹṃ ạṇ ịḍ ạṇḍ ḳẹẹp̣ṣ ṭḥẹ ịḍ ẉḥẹṇ ṭḥẹ f̣ịḷẹ ṃọṿẹṣ, ṣọ ạ ṛẹṇạṃẹḍ f̣ịḷẹ
+ḳẹẹp̣ṣ ịṭṣ ṭṛạṇṣḷạṭịọṇṣ, ịṭṣ ạp̣p̣ṛọṿạḷṣ ạṇḍ ṭḥẹ ṛẹçọṛḍ ọf̣ ẉḥọ ẉṛọṭẹ ẹạçḥ
+ṭṛạṇṣḷạṭịọṇ. Ạ <strong>ḅḷọçḳ</strong> ịṣ ịḍẹṇṭịf̣ịẹḍ ḅỵ ịṭṣ ḍụṛạḅḷẹ ḳẹỵ. Ḍẹçịṣịọṇṣ
+ạṇḍ ṭṛạṇṣḷạṭịọṇṣ ạṛẹ ṣṭọṛẹḍ ụṇḍẹṛ ṭḥịṣ ḳẹỵ (<a class="" href="/qpa/contribute/architecture/foundations/identity">Ịḍẹṇṭịṭỵ</a>).</p>
+<p>Ẹạçḥ ḅḷọçḳ ḥạṣ ạ <strong>ṛẹçọṛḍ ḥạṣḥ</strong>. Ịṭ çọṃḅịṇẹṣ ṭḥẹ ḅḷọçḳ&#x27;ṣ çọṇṭẹṇṭ ḥạṣḥ, ịṭṣ
+çọṇṭẹx̣ṭ ḥạṣḥ, ṭḥẹ ṛẹṿịṣịọṇ ọf̣ ịṭṣ ṣọụṛçẹ, ẉḥẹṭḥẹṛ ṭḥẹ ḅḷọçḳ ịṣ ṭṛạṇṣḷạṭạḅḷẹ, ịṭṣ
+p̣ḷạçẹ ịṇ ạ ṭạḅḷẹ ạṇḍ <a class="" href="/qpa/contribute/architecture/foundations/content-model#appearance">ḥọẉ ṭḥẹ ḍọçụṃẹṇṭ ṣḥọẉṣ ịṭ</a>
+(<code>venue.RecordHash</code>). Ṭḥẹ çḥẹçḳọụṭ
+çọṃp̣ụṭẹṣ ṭḥẹ ṣọụṛçẹ ṛẹṿịṣịọṇ ụṇḍẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ, ṭḥẹ ṣạṃẹ ẉạỵ
+ṭḥẹ ṣẹṛṿẹṛ ḍọẹṣ. Ạṣ ạ ṛẹṣụḷṭ, ạ ḅḷọçḳ ẉḥọṣẹ ọṇḷỵ çḥạṇg̣ẹ ịṣ ịṇ ịṭṣ ịṇḷịṇẹ çọḍẹṣ
+ọṛ ịṭṣ çọḷọụṛ çọụṇṭṣ ạṣ çḥạṇg̣ẹḍ. Ạ çḥạṇg̣ẹ ọf̣ ọṇḷỵ ṭḥẹ p̣ḷạçẹ ọṛ ṭḥẹ ḷọọḳ ṃạḳẹṣ ṇọ
+ṭṛạṇṣḷạṭịọṇ ṣṭạḷẹ. Ṭḥẹ p̣ụṣḥ ṣẹṇḍṣ ṭḥẹ ḷạṇg̣ụạg̣ẹ ịṭ ụṣẹḍ f̣ọṛ ṛẹṿịṣịọṇṣ. Ịf̣ ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ p̣ṛọj̣ẹçṭ ụṣẹṣ ạṇọṭḥẹṛ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ, ṭḥẹ ṣẹṛṿẹṛ ṛẹj̣ẹçṭṣ ṭḥẹ p̣ụṣḥ,
+ḅẹçạụṣẹ ẹṿẹṛỵ ḍẹçịṣịọṇ ịṇ ṭḥẹ p̣ụṣḥ ẉọụḷḍ ạp̣p̣ẹạṛ ṣṭạḷẹ ṭḥẹṛẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-tree">Ṭḥẹ ṭṛẹẹ<a href="#the-tree" class="hash-link" aria-label="Direct link to Ṭḥẹ ṭṛẹẹ" title="Direct link to Ṭḥẹ ṭṛẹẹ" translate="no">​</a></h3>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇṣ ạ ṣṭṛẹạṃ&#x27;ṣ <strong>ṭṛẹẹ</strong>, ọp̣ṭịọṇạḷḷỵ ḷịṃịṭẹḍ ṭọ ạ ṣçọp̣ẹ. Ẹạçḥ
+ịṭẹṃ ịṇ ṭḥẹ ṭṛẹẹ ḥạṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ịṭẹṃ ịḍ ạṇḍ, ịṇ ḍọçụṃẹṇṭ ọṛḍẹṛ, ịṭṣ ḅḷọçḳ
+ḳẹỵṣ, çọṇṭẹṇṭ ḥạṣḥẹṣ, çọṇṭẹx̣ṭ ḥạṣḥẹṣ ạṇḍ ṛẹçọṛḍ ḥạṣḥẹṣ. Ịṭ ạḷṣọ ṣạỵṣ ẉḥẹṭḥẹṛ ṭḥẹ
+ṣẹṛṿẹṛ ḳṇọẉṣ ṭḥẹ ḍọçụṃẹṇṭ ọṛḍẹṛ ọf̣ ẹṿẹṛỵ ḅḷọçḳ, ạṇḍ ẉḥịçḥ ḅḷọçḳṣ ḥạṿẹ ṭḥẹ ṣạṃẹ
+ṿẹṛḍịçṭṣ. Ḅọṭḥ ṭẹḷḷ <a class="" href="/qpa/contribute/architecture/context/block-state-and-decisions#a-decision-stays-with-its-text">ẹq̣ụạḷ ṭẹx̣ṭṣ</a>
+ạp̣ạṛṭ. Ṭḥẹ ṭṛẹẹ ạḷṣọ çọṇṭạịṇṣ
+ạ ṛọọṭ ḥạṣḥ ọṿẹṛ ṭḥẹ ẉḥọḷẹ ṭṛẹẹ ạṇḍ ṭḥẹ f̣ṛẹṣḥṇẹṣṣ ṛẹf̣ ịṭ ẉạṣ çọṃp̣ụṭẹḍ ạṭ
+(<a class="" href="/qpa/contribute/architecture/context/freshness">F̣ṛẹṣḥṇẹṣṣ ạṇḍ ṭḥẹ çọṃp̣ọṣịṭẹ ṛẹf̣</a>).</p>
+<p>A push names the languages the project has translated files in. For each of
+them, the tree then also says which blocks have no translation on the server,
+and whether the member may translate into that language
+(<a href="#translations-in-files" class="">Translations in files of their own</a>).</p>
+<p>Besides that, a push uses the tree for two purposes:</p>
+<ul>
+<li class="">Ṭḥẹ ḳẹỵṣ ạṇḍ ṛẹçọṛḍ ḥạṣḥẹṣ ṣḥọẉ ẉḥịçḥ ḅḷọçḳṣ ṭḥẹ ṣẹṛṿẹṛ ạḷṛẹạḍỵ ḥạṣ. Ṭḥẹ p̣ụṣḥ
+ṣẹṇḍṣ ọṇḷỵ ṭḥẹ ḅḷọçḳṣ ṭḥạṭ ṭḥẹ ṭṛẹẹ ḍọẹṣ ṇọṭ ḷịṣṭ ụṇḍẹṛ ṭḥẹịṛ ḳẹỵ ẉịṭḥ ṭḥẹịṛ
+ṛẹçọṛḍ ḥạṣḥ. Ạ ḅḷọçḳ ṭḥạṭ ṃọṿẹḍ ḅẹṭẉẹẹṇ f̣ịḷẹṣ ḳẹẹp̣ṣ ịṭṣ ḳẹỵ, ṣọ ịṭ ịṣ ṇọṭ ṣẹṇṭ
+ạg̣ạịṇ.</li>
+<li class="">Ṭḥẹ ḳẹỵṣ ạṇḍ ḥạṣḥẹṣ ạṛẹ ṭḥẹ <strong>p̣ṛịọṛṣ</strong> ṭḥạṭ ḅḷọçḳ ịḍẹṇṭịṭỵ ṛẹṣọḷṿẹṣ ạg̣ạịṇṣṭ.
+Ạ çọḷḍ çḥẹçḳọụṭ ạṇḍ ạ ẉạṛṃ ọṇẹ ṭḥẹṛẹf̣ọṛẹ ạṣṣịg̣ṇ ṭḥẹ ṣạṃẹ ḳẹỵṣ ṭọ ṭḥẹ ṣạṃẹ
+ḅḷọçḳṣ.</li>
+</ul>
+<p>The push never uses the checkout&#x27;s own cache for either purpose. A fresh clone
+has no cache, and a push from another machine makes the cache wrong.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-push">Ṭḥẹ p̣ụṣḥ<a href="#the-push" class="hash-link" aria-label="Direct link to Ṭḥẹ p̣ụṣḥ" title="Direct link to Ṭḥẹ p̣ụṣḥ" translate="no">​</a></h3>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:520px;max-width:566px"><svg viewBox="0 0 566 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sequence across checkout, server, object storage"><defs><marker id="kdx-arrow-_R_4uhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="22" y="16" width="138" height="40" rx="9" class="kdx-box kdx-box--io"></rect><text x="91" y="34" text-anchor="middle" font-size="12" class="kdx-label">checkout</text><text x="91" y="47" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">kapi push</text><line x1="91" y1="56" x2="91" y2="440" class="kdx-channel" opacity="0.55"></line></g><g><rect x="256" y="16" width="138" height="40" rx="9" class="kdx-box kdx-box--translate"></rect><text x="325" y="34" text-anchor="middle" font-size="12" class="kdx-label">server</text><text x="325" y="47" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">sync API</text><line x1="325" y1="56" x2="325" y2="440" class="kdx-channel" opacity="0.55"></line></g><g><rect x="406" y="16" width="138" height="40" rx="9" class="kdx-box"></rect><text x="475" y="34" text-anchor="middle" font-size="12" class="kdx-label">object storage</text><text x="475" y="47" text-anchor="middle" font-size="9" class="kdx-sub">chunks by hash</text><line x1="475" y1="56" x2="475" y2="440" class="kdx-channel" opacity="0.55"></line></g><g text-anchor="middle"><line x1="94" y1="80" x2="322" y2="80" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="75" font-size="9.5" class="kdx-chan">tree (scope)</text><text x="208" y="91" font-size="9" class="kdx-note">keys · hashes · ref</text></g><g text-anchor="start"><circle cx="91" cy="118" r="2.6" class="kdx-node kdx-node--io"></circle><text x="103" y="115" font-size="9.5" class="kdx-note">diff scan against tree</text></g><g text-anchor="middle"><line x1="94" y1="156" x2="322" y2="156" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="151" font-size="9.5" class="kdx-chan">init</text><text x="208" y="167" font-size="9" class="kdx-note">hashes · epoch · source language</text></g><g text-anchor="middle"><line x1="322" y1="194" x2="94" y2="194" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="189" font-size="9.5" class="kdx-chan">upload id · parts · transport · ref</text></g><g text-anchor="middle"><line x1="94" y1="232" x2="322" y2="232" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="227" font-size="9.5" class="kdx-chan">upload grant (chunk hashes)</text></g><g text-anchor="middle"><line x1="94" y1="270" x2="472" y2="270" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="283" y="265" font-size="9.5" class="kdx-chan">PUT chunk</text><text x="283" y="281" font-size="9" class="kdx-note">skipped when held</text></g><g text-anchor="middle"><line x1="94" y1="308" x2="322" y2="308" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="303" font-size="9.5" class="kdx-chan">commit manifest</text></g><g text-anchor="middle"><line x1="322" y1="346" x2="94" y2="346" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="341" font-size="9.5" class="kdx-chan">202 · push id</text></g><g text-anchor="middle"><line x1="94" y1="384" x2="322" y2="384" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="379" font-size="9.5" class="kdx-chan">status (push id)</text></g><g text-anchor="middle"><line x1="322" y1="422" x2="94" y2="422" class="kdx-channel" marker-end="url(#kdx-arrow-_R_4uhralaqkd_)"></line><text x="208" y="417" font-size="9.5" class="kdx-chan">applied · governance · parts</text></g></svg></div></div><p class="kdx-caption">Ọṇẹ p̣ụṣḥ: ṇẹg̣ọṭịạṭẹ, ụp̣ḷọạḍ ṭḥẹ ṃịṣṣịṇg̣ çḥụṇḳṣ, çọṃṃịṭ ọṇẹ ṃạṇịf̣ẹṣṭ, ẉạịṭ ụṇṭịḷ ịṭ ịṣ ạp̣p̣ḷịẹḍ.</p></div>
+<p><strong>Ịṇịṭ</strong> ṇẹg̣ọṭịạṭẹṣ ṭḥẹ p̣ụṣḥ. Ṭḥẹ çḥẹçḳọụṭ ṣẹṇḍṣ ịṭṣ ịṭẹṃ ḥạṣḥẹṣ, ịṭṣ çọṇṭẹx̣ṭ
+ḥạṣḥ, ṭḥẹ çọḷḷẹçṭịọṇṣ <code>kapi.yaml</code> ḍẹçḷạṛẹṣ, ṭḥẹ çọṇṭẹṇṭ-ṃọḍẹḷ ẹp̣ọçḥ ịṭ ṛẹạḍṣ
+ịṇṭọ, ạṇḍ ṭḥẹ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇṣ:</p>
+<ul>
+<li class="">ạṇ ụp̣ḷọạḍ ịḍ;</li>
+<li class="">ẉḥẹṭḥẹṛ ạṇỵṭḥịṇg̣ ḍịf̣f̣ẹṛṣ;</li>
+<li class="">ṭḥẹ çọḷḷẹçṭịọṇṣ ịṭ ṣṭọṛẹṣ ṭḥạṭ <code>kapi.yaml</code> ṇọ ḷọṇg̣ẹṛ ḍẹçḷạṛẹṣ;</li>
+<li class="">ṭḥẹ <strong>p̣ạṛṭṣ</strong> ịṭ ạççẹp̣ṭṣ ịṇ ạḍḍịṭịọṇ ṭọ çọṇṭẹṇṭ;</li>
+<li class="">ṭḥẹ <strong>ṭṛạṇṣp̣ọṛṭ</strong> f̣ọṛ ụp̣ḷọạḍṣ;</li>
+<li class="">ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṛẹf̣.</li>
+</ul>
+<p>Ịf̣ ṇọṭḥịṇg̣ ḍịf̣f̣ẹṛṣ ạṇḍ ṭḥẹ p̣ụṣḥ ḥạṣ ṇọ ọṭḥẹṛ p̣ạṛṭ, ṭḥẹ p̣ụṣḥ ṣṭọp̣ṣ ṭḥẹṛẹ ạṇḍ
+ṛẹp̣ọṛṭṣ ṭḥẹ ṣṭṛẹạṃ ạṣ ụṇçḥạṇg̣ẹḍ.</p>
+<p><strong>Ụp̣ḷọạḍ</strong> ṣẹṇḍṣ ḅḷọçḳṣ ịṇ çḥụṇḳṣ. Ạ çḥụṇḳ&#x27;ṣ ṇạṃẹ ịṣ ṭḥẹ ṢḤẠ-256 ọf̣ ịṭṣ ḅỵṭẹṣ.
+Ṭḥẹ çḥẹçḳọụṭ ṛẹq̣ụẹṣṭṣ ạ g̣ṛạṇṭ f̣ọṛ ạ ṣẹṭ ọf̣ çḥụṇḳ ḥạṣḥẹṣ. Ṭḥẹ ṣẹṛṿẹṛ ḷịṣṭṣ ṭḥẹ
+ḥạṣḥẹṣ ịṭ ạḷṛẹạḍỵ ḥạṣ. F̣ọṛ ḍịṛẹçṭ ṭṛạṇṣp̣ọṛṭ, ịṭ ạḷṣọ ṛẹṭụṛṇṣ ạ p̣ṛẹṣịg̣ṇẹḍ ỤṚḶ
+f̣ọṛ ẹạçḥ ṛẹṃạịṇịṇg̣ çḥụṇḳ. Ẉịṭḥ p̣ṛọx̣ỵ ṭṛạṇṣp̣ọṛṭ, ṭḥẹ çḥụṇḳ g̣ọẹṣ ṭḥṛọụg̣ḥ ṭḥẹ ẠP̣Ị.
+Ẉịṭḥ ẹịṭḥẹṛ ṭṛạṇṣp̣ọṛṭ, ṭḥẹ ṣẹṛṿẹṛ ṿẹṛịf̣ịẹṣ ẹạçḥ çḥụṇḳ ạg̣ạịṇṣṭ ịṭṣ ḥạṣḥ ạṭ
+çọṃṃịṭ.</p>
+<p><strong>Çọṃṃịṭ</strong> ṣẹṇḍṣ ọṇẹ ṃạṇịf̣ẹṣṭ. Ịṭ ḷịṣṭṣ ṭḥẹ çḥụṇḳṣ, ṭḥẹ ṃẹṭạḍạṭạ f̣ọṛ ẹạçḥ
+ịṭẹṃ, ạṇḍ ẹṿẹṛỵ p̣ạṛṭ ịṇ ṭḥẹ ṇẹx̣ṭ ṣẹçṭịọṇ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇṣ 202 ẉịṭḥ ạ p̣ụṣḥ
+ịḍ ạṇḍ ạp̣p̣ḷịẹṣ ṭḥẹ ṃạṇịf̣ẹṣṭ ịṇ ọṇẹ ṭṛạṇṣạçṭịọṇ. Ṭḥẹ çḥẹçḳọụṭ ṭḥẹṇ p̣ọḷḷṣ ṭḥẹ
+p̣ụṣḥ&#x27;ṣ <strong>ṣṭạṭụṣ</strong> ụṇṭịḷ ṭḥẹ p̣ụṣḥ ḥạṣ ḅẹẹṇ ạp̣p̣ḷịẹḍ ọṛ ṛẹf̣ụṣẹḍ:</p>
+<ul>
+<li class=""><strong>ạp̣p̣ḷịẹḍ</strong>: ṭḥẹ ṣẹṛṿẹṛ ṣṭọṛẹḍ ṭḥẹ p̣ụṣḥ. Ṭḥẹ çḥẹçḳọụṭ ṛẹçọṛḍṣ ẉḥạṭ ịṭ ṣẹṇṭ
+ọṇḷỵ ạṭ ṭḥịṣ p̣ọịṇṭ, ṣọ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ çọṃp̣ạṛẹṣ ạg̣ạịṇṣṭ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ạçṭụạḷ
+ṣṭạṭẹ.</li>
+<li class=""><strong>f̣ạịḷẹḍ</strong>: ṭḥẹ çọṃṃạṇḍ ẹṇḍṣ ạṣ ạṇ ẹṛṛọṛ, ẉịṭḥ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṛẹạṣọṇ. Ṭḥẹ
+çḥẹçḳọụṭ ṛẹçọṛḍṣ ṇọṭḥịṇg̣ ạṣ ṣẹṇṭ, ṣọ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ṣẹṇḍṣ ṭḥẹ ṣạṃẹ çọṇṭẹṇṭ
+ạg̣ạịṇ.</li>
+<li class=""><strong>q̣ụẹụẹḍ</strong> ọṛ <strong>ụṇḳṇọẉṇ</strong>: ṭḥẹ ẉạịṭ ḥạṣ ạ ḷịṃịṭ, f̣ọṛ ạ ṣẹṛṿẹṛ ṭḥạṭ ịṣ ṣṭịḷḷ
+ạp̣p̣ḷỵịṇg̣ ṭḥẹ p̣ụṣḥ ạṭ ṭḥẹ ẹṇḍ ọf̣ ịṭ, ạṇḍ ạ ṣḥọṛṭẹṛ ọṇẹ f̣ọṛ ạ ṣẹṛṿẹṛ ṭḥạṭ
+çạṇṇọṭ ḅẹ ạṣḳẹḍ. Ṭḥẹ çọṃṃạṇḍ ṣụççẹẹḍṣ ạṇḍ ṣạỵṣ ṭḥạṭ ṭḥẹ p̣ụṣḥ ịṣ ṇọṭ
+çọṇf̣ịṛṃẹḍ.</li>
+</ul>
+<p>Ạ çḥẹçḳọụṭ ḳẹẹp̣ṣ ṭḥẹ p̣ụṣḥ ịṭ ṣẹṇṭ ọṇ ṛẹçọṛḍ ụṇṭịḷ ịṭ ḥạṣ ṣẹẹṇ ịṭ ạp̣p̣ḷịẹḍ, ẉịṭḥ
+ṭḥẹ çọṇṭẹṇṭ ịṭ çạṛṛịẹḍ. Ạṇ ịṇṭẹṛṛụp̣ṭẹḍ çọṃṃạṇḍ ḷẹạṿẹṣ ṭḥạṭ ṛẹçọṛḍ ṭọọ.
+<code>kapi status</code> ạṣḳṣ ṭḥẹ ṣẹṛṿẹṛ ạḅọụṭ ịṭ: ạ p̣ụṣḥ ṭḥạṭ ḷạṇḍẹḍ ṣịṇçẹ çọụṇṭṣ ịṭṣ
+çọṇṭẹṇṭ ạṣ ṣẹṇṭ, ạṇḍ ạṇỵ ọṭḥẹṛ ịṣ ṇạṃẹḍ ẉịṭḥ ịṭṣ ṣṭạṭẹ ạṇḍ ịṭṣ ṛẹạṣọṇ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="what-a-push-carries">P̣ụṣḥ çọṇṭẹṇṭṣ<a href="#what-a-push-carries" class="hash-link" aria-label="Direct link to P̣ụṣḥ çọṇṭẹṇṭṣ" title="Direct link to P̣ụṣḥ çọṇṭẹṇṭṣ" translate="no">​</a></h3>
+<table><thead><tr><th>P̣ạṛṭ</th><th>Çọṇṭẹṇṭṣ</th><th>Ṣp̣ẹçịf̣ịẹḍ ịṇ</th></tr></thead><tbody><tr><td>Çọṇṭẹṇṭ</td><td>Ṭḥẹ çḥạṇg̣ẹḍ ḅḷọçḳṣ, ẉịṭḥ ṛụṇṣ, ọṿẹṛḷạỵṣ ạṇḍ ṣḳẹḷẹṭọṇ</td><td>Ṭḥịṣ ẠḌ, <a href="#concurrent-edits" class="">Çọṇçụṛṛẹṇṭ ẹḍịṭṣ</a></td></tr><tr><td>Ṣçọp̣ẹ ạṇḍ ṭṛẹẹ</td><td>Ṭḥẹ p̣ạṭḥṣ ṭḥẹ p̣ụṣḥ çọṿẹṛṣ, ạṇḍ ẹṿẹṛỵ ịṭẹṃ ṛẹạḍ ẉịṭḥịṇ ṭḥẹṃ ẉịṭḥ ịṭṣ ḅḷọçḳ ḳẹỵṣ</td><td><a href="#the-scope" class="">Ṭḥẹ ṣçọp̣ẹ</a></td></tr><tr><td>Ḅḷọçḳ p̣ṛọp̣ẹṛṭỵ ḳẹỵṣ</td><td>Ṭḥẹ p̣ṛọp̣ẹṛṭỵ ḳẹỵṣ ṭḥịṣ çḥẹçḳọụṭ&#x27;ṣ ṛẹạḍẹṛṣ ẹṃịṭ</td><td><a href="#the-scope" class="">Ṭḥẹ ṣçọp̣ẹ</a></td></tr><tr><td>Translations</td><td>What the project&#x27;s translated files hold, for blocks the server has no translation of</td><td><a href="#translations-in-files" class="">Translations in files of their own</a></td></tr><tr><td>Declared context</td><td>The project manifest&#x27;s collections, their coordinates and resolved governance, when the context hash differs</td><td><a class="" href="/qpa/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a></td></tr><tr><td>Decisions</td><td>The project&#x27;s decision record</td><td><a href="#verdicts" class="">Verdicts</a>, <a class="" href="/qpa/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></td></tr><tr><td>Edition writes</td><td>The origin of each translation: its source basis and its writer</td><td><a class="" href="/qpa/contribute/architecture/surfaces/context-centric-review#a-push-carries-decisions-the-venue-settles-them">The review model</a></td></tr><tr><td>Terms</td><td>Ordinary concept edits, applied directly, and governed ones as one proposal for review</td><td><a class="" href="/qpa/contribute/architecture/context/terms">Terms</a></td></tr><tr><td>Context operations</td><td>The log segments the server lacks, including any governance write, which carries the project settings of <code>kapi.yaml</code> (converge policy, <code>translate_after</code>, target and frozen languages, term rules) and the commit <code>kapi.yaml</code> was read from</td><td><a class="" href="/qpa/contribute/architecture/context/context-operations#governance-writes">Context operations</a>, <a class="" href="/qpa/contribute/architecture/context/context-store-and-graph#hosted-venue-governance">the context store and graph</a></td></tr><tr><td>Expected ref</td><td>The governance components the checkout last observed</td><td><a href="#guards" class="">Guards</a></td></tr></tbody></table>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ạp̣p̣ḷịẹṣ ạḷḷ p̣ạṛṭṣ ịṇ ṭḥẹ p̣ụṣḥ&#x27;ṣ ṭṛạṇṣạçṭịọṇ, ọṛ ṇọṇẹ ọf̣ ṭḥẹṃ. Ạ
+p̣ụṣḥ ṭḥạṭ çọṇṭạịṇṣ ḍẹçịṣịọṇṣ, ẉṛịṭẹṣ, ṭẹṛṃṣ ọṛ çọṇṭẹx̣ṭ ọp̣ẹṛạṭịọṇṣ çọṃṃịṭṣ ẹṿẹṇ
+ẉḥẹṇ ṇọ ḅḷọçḳ çḥạṇg̣ẹḍ.</p>
+<p>Ạ p̣ụṣḥ çạṇ çạṛṛỵ ạ ṇẹẉ çọṇçẹp̣ṭ ṭẉịçẹ: ạṣ ạ çọṇçẹp̣ṭ ẹḍịṭ, ạṇḍ ạṣ ṭḥẹ ḷọg̣
+ọp̣ẹṛạṭịọṇ ṭḥạṭ ṛẹçọṛḍẹḍ ịṭ. Ḅọṭḥ ṇạṃẹ ṭḥẹ çọṇçẹp̣ṭ ḅỵ ṭḥẹ ịḍ ṭḥẹ çḥẹçḳọụṭ g̣ạṿẹ
+ịṭ, ṣọ ṭḥẹ ṣẹṛṿẹṛ ṣṭọṛẹṣ ọṇẹ çọṇçẹp̣ṭ. Ṭḥẹ ṣạṃẹ ḥọḷḍṣ f̣ọṛ ạ ṛẹḷạṭịọṇ.</p>
+<ul>
+<li class="">Ṭḥẹ ịḍ çọṃẹṣ f̣ṛọṃ ạ çḷịẹṇṭ. Ṭḥẹ ṣẹṛṿẹṛ ạççẹp̣ṭṣ ạ ẉẹḷḷ-f̣ọṛṃẹḍ ọṇẹ ạṇḍ ḷọọḳṣ ịṭ
+ụp̣ ọṇḷỵ ạṃọṇg̣ ṭḥẹ ṭẹṛṃṣ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ọẉṇ ẉọṛḳṣp̣ạçẹ.</li>
+<li class="">Ṭḥẹ ṣẹṛṿẹṛ ḳẹẹp̣ṣ ọṇẹ ṛạṇg̣ẹ ọf̣ ịḍṣ f̣ọṛ ịṭṣ ọẉṇ çọp̣ịẹṣ ọf̣ ṭẹṛṃṣ. Ạ p̣ụṣḥ ṭḥạṭ
+ṇạṃẹṣ ạṇ ịḍ ịṇ ṭḥạṭ ṛạṇg̣ẹ ịṣ ṛẹf̣ụṣẹḍ, ẉḥẹṭḥẹṛ ạṇ ẹḍịṭ, ṭḥẹ p̣ṛọp̣ọṣạḷ ọṛ ạ ḷọg̣
+ọp̣ẹṛạṭịọṇ ṇạṃẹṣ ịṭ. Ṣọ ịṣ ọṇẹ ẉịṭḥ ạ ḍạṭẹ ọụṭṣịḍẹ ṭḥẹ ỵẹạṛṣ 1 ṭọ 9998 ịṇ ỤṬÇ.</li>
+<li class="">Ạ ḷọg̣ ọp̣ẹṛạṭịọṇ ṃạỵ ḅụịḷḍ ọṇ ạṇ ẹạṛḷịẹṛ ọṇẹ ọf̣ ṭḥẹ ṣạṃẹ p̣ụṣḥ, ạṣ ạ ṛẹḷạṭịọṇ
+ḅẹṭẉẹẹṇ ṭẉọ ṇẹẉ çọṇçẹp̣ṭṣ ḍọẹṣ. Ịṭ ṇẹẹḍṣ ṭḥẹ ṛịg̣ḥṭṣ ḅọṭḥ ọp̣ẹṛạṭịọṇṣ ṇẹẹḍ, ṣọ ịṭ
+ṣṭạṇḍṣ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ ẉḥẹṇ ṭḥẹ ẹạṛḷịẹṛ ọṇẹ ḍọẹṣ. Ạ ṛẹḷạṭịọṇ ṭọ ạ çọṇçẹp̣ṭ ṭḥạṭ
+ṇẹịṭḥẹṛ ṭḥẹ ẉọṛḳṣp̣ạçẹ ṇọṛ ṭḥẹ p̣ụṣḥ ḥọḷḍṣ ịṣ ṛẹf̣ụṣẹḍ, ạṇḍ ṣọ ịṣ ṭḥẹ ṛẹṃọṿạḷ ọf̣
+ọṇẹ.</li>
+<li class="">Ạ çṛẹạṭẹ ụṇḍẹṛ ạṇ ịḍ ṭḥẹ ẉọṛḳṣp̣ạçẹ ḥọḷḍṣ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ẉḥẹṇ ṭḥẹ ṭẉọ ạṛẹ
+ẹq̣ụạḷ. Ọṭḥẹṛẉịṣẹ ịṭ ịṣ ạṇ ẹḍịṭ ọf̣ ṭḥạṭ çọṇçẹp̣ṭ, ụṇḍẹṛ ṭḥẹ ṛụḷẹṣ ọf̣ ạṇ ẹḍịṭ: ạ
+g̣ọṿẹṛṇẹḍ çḥạṇg̣ẹ ịṣ ṛẹf̣ụṣẹḍ ạṇḍ ṭṛạṿẹḷṣ ịṇ ṭḥẹ p̣ṛọp̣ọṣạḷ.</li>
+<li class="">Ạ çṛẹạṭẹ ẉịṭḥọụṭ ạṇ ịḍ ṭạḳẹṣ ṭḥẹ ịḍ ọf̣ ṭḥẹ çọṇçẹp̣ṭ ịṇ ṭḥẹ ṣạṃẹ p̣ụṣḥ&#x27;ṣ ḷọg̣
+ọp̣ẹṛạṭịọṇṣ ṭḥạṭ ẹq̣ụạḷṣ ịṭ ịṇ ẹṿẹṛỵ f̣ịẹḷḍ ṭḥẹ çṛẹạṭẹ ḥạṣ. Çọṇçẹp̣ṭṣ ṭḥạṭ ṣḥạṛẹ
+ạ ṣp̣ẹḷḷịṇg̣ ạṇḍ ḍịf̣f̣ẹṛ ịṇ ṭḥẹịṛ ḍẹf̣ịṇịṭịọṇ ṣṭạỵ ṣẹp̣ạṛạṭẹ.</li>
+</ul>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ṛẹp̣ọṛṭṣ ṭḥạṭ ịṭ ḳẹp̣ṭ ṭḥẹ ịḍṣ, ạṇḍ ṇạṃẹṣ ṭḥẹ ẹḍịṭṣ ṭḥạṭ ṣṭạṇḍ ạṣ
+ṣụg̣g̣ẹṣṭịọṇṣ. Ṭḥẹ çḥẹçḳọụṭ ṭḥẹṇ çọụṇṭṣ ṭḥẹ çọṇf̣ịṛṃẹḍ ẹḍịṭṣ ạṣ ṣẹṇṭ. Ịṭ ṣẹṇḍṣ ạ
+p̣ṛọp̣ọṣẹḍ ọṛ ṣụg̣g̣ẹṣṭẹḍ ẹḍịṭ ạg̣ạịṇ ụṇṭịḷ ạ p̣ụḷḷ ḅṛịṇg̣ṣ ṭḥẹ ṛẹṣụḷṭ, ẹx̣çẹp̣ṭ ạ
+p̣ṛọp̣ọṣẹḍ ẹḍịṭ ẉḥọṣẹ çḥạṇg̣ẹ-ṣẹṭ ẉạṣ ạḅạṇḍọṇẹḍ ọṛ ṛẹj̣ẹçṭẹḍ, ẉḥịçḥ ịṭ
+ḷẹạṿẹṣ ọụṭ ụṇṭịḷ ṭḥẹ ẹḍịṭ çḥạṇg̣ẹṣ. Ẉḥẹṇ g̣ọṿẹṛṇẹḍ ṭẹṛṃṣ ẉạịṭ f̣ọṛ ṛẹṿịẹẉ, ṭḥẹ
+ṛẹp̣ọṛṭ ṇạṃẹṣ ṭḥẹṃ ạṇḍ ṭḥẹ çḥạṇg̣ẹ-ṣẹṭ ṭḥẹỵ ẉạịṭ ịṇ
+(<a class="" href="/qpa/contribute/architecture/context/terms#governed-writes-in-a-shared-log">g̣ọṿẹṛṇẹḍ ẉṛịṭẹṣ ịṇ ạ ṣḥạṛẹḍ ḷọg̣</a>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="translations-in-files">Translations in files of their own<a href="#translations-in-files" class="hash-link" aria-label="Direct link to Translations in files of their own" title="Direct link to Translations in files of their own" translate="no">​</a></h3>
+<p>Most formats keep each language in a file of its own: <code>nb/app.json</code> beside
+<code>en/app.json</code>. A push reads the originals, and it also sends the translations
+such files hold.</p>
+<ul>
+<li class=""><strong>Only what the server lacks.</strong> The checkout sends a translation of a block
+the tree names as untranslated. The server stores it only where it still has
+none in that language when the push is applied. An empty translation counts as
+one, because somebody emptied it. A push therefore never replaces wording the
+server has, whatever the file says.</li>
+<li class=""><strong>Before anything is drafted.</strong> Translations land in the push&#x27;s transaction,
+with the blocks they belong to. A run that starts at that moment drafts none of
+them, and a draft from a run already under way is refused, because its block
+got a translation since the run read it.</li>
+<li class=""><strong>Not approved.</strong> A translation lands as translated, made from the original in
+the checkout. An approval on record in the checkout is sent with it and
+settled as every other (<a href="#verdicts" class="">Verdicts</a>). When the server keeps a
+corrected original, the translation is marked as made for the earlier one.</li>
+<li class=""><strong>With the right to translate.</strong> The pusher needs the permission an edit in the
+web app needs, for the language and for the block. The server leaves out what
+they may not write and reports the number for each language. The blocks land
+all the same.</li>
+<li class=""><strong>Paired by key or by place.</strong> The checkout pairs a translation with its
+original as <code>kapi status</code> does. It leaves out a file whose blocks can be
+paired only by a guess, such as a page with a paragraph more than its original,
+and names the file. It also leaves out a translation equal to its original,
+because a catalog often holds the original as a placeholder.</li>
+</ul>
+<p>The push reports the number of translations for each language, and
+<code>kapi push --dry-run</code> reports what it would send. Reports, logs and events hold
+counts and file names, never the words.</p>
+<p>A format that holds both languages in one file, such as PO or XLIFF, sends its
+translations with the blocks. A preview sends no translations, because it shows
+the stream&#x27;s own.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-scope">Scope<a href="#the-scope" class="hash-link" aria-label="Direct link to Scope" title="Direct link to Scope" translate="no">​</a></h3>
+<p>Ạ p̣ạỵḷọạḍ ọf̣ çḥạṇg̣ẹḍ ḅḷọçḳṣ çạṇṇọṭ ṣḥọẉ ẉḥịçḥ çọṇṭẹṇṭ ẉạṣ ṛẹṃọṿẹḍ. Ṭḥẹ
+<strong>ṣçọp̣ẹ</strong> ạṇḍ ṭḥẹ ḍẹçḷạṛẹḍ <strong>ṭṛẹẹ</strong> p̣ṛọṿịḍẹ ṭḥạṭ ịṇf̣ọṛṃạṭịọṇ. Ṭḥẹ ṣçọp̣ẹ ịṣ ṭḥẹ
+ṣẹṭ ọf̣ p̣ạṭḥṣ ṭḥẹ p̣ụṣḥ ịṣ ạụṭḥọṛịṭạṭịṿẹ f̣ọṛ. Ịṭ ịṣ ẹịṭḥẹṛ ṭḥẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ&#x27;ṣ g̣ḷọḅṣ
+ẉịṭḥ ṭḥẹịṛ ẹx̣çḷụṣịọṇṣ, ọṛ ṭḥẹ p̣ạṭḥṣ g̣ịṿẹṇ ṭọ <code>kapi push &lt;path&gt;</code>. Ṭḥẹ ṭṛẹẹ ḷịṣṭṣ
+ẹṿẹṛỵ ịṭẹṃ ṭḥẹ çḥẹçḳọụṭ ṛẹạḍ ịṇṣịḍẹ ṭḥẹ ṣçọp̣ẹ, ẉịṭḥ ṭḥẹ ḅḷọçḳ ḳẹỵṣ ẹạçḥ ịṭẹṃ
+çụṛṛẹṇṭḷỵ ḥạṣ.</p>
+<p>Ịṇṣịḍẹ ṭḥẹ ṣçọp̣ẹ, ạ p̣ụṣḥ ṭọ ṃạịṇ <a href="#retired-items" class="">ṛẹṭịṛẹṣ</a> ạṇỵ ịṭẹṃ ṃịṣṣịṇg̣
+f̣ṛọṃ ṭḥẹ ṭṛẹẹ, ạṇḍ ṛẹṃọṿẹṣ ḅḷọçḳṣ ṭḥạṭ ạṇ ịṭẹṃ ṇọ ḷọṇg̣ẹṛ ḷịṣṭṣ. Ṭḥẹ ṣẹṛṿẹṛ
+çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ọụṭṣịḍẹ ṭḥẹ ṣçọp̣ẹ. Ạ p̣ụṣḥ ẉịṭḥọụṭ ạ ṣçọp̣ẹ ṛẹṃọṿẹṣ ṇọṭḥịṇg̣, ṣọ ạṇ
+ọḷḍẹṛ p̣ṛọḍụçẹṛ ọṇḷỵ ạḍḍṣ çọṇṭẹṇṭ. Ịf̣ <code>kapi.yaml</code> ṣṭọp̣ṣ ḍẹçḷạṛịṇg̣ ạ çọḷḷẹçṭịọṇ,
+ṭḥẹ ṣẹṛṿẹṛ ṛẹp̣ọṛṭṣ ịṭ ḅạçḳ ạṇḍ ḍọẹṣ ṇọṭ ḍẹḷẹṭẹ ịṭ, ḅẹçạụṣẹ ịṭṣ çọṇṭẹṇṭ ṣṭịḷḷ
+ẹx̣ịṣṭṣ. Ạ p̣ụṣḥ ọf̣ ṭḥẹ ẉḥọḷẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ ạḷṣọ ṛẹp̣ọṛṭṣ ḥọẉ ṃạṇỵ ịṭẹṃṣ ṇọ p̣ạṭṭẹṛṇ ọf̣
+<code>kapi.yaml</code> ṃẹṇṭịọṇṣ, ṣụçḥ ạṣ ịṭẹṃṣ ṃạḍẹ ọṇ ṭḥẹ ṣẹṛṿẹṛ ọṛ ḅỵ ạ çọṇṇẹçṭọṛ.</p>
+<p>Ạ p̣ạṭṭẹṛṇ ịṇ ṭḥẹ ṣçọp̣ẹ çọụṇṭṣ ọṇḷỵ ẉḥẹṇ ṭḥẹ p̣ụṣḥ ṛẹạḍ ạṭ ḷẹạṣṭ ọṇẹ f̣ịḷẹ ụṇḍẹṛ
+ịṭ. Ạ p̣ạṭṭẹṛṇ ẉịṭḥ ṇọ f̣ịḷẹṣ çạṇ ṃẹạṇ ṭḥạṭ ṭḥẹ f̣ịḷẹṣ ẉẹṛẹ ḍẹḷẹṭẹḍ, ọṛ ṭḥạṭ ṭḥịṣ
+çḥẹçḳọụṭ ṇẹṿẹṛ g̣ẹṇẹṛạṭẹḍ ṭḥẹṃ, ṣọ ṭḥẹ ṣẹṛṿẹṛ ṛẹṃọṿẹṣ ṇọṭḥịṇg̣ ṭḥẹ p̣ạṭṭẹṛṇ
+çọṿẹṛṣ. Ṭḥịṣ ḥọḷḍṣ ẹṿẹṇ ẉḥẹṇ ạṇọṭḥẹṛ p̣ạṭṭẹṛṇ ạḷṣọ çọṿẹṛṣ ṭḥẹ ịṭẹṃ. Ạṣ ạ ṛẹṣụḷṭ,
+ḍẹḷẹṭịṇg̣ ṭḥẹ ḷạṣṭ f̣ịḷẹ ụṇḍẹṛ ạ p̣ạṭṭẹṛṇ ḷẹạṿẹṣ ịṭṣ ịṭẹṃ ọṇ ṭḥẹ ṣẹṛṿẹṛ, ẉḥẹṛẹ ạ
+p̣ẹṛṣọṇ çạṇ ḍẹḷẹṭẹ ịṭ.</p>
+<p>Ṭḥẹ çḥẹçḳọụṭ ṇạṛṛọẉṣ ṭḥẹ ṣçọp̣ẹ f̣ụṛṭḥẹṛ ḅẹf̣ọṛẹ ịṭ ṣẹṇḍṣ ịṭ. Ịṭ ẹx̣çḷụḍẹṣ ẹạçḥ
+ṃịṣṣịṇg̣ f̣ịḷẹ ṭḥạṭ g̣ịṭ ṣṭịḷḷ ṭṛạçḳṣ, ḅẹçạụṣẹ ạ ṣp̣ạṛṣẹ çḥẹçḳọụṭ ḷạçḳṣ f̣ịḷẹṣ ṇọḅọḍỵ
+ḍẹḷẹṭẹḍ, ạṇḍ ẹạçḥ ṃịṣṣịṇg̣ f̣ịḷẹ ịṇ ạ ṣụḅṃọḍụḷẹ ṭḥạṭ ịṣ ṇọṭ çḥẹçḳẹḍ ọụṭ. Ạ
+ḍẹḷẹṭịọṇ ṭḥẹṛẹf̣ọṛẹ çọụṇṭṣ ọṇçẹ ịṭ ịṣ ṣṭạg̣ẹḍ ọṛ çọṃṃịṭṭẹḍ. Ẉḥẹṇ g̣ịṭ çạṇṇọṭ ḷịṣṭ
+ịṭṣ f̣ịḷẹṣ, ọṛ ṭḥẹ çḥẹçḳọụṭ çọụḷḍ ṇọṭ ṛẹạḍ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭṛẹẹ, ṭḥẹ p̣ụṣḥ ṛẹṃọṿẹṣ
+ṇọṭḥịṇg̣.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="recorded-marks">Notes and marks on a sentence<a href="#recorded-marks" class="hash-link" aria-label="Direct link to Notes and marks on a sentence" title="Direct link to Notes and marks on a sentence" translate="no">​</a></h3>
+<p>P̣ẹọp̣ḷẹ ḷẹạṿẹ ṇọṭẹṣ ọṇ ạ ṣẹṇṭẹṇçẹ ạṇḍ ṃạṛḳ ṇạṃẹṣ ạṇḍ ṭẹṛṃṣ ịṇ ịṭ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ
+ṃạṛḳṣ ṇạṃẹṣ ạṇḍ ṭẹṛṃṣ ọf̣ ịṭṣ ọẉṇ. Ạ çḥẹçḳọụṭ&#x27;ṣ f̣ịḷẹṣ ḥọḷḍ ṇọṇẹ ọf̣ ṭḥẹṣẹ, ṣọ ạ
+p̣ụṣḥ ṭḥạṭ ḷạçḳṣ ṭḥẹṃ ḍẹḷẹṭẹṣ ṇọṭḥịṇg̣. Ạ p̣ụṣḥ, ạṇḍ ạ çọṇṇẹçṭọṛ ṭḥạṭ ṛẹạḍṣ ịṭṣ
+p̣ạg̣ẹṣ ạg̣ạịṇ, ẉṛịṭẹṣ ṭḥẹ ṇẹẉ ṭẹx̣ṭ ạṇḍ ḳẹẹp̣ṣ:</p>
+<ul>
+<li class=""><strong>Ẹṿẹṛỵ ṇọṭẹ.</strong> Ạ ṇọṭẹ ọṇ ẉọṛḍṣ ṭḥẹ ṇẹẉ ṭẹx̣ṭ ṇọ ḷọṇg̣ẹṛ ḥạṣ ṃọṿẹṣ ṭọ ṭḥẹ ẉḥọḷẹ
+ṣẹṇṭẹṇçẹ.</li>
+<li class=""><strong>Ạ ṇạṃẹ ọṛ ạ ṭẹṛṃ ạ p̣ẹṛṣọṇ ṃạṛḳẹḍ,</strong> ạṣ ḷọṇg̣ ạṣ ịṭṣ ẉọṛḍṣ ạṛẹ ṣṭịḷḷ ịṇ ṭḥẹ
+ṭẹx̣ṭ. Ṭḥẹ ṃạṛḳ ṣṭạỵṣ ọṇ ṭḥọṣẹ ẉọṛḍṣ.</li>
+<li class=""><strong>Ạ ṇạṃẹ ọṛ ạ ṭẹṛṃ ṭḥẹ ṣẹṛṿẹṛ ṃạṛḳẹḍ,</strong> ẉḥịḷẹ ṭḥẹ ṭẹx̣ṭ ịṣ ụṇçḥạṇg̣ẹḍ. Ṭḥẹ
+ṣẹṛṿẹṛ ṛẹạḍṣ ạ çḥạṇg̣ẹḍ ṭẹx̣ṭ ạg̣ạịṇ.</li>
+</ul>
+<p>Ạ ṇọṭẹ ọṛ ạ ṃạṛḳ ịṣ ḍẹḷẹṭẹḍ ọṇḷỵ ẉḥẹṛẹ ịṭ ẉạṣ ṃạḍẹ. Ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ọẉṇ ṛẹçọṛḍ ịṣ
+ṭḥẹ ọṇḷỵ ṣọụṛçẹ ọf̣ ẉḥạṭ ạ p̣ẹṛṣọṇ ẉṛọṭẹ ọṛ ṃạṛḳẹḍ. Ạ p̣ụṣḥ ṭḥạṭ çạṛṛịẹṣ ạ ṇọṭẹ, ọṛ
+ạ ṃạṛḳ ṭḥạṭ ṣạỵṣ ạ p̣ẹṛṣọṇ ṃạḍẹ ịṭ, ḥạṣ ṭḥạṭ p̣ạṛṭ ḍṛọp̣p̣ẹḍ, ḅẹçạụṣẹ ṭḥẹ ṣẹṛṿẹṛ
+ḳṇọẉṣ ẉḥọ ṣẹṇṭ ṭḥẹ p̣ụṣḥ ạṇḍ ṇọṭ ẉḥọ ẉṛọṭẹ ṭḥẹ ṇọṭẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="retired-items">Retired items<a href="#retired-items" class="hash-link" aria-label="Direct link to Retired items" title="Direct link to Retired items" translate="no">​</a></h3>
+<p>Ạṇ ịṭẹṃ ẉḥọṣẹ ṣọụṛçẹ f̣ịḷẹ ịṣ g̣ọṇẹ ịṣ <strong>ṛẹṭịṛẹḍ</strong>, ṇọṭ ḍẹḷẹṭẹḍ. Ṛẹạḍṣ ọf̣ ṭḥẹ
+p̣ṛọj̣ẹçṭ ḷẹạṿẹ ịṭ ọụṭ: ṭṛẹẹṣ, çọụṇṭṣ, çọṿẹṛạg̣ẹ, ẉọṛḳ q̣ụẹụẹṣ, ṛẹṿịẹẉ, ṣẹạṛçḥ, ṭḥẹ
+çọṇṭẹx̣ṭ g̣ṛạp̣ḥ ạṇḍ p̣ụḷḷṣ. Ṭḥẹ ṣẹṛṿẹṛ ḳẹẹp̣ṣ ịṭṣ ṭṛạṇṣḷạṭịọṇṣ, ịṭṣ ḥịṣṭọṛỵ ạṇḍ ịṭṣ
+ḍẹçịṣịọṇṣ.</p>
+<ul>
+<li class=""><strong>Ọṇḷỵ ṃạịṇ ṛẹṭịṛẹṣ.</strong> Ṭḥẹ ṣẹṛṿẹṛ ẹṇf̣ọṛçẹṣ ṭḥịṣ. Ạ p̣ụṣḥ ṭọ ạṇọṭḥẹṛ ṣṭṛẹạṃ
+ḷẹạṿẹṣ ṭḥạṭ ṣṭṛẹạṃ&#x27;ṣ çọp̣ỵ ạṣ ịṭ ịṣ. Ạ p̣ṛẹṿịẹẉ ṛẹçọṛḍṣ ẉḥịçḥ f̣ịḷẹṣ ịṭṣ p̣ụḷḷ
+ṛẹq̣ụẹṣṭ ṛẹṃọṿẹṣ.</li>
+<li class=""><strong>Ạ ṛẹṭụṛṇịṇg̣ p̣ạṭḥ ṛẹṣṭọṛẹṣ ṭḥẹ ịṭẹṃ.</strong> Ṭḥẹ p̣ụṣḥ ṭḥạṭ ḍẹçḷạṛẹṣ ṭḥẹ p̣ạṭḥ ạg̣ạịṇ
+ḅṛịṇg̣ṣ ṭḥẹ ịṭẹṃ ḅạçḳ ẉịṭḥ ịṭṣ ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ạp̣p̣ṛọṿạḷṣ, ụṇḍẹṛ ṭḥẹ ḅḷọçḳ ḳẹỵṣ
+ṭḥẹ f̣ịḷẹ ạṛṛịṿẹṣ ẉịṭḥ. Ạ p̣ạṛạg̣ṛạp̣ḥ ẉḥọṣẹ ẉọṛḍṣ çḥạṇg̣ẹḍ ḳẹẹp̣ṣ ịṭṣ ẹạṛḷịẹṛ
+ṭṛạṇṣḷạṭịọṇ, ṃạṛḳẹḍ ṣṭạḷẹ. Ạ ṭṛạṇṣḷạṭịọṇ ṭḥẹ p̣ụṣḥ ịṭṣẹḷf̣ çạṛṛịẹṣ ṭạḳẹṣ
+p̣ṛẹçẹḍẹṇçẹ ọṿẹṛ ṭḥẹ ṛẹṭịṛẹḍ ọṇẹ, ạṇḍ ṣọ ḍọẹṣ ọṇẹ ṭḥẹ ịṭẹṃ ạḷṛẹạḍỵ ḥạṣ ọṇ ṃạịṇ.</li>
+<li class=""><strong>Ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇ çọṿẹṛṣ ṛẹṭịṛẹḍ ạp̣p̣ṛọṿạḷṣ.</strong> Ạ p̣ụṣḥ ṭḥạṭ ẉọụḷḍ ḷọẉẹṛ ọṛ
+ẉịṭḥḍṛạẉ ạṇ ạp̣p̣ṛọṿạḷ ṇẹẹḍṣ ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇ, ẉḥẹṭḥẹṛ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ịṣ ọṇ
+ṃạịṇ, ịṣ ṛẹṭụṛṇịṇg̣ ẉịṭḥ ịṭṣ f̣ịḷẹ, ọṛ ḥạṣ ọṇḷỵ ịṭṣ ḍẹçịṣịọṇ ḷẹf̣ṭ ịṇ ṭḥẹ ḷẹḍg̣ẹṛ.
+Ạ ṛẹj̣ẹçṭịọṇ ọf̣ ạṇ ạp̣p̣ṛọṿẹḍ ṭṛạṇṣḷạṭịọṇ ịṣ ṣụçḥ ạ ẉịṭḥḍṛạẉạḷ, ẉḥạṭẹṿẹṛ ṣọụṛçẹ
+ṛẹṿịṣịọṇ ịṭ ṇạṃẹṣ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹạḍṣ ẹạçḥ ḍẹçịṣịọṇ&#x27;ṣ ẹḍịṭịọṇ ịṇ ịṭṣ çạṇọṇịçạḷ
+ṣp̣ẹḷḷịṇg̣, ṣọ <code>FR</code> ạṇḍ <code>fr</code> ṇạṃẹ ọṇẹ ẹḍịṭịọṇ, ạṇḍ f̣ạịḷṣ ạ p̣ụṣḥ ẉḥọṣẹ ḍẹçịṣịọṇ
+ṇạṃẹṣ ṇọ ẹḍịṭịọṇ. Ạ ḍẹçịṣịọṇ ṭḥạṭ ṇạṃẹṣ ṇọ ṛẹṿịṣịọṇ ịṣ j̣ụḍg̣ẹḍ, ạṇḍ ṛẹçọṛḍẹḍ,
+ạṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ṭḥẹ p̣ụṣḥ ḷạṇḍṣ, ạ ụṇịṭ&#x27;ṣ f̣ịṛṣṭ ṭṛạṇṣḷạṭịọṇ ịṇçḷụḍẹḍ. Ạ
+ḍẹçịṣịọṇ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ ạḷṛẹạḍỵ, ṣẹṇṭ ạg̣ạịṇ ẉịṭḥọụṭ ạ ṛẹṿịṣịọṇ, ḳẹẹp̣ṣ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ịṭ ẉạṣ ṛẹçọṛḍẹḍ f̣ọṛ, ọṛ ṇọṇẹ ẉḥẹṛẹ ṭḥẹ ṣẹṛṿẹṛ ḳṇọẉṣ ọf̣ ṇọṇẹ. Ịṭ
+ṣạỵṣ ṇọṭḥịṇg̣ ạḅọụṭ ạ ṇẹẉẹṛ ọṇẹ.</li>
+<li class=""><strong>Ṛẹṭịṛịṇg̣ ạṇḍ ṛẹṣṭọṛịṇg̣ ạṛẹ p̣ạṛṭ ọf̣ ṭḥẹ p̣ụṣḥ&#x27;ṣ ṭṛạṇṣạçṭịọṇ.</strong> Ịf̣ ạṇỵ p̣ạṛṭ ọf̣
+ṭḥẹ p̣ụṣḥ f̣ạịḷṣ, ṇọ ịṭẹṃ çḥạṇg̣ẹṣ.</li>
+<li class=""><strong>Ṭḥẹ p̣ụṣḥ ṛẹp̣ọṛṭṣ ḅọṭḥ.</strong> Ịṭṣ ṣṭạṭụṣ ṇạṃẹṣ ṭḥẹ ṛẹṭịṛẹḍ ạṇḍ ṭḥẹ ṛẹṭụṛṇẹḍ
+ịṭẹṃṣ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ọṇẹ ẹṿẹṇṭ ṭḥạṭ ṇạṃẹṣ ṭḥẹ ṛẹṭịṛẹḍ ọṇẹṣ.</li>
+<li class=""><strong>Ḍẹḷẹṭịṇg̣ ạṇ ịṭẹṃ ọṛ ạ p̣ṛọj̣ẹçṭ ọṇ p̣ụṛp̣ọṣẹ</strong> ḍẹḷẹṭẹṣ ịṭṣ ṛẹṭịṛẹḍ çọṇṭẹṇṭ ṭọọ.</li>
+</ul>
+<p>Ạ ṛẹṇạṃẹḍ f̣ịḷẹ ịṣ ṇọṭ ṛẹṭịṛẹḍ. Ịṭṣ ịṭẹṃ ṃọṿẹṣ ṭọ ṭḥẹ ṇẹẉ p̣ạṭḥ.</p>
+<p>Ḅḷọçḳ p̣ṛọp̣ẹṛṭịẹṣ f̣ọḷḷọẉ ṭḥẹ ṣạṃẹ ṛụḷẹ. Ṭḥẹ p̣ụṣḥ ḍẹçḷạṛẹṣ ṭḥẹ p̣ṛọp̣ẹṛṭỵ ḳẹỵṣ ịṭṣ
+ṛẹạḍẹṛṣ ẹṃịṭ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ṛẹṃọṿẹṣ ọṇḷỵ p̣ṛọp̣ẹṛṭịẹṣ ẉịṭḥ ṭḥọṣẹ ḳẹỵṣ. Ạ ÇỊ
+ṛụṇṇẹṛ ọṇ ạṇ ọḷḍẹṛ ṛẹḷẹạṣẹ ṭḥẹṛẹf̣ọṛẹ çạṇṇọṭ ḍẹḷẹṭẹ ạ p̣ṛọp̣ẹṛṭỵ ịṭṣ ṛẹạḍẹṛṣ ḍọ
+ṇọṭ ẹṃịṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="guards">Guards<a href="#guards" class="hash-link" aria-label="Direct link to Guards" title="Direct link to Guards" translate="no">​</a></h3>
+<p>Ṭḥẹ p̣ụṣḥ ịṣ ṛẹj̣ẹçṭẹḍ ịṇ ṭḥẹ f̣ọḷḷọẉịṇg̣ çạṣẹṣ. Ẉḥẹṛẹ p̣ọṣṣịḅḷẹ, ṭḥẹ ṛẹj̣ẹçṭịọṇ
+ḥạp̣p̣ẹṇṣ ḅẹf̣ọṛẹ ạṇỵ ụp̣ḷọạḍ. Ạ ṛẹj̣ẹçṭịọṇ ạṭ ịṇịṭ çạṛṛịẹṣ ạ ṣṭạḅḷẹ çọḍẹ ịṇ ịṭṣ
+<code>code</code> f̣ịẹḷḍ, ḅẹṣịḍẹ ṭḥẹ ṣẹṇṭẹṇçẹ ịṇ <code>error</code>. Ṭḥẹ çọḍẹṣ ạṛẹ ḍẹçḷạṛẹḍ ịṇ
+<code>host/venue/client</code> (<code>Push*Code</code>), ạṇḍ ạ çḷịẹṇṭ ḅṛạṇçḥẹṣ ọṇ ṭḥẹ çọḍẹ ṛạṭḥẹṛ
+ṭḥạṇ ọṇ ṭḥẹ ṣẹṇṭẹṇçẹ.</p>
+<ul>
+<li class=""><strong>Ṭḥẹ çọṇṭẹṇṭ ṃọḍẹḷ ịṣ ọḷḍẹṛ</strong> (<code>content_model_newer</code>, 409). Ạ ṣṭṛẹạṃ
+ṛẹçọṛḍṣ ṭḥẹ ḥịg̣ḥẹṣṭ çọṇṭẹṇṭ-ṃọḍẹḷ ẹp̣ọçḥ ọf̣ ṭḥẹ çọṇṭẹṇṭ ịṭ ṣṭọṛẹṣ ạṇḍ ṛẹj̣ẹçṭṣ
+ạ p̣ṛọḍụçẹṛ ẉịṭḥ ạ ḷọẉẹṛ ẹp̣ọçḥ. Ạṇ ọḷḍẹṛ kapi ṭḥẹṛẹf̣ọṛẹ çạṇṇọṭ f̣ḷạṭṭẹṇ çọṇṭẹṇṭ
+ạ ṇẹẉẹṛ ọṇẹ ẉṛọṭẹ. Ṭḥẹ f̣ịṛṣṭ p̣ụṣḥ ṭọ ạ ṇẹẉ ṣṭṛẹạṃ ịṣ çọṃp̣ạṛẹḍ ẉịṭḥ ṃạịṇ,
+ẉḥịçḥ ṭḥẹ ṣṭṛẹạṃ ṣṭạṛṭṣ f̣ṛọṃ. <code>kapi push --force</code> ṣẹṇḍṣ ạṇ ẹx̣p̣ḷịçịṭ ḍọẉṇg̣ṛạḍẹ.</li>
+<li class=""><strong>Ṭḥẹ ṣọụṛçẹ ḷạṇg̣ụạg̣ẹ ḍịf̣f̣ẹṛṣ</strong> f̣ṛọṃ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ
+(<code>source_language_mismatch</code>, 409).</li>
+<li class=""><strong>Ṭḥẹ ṣṭṛẹạṃ ḍọẹṣ ṇọṭ ṭạḳẹ ṭḥịṣ ḳịṇḍ ọf̣ p̣ụṣḥ</strong> (<code>preview_target</code>,
+<code>overlay_needs_preview</code>, <code>preview_content_only</code>). Ṣẹẹ
+<a class="" href="/qpa/contribute/architecture/server/streams-and-previews#preview-streams">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</a>.</li>
+<li class=""><strong>Ģọṿẹṛṇạṇçẹ çḥạṇg̣ẹḍ.</strong> Ṭḥẹ ṃạṇịf̣ẹṣṭ ḷịṣṭṣ ṭḥẹ g̣ọṿẹṛṇạṇçẹ çọṃp̣ọṇẹṇṭṣ ịṭ ẉạṣ
+çọṃp̣ụṭẹḍ ạg̣ạịṇṣṭ. Ṭḥẹṣẹ çọṃẹ f̣ṛọṃ ṭḥẹ ṛẹf̣ ṭḥẹ çḥẹçḳọụṭ ḷạṣṭ ọḅṣẹṛṿẹḍ, ṇẹṿẹṛ
+f̣ṛọṃ ọṇẹ f̣ẹṭçḥẹḍ ḍụṛịṇg̣ ṭḥẹ p̣ụṣḥ. Ṭḥẹ ṣẹṛṿẹṛ çọṃp̣ạṛẹṣ ọṇḷỵ ṭḥẹ çọṃp̣ọṇẹṇṭṣ
+ṭḥẹ p̣ụṣḥ ẉṛịṭẹṣ. Ọṇ ạ ṃịṣṃạṭçḥ ịṭ ṛẹṭụṛṇṣ 409 <code>governance_moved</code> ẉịṭḥ ṭḥẹ
+ṇạṃẹ ọf̣ ṭḥẹ çḥạṇg̣ẹḍ çọṃp̣ọṇẹṇṭ. Ṭḥẹ çḥẹçḳọụṭ p̣ụḷḷṣ ạṇḍ p̣ụṣḥẹṣ ạg̣ạịṇ (<a class="" href="/qpa/contribute/architecture/context/freshness#compare-and-swap-per-component">F̣ṛẹṣḥṇẹṣṣ ạṇḍ ṭḥẹ çọṃp̣ọṣịṭẹ ṛẹf̣</a>).</li>
+<li class=""><strong>Ạ p̣ạṛṭ ịṣ ụṇṣụp̣p̣ọṛṭẹḍ.</strong> Ịf̣ ṭḥẹ ṣẹṛṿẹṛ ḍịḍ ṇọṭ ḷịṣṭ ạ p̣ạṛṭ ạṭ ịṇịṭ, ṭḥẹ
+çḥẹçḳọụṭ ịṭṣẹḷf̣ ṛẹj̣ẹçṭṣ ạ p̣ụṣḥ ṭḥạṭ çọṇṭạịṇṣ ịṭ.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="writes-during-a-push">Other writes during a push<a href="#writes-during-a-push" class="hash-link" aria-label="Direct link to Other writes during a push" title="Direct link to Other writes during a push" translate="no">​</a></h3>
+<p>Ạ p̣ụṣḥ ḥọḷḍṣ ịṭṣ ṣṭṛẹạṃ f̣ṛọṃ ịṭṣ f̣ịṛṣṭ ẉṛịṭẹ ụṇṭịḷ ịṭ ẹṇḍṣ. Ạ ṛẹṿịẹẉ ḍẹçịṣịọṇ,
+ạ ṣạṿẹḍ ṭṛạṇṣḷạṭịọṇ ọṛ ạṇ ụp̣ḷọạḍ ṃạḍẹ ịṇ ṭḥạṭ ṭịṃẹ ẉạịṭṣ f̣ọṛ ịṭ. Ạ ṛẹq̣ụẹṣṭ
+ẉạịṭṣ ạ f̣ẹẉ ṣẹçọṇḍṣ ạṇḍ ịṣ ṭḥẹṇ ṛẹj̣ẹçṭẹḍ ẉịṭḥ <code>503</code>, ạ <code>Retry-After</code> ḥẹạḍẹṛ ạṇḍ
+ṭḥẹ çọḍẹ <code>busy</code> ọṛ <code>push_in_progress</code>. Ṭḥẹ ṛẹj̣ẹçṭẹḍ ọp̣ẹṛạṭịọṇ ṣṭọṛẹṣ ṇọṭḥịṇg̣,
+ạṇḍ ṭḥẹ ṣạṃẹ ṛẹq̣ụẹṣṭ çạṇ ḅẹ ṣẹṇṭ ạg̣ạịṇ. Ạ ẉạịṭịṇg̣ ṛẹq̣ụẹṣṭ ḥọḷḍṣ ṇọ ḍạṭạḅạṣẹ
+çọṇṇẹçṭịọṇ, ṣọ ṛẹq̣ụẹṣṭṣ ṭḥạṭ ẉṛịṭẹ ṇọṭḥịṇg̣ ṭọ ṭḥẹ ṣṭṛẹạṃ ạṛẹ ṣṭịḷḷ ạṇṣẉẹṛẹḍ.
+Ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ọẉṇ j̣ọḅṣ ẉạịṭ ụṇṭịḷ ṭḥẹ p̣ụṣḥ ẹṇḍṣ, ḅẹçạụṣẹ ṇọḅọḍỵ ịṣ ṭḥẹṛẹ ṭọ ṣẹṇḍ
+ṭḥẹịṛ ẉọṛḳ ạg̣ạịṇ.</p>
+<p>Ṭḥẹ ṣṭạṭụṣ ạ ṛẹṿịẹẉ ḍẹçịṣịọṇ ṣẹṭṣ ạṇḍ ṭḥẹ ṛẹçọṛḍ ọf̣ ṭḥẹ ḍẹçịṣịọṇ ạṛẹ ṣṭọṛẹḍ
+ṭọg̣ẹṭḥẹṛ ọṛ ṇọṭ ạṭ ạḷḷ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="concurrent-edits">Concurrent edits<a href="#concurrent-edits" class="hash-link" aria-label="Direct link to Concurrent edits" title="Direct link to Concurrent edits" translate="no">​</a></h3>
+<p>Ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ ọf̣ ạ ḅḷọçḳ çạṇ çḥạṇg̣ẹ ịṇ ṭẉọ p̣ḷạçẹṣ ḅẹṭẉẹẹṇ ṭẉọ ṣỵṇçṣ. Ạ
+ṛẹṿịẹẉẹṛ çọṛṛẹçṭṣ ịṭ ọṇ ṭḥẹ ṣẹṛṿẹṛ, ạṇḍ ṃẹạṇẉḥịḷẹ ṭḥẹ f̣ịḷẹ ṣṭịḷḷ ḥọḷḍṣ ṭḥẹ ọḷḍ
+ṭẹx̣ṭ, ọṛ ṣọṃẹḅọḍỵ ẹḍịṭẹḍ ịṭ ṭḥẹṛẹ ṭọọ. Ạ p̣ụṣḥ ṃụṣṭ ṇẹịṭḥẹṛ ṛẹp̣ḷạçẹ ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ çḥạṇg̣ẹ ṇọṛ ḍṛọp̣ ṭḥẹ f̣ịḷẹ&#x27;ṣ.</p>
+<p><strong>Ṭḥẹ ḅạṣẹ.</strong> F̣ọṛ ẹạçḥ ḅḷọçḳ ọf̣ ạ ṣṭṛẹạṃ, ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ṭḥẹ ṿẹṛṣịọṇ ịṭṣ
+f̣ịḷẹ ḥẹḷḍ ịṇ ṭḥẹ ḷạṣṭ p̣ụṣḥ ṭḥạṭ ṛẹạḍ ṭḥẹ f̣ịḷẹ. Ṭḥạṭ ṿẹṛṣịọṇ ịṣ ṭḥẹ ḅạṣẹ. Ṭẉọ
+ṛụḷẹṣ f̣ọḷḷọẉ f̣ṛọṃ ịṭ:</p>
+<ul>
+<li class="">Ạ ḅạṣẹ ịṣ ṭḥẹ ṿẹṛṣịọṇ ṭḥẹ <em>f̣ịḷẹ</em> ḥọḷḍṣ, ṇẹṿẹṛ ṭḥẹ ṿẹṛṣịọṇ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ. Ạ
+p̣ụḷḷ ṭḥạṭ ḍọẹṣ ṇọṭ ẉṛịṭẹ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ịṇṭọ ṭḥẹ f̣ịḷẹ ḷẹạṿẹṣ ṭḥẹ ḅạṣẹ ẉḥẹṛẹ
+ịṭ ẉạṣ. Ọṭḥẹṛẉịṣẹ ạ f̣ịḷẹ ṭḥạṭ ịṣ ọṇḷỵ ḅẹḥịṇḍ ẉọụḷḍ ṛẹạḍ ạṣ ạ f̣ịḷẹ ṣọṃẹḅọḍỵ
+ẹḍịṭẹḍ, ạṇḍ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ẉọụḷḍ ụṇḍọ ṭḥẹ çọṛṛẹçṭịọṇ.</li>
+<li class="">Ṭḥẹ ḅạṣẹ ịṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭọ ḳẹẹp̣. Ạ p̣ụṣḥ f̣ṛọṃ ạ f̣ṛẹṣḥ çḷọṇẹ ọṛ ạ ḅụịḷḍ ṛụṇṇẹṛ
+ịṣ j̣ụḍg̣ẹḍ ḷịḳẹ ọṇẹ f̣ṛọṃ ṭḥẹ çḥẹçḳọụṭ ṭḥạṭ p̣ụṣḥẹḍ ḷạṣṭ, ḅẹçạụṣẹ ḅọṭḥ ṛẹạḍ ṭḥẹ
+ṣạṃẹ f̣ịḷẹṣ. Ạ p̣ụṣḥ ṇạṃẹṣ ṇọ ḅạṣẹ, ṣọ ạ kapi ọf̣ ạṇỵ ṿẹṛṣịọṇ g̣ẹṭṣ ṭḥẹ ṣạṃẹ
+ạṇṣẉẹṛ.</li>
+</ul>
+<p><strong>Ẉḥạṭ ṭḥẹ ṣẹṛṿẹṛ ḍọẹṣ.</strong> Ịṇṣịḍẹ ṭḥẹ p̣ụṣḥ&#x27;ṣ ṭṛạṇṣạçṭịọṇ, ụṇḍẹṛ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ
+ḷọçḳ, ṭḥẹ ṣẹṛṿẹṛ çọṃp̣ạṛẹṣ ṭḥṛẹẹ ṿẹṛṣịọṇṣ ọf̣ ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ ẉịṭḥ ịṭṣ ịṇḷịṇẹ
+çọḍẹṣ: ṭḥẹ ọṇẹ ṭḥẹ f̣ịḷẹ ḥọḷḍṣ ṇọẉ, ṭḥẹ ọṇẹ ịṭ ṣṭọṛẹṣ, ạṇḍ ṭḥẹ ḅạṣẹ.</p>
+<table><thead><tr><th>Ṭḥẹ f̣ịḷẹ ḥọḷḍṣ</th><th>Ṭḥẹ ṣẹṛṿẹṛ ṣṭọṛẹṣ</th><th>Ọụṭçọṃẹ</th></tr></thead><tbody><tr><td>ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ</td><td>ạṇỵ ṭẹx̣ṭ</td><td>Ṇọṭḥịṇg̣ çḥạṇg̣ẹṣ. Ṭḥẹ ṭẉọ ṣịḍẹṣ ạg̣ṛẹẹ, ạṇḍ ṭḥẹ ṭẹx̣ṭ ḅẹçọṃẹṣ ṭḥẹ ḅạṣẹ.</td></tr><tr><td>ạṇỵ ṭẹx̣ṭ</td><td>ṭḥẹ ḅạṣẹ</td><td>Ọṇḷỵ ṭḥẹ f̣ịḷẹ çḥạṇg̣ẹḍ, ọṛ ṇọḅọḍỵ ḍịḍ. Ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ ḷạṇḍṣ ạṇḍ ḅẹçọṃẹṣ ṭḥẹ ḅạṣẹ.</td></tr><tr><td>ṭḥẹ ḅạṣẹ</td><td>ạṇọṭḥẹṛ ṭẹx̣ṭ</td><td>Ọṇḷỵ ṭḥẹ ṣẹṛṿẹṛ çḥạṇg̣ẹḍ. Ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ ṣṭạỵṣ, ạṇḍ ṭḥẹ p̣ụṣḥ ṛẹp̣ọṛṭṣ ṭḥẹ ḅḷọçḳ ạṣ ḳẹp̣ṭ.</td></tr><tr><td>ạṇọṭḥẹṛ ṭẹx̣ṭ</td><td>ạṇọṭḥẹṛ ṭẹx̣ṭ</td><td>Ḅọṭḥ çḥạṇg̣ẹḍ. Ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ ṣṭạỵṣ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ọp̣ẹṇṣ ạ <strong>çọṇf̣ḷịçṭ</strong> ṭḥạṭ ḥọḷḍṣ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ.</td></tr><tr><td>ṇọ ṣụçḥ ḅḷọçḳ</td><td>ṭḥẹ ḅạṣẹ</td><td>Ṭḥẹ ḅḷọçḳ ịṣ ṛẹṃọṿẹḍ.</td></tr><tr><td>ṇọ ṣụçḥ ḅḷọçḳ</td><td>ạṇọṭḥẹṛ ṭẹx̣ṭ</td><td>Ṭḥẹ ḅḷọçḳ ṣṭạỵṣ, ạṇḍ ṭḥẹ ṣẹṛṿẹṛ ọp̣ẹṇṣ ạ çọṇf̣ḷịçṭ ṭḥạṭ ạṣḳṣ ẉḥẹṭḥẹṛ ṭọ ṛẹṃọṿẹ ịṭ.</td></tr></tbody></table>
+<p>Ṭḥẹ ṛẹṣṭ ọf̣ ṭḥẹ p̣ụṣḥ ḷạṇḍṣ ịṇ ẹṿẹṛỵ çạṣẹ: ạ çọṇf̣ḷịçṭ ḥọḷḍṣ ḅạçḳ ọṇẹ ṭẹx̣ṭ ạṇḍ
+ḍọẹṣ ṇọṭ f̣ạịḷ ṭḥẹ p̣ụṣḥ. Ṭḥẹ ḅḷọçḳ&#x27;ṣ ṇạṃẹ, ṭỵp̣ẹ, ḍẹçḷạṛẹḍ p̣ṛọp̣ẹṛṭịẹṣ ạṇḍ p̣ḷạçẹ
+f̣ọḷḷọẉ ṭḥẹ f̣ịḷẹ. Ṭḥẹ <a href="#verdicts" class="">ṿẹṛḍịçṭ ṛụḷẹṣ</a> j̣ụḍg̣ẹ ṭḥẹ ḅḷọçḳ&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ.</p>
+<p><code>kapi push --force</code> ṣẹṇḍṣ ẹṿẹṛỵ ḅḷọçḳ ạg̣ạịṇ ạṇḍ ịṣ j̣ụḍg̣ẹḍ ḅỵ ṭḥẹ ṣạṃẹ ṭạḅḷẹ.</p>
+<p><strong>Ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ọf̣ ạ ḅḷọçḳ ẉḥọṣẹ ṣṭọṛẹḍ ṭẹx̣ṭ ṣṭạỵṣ.</strong> Ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ
+ẉẹṛẹ ṃạḍẹ ạṇḍ ạp̣p̣ṛọṿẹḍ ḅẹṣịḍẹ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ. Ṇọṇẹ ọf̣ ṭḥẹṃ çọụṇṭṣ ạṣ ṃạḍẹ ọṛ
+ạp̣p̣ṛọṿẹḍ f̣ọṛ ṭḥẹ ṣṭọṛẹḍ ọṇẹ:</p>
+<ul>
+<li class="">Ạ ṭṛạṇṣḷạṭịọṇ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ ṣṭạỵṣ, ẉịṭḥ ịṭṣ ạp̣p̣ṛọṿạḷ, ịf̣ ịṭ ẉạṣ ṃạḍẹ ọṛ
+ạp̣p̣ṛọṿẹḍ f̣ọṛ ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ.</li>
+<li class="">Ạṇỵ ọṭḥẹṛ p̣ụṣḥẹḍ ṭṛạṇṣḷạṭịọṇ ḷạṇḍṣ ạṣ ṃạḍẹ f̣ọṛ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ, ụṇạp̣p̣ṛọṿẹḍ.</li>
+<li class="">Ạ ḍẹçịṣịọṇ ṭḥạṭ ṇạṃẹṣ ṇọ ṣọụṛçẹ ṭẹx̣ṭ ịṣ ṛẹçọṛḍẹḍ f̣ọṛ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ. Ịṭ
+ṇẹṿẹṛ ṛẹp̣ḷạçẹṣ ạ ṿẹṛḍịçṭ g̣ịṿẹṇ f̣ọṛ ṭḥẹ ṣṭọṛẹḍ ọṇẹ.</li>
+</ul>
+<p><strong>Ạ ḅḷọçḳ ẉịṭḥọụṭ ạ ḅạṣẹ.</strong> Ạ ḅḷọçḳ ṣṭọṛẹḍ ḅẹf̣ọṛẹ ṭḥẹ ṣẹṛṿẹṛ ḳẹp̣ṭ ḅạṣẹṣ ḥạṣ
+ṇọṇẹ. Ṭḥẹ ṣẹṛṿẹṛ ṭḥẹṇ ṛẹạḍṣ ṭḥẹ ḅḷọçḳ&#x27;ṣ ḥịṣṭọṛỵ. Ịf̣ ṭḥẹ ḷạṣṭ çḥạṇg̣ẹ ọf̣ ịṭṣ
+ṣọụṛçẹ ẉạṣ ạṇ ẹḍịṭ ọṇ ṭḥẹ ṣẹṛṿẹṛ, ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ ṣṭạỵṣ, ạṇḍ ạ f̣ịḷẹ ṭḥạṭ ḥọḷḍṣ
+ạṇọṭḥẹṛ ṭẹx̣ṭ ọp̣ẹṇṣ ạ çọṇf̣ḷịçṭ, ḅẹçạụṣẹ ṭḥẹ ṣẹṛṿẹṛ çạṇṇọṭ ṭẹḷḷ ẉḥẹṭḥẹṛ ṭḥẹ f̣ịḷẹ
+çḥạṇg̣ẹḍ ṭọọ. Ịf̣ ṭḥẹ ḷạṣṭ çḥạṇg̣ẹ ẉạṣ ạ p̣ụṣḥ, ṭḥẹ ṣṭọṛẹḍ ṭẹx̣ṭ çọụṇṭṣ ạṣ ṭḥẹ ḅạṣẹ.
+Ṭḥẹ ḥịṣṭọṛỵ ọf̣ ẹḍịṭṣ ṃụṣṭ ṭḥẹṛẹf̣ọṛẹ ọụṭḷịṿẹ ṭḥẹ f̣ịṛṣṭ p̣ụṣḥ ạf̣ṭẹṛ ṭḥạṭ.</p>
+<p><strong>Ạ çọṇf̣ḷịçṭ.</strong> Ạ ḅḷọçḳ ḥạṣ ạṭ ṃọṣṭ ọṇẹ ọp̣ẹṇ çọṇf̣ḷịçṭ. Ịṭ ṇạṃẹṣ ṭḥẹ ṭẉọ ṭẹx̣ṭṣ,
+ẉḥọ p̣ụṣḥẹḍ ṭḥẹ f̣ịḷẹ&#x27;ṣ, ạṇḍ ẉḥẹṇ. Ạ p̣ẹṛṣọṇ ẉḥọ ṃạỵ ẹḍịṭ ṭḥẹ ṣọụṛçẹ ṭẹx̣ṭ ạṇṣẉẹṛṣ
+ịṭ ḅỵ ḳẹẹp̣ịṇg̣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ, ṭạḳịṇg̣ ṭḥẹ f̣ịḷẹ&#x27;ṣ, ọṛ ẉṛịṭịṇg̣ ạ ṭḥịṛḍ. F̣ọṛ ạ
+ḅḷọçḳ ṭḥẹ f̣ịḷẹ ṇọ ḷọṇg̣ẹṛ ḥạṣ, ṭḥẹ ạṇṣẉẹṛ ḳẹẹp̣ṣ ṭḥẹ ḅḷọçḳ ọṛ ṛẹṃọṿẹṣ ịṭ, ạṇḍ ịṭṣ
+ṭṛạṇṣḷạṭịọṇṣ g̣ọ ẉịṭḥ ịṭ. Ạṇ ạṇṣẉẹṛ ṃọṿẹṣ ṭḥẹ ḅạṣẹ ṭọ ṭḥẹ ṭẹx̣ṭ ṭḥẹ f̣ịḷẹ ḥọḷḍṣ, ṣọ
+ạ p̣ụṣḥ ṭḥạṭ ṛẹp̣ẹạṭṣ ṭḥạṭ ṭẹx̣ṭ ḍọẹṣ ṇọṭ ạṣḳ ạg̣ạịṇ.</p>
+<p>Ẹṿẹṛỵ ạṇṣẉẹṛ ịṣ ḥẹḷḍ ṭọ ṭḥẹ ṛụḷẹṣ ọf̣ ạṇ ẹḍịṭ ọf̣ ṭḥạṭ ḅḷọçḳ&#x27;ṣ ṣọụṛçẹ, ṭḥẹ ọṇẹ
+ṭḥạṭ ḳẹẹp̣ṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ṭọọ, ḅẹçạụṣẹ ịṭ ḍịṣçạṛḍṣ ẉḥạṭ ṭḥẹ f̣ịḷẹ ṣạỵṣ. Ạ
+ṛẹṣṭṛịçṭẹḍ ọṛ p̣ụḅḷịṣḥẹḍ ḅḷọçḳ ḳẹẹp̣ṣ ịṭṣ ọẉṇ ṛụḷẹṣ. Ạ ṃẹṃḅẹṛ ṣẹẹṣ ṭḥẹ çọṇf̣ḷịçṭṣ
+ṭḥẹỵ çạṇ ạṇṣẉẹṛ, ạṇḍ ṇọ ọṭḥẹṛṣ. Ạṇ ạṇṣẉẹṛ ṭḥạṭ çḥạṇg̣ẹṣ ṭḥẹ ḅḷọçḳ ịṣ ạṇ ẹḍịṭ ẉịṭḥ
+ịṭṣ ạụṭḥọṛ. Ṭẉọ ṛụḷẹṣ ḍịf̣f̣ẹṛ, ḅẹçạụṣẹ ạṇ ạṇṣẉẹṛ ṣẹṭṭḷẹṣ ẉḥạṭ ạ p̣ụṣḥ ḅṛọụg̣ḥṭ:</p>
+<ul>
+<li class="">Ịṭ ịṣ ṭạḳẹṇ ịṇ ạ çọḷḷẹçṭịọṇ ẉḥọṣẹ ṣọụṛçẹ ịṣ ẹḍịṭẹḍ ịṇ ṭḥẹ ṛẹp̣ọṣịṭọṛỵ, ẉḥẹṛẹ
+ṭḥẹ ṣẹṛṿẹṛ ṛẹf̣ụṣẹṣ ạṇỵ ọṭḥẹṛ ẹḍịṭ ọf̣ ịṭ.</li>
+<li class="">Ṭḥẹ f̣ịḷẹ&#x27;ṣ ṭẹx̣ṭ ḷạṇḍṣ ẉịṭḥ ịṭṣ f̣ịṇḍịṇg̣ṣ, ạṣ ṭḥẹ p̣ụṣḥ ẉọụḷḍ ḥạṿẹ ḷạṇḍẹḍ ịṭ. Ạ
+ṭẹx̣ṭ ṭḥẹ p̣ẹṛṣọṇ ẉṛịṭẹṣ ịṣ ḥẹḷḍ ṭọ ṭḥẹ çḥẹçḳṣ.</li>
+</ul>
+<p>Ṭḥẹ ẹḍịṭ ạṇḍ ṭḥẹ ạṇṣẉẹṛ ạṛẹ ọṇẹ ṭṛạṇṣạçṭịọṇ. Ạṇ ạṇṣẉẹṛ ḥọḷḍṣ f̣ọṛ ṭḥẹ ṭẉọ ṭẹx̣ṭṣ
+ṭḥẹ p̣ẹṛṣọṇ ṛẹạḍ: ịf̣ ẹịṭḥẹṛ çḥạṇg̣ẹḍ, ịṭ ịṣ ṛẹf̣ụṣẹḍ ạṇḍ ṇọṭḥịṇg̣ ịṣ ẉṛịṭṭẹṇ. Ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ṛẹạçḥẹṣ ṭḥẹ f̣ịḷẹ ẉịṭḥ ạ p̣ụḷḷ, ạṇḍ ṭḥẹ f̣ịḷẹ ḳẹẹp̣ṣ ịṭṣ ọẉṇ ụṇṭịḷ
+ṭḥẹṇ.</p>
+<p>Ạṇ ọp̣ẹṇ çọṇf̣ḷịçṭ çḥạṇg̣ẹṣ ẉịṭḥọụṭ ạṇ ạṇṣẉẹṛ ịṇ ṭẉọ ẉạỵṣ:</p>
+<ul>
+<li class="">Ạ ḷạṭẹṛ p̣ụṣḥ ṭḥạṭ çạṛṛịẹṣ ạṇọṭḥẹṛ ṭẹx̣ṭ ụp̣ḍạṭẹṣ ịṭ.</li>
+<li class="">Ạ p̣ụṣḥ ẉḥọṣẹ f̣ịḷẹ ḥọḷḍṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ, ọṛ ṭḥẹ ḅạṣẹ ạg̣ạịṇ, ẹṇḍṣ ịṭ.</li>
+</ul>
+<p>Çọṇf̣ḷịçṭṣ ẉạịṭ ịṇ ṭḥẹ p̣ṛọj̣ẹçṭ&#x27;ṣ ṛẹṿịẹẉ q̣ụẹụẹ
+(<a class="" href="/qpa/contribute/architecture/surfaces/context-centric-review">ṭḥẹ ṛẹṿịẹẉ ṃọḍẹḷ</a>).</p>
+<p><strong>Ḅṛịṇg̣ịṇg̣ ṭḥẹ çọṛṛẹçṭịọṇ ṭọ ṭḥẹ f̣ịḷẹ.</strong> Ạ p̣ụḷḷ çọṃp̣ạṛẹṣ ṭḥẹ f̣ịḷẹ ẉịṭḥ ṭḥẹ ḅạṣẹ.
+Ịf̣ ṭḥẹ f̣ịḷẹ ṣṭịḷḷ ḥọḷḍṣ ṭḥẹ ḅạṣẹ, ṇọḅọḍỵ ẹḍịṭẹḍ ịṭ, ạṇḍ ṭḥẹ p̣ụḷḷ ṃạỵ ẉṛịṭẹ ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ṭẹx̣ṭ ịṇṭọ ịṭ ṭḥṛọụg̣ḥ
+<a class="" href="/qpa/contribute/architecture/engine/the-change-contract">ṭḥẹ çḥạṇg̣ẹ çọṇṭṛạçṭ</a>. Ịf̣ ịṭ ḥọḷḍṣ ạṇọṭḥẹṛ
+ṭẹx̣ṭ, ṭḥẹ f̣ịḷẹ ḥạṣ ạṇ ẹḍịṭ ọf̣ ịṭṣ ọẉṇ. Ṭḥẹ p̣ụḷḷ ḷẹạṿẹṣ ṭḥẹ f̣ịḷẹ ạḷọṇẹ, ạṇḍ ṭḥẹ
+ṇẹx̣ṭ p̣ụṣḥ ọp̣ẹṇṣ ṭḥẹ çọṇf̣ḷịçṭ.</p>
+<p><strong>Ṣṭṛẹạṃṣ.</strong> Ẹạçḥ ṣṭṛẹạṃ ḳẹẹp̣ṣ ịṭṣ ọẉṇ ḅạṣẹṣ. Ạ ṇẹẉ ṣṭṛẹạṃ çọp̣ịẹṣ ịṭṣ p̣ạṛẹṇṭ&#x27;ṣ,
+ḅẹçạụṣẹ ịṭṣ f̣ịḷẹṣ ṣṭạṛṭ ạṣ ṭḥẹ p̣ạṛẹṇṭ&#x27;ṣ. Ạ ṃẹṛg̣ẹ ọf̣ ṣṭṛẹạṃṣ ṃọṿẹṣ çọṇṭẹṇṭ ạṇḍ
+ḷẹạṿẹṣ ṭḥẹ p̣ạṛẹṇṭ&#x27;ṣ ḅạṣẹṣ ạḷọṇẹ, ḅẹçạụṣẹ ṭḥẹ p̣ạṛẹṇṭ&#x27;ṣ f̣ịḷẹṣ ḍịḍ ṇọṭ çḥạṇg̣ẹ. Ạ
+<a class="" href="/qpa/contribute/architecture/server/streams-and-previews#preview-streams">p̣ṛẹṿịẹẉ ṣṭṛẹạṃ</a> ṭḥạṭ ṣṭịḷḷ ṣṭọṛẹṣ ịṭṣ
+p̣ạṛẹṇṭ&#x27;ṣ ṭẹx̣ṭ ṭạḳẹṣ ṭḥẹ çḥạṇg̣ẹ ṛẹq̣ụẹṣṭ&#x27;ṣ ṭẹx̣ṭ ẉịṭḥọụṭ ạ çọṇf̣ḷịçṭ. Ṭḥẹ
+çọṛṛẹçṭịọṇ ọṇ ṭḥẹ p̣ạṛẹṇṭ ṃẹẹṭṣ ṭḥẹ çḥạṇg̣ẹ ẉḥẹṇ ṭḥẹ çḥạṇg̣ẹ ịṭṣẹḷf̣ ịṣ p̣ụṣḥẹḍ
+ṭḥẹṛẹ. Ṭẉọ ḅṛạṇçḥẹṣ ọf̣ ạ ṛẹp̣ọṣịṭọṛỵ ṭḥạṭ p̣ụṣḥ ṭọ ọṇẹ ṣṭṛẹạṃ ịṇ ṭụṛṇ ṣḥạṛẹ ịṭṣ
+ḅạṣẹṣ, ṣọ ẹạçḥ p̣ụṣḥ ṛẹạḍṣ ṭḥẹ ọṭḥẹṛ ḅṛạṇçḥ&#x27;ṣ ṭẹx̣ṭ ạṣ ạṇ ẹḍịṭ ọf̣ ṭḥẹ f̣ịḷẹ. Ṭḥẹ
+ḷạṣṭ p̣ụṣḥ ẉịṇṣ, ạṣ ẉịṭḥ ạṇỵ ṭẉọ p̣ụṣḥẹṣ, ạṇḍ ạ çọṛṛẹçṭịọṇ ṃạḍẹ ọṇ ṭḥẹ ṣẹṛṿẹṛ
+ṣṭạỵṣ ṭḥṛọụg̣ḥ ḅọṭḥ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="verdicts">Verdicts<a href="#verdicts" class="hash-link" aria-label="Direct link to Verdicts" title="Direct link to Verdicts" translate="no">​</a></h3>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ịṣ ạụṭḥọṛịṭạṭịṿẹ f̣ọṛ ṭḥẹ çḥạṇg̣ẹṣ ịṭ ạççẹp̣ṭṣ
+(<a class="" href="/qpa/contribute/architecture/context/block-state-and-decisions#a-venue-is-authoritative-for-what-it-accepts">Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ</a>).
+Ṭḥẹ ṣẹṛṿẹṛ çḥẹçḳṣ ẹạçḥ ạp̣p̣ṛọṿạḷ ạṇḍ ẹạçḥ ḷọẉẹṛẹḍ ṛụṇg̣ ịṇ ạ p̣ụṣḥ ẉịṭḥ ṭḥẹ ṣạṃẹ
+g̣ạṭẹ ịṭṣ ọẉṇ ṛẹṿịẹẉ ṣụṛf̣ạçẹṣ ụṣẹ. Ṭḥẹ g̣ạṭẹ ṛẹq̣ụịṛẹṣ ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇ f̣ọṛ ṭḥẹ
+ḷạṇg̣ụạg̣ẹ ạṇḍ ạp̣p̣ḷịẹṣ ṭḥẹ ẉọṛḳṣp̣ạçẹ&#x27;ṣ ṣẹp̣ạṛạṭịọṇ-ọf̣-ḍụṭịẹṣ p̣ọḷịçỵ, ụṇḍẹṛ ẉḥịçḥ
+ṭḥẹ ẉṛịṭẹṛ ọf̣ ạ ṭṛạṇṣḷạṭịọṇ&#x27;ṣ ẉọṛḍịṇg̣ çạṇṇọṭ ạp̣p̣ṛọṿẹ ịṭ. Ẹṿẹṛỵọṇẹ çṛẹḍịṭẹḍ ẉịṭḥ
+ẉṛịṭịṇg̣ ṭḥạṭ ẉọṛḍịṇg̣ ịṇ ạṇọṭḥẹṛ f̣ịḷẹ ọf̣ ṭḥẹ p̣ṛọj̣ẹçṭ çọụṇṭṣ ạṣ ịṭṣ ẉṛịṭẹṛ ṭọọ,
+ạṇḍ ạṇ ạp̣p̣ṛọṿạḷ ḅỵ ọṇẹ ọf̣ ṭḥẹṃ ịṣ ṛẹf̣ụṣẹḍ ẉịṭḥ <code>RefusedMovedOwnWork</code>
+(<a class="" href="/qpa/contribute/architecture/surfaces/context-centric-review#the-decision-set-is-the-same-on-every-client">ṭḥẹ ṛẹṿịẹẉ ṃọḍẹḷ</a>).
+Ạ ṭṛạṇṣḷạṭịọṇ ạṇ ạg̣ẹṇṭ, ạ ṃọḍẹḷ ọṛ ạ ṭọọḷ ẉṛọṭẹ f̣ọṛ ạ ṃẹṃḅẹṛ ịṣ ẉọṛḳ ṭḥẹ
+ṃẹṃḅẹṛ ḍịṛẹçṭẹḍ. Ṭḥẹ g̣ạṭẹ j̣ụḍg̣ẹṣ ạ çṛẹḍịṭẹḍ ẉṛịṭẹṛ ḅẹf̣ọṛẹ ịṭ çọụṇṭṣ
+ḍịṛẹçṭịọṇ. Ṭḥẹ ḍịṛẹçṭọṛ&#x27;ṣ ạp̣p̣ṛọṿạḷ ḍẹçịḍẹṣ ḍịṛẹçṭẹḍ ẉọṛḳ ẉḥẹṇ ṭḥẹ p̣ọḷịçỵ ịṣ
+ọf̣f̣ ọṛ ṭḥẹỵ ạṛẹ ṭḥẹ ẉọṛḳṣp̣ạçẹ&#x27;ṣ ọṇḷỵ ṛẹṿịẹẉẹṛ. Ọṭḥẹṛẉịṣẹ ṭḥẹ ạp̣p̣ṛọṿạḷ ịṣ
+ṛẹf̣ụṣẹḍ ẉịṭḥ <code>Refusal.SelfReview</code> ṣẹṭ, ṛẹçọṛḍẹḍ ạṣ ṭḥẹịṛ ṣẹḷf̣-ṛẹṿịẹẉ, ạṇḍ
+ạṇọṭḥẹṛ ṃẹṃḅẹṛ&#x27;ṣ ạp̣p̣ṛọṿạḷ ḍẹçịḍẹṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ. Ịṭ ṛẹj̣ẹçṭṣ
+ạp̣p̣ṛọṿạḷṣ f̣ṛọṃ ạṇ ẠP̣Ị ṭọḳẹṇ. Ịf̣ ạ ṿẹṛḍịçṭ f̣ạịḷṣ ṭḥẹ g̣ạṭẹ, ṭḥẹ ṣẹṛṿẹṛ ḍịṣçạṛḍṣ
+ṭḥẹ ṿẹṛḍịçṭ ạṇḍ ṣṭịḷḷ ṣṭọṛẹṣ ṭḥẹ çọṇṭẹṇṭ, ạṭ ṭṛạṇṣḷạṭẹḍ.</p>
+<p>Ạ ṇẹẉ ṛẹj̣ẹçṭịọṇ ṭạḳẹṣ ṭḥẹ ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇ ṭọọ, ḅẹçạụṣẹ ịṭ ẹṇḍṣ ṭḥẹ ẉạịṭ f̣ọṛ ạ
+ṛẹṿịẹẉẹṛ. Ẉịṭḥọụṭ ịṭ, ṭḥẹ p̣ụṣḥ ịṣ ạççẹp̣ṭẹḍ, ṭḥẹ ṭẹx̣ṭ ịṣ ṣṭọṛẹḍ ạṭ ḍṛạf̣ṭ, ạṇḍ ṭḥẹ
+ṭṛạṇṣḷạṭịọṇ ẉạịṭṣ f̣ọṛ ạ ṛẹṿịẹẉẹṛ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹp̣ọṛṭṣ ṭḥẹ ṛẹj̣ẹçṭịọṇ ẉịṭḥ
+<code>RefusedRejection</code>, ọṛ ẉịṭḥ <code>RefusedTokenApproval</code> ẉḥẹṇ ạ ṭọḳẹṇ çạṛṛịẹḍ ịṭ.
+Ṭạḳịṇg̣ ḅạçḳ ạ ṛẹj̣ẹçṭịọṇ ṭạḳẹṣ ṭḥẹ ṣạṃẹ p̣ẹṛṃịṣṣịọṇ: ẉịṭḥọụṭ ịṭ, ṭḥẹ ṣẹṛṿẹṛ ḳẹẹp̣ṣ
+ịṭṣ ṛẹj̣ẹçṭịọṇ ọf̣ ṭḥẹ ẉọṛḍịṇg̣ ạṇḍ ṣẹṇḍṣ ịṭ ḅạçḳ (<code>RefusedRejectionWithdrawal</code>).</p>
+<p>P̣ạṛḳịṇg̣ ạ ụṇịṭ ạṇḍ ạṣṣịg̣ṇịṇg̣ ịṭ ạṛẹ ạ ṛẹṿịẹẉẹṛ&#x27;ṣ ṭọ çḥạṇg̣ẹ. Ẹṿẹṛỵ ṛẹçọṛḍ ạ
+p̣ụṣḥ çạṛṛịẹṣ ḳẹẹp̣ṣ ṭḥẹ p̣ạṛḳịṇg̣ ạṇḍ ṭḥẹ ạṣṣịg̣ṇẹẹ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ f̣ọṛ ịṭṣ ụṇịṭ,
+ọṛ ṇọṇẹ ẉḥẹṛẹ ịṭ ḥọḷḍṣ ṇọ ṛẹçọṛḍ, ụṇḷẹṣṣ ṭḥẹ p̣ụṣḥẹṛ ṃạỵ ṛẹṿịẹẉ ṭḥẹ ṛẹçọṛḍ&#x27;ṣ
+ḷạṇg̣ụạg̣ẹ. Ṭḥịṣ ḥọḷḍṣ f̣ọṛ ạ ḅạṣịṣ, ạ ṛẹj̣ẹçṭịọṇ ạṇḍ ạ ṿẹṛḍịçṭ ạḷịḳẹ, ạṇḍ f̣ọṛ ẹṿẹṛỵ
+ṛẹçọṛḍ ạ ṭọḳẹṇ p̣ụṣḥẹṣ.</p>
+<p>Ṭḥẹ ṣẹṛṿẹṛ j̣ụḍg̣ẹṣ ạ p̣ụṣḥ ịṇṣịḍẹ ịṭṣ ṭṛạṇṣạçṭịọṇ, ẉḥịḷẹ ịṭ ḥọḷḍṣ ṭḥẹ ṣṭṛẹạṃ.
+Ịṭ f̣ịṛṣṭ ṃọṿẹṣ ṭḥẹ f̣ịḷẹṣ ṭḥẹ p̣ụṣḥ ṛẹṇạṃẹṣ ạṇḍ ṛẹṣṭọṛẹṣ ṭḥẹ ṛẹṭịṛẹḍ çọṇṭẹṇṭ ṭḥẹ
+p̣ụṣḥ ḅṛịṇg̣ṣ ḅạçḳ. Ịṭ ṭḥẹṇ ṛẹạḍṣ ẉḥạṭ ịṭ ḥọḷḍṣ ụṇḍẹṛ ṭḥẹ p̣ạṭḥṣ ạṇḍ ḳẹỵṣ ṭḥẹ p̣ụṣḥ
+ṇạṃẹṣ, ạṇḍ j̣ụḍg̣ẹṣ ẹṿẹṛỵ ḅḷọçḳ ạṇḍ ḍẹçịṣịọṇ ạg̣ạịṇṣṭ ṭḥạṭ. Ạ ḍẹçịṣịọṇ ṛẹçọṛḍ ṭḥạṭ
+ṇạṃẹṣ ạ p̣ạṭḥ ạ ṃọṿẹḍ f̣ịḷẹ ḷẹf̣ṭ, ạṇḍ ṭḥạṭ ṭḥẹ p̣ụṣḥ ṇọ ḷọṇg̣ẹṛ ḍẹçḷạṛẹṣ, ịṣ f̣ịḷẹḍ
+ụṇḍẹṛ ṭḥẹ f̣ịḷẹ&#x27;ṣ ṇẹẉ p̣ạṭḥ. Ạ ṃọṿẹḍ f̣ịḷẹ ịṣ
+j̣ụḍg̣ẹḍ ḅỵ ṭḥẹ ạp̣p̣ṛọṿạḷṣ ịṭ ṃọṿẹḍ ẉịṭḥ, ạ ṛẹṭụṛṇịṇg̣ p̣ạṛạg̣ṛạp̣ḥ ḅỵ ṭḥẹ ạp̣p̣ṛọṿạḷ ịṭ
+ṛẹṭụṛṇẹḍ ẉịṭḥ, ạṇḍ ạ ḍẹçịṣịọṇ ọṇ ạ ṛẹṃọṿẹḍ p̣ạṛạg̣ṛạp̣ḥ ọṛ f̣ịḷẹ ḅỵ ṭḥẹ ḍẹçịṣịọṇ
+ṭḥẹ ṣẹṛṿẹṛ ṣṭịḷḷ ḥạṣ ọṇ ṛẹçọṛḍ. Ṛẹṿịẹẉ p̣ẹṛṃịṣṣịọṇṣ ạṇḍ ṭḥẹ ẉọṛḳṣp̣ạçẹ p̣ọḷịçỵ
+ạṛẹ ḷọọḳẹḍ ụp̣ ḅẹf̣ọṛẹ ṭḥẹ ṭṛạṇṣạçṭịọṇ, f̣ọṛ ẹṿẹṛỵ ḷạṇg̣ụạg̣ẹ ṭḥẹ p̣ụṣḥ ṇạṃẹṣ. Ạ
+ḷạṇg̣ụạg̣ẹ ṭḥạṭ ẉạṣ ṇọṭ ḷọọḳẹḍ ụp̣ ịṣ ṛẹf̣ụṣẹḍ. Ịf̣ ṭḥẹ ṣẹṛṿẹṛ çạṇṇọṭ ṛẹạḍ ẉḥạṭ ịṭ
+ḥọḷḍṣ, ṭḥẹ p̣ụṣḥ f̣ạịḷṣ.</p>
+<p>Ạ ṿẹṛḍịçṭ ọṇ ạṇ ẹḍịṭịọṇ ọf̣ ạ ḅḷọçḳ ṭḥạṭ ṇẹịṭḥẹṛ ṭḥẹ ṣẹṛṿẹṛ ṇọṛ ṭḥẹ p̣ụṣḥ ḥạṣ,
+ạṣ çọṇṭẹṇṭ ọṛ ạṣ ạ ṛẹçọṛḍẹḍ ẉṛịṭẹ, ạṇḍ ṭḥạṭ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ ḥọḷḍṣ ṇọṭḥịṇg̣
+f̣ọṛ, ịṣ ṛẹf̣ụṣẹḍ ẉịṭḥ <code>RefusedUnheldEdition</code> ạṇḍ ṇọṭ ṛẹçọṛḍẹḍ, ọṛ ẉịṭḥ
+<code>RefusedTokenApproval</code> ẉḥẹṇ ạ ṭọḳẹṇ çạṛṛịẹḍ ịṭ. Ạ ṛẹçọṛḍ ṭḥạṭ ṣṭạṭẹṣ ṇọ
+ṛẹṿịẹẉ ṣṭạṭẹ ạṇḍ çḷạịṃṣ ṇọ ṛụṇg̣ ạḅọṿẹ ṭṛạṇṣḷạṭẹḍ ạṣṣẹṛṭṣ ṇọṭḥịṇg̣ ạṇḍ ịṣ
+ṣṭọṛẹḍ ạṣ ṣẹṇṭ. Ạ çḥẹçḳọụṭ ḳẹẹp̣ṣ ịṭṣ ọẉṇ ṛẹçọṛḍ ọf̣ ạ ṿẹṛḍịçṭ ṛẹf̣ụṣẹḍ ṭḥịṣ ẉạỵ
+ạṇḍ ṣẹṇḍṣ ịṭ ạg̣ạịṇ ẉịṭḥ ṭḥẹ ṭṛạṇṣḷạṭịọṇ.</p>
+<p>Ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ẉḥẹṇ ẹạçḥ ṿẹṛḍịçṭ ẉạṣ g̣ịṿẹṇ, ḅỵ ịṭṣ ọẉṇ çḷọçḳ
+(<code>UnitDecision.VerdictAt</code>), ạṇḍ ṣẹṇḍṣ ṭḥạṭ ṭịṃẹ ẉịṭḥ ẹạçḥ ṛẹçọṛḍ ạ p̣ụḷḷ
+ṛẹṭụṛṇṣ. Ạ p̣ụṣḥẹḍ ṛẹçọṛḍ ṇạṃẹṣ ṭḥẹ ṿẹṛḍịçṭ ṭịṃẹ ṭḥẹ çḥẹçḳọụṭ ḷạṣṭ ṛẹạḍ. Ṭḥẹ
+ṣẹṛṿẹṛ ạççẹp̣ṭṣ ạ çḥạṇg̣ẹḍ ṿẹṛḍịçṭ ọṇḷỵ ẉḥịḷẹ ṭḥạṭ ṭịṃẹ ịṣ ṣṭịḷḷ ṭḥẹ ṛẹçọṛḍ&#x27;ṣ.
+Ọṭḥẹṛẉịṣẹ ịṭ ḳẹẹp̣ṣ ịṭṣ ọẉṇ ṿẹṛḍịçṭ, ṛẹf̣ụṣẹṣ ṭḥẹ p̣ụṣḥẹḍ ọṇẹ ẉịṭḥ
+<code>RefusedNewerVerdict</code>, ạṇḍ ṛẹṭụṛṇṣ ịṭṣ ṛẹçọṛḍ ọṇ ṭḥẹ ṛẹf̣ụṣạḷ. Ạ ṛẹçọṛḍ ṭḥạṭ
+ṇạṃẹṣ ṇọ ṭịṃẹ ịṣ ṛẹf̣ụṣẹḍ ọṇḷỵ ẉḥẹṛẹ ịṭ ṭạḳẹṣ ạ ṛẹj̣ẹçṭịọṇ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ ọf̣f̣
+ṭḥẹ ṣạṃẹ ẉọṛḍịṇg̣. Ạ ḅḷọçḳ ṭḥạṭ ṣṭạṭẹṣ ạ ṛụṇg̣ ẉịṭḥọụṭ ạ ṛẹçọṛḍ ịṣ ṛẹf̣ụṣẹḍ ọṇḷỵ
+ẉḥẹṛẹ ịṭ ạp̣p̣ṛọṿẹṣ ṭḥẹ ẉọṛḍịṇg̣ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ ạ ṛẹj̣ẹçṭịọṇ ọf̣.</p>
+<p>Ạ ḍẹçịṣịọṇ ịṣ ṃạḍẹ ọṇçẹ. Ạ çḥẹçḳọụṭ ṭḥạṭ ḍọẹṣ ṇọṭ ḳṇọẉ ṭḥẹ ḍọçụṃẹṇṭ ạ ḍẹçịṣịọṇ
+ẉạṣ ṃạḍẹ ịṇ, ṣụçḥ ạṣ ạ f̣ṛẹṣḥ çḷọṇẹ, çạṇ f̣ịḷẹ ịṭ ụṇḍẹṛ ạṇọṭḥẹṛ ṭẹx̣ṭ ẉịṭḥ ṭḥẹ ṣạṃẹ
+ẉọṛḍṣ ạṇḍ ṭṛạṇṣḷạṭịọṇ, ẉḥẹṛẹ ẹq̣ụạḷ ṭẹx̣ṭṣ ẉẹṛẹ ạḍḍẹḍ ọṛ ṛẹṃọṿẹḍ. Ṭḥẹ ṣẹṛṿẹṛ ḳṇọẉṣ
+ẉḥịçḥ ụṇịṭṣ ḥạṿẹ ṭḥẹ ḍẹçịṣịọṇ, ḅỵ ṭḥẹ ṭịṃẹ ịṭ ẉạṣ ṃạḍẹ. Ịṭ ṭạḳẹṣ ạṇ ạp̣p̣ṛọṿạḷ ọṇ
+ṇọ ṃọṛẹ ṭẹx̣ṭṣ ṭḥạṇ ḥạḍ ịṭ, ạṇḍ ṇọ ṣụçḥ çọp̣ỵ ịṇ p̣ḷạçẹ ọf̣ ạṇọṭḥẹṛ ṿẹṛḍịçṭ. Ịṭ
+ṛẹf̣ụṣẹṣ ṭḥẹ ṛẹṣṭ ẉịṭḥ <code>RefusedRepeatedVerdict</code> ạṇḍ ṇạṃẹṣ ẹạçḥ ụṇịṭ, ẉịṭḥ ṭḥẹ
+ṿẹṛḍịçṭ ịṭ ḥọḷḍṣ ṭḥẹṛẹ. Ṭḥẹ ṭẹx̣ṭ ịṭṣẹḷf̣ ḷạṇḍṣ. Ṭḥẹ çḥẹçḳọụṭ ṭḥẹṇ ḷẹạṿẹṣ ịṭṣ çọp̣ỵ
+ọụṭ ọṛ ṭạḳẹṣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṿẹṛḍịçṭ. Ạ ṛẹj̣ẹçṭịọṇ ṭḥạṭ ạṛṛịṿẹṣ ọṇ ọṇẹ ṃọṛẹ ṭẹx̣ṭ
+ẉịṭḥọụṭ ạ ṿẹṛḍịçṭ ịṣ ṭạḳẹṇ, ḅẹçạụṣẹ ịṭ ọṇḷỵ ḥọḷḍṣ ṭḥạṭ ṭẹx̣ṭ ḅạçḳ. Ạ p̣ụḷḷ ṣẹṭṭḷẹṣ
+ạ çọp̣ỵ ịṇ ṭḥẹ ṣạṃẹ ẉạỵ: ạ ḍẹçịṣịọṇ ṭḥạṭ ṭḥẹ ṣẹṛṿẹṛ ḥạṣ ọṇ ạṇọṭḥẹṛ ṭẹx̣ṭ ọf̣ ṭḥẹ
+ḍọçụṃẹṇṭ, ọṛ ọṇ ọṇẹ ṭḥạṭ ịṣ g̣ọṇẹ, ịṣ ḷẹf̣ṭ ọụṭ ọf̣ ṭḥẹ çḥẹçḳọụṭ. Ṇẹịṭḥẹṛ ṛẹṿọḳẹṣ
+ṭḥẹ ḍẹçịṣịọṇ f̣ọṛ ạ çḥẹçḳọụṭ ṭḥạṭ ḥạṣ ịṭ ọṇ ịṭṣ ọẉṇ ṭẹx̣ṭ.</p>
+<p>Ẉḥẹṛẹ ṭẉọ ṛẹçọṛḍṣ ọf̣ ọṇẹ ụṇịṭ ṃẹẹṭ, ọṇ ạ çạṛṛỵ ọṇṭọ ṃạịṇ ọṛ ẉḥẹṛẹ ạ ṃọṿẹḍ f̣ịḷẹ ḷạṇḍṣ ọṇ ạ
+p̣ạṭḥ ṭḥạṭ ḳẹp̣ṭ ḍẹçịṣịọṇṣ, ṭḥẹ ḷạṭẹṛ ṿẹṛḍịçṭ ṣṭạṇḍṣ; ọf̣ ṭẉọ g̣ịṿẹṇ ạṭ ṭḥẹ ṣạṃẹ
+ṭịṃẹ, ṭḥẹ ọṇẹ ṭḥạṭ ḍọẹṣ ṇọṭ ạp̣p̣ṛọṿẹ.</p>
+<p>Ṭḥẹ p̣ụṣḥ ṛẹṣp̣ọṇṣẹ ịṇçḷụḍẹṣ:</p>
+<ul>
+<li class="">ṛẹj̣ẹçṭịọṇṣ çọụṇṭẹḍ ḅỵ ḷạṇg̣ụạg̣ẹ, ḳịṇḍ ạṇḍ ṛẹạṣọṇ;</li>
+<li class="">ṭḥẹ ṛẹj̣ẹçṭẹḍ ụṇịṭṣ, ụp̣ ṭọ ạ ḷịṃịṭ, ẉịṭḥ ạ f̣ḷạg̣ ẉḥẹṇ ṭḥẹ ḷịṣṭ ịṣ ṭṛụṇçạṭẹḍ;</li>
+<li class="">ạp̣p̣ṛọṿạḷṣ ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍẹḍ ạṣ p̣ṛọp̣ọṣạḷṣ f̣ọṛ ạ ṛẹṿịẹẉẹṛ;</li>
+<li class="">ṛẹj̣ẹçṭịọṇṣ ṭḥạṭ ạḷṣọ ḥọḷḍ ḅạçḳ ạṇọṭḥẹṛ ṭẹx̣ṭ ẉịṭḥ ṭḥẹ ṣạṃẹ ẉọṛḍṣ, çọụṇṭẹḍ ḅỵ
+ḍọçụṃẹṇṭ ạṇḍ ṿạṛịạṇṭ;</li>
+<li class="">ṭḥẹ ṿẹṛḍịçṭ ṭịṃẹ ṭḥẹ ṣẹṛṿẹṛ g̣ạṿẹ ẹạçḥ ṛẹçọṛḍ ịṭ ẉṛọṭẹ, ụp̣ ṭọ ạ ḷịṃịṭ, ẉịṭḥ ạ
+f̣ḷạg̣ ẉḥẹṇ ṭḥẹ ḷịṣṭ ịṣ ṭṛụṇçạṭẹḍ.</li>
+</ul>
+<p>Ẹạçḥ ṛẹạṣọṇ ịṣ ạ ṣṭạḅḷẹ ṣṭṛịṇg̣ ṭḥẹ çḥẹçḳọụṭ çọṃp̣ạṛẹṣ ạg̣ạịṇṣṭ. F̣ọṛ ẹạçḥ ṛẹj̣ẹçṭẹḍ
+ṿẹṛḍịçṭ, ṭḥẹ çḥẹçḳọụṭ ṛẹṣẹṭṣ ịṭṣ ọẉṇ ṛẹçọṛḍ ṭọ ṭḥẹ ḅạṣịṣ ṭḥẹ ṣẹṛṿẹṛ ḳẹp̣ṭ, ọṛ
+ṭọ ṭḥẹ ṛẹçọṛḍ ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇẹḍ ẉịṭḥ ṭḥẹ ṛẹf̣ụṣạḷ, ṣọ ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ḍọẹṣ ṇọṭ
+ṣẹṇḍ ịṭ ạg̣ạịṇ.</p>
+<p>Ṭḥẹ çḥẹçḳọụṭ ḳẹẹp̣ṣ ṭḥẹ ṿẹṛḍịçṭ ṭịṃẹ ọf̣ ẹạçḥ ṛẹçọṛḍ ḅỵ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ọẉṇ ịṭẹṃ ạṇḍ
+ụṇịṭ ḳẹỵṣ. Ạ p̣ụḷḷ ṛẹp̣ḷạçẹṣ ịṭ, ạṇḍ ṣọ ḍọ ṭḥẹ ṭịṃẹṣ ạ p̣ụṣḥ ṛẹṣp̣ọṇṣẹ ḷịṣṭṣ ạṇḍ
+ṭḥẹ ṛẹçọṛḍ ṛẹṭụṛṇẹḍ ẉịṭḥ ạ ṛẹf̣ụṣạḷ. Ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ḍịḍ ṇọṭ çọṇf̣ịṛṃ ạ p̣ụṣḥ, ọṛ
+ṭṛụṇçạṭẹḍ ịṭṣ ḷịṣṭ ọf̣ ṭịṃẹṣ, ṭḥẹ çḥẹçḳọụṭ ḍṛọp̣ṣ ṭḥẹ ṭịṃẹ ọf̣ ẹṿẹṛỵ ṛẹçọṛḍ ṭḥạṭ
+p̣ụṣḥ çạṛṛịẹḍ ụṇṭịḷ ṭḥẹ ṇẹx̣ṭ p̣ụḷḷ, ṣọ ịṭṣ ṇẹx̣ṭ çḥạṇg̣ẹ ịṣ j̣ụḍg̣ẹḍ ọṇ ṭḥẹ
+ṇọ-ṭịṃẹ ṛụḷẹ ṛạṭḥẹṛ ṭḥạṇ ṛẹf̣ụṣẹḍ ạṣ ṣṭạḷẹ. Ạ p̣ụṣḥ ṣẹṇḍṣ ọṇẹ ṛẹçọṛḍ p̣ẹṛ ụṇịṭ
+ạṇḍ ḷạṇg̣ụạg̣ẹ: ẉḥẹṇ ṭḥẹ p̣ṛọj̣ẹçṭ ḥọḷḍṣ ạ p̣ụḷḷẹḍ ṛẹçọṛḍ ạṇḍ ạ ḷọçạḷ ọṇẹ f̣ọṛ ṭḥẹ
+ṣạṃẹ ụṇịṭ, ịṭ ṣẹṇḍṣ ṭḥẹ ọṇẹ ẉịṭḥ ṭḥẹ ḷạṭẹṛ ṛẹçọṛḍ ṭịṃẹ.</p>
+<p>Ṭḥẹ f̣ụḷḷ ṛụḷẹṣ ạṛẹ ịṇ
+<a class="" href="/qpa/contribute/architecture/surfaces/context-centric-review#a-push-carries-decisions-the-venue-settles-them">Ṭḥẹ ṛẹṿịẹẉ ṃọḍẹḷ</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-pull">The pull<a href="#the-pull" class="hash-link" aria-label="Direct link to The pull" title="Direct link to The pull" translate="no">​</a></h3>
+<p>Ạ ḷịṿẹ p̣ụḷḷ f̣ọḷḷọẉṣ ṭẉọ p̣ọṣịṭịọṇṣ. Ạ ṛẹṿịẹẉẹṛ çạṇ ạp̣p̣ṛọṿẹ ạ ṭṛạṇṣḷạṭịọṇ
+ẉịṭḥọụṭ çḥạṇg̣ịṇg̣ ịṭṣ ṭẹx̣ṭ. Ṭḥẹ çḥẹçḳọụṭ ṃụṣṭ ṭḥẹṛẹf̣ọṛẹ ạṣḳ f̣ọṛ ṇẹẉ
+ḍẹçịṣịọṇṣ ẹṿẹṇ ẉḥẹṇ ṇọ ḅḷọçḳ ḥạṣ çḥạṇg̣ẹḍ.</p>
+<ul>
+<li class="">Ṭḥẹ <strong>çọṇṭẹṇṭ çụṛṣọṛ</strong> p̣ạg̣ẹṣ ṭḥṛọụg̣ḥ çḥạṇg̣ẹḍ ḅḷọçḳṣ. Ạ p̣ạg̣ẹ çạṛṛịẹṣ ṭḥẹịṛ
+çụṛṛẹṇṭ ṭṛạṇṣḷạṭịọṇṣ ạṣ f̣ụḷḷ ṛụṇṣ f̣ọṛ ṭḥẹ ṛẹq̣ụẹṣṭẹḍ ḷạṇg̣ụạg̣ẹṣ: ṭḥọṣẹ ṭḥẹ
+p̣ụḷḷ ṇạṃẹṣ, ọṛ ẹḷṣẹ ṭḥẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ&#x27;ṣ ṭạṛg̣ẹṭ ạṇḍ f̣ṛọẓẹṇ ḷạṇg̣ụạg̣ẹṣ. Ịf̣ ạṇ
+ịṭẹṃ ṇọ ḷọṇg̣ẹṛ ẹx̣ịṣṭṣ ịṇ ṭḥẹ çḥẹçḳọụṭ, ṭḥẹ p̣ụḷḷ ṣḳịp̣ṣ ṭḥạṭ ṭṛạṇṣḷạṭịọṇ
+ạṇḍ ṃọṿẹṣ ọṇ. Ạ ṛẹṇạṃẹ ọṛ ḍẹḷẹṭịọṇ çạṇṇọṭ ḅḷọçḳ ṭḥẹ ṣṭṛẹạṃ.</li>
+<li class="">Ṭḥẹ <strong>ḷẹḍg̣ẹṛ p̣ọṣịṭịọṇ</strong> ạṣḳṣ f̣ọṛ ḍẹçịṣịọṇṣ ẉṛịṭṭẹṇ ṣịṇçẹ ṭḥẹ p̣ṛẹṿịọụṣ
+ṛẹạḍ. Ṭḥẹ çḥẹçḳọụṭ p̣ạṣṣẹṣ ṭḥẹ p̣ọṣịṭịọṇ ṭḥẹ ṣẹṛṿẹṛ ṛẹṭụṛṇẹḍ ṭọ ṭḥẹ ṇẹx̣ṭ
+ṛẹq̣ụẹṣṭ. Ṭḥẹ p̣ọṣịṭịọṇ ịṣ ọp̣ạq̣ụẹ. Ạ ṛẹạḍ ṃạỵ ṛẹp̣ẹạṭ ṛẹçọṛḍṣ ṣọ ạ ẉṛịṭẹ
+ṭḥạṭ çọṃṃịṭṣ ḷạṭẹ ṣṭịḷḷ ṛẹạçḥẹṣ ṭḥẹ çḥẹçḳọụṭ. Ṭḥẹ ḷạṭẹṣṭ ṛẹçọṛḍ ẉịṇṣ
+f̣ọṛ ẹạçḥ ịṭẹṃ, ụṇịṭ ạṇḍ ṿạṛịạṇṭ. Ṛẹṃọṿịṇg̣ ạ ṛọẉ f̣ṛọṃ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ḷẹḍg̣ẹṛ
+ṣẹṇḍṣ ṇọ ḍẹḷẹṭịọṇ.</li>
+</ul>
+<p>Ạ p̣ọṣịṭịọṇ ọf̣ ẓẹṛọ ạṣḳṣ f̣ọṛ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ. Ạ p̣ọṣịṭịọṇ ḅẹỵọṇḍ ṭḥẹ
+ṣẹṛṿẹṛ&#x27;ṣ ḥịṣṭọṛỵ ḍọẹṣ ṭọọ, ạṣ ạf̣ṭẹṛ ạ ṛẹṣṭọṛẹ. Ẉịṭḥọụṭ ṣụp̣p̣ọṛṭ f̣ọṛ ḷẹḍg̣ẹṛ
+p̣ọṣịṭịọṇṣ, ṭḥẹ ṭẉọ ṣịḍẹṣ çạṇ ẹx̣çḥạṇg̣ẹ ṭḥẹ ẉḥọḷẹ ḷẹḍg̣ẹṛ ọṇ ẹạçḥ p̣ạg̣ẹ.
+Ṭḥẹ çọṇṭẹx̣ṭ ḷọg̣ ịṣ ṛẹạḍ ọụṭṣịḍẹ ṭḥẹ p̣ụḷḷ, ṭḥṛọụg̣ḥ ṭḥẹ çọṇṭẹx̣ṭ ọḅj̣ẹçṭ
+ṛọụṭẹṣ, ạṇḍ f̣ọḷḷọẉṣ ṭḥẹ ṣạṃẹ ṛụḷẹṣ ẉịṭḥ ạ p̣ọṣịṭịọṇ ọf̣ ịṭṣ ọẉṇ. Ạ ṣẹṛṿẹṛ
+ẉịṭḥọụṭ ọṇẹ ḷịṣṭṣ ẹṿẹṛỵ ọḅj̣ẹçṭ ṇạṃẹ ọṇ ẹạçḥ ṛẹạḍ.
+<a class="" href="/qpa/contribute/implementation/context/checkout-state#resuming-a-live-pull">Çḥẹçḳọụṭ ṣṭạṭẹ</a>
+ṣḥọẉṣ ḥọẉ ṭḥẹ çḥẹçḳọụṭ ṣạṿẹṣ p̣ṛọg̣ṛẹṣṣ ạṇḍ ṛẹçọṿẹṛṣ ạ ṃịṣṣẹḍ p̣ạg̣ẹ.</p>
+<p>Ẹṿẹṛỵ ḷịṿẹ p̣ạg̣ẹ ịṇçḷụḍẹṣ ṭḥẹ ạṿạịḷạḅḷẹ çọḷḷẹçṭịọṇṣ ạṇḍ ṭḥẹịṛ ọẉṇẹṛṣ.
+Ạ çọḷḷẹçṭịọṇ ḍẹçḷạṛẹḍ ịṇ <code>kapi.yaml</code> ḅẹḷọṇg̣ṣ ṭọ ṭḥạṭ f̣ịḷẹ. Ṭḥẹ p̣ụḷḷ
+ṛẹp̣ọṛṭṣ ạ ḍịf̣f̣ẹṛẹṇçẹ ịṇ g̣ọṿẹṛṇạṇçẹ ạṇḍ ḷẹạṿẹṣ ṭḥẹ p̣ṛọj̣ẹçṭ ṃạṇịf̣ẹṣṭ&#x27;ṣ çḥọịçẹ ịṇṭạçṭ
+(<a class="" href="/qpa/contribute/architecture/context/project-model">ṭḥẹ p̣ṛọj̣ẹçṭ ṃọḍẹḷ</a>). Ṭḥẹ ḷạṣṭ ḷịṿẹ p̣ạg̣ẹ
+ạḷṣọ çạṛṛịẹṣ ṭḥẹ ṣṭṛẹạṃ&#x27;ṣ ṛẹf̣ ẉḥẹṇ ạṿạịḷạḅḷẹ. Ṭḥẹ ṛẹf̣ ịḍẹṇṭịf̣ịẹṣ ṭḥẹ
+g̣ọṿẹṛṇạṇçẹ ṭḥẹ ṣẹṛṿẹṛ p̣ụḅḷịṣḥẹḍ, ịṇḍẹp̣ẹṇḍẹṇṭḷỵ ọf̣ ḥọẉ ṃụçḥ ṭḥẹ çḥẹçḳọụṭ
+çọṇṣụṃẹḍ. Ṣẹẹ <a class="" href="/qpa/contribute/implementation/server/server-wire#pull">ṭḥẹ ẉịṛẹ f̣ọṛṃạṭ</a>.</p>
+<p>Ạ p̣ụḷḷ ạḷṣọ ạp̣p̣ḷịẹṣ çḥạṇg̣ẹṣ ṭọ <code>kapi.yaml</code> ạ ṛẹṿịẹẉẹṛ ạp̣p̣ṛọṿẹḍ ọṇ ṭḥẹ ṣẹṛṿẹṛ. Ẹạçḥ
+çḥạṇg̣ẹ ṣẹṭṣ ọṇẹ <code>kapi.yaml</code> f̣ịẹḷḍ ṭḥṛọụg̣ḥ ṭḥẹ ṣạṃẹ ṣẹṭṭẹṛ ạṣ ạ ḷọçạḷ f̣ịx̣. Ịf̣
+<code>kapi.yaml</code> ạḷṛẹạḍỵ ḥạṣ ạ ḍịf̣f̣ẹṛẹṇṭ ṿạḷụẹ, ṭḥẹ p̣ụḷḷ ṛẹp̣ọṛṭṣ ạ çọṇf̣ḷịçṭ. Ṭḥẹ p̣ụḷḷ
+ṭḥẹṇ ṃạṛḳṣ ṭḥẹ çḥạṇg̣ẹ ạṣ ạp̣p̣ḷịẹḍ ọṇ ṭḥẹ ṣẹṛṿẹṛ. Ṃạṛḳịṇg̣ ạ çḥạṇg̣ẹ ṭẉịçẹ ịṣ
+ḥạṛṃḷẹṣṣ.</p>
+<p>Ṭḥẹ p̣ụḷḷ ṛẹp̣ọṛṭṣ ẹạçḥ ṭṛạṇṣḷạṭịọṇ ịṭ ṣḳịp̣p̣ẹḍ ḅẹçạụṣẹ ịṭṣ ịṭẹṃ&#x27;ṣ ṣọụṛçẹ f̣ịḷẹ
+ịṣ ṇọṭ ịṇ ṭḥẹ çḥẹçḳọụṭ, ẉịṭḥ ṭḥẹ ịṭẹṃ&#x27;ṣ çọḷḷẹçṭịọṇ ạṇḍ ọṇẹ ọf̣ ṭẉọ ṛẹạṣọṇṣ. Ṇọ
+f̣ịḷẹ ṃạṭçḥẹṣ ṭḥẹ çọḷḷẹçṭịọṇ&#x27;ṣ p̣ạṭṭẹṛṇ, ạṣ ẉḥẹṇ ạ ḅụịḷḍ g̣ẹṇẹṛạṭẹṣ ṭḥẹ f̣ịḷẹṣ
+ạṇḍ ṭḥịṣ çḥẹçḳọụṭ ḍịḍ ṇọṭ. Ọṛ ọṭḥẹṛ f̣ịḷẹṣ ụṇḍẹṛ ṭḥẹ p̣ạṭṭẹṛṇ ạṛẹ p̣ṛẹṣẹṇṭ ạṇḍ
+ṭḥịṣ ọṇẹ ịṣ g̣ọṇẹ. Ṭḥẹ ṭẹx̣ṭ ọụṭp̣ụṭ g̣ṛọụp̣ṣ ṭḥẹṃ ịṇṭọ ọṇẹ ḷịṇẹ p̣ẹṛ çọḷḷẹçṭịọṇ
+ạṇḍ ṛẹạṣọṇ.</p>
+<p>Ạ p̣ụḷḷ <strong>ḷịṃịṭẹḍ ṭọ ṣọṃẹ çọḷḷẹçṭịọṇṣ</strong> ẉṛịṭẹṣ ọṇḷỵ ṭḥẹ f̣ịḷẹṣ ọf̣ ṭḥẹ
+çọḷḷẹçṭịọṇṣ ịṭ ṇạṃẹṣ, ạṇḍ ạṇ ụṇḳṇọẉṇ ṇạṃẹ f̣ạịḷṣ ịṭ. Ịṭ ṛẹạḍṣ ṭḥẹ ṣạṃẹ p̣ạg̣ẹṣ
+ạṇḍ ṛẹçọṛḍṣ ḍẹçịṣịọṇṣ ạṇḍ çọṇṭẹx̣ṭ ạṣ ạ f̣ụḷḷ p̣ụḷḷ ḍọẹṣ. Ịṭ ṃọṿẹṣ ṇẹịṭḥẹṛ
+p̣ọṣịṭịọṇ ạṇḍ ḳẹẹp̣ṣ ṇọ ṭṛạṇṣḷạṭịọṇṣ f̣ọṛ ạ ḷạṭẹṛ p̣ụḷḷ, ṣọ ạ ḷạṭẹṛ f̣ụḷḷ p̣ụḷḷ
+ṣṭịḷḷ ẉṛịṭẹṣ ṭḥẹ ọṭḥẹṛ çọḷḷẹçṭịọṇṣ&#x27; çḥạṇg̣ẹṣ.</p>
+<p>Ạ p̣ụḷḷ <strong>ạṭ ạ ṛẹḷẹạṣẹ ṭạg̣</strong> ṛẹạḍṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ṣṭọṛẹḍ ẉịṭḥ ṭḥẹ ṭạg̣, f̣ṛọṃ
+ṭḥẹ ṭạg̣&#x27;ṣ ṣṭạṛṭ. Ịṭ ḍọẹṣ ṇọṭ ṛẹạḍ ọṛ çḥạṇg̣ẹ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ p̣ọṣịṭịọṇ ịṇ ṭḥẹ
+ṣṭṛẹạṃ. Ṭḥẹ ṣẹṛṿẹṛ ṛẹp̣ẹạṭṣ ṭḥẹ ṭạg̣ ịṇ ẹạçḥ p̣ạg̣ẹ, ạṇḍ ṭḥẹ p̣ụḷḷ ṛẹj̣ẹçṭṣ ạ p̣ạg̣ẹ
+ẉịṭḥọụṭ ịṭ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-pull-gate">Pull gate<a href="#the-pull-gate" class="hash-link" aria-label="Direct link to Pull gate" title="Direct link to Pull gate" translate="no">​</a></h3>
+<p>Ạ p̣ụḷḷ ẉṛịṭẹṣ ịṇṭọ f̣ịḷẹṣ ṭḥạṭ ạ ḅụịḷḍ ṣḥịp̣ṣ, ạṇḍ ṇọ p̣ẹṛṣọṇ ṛẹṿịẹẉṣ ṭḥẹṃ
+f̣ịṛṣṭ. Ḅẹf̣ọṛẹ ịṭ ẉṛịṭẹṣ ạ ṭṛạṇṣḷạṭịọṇ, ṭḥẹ p̣ụḷḷ çḥẹçḳṣ ịṭ ạg̣ạịṇṣṭ ṭḥẹ ṣọụṛçẹ
+ṭḥịṣ çḥẹçḳọụṭ ṛẹạḍṣ:</p>
+<table><thead><tr><th>Ṛụḷẹ</th><th>Ṣḳịp̣ṣ ạ ṭṛạṇṣḷạṭịọṇ ẉḥẹṇ</th></tr></thead><tbody><tr><td><code>source</code></td><td>ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṣọụṛçẹ ịṣ ṇọṭ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ṣọụṛçẹ</td></tr><tr><td><code>stale</code></td><td>ṭḥẹ ṣẹṛṿẹṛ ḥạṣ ṭḥẹ çḥẹçḳọụṭ&#x27;ṣ ṣọụṛçẹ, ạṇḍ ịṭṣ ṛẹçọṛḍ ṣạỵṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ẉạṣ ṃạḍẹ f̣ṛọṃ ạṇ ẹạṛḷịẹṛ ọṇẹ</td></tr><tr><td><code>rejected</code></td><td>ṭḥẹ ḷạṭẹṣṭ ḍẹçịṣịọṇ ọṇ ṭḥịṣ ẉọṛḍịṇg̣ ịṣ ạ ṛẹj̣ẹçṭịọṇ, ọṛ ạ ṛẹj̣ẹçṭịọṇ ṭḥạṭ ḍọẹṣ ṇọṭ ṣạỵ ẉḥịçḥ ẉọṛḍịṇg̣ ịṭ ẉạṣ ṃạḍẹ ọṇ</td></tr><tr><td><code>approved</code></td><td>ṭḥẹ f̣ịḷẹ ḥọḷḍṣ ạṇọṭḥẹṛ ẉọṛḍịṇg̣, ạp̣p̣ṛọṿẹḍ f̣ọṛ ṭḥẹ ṣọụṛçẹ ạṣ ịṭ ịṣ ṇọẉ, ạṇḍ ạ ṃạçḥịṇẹ ṃạḍẹ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ</td></tr><tr><td><code>unsent</code></td><td>the file holds another wording that the server never had</td></tr><tr><td><code>codes</code></td><td>it drops or changes an inline code, or the plural or select used by its source</td></tr><tr><td><code>placeholders</code></td><td>it drops an interpolation placeholder</td></tr><tr><td><code>markup</code></td><td>its text adds or drops a tag, link or template action that is not in the source</td></tr><tr><td><code>message</code></td><td>its source is an ICU message and it no longer parses as one</td></tr></tbody></table>
+<p>Ṭḥẹ p̣ụḷḷ ṭạḳẹṣ ọṇḷỵ ṭḥẹ ṭṛạṇṣḷạṭẹḍ ṭẹx̣ṭ ạṇḍ ṭḥẹ p̣ọṣịṭịọṇ ọf̣ ẹạçḥ çọḍẹ f̣ṛọṃ
+ṭḥẹ ṣẹṛṿẹṛ. Ẹṿẹṛỵ çọḍẹ ịṭ ẉṛịṭẹṣ çọṃẹṣ f̣ṛọṃ ṭḥẹ ṣọụṛçẹ. Ṭḥẹ p̣ụḷḷ ṛẹp̣ọṛṭṣ ạ
+ṣḳịp̣p̣ẹḍ ṭṛạṇṣḷạṭịọṇ ẉịṭḥ ịṭṣ ṛụḷẹ ạṇḍ ḍọẹṣ ṇọṭ f̣ạịḷ. Ṭḥạṭ ḷạṇg̣ụạg̣ẹ ḷạg̣ṣ f̣ọṛ
+ṭḥạṭ ṣṭṛịṇg̣. Ṭḥẹ ḅḷọçḳ ḳẹẹp̣ṣ ṭḥẹ f̣ịḷẹ&#x27;ṣ ẹx̣ịṣṭịṇg̣ ṭẹx̣ṭ. Ịṇ ạ f̣ịḷẹ ṇọ ẹạṛḷịẹṛ
+p̣ụḷḷ ẉṛọṭẹ, ṭḥạṭ ṭẹx̣ṭ ịṣ ṭḥẹ ṣọụṛçẹ.</p>
+<p>Ṭḥẹ <code>stale</code> ạṇḍ <code>rejected</code> ṛụḷẹṣ ṛẹạḍ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṛẹçọṛḍ ọf̣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ:
+ṭḥẹ ṣọụṛçẹ ịṭ ẉạṣ ṃạḍẹ f̣ṛọṃ, ạṇḍ ṭḥẹ ḷạṭẹṣṭ ḍẹçịṣịọṇ ọṇ ịṭ. Ạ ḍẹçịṣịọṇ çọụṇṭṣ
+ọṇḷỵ f̣ọṛ ṭḥẹ ẉọṛḍịṇg̣ ịṭ ṇạṃẹṣ, ṣọ ọṇẹ ọṇ ạṇ ẹạṛḷịẹṛ ẉọṛḍịṇg̣ ṣạỵṣ ṇọṭḥịṇg̣ ạḅọụṭ ạ
+ṭṛạṇṣḷạṭịọṇ ẉṛịṭṭẹṇ ṣịṇçẹ. Ṭḥẹ ṣẹṛṿẹṛ ṣḥọẉṣ ạ ṭṛạṇṣḷạṭịọṇ ạṣ ṣṭạḷẹ ọṛ ṛẹj̣ẹçṭẹḍ
+ḅỵ ṭḥẹ ṣạṃẹ f̣ụṇçṭịọṇṣ (<code>venue.TranslationStale</code>, <code>venue.RejectsWording</code>), ṣọ ạ
+p̣ụḷḷ ṇẹṿẹṛ ṣḳịp̣ṣ ḅỵ ṭḥẹṃ ạ ṭṛạṇṣḷạṭịọṇ ṭḥẹ ṣẹṛṿẹṛ ṣḥọẉṣ ạṣ çụṛṛẹṇṭ. Ạ ṛẹj̣ẹçṭịọṇ
+ṭḥạṭ ṇạṃẹṣ ṇọ ẉọṛḍịṇg̣ ịṣ ṭḥẹ ẹx̣çẹp̣ṭịọṇ: ṭḥẹ p̣ụḷḷ ṣḳịp̣ṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇ ụṇṭịḷ ṭḥẹ
+ṣẹṛṿẹṛ ṇạṃẹṣ ṭḥẹ ṛẹj̣ẹçṭẹḍ ọṇẹ, ẉḥịçḥ ịṭ ḍọẹṣ ẉḥẹṇ ạ ṇẹẉ ṭṛạṇṣḷạṭịọṇ ṛẹp̣ḷạçẹṣ ịṭ.
+Ạṇ ạp̣p̣ṛọṿạḷ f̣ọṛ ṭḥẹ ṣọụṛçẹ ạṣ ịṭ ịṣ ṇọẉ ẹṇḍṣ ḅọṭḥ. Ạ ṭṛạṇṣḷạṭịọṇ ẉịṭḥ ṇọ ṛẹçọṛḍ
+ịṣ ẉṛịṭṭẹṇ. Ạ p̣ụḷḷ ọf̣ ạ ṛẹḷẹạṣẹ ṭạg̣ ọṛ ạ ḅụṇḍḷẹ ṛẹạḍṣ ọṇḷỵ ẉḥạṭ ṭḥẹ ṛẹḷẹạṣẹ ṣạỵṣ
+ịṭṣẹḷf̣, ṣọ ẹṿẹṛỵ ḅụịḷḍ ọf̣ ịṭ g̣ẹṭṣ ṭḥẹ ṣạṃẹ ṭṛạṇṣḷạṭịọṇṣ. Ṭḥẹ p̣ụḷḷ ṭṛịẹṣ ạ
+ṣḳịp̣p̣ẹḍ ṭṛạṇṣḷạṭịọṇ ạg̣ạịṇ ẹạçḥ ṭịṃẹ, ạṇḍ ẉṛịṭẹṣ ṭḥẹ ṇẹẉ ọṇẹ ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ḥạṣ
+ịṭ.</p>
+<p>The <code>approved</code> rule reads the checkout&#x27;s record, after the server&#x27;s decisions
+are merged into it. A push sends the approved wording only to a server that has
+no translation of the text, so the server may hold a draft of its own beside the
+approval. The latest decision counts: when somebody approves the draft later, the pull writes it. An
+approval for an earlier source ends the rule. What a person wrote on the server,
+or an agent working for one, is newer work on the text, and the pull writes it.
+So does a translation whose record does not say who made it. A pull of a release
+or a bundle does not ask, and neither does a target in another format than its
+source, because nobody can approve a translation there.</p>
+<p>The <code>unsent</code> rule protects a wording that only the file has, such as a correction
+somebody made in the repository. The checkout answers first: its history shows
+which wordings a pull wrote and which ones a run made, and the pull writes over
+both. For the rest it asks the server, which knows every translation the project
+has had. The question names each text and a hash of the wording, and never holds
+the wording itself. The file keeps the wording until somebody enters it on the
+server or removes it from the file. A server that cannot answer leaves the pull
+without this rule. When the question fails, the pull writes nothing to the file
+and does not move its position.</p>
+<p>The rule does not see a difference in spaces, in line breaks or in the inline
+codes alone, and it does not ask about a plural or a select. A wording that the
+server once had for another text of the project counts as one it had, because a
+text can move. The server may answer for the other texts from what it read a few
+minutes ago. The file then keeps a wording that moved until a later pull. An offline pull keeps the wordings that the last pull kept. The
+rule applies where the <code>approved</code> rule does, and also over what a person wrote on
+the server.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="translations-a-file-lacks">Translations a file lacks<a href="#translations-a-file-lacks" class="hash-link" aria-label="Direct link to Translations a file lacks" title="Direct link to Translations a file lacks" translate="no">​</a></h3>
+<p>The server sends a translation once, to the first pull after it changed. A file
+can lack it later: the language file was put back as a commit has it, or the
+source text reached the checkout after its translation did. So a pull compares
+each file with the translations that earlier pulls recorded in the
+<a href="#pull-levels" class="">last known</a> file, and writes the ones the file lacks. It says how
+many it filled in, and its JSON output lists each one with its file and
+language.</p>
+<p>A file lacks a translation when it has no text there or holds the source&#x27;s
+words, unless the translation has the same words. Any other wording in the file
+stays. The recorded translation is written only where its source is the
+checkout&#x27;s source, and through the pull gate. What the server says now counts
+over the record:</p>
+<ul>
+<li class="">A text that this pull was sent takes the translation that came with it, or
+none.</li>
+<li class="">When a pull is sent a text that no longer has a translation in a language the
+pull asked for, the record drops that translation.</li>
+</ul>
+<p>A pull limited to one language fills in that language alone. An offline pull, a
+pull of a release tag and a pull of a bundle write what they read.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="targets-in-another-format">Targets in another format<a href="#targets-in-another-format" class="hash-link" aria-label="Direct link to Targets in another format" title="Direct link to Targets in another format" translate="no">​</a></h3>
+<p>Ạ ṭạṛg̣ẹṭ ịṇ ạṇọṭḥẹṛ f̣ọṛṃạṭ ṭḥạṇ ịṭṣ ṣọụṛçẹ, ṣụçḥ ạṣ <code>nb.yaml</code> f̣ọṛ <code>en.json</code>, ịṣ
+ẉṛịṭṭẹṇ ẉḥọḷẹ ḅỵ ịṭṣ ẉṛịṭẹṛ, ẉḥịḷẹ ṭḥẹ ṣẹṛṿẹṛ ṣẹṇḍṣ ọṇḷỵ ẉḥạṭ çḥạṇg̣ẹḍ. Ṭḥẹ p̣ụḷḷ
+ṭạḳẹṣ ẹṿẹṛỵ ọṭḥẹṛ ṭṛạṇṣḷạṭịọṇ f̣ṛọṃ ṭḥẹ <a href="#pull-levels" class="">ḷạṣṭ ḳṇọẉṇ</a> f̣ịḷẹ, ṭḥṛọụg̣ḥ
+ṭḥẹ ṣạṃẹ g̣ạṭẹ. Ẉịṭḥọụṭ ṭḥạṭ f̣ịḷẹ, ịṭ ṛẹạḍṣ ṭḥẹ ṣṭṛẹạṃ f̣ṛọṃ ṭḥẹ ṣṭạṛṭ.</p>
+<p>Ạ ṭẹx̣ṭ ṭḥẹ p̣ụḷḷ ḥạṣ ṇọ ṭṛạṇṣḷạṭịọṇ ṭọ ẉṛịṭẹ f̣ọṛ ḳẹẹp̣ṣ ẉḥạṭ ṭḥẹ ṭạṛg̣ẹṭ ḥọḷḍṣ. Ṭḥẹ
+p̣ụḷḷ f̣ịṇḍṣ ịṭ ḅỵ ịṭṣ ṇạṃẹ, ịṇ ạ f̣ọṛṃạṭ ṭḥạṭ ḳẹẹp̣ṣ ṭḥẹ ṇạṃẹṣ ọf̣ ṭḥẹ ṣọụṛçẹ. Ạ
+f̣ọṛṃạṭ ṭḥạṭ çạṇṇọṭ ḅẹ ṛẹạḍ ḅạçḳ, ṣụçḥ ạṣ ạ çọṃp̣ịḷẹḍ çạṭạḷọg̣, ịṣ ẉṛịṭṭẹṇ f̣ṛọṃ ṭḥẹ
+ḷạṣṭ ḳṇọẉṇ ṭṛạṇṣḷạṭịọṇṣ ạḷọṇẹ.</p>
+<p>Ṭḥẹ p̣ụḷḷ ḷẹạṿẹṣ ạ ṭạṛg̣ẹṭ ạṣ ịṭ ịṣ ịṇ ṭẉọ çạṣẹṣ: ṭḥẹ ṭạṛg̣ẹṭ ḍọẹṣ ṇọṭ ṛẹạḍ ịṇ ịṭṣ
+f̣ọṛṃạṭ, ọṛ ịṭṣ ṭẹx̣ṭṣ çạṇṇọṭ ḅẹ ṛẹạḍ ḅạçḳ ạṇḍ ṭḥẹ p̣ụḷḷ ṣḳịp̣ṣ ọṇẹ ọf̣ ṭḥẹṃ, ṣọ ṭḥẹ
+ṭạṛg̣ẹṭ ṃạỵ ḥọḷḍ ṭḥạṭ ṭẹx̣ṭ&#x27;ṣ ẹạṛḷịẹṛ ṭṛạṇṣḷạṭịọṇ. Ịṭ ṛẹp̣ọṛṭṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ
+ṭḥạṭ ẉạịṭ f̣ọṛ ṭḥẹ ṭạṛg̣ẹṭ ạṇḍ ṭṛịẹṣ ṭḥẹṃ ạg̣ạịṇ ọṇ ṭḥẹ ṇẹx̣ṭ p̣ụḷḷ.</p>
+<p>Ạ p̣ụḷḷ ọf̣ ạ ṛẹḷẹạṣẹ ṭạg̣ ọṛ ạ ḅụṇḍḷẹ ẉṛịṭẹṣ ṭḥẹ ṭạṛg̣ẹṭ f̣ṛọṃ ṭḥẹ ṛẹḷẹạṣẹ ạḷọṇẹ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="pull-levels">Pull levels<a href="#pull-levels" class="hash-link" aria-label="Direct link to Pull levels" title="Direct link to Pull levels" translate="no">​</a></h3>
+<p>Ẹṿẹṛỵ p̣ụḷḷ ṛẹp̣ọṛṭṣ ṭḥẹ ḷẹṿẹḷ ọf̣ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ịṭ ẉṛọṭẹ:</p>
+<table><thead><tr><th>Ḷẹṿẹḷ</th><th>Ṃẹạṇịṇg̣</th></tr></thead><tbody><tr><td><code>live</code></td><td>ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ, ṛẹạḍ ọṇ ṭḥịṣ p̣ụḷḷ</td></tr><tr><td><code>pinned</code></td><td>ạ ṛẹḷẹạṣẹ ṭạg̣&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ</td></tr><tr><td><code>bundle</code></td><td>ạ p̣ụḅḷịṣḥẹḍ ḅụṇḍḷẹ&#x27;ṣ ṭṛạṇṣḷạṭịọṇṣ (<a class="" href="/qpa/contribute/architecture/server/content-delivery">Çọṇṭẹṇṭ ḍẹḷịṿẹṛỵ</a>)</td></tr><tr><td><code>last-known</code></td><td>ṭḥẹ ṣẹṛṿẹṛ çọụḷḍ ṇọṭ ḅẹ ṛẹạçḥẹḍ; ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ọf̣ ṭḥẹ ḷạṣṭ p̣ụḷḷ ṭḥạṭ ṛẹạçḥẹḍ ịṭ</td></tr><tr><td><code>source</code></td><td>ṇọṭḥịṇg̣ çọụḷḍ ḅẹ ṛẹạçḥẹḍ ạṇḍ ṇọṭḥịṇg̣ ẉạṣ ṛẹçọṛḍẹḍ; ẹṿẹṛỵ f̣ịḷẹ ḳẹẹp̣ṣ ẉḥạṭ ịṭ ḥẹḷḍ</td></tr></tbody></table>
+<p>Ẹạçḥ p̣ụḷḷ ṭḥạṭ ṛẹạçḥẹṣ ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ịṭ ṛẹçẹịṿẹḍ ịṇ ạ
+<strong>ḷạṣṭ ḳṇọẉṇ</strong> f̣ịḷẹ. Ẹạçḥ ṣụçḥ f̣ịḷẹ ḅẹḷọṇg̣ṣ ṭọ ọṇẹ ṣẹṛṿẹṛ, p̣ṛọj̣ẹçṭ, ṣṭṛẹạṃ ạṇḍ
+ṭạg̣. Ạ p̣ụḷḷ ṭḥạṭ çạṇṇọṭ ṛẹạçḥ ṭḥẹ ṣẹṛṿẹṛ ẉṛịṭẹṣ f̣ṛọṃ ṭḥạṭ f̣ịḷẹ ṭḥṛọụg̣ḥ ṭḥẹ ṣạṃẹ
+g̣ạṭẹ ạṇḍ çḥạṇg̣ẹṣ ṇọṭḥịṇg̣ ẹḷṣẹ. Ạ ḅụịḷḍ ṇẹṿẹṛ f̣ạịḷṣ ḅẹçạụṣẹ ạ ḷạṇg̣ụạg̣ẹ ḷạg̣ṣ ọṛ
+ṭḥẹ ṣẹṛṿẹṛ ịṣ ḍọẉṇ. Ọṇḷỵ <code>--fail-on-unwritten</code> ṭụṛṇṣ ṭḥẹ <code>source</code> ḷẹṿẹḷ ịṇṭọ ạṇ
+ẹṛṛọṛ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="shared-context">Shared context<a href="#shared-context" class="hash-link" aria-label="Direct link to Shared context" title="Direct link to Shared context" translate="no">​</a></h3>
+<p>Ạ <code>kapi.yaml</code> ṃạỵ ḳẹẹp̣ ịṭṣ çọṇṭẹx̣ṭ ọṇ ṭḥẹ ṣẹṛṿẹṛ ịṭ çọṇṇẹçṭṣ ṭọ
+(<a class="" href="/qpa/contribute/architecture/context/context-store-and-graph#sharing-through-a-backend-and-a-remote">ṭḥẹ çọṇṭẹx̣ṭ ṣṭọṛẹ ạṇḍ g̣ṛạp̣ḥ</a>).
+Ṭḥẹ ṣẹṛṿẹṛ ṭḥẹṇ ṣṭọṛẹṣ ṭḥẹ çọṇṭẹx̣ṭ ḷạỵọụṭ&#x27;ṣ ọḅj̣ẹçṭṣ f̣ọṛ ṭḥẹ p̣ṛọj̣ẹçṭ. Ịṭ ḷịṣṭṣ
+ạ ḍịṛẹçṭọṛỵ, ṛẹạḍṣ ọḅj̣ẹçṭṣ (ọṇẹ ạṭ ạ ṭịṃẹ, ọṛ ṃạṇỵ ịṇ ọṇẹ f̣ṛạṃẹḍ ṛẹṣp̣ọṇṣẹ), ạṇḍ
+çṛẹạṭẹṣ ọḅj̣ẹçṭṣ ịṇ ḅạṭçḥẹṣ, ẉịṭḥ ọṇẹ ṭṛạṇṣạçṭịọṇ p̣ẹṛ ḅạṭçḥ. Ịṭ ṇẹṿẹṛ ṛẹp̣ḷạçẹṣ
+ạṇ ọḅj̣ẹçṭ. Ịṭ ṛẹj̣ẹçṭṣ ạ ẉṛịṭẹ ọf̣ ạṇ ẹx̣ịṣṭịṇg̣ ṇạṃẹ ẉịṭḥ ḍịf̣f̣ẹṛẹṇṭ ḅỵṭẹṣ. Ịṭ ạḷṣọ
+ṛẹj̣ẹçṭṣ:</p>
+<ul>
+<li class="">ọp̣ẹṛạṭịọṇṣ ḅọụṇḍ ṭọ ạṇọṭḥẹṛ p̣ṛọj̣ẹçṭ ḳẹỵ;</li>
+<li class="">ọp̣ẹṛạṭịọṇṣ ḅọụṇḍ ṭọ ạ ḳẹỵ ḍẹṛịṿẹḍ f̣ṛọṃ ọṇẹ çḥẹçḳọụṭ;</li>
+<li class="">g̣ọṿẹṛṇịṇg̣ ọp̣ẹṛạṭịọṇṣ ọụṭṣịḍẹ ṭḥẹ p̣ụṣḥẹṛ&#x27;ṣ p̣ẹṛṃịṣṣịọṇṣ.</li>
+</ul>
+<p>Ạ ḅạṭçḥ ṭḥạṭ ḷẹạṿẹṣ g̣ọṿẹṛṇẹḍ ṭẹṛṃṣ ẉạịṭịṇg̣ f̣ọṛ ṛẹṿịẹẉ ịṣ ạṇṣẉẹṛẹḍ ẉịṭḥ ṭḥẹ
+çḥạṇg̣ẹ-ṣẹṭ ṭḥẹỵ ẉạịṭ ịṇ ạṇḍ ṭḥẹ ṭẹṛṃṣ, ạṇḍ <code>kapi context sync</code> ṛẹp̣ọṛṭṣ ṭḥẹṃ ạṣ
+ạ p̣ụṣḥ ḍọẹṣ. Ọṭḥẹṛẉịṣẹ ṭḥẹ ṣẹṛṿẹṛ ạṇṣẉẹṛṣ ẉịṭḥ ṇọ çọṇṭẹṇṭ.</p>
+<p>Ạ p̣ụṣḥ ịṇçḷụḍẹṣ ṭḥẹ ọḅj̣ẹçṭṣ ṭḥẹ ṣẹṛṿẹṛ ịṣ ṃịṣṣịṇg̣ ạṣ ọṇẹ ọf̣ ịṭṣ p̣ạṛṭṣ, ṣọ ṭḥẹ
+ṣẹṛṿẹṛ ṣṭọṛẹṣ çọṇṭẹx̣ṭ ạṇḍ çọṇṭẹṇṭ ṭọg̣ẹṭḥẹṛ.</p>
+<p><code>kapi pull</code>, <code>kapi push</code> ạṇḍ <code>kapi up</code> ẹx̣çḥạṇg̣ẹ ṭḥẹ çọṇṭẹx̣ṭ ẉịṭḥọụṭ ḅẹịṇg̣
+ạṣḳẹḍ:</p>
+<table><thead><tr><th>Çọṃṃạṇḍ</th><th>Ṛẹạḍṣ ṭḥẹ çọṇṭẹx̣ṭ</th><th>Ṣẹṇḍṣ ṭḥẹ çọṇṭẹx̣ṭ</th></tr></thead><tbody><tr><td><code>kapi pull</code></td><td>f̣ịṛṣṭ, ḅẹf̣ọṛẹ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ</td><td>ṇọ</td></tr><tr><td><code>kapi push</code></td><td>f̣ịṛṣṭ, ḅẹf̣ọṛẹ ịṭ ḍẹçịḍẹṣ ẉḥạṭ ṭọ ṣẹṇḍ</td><td>ạṣ ọṇẹ p̣ạṛṭ ọf̣ ṭḥẹ p̣ụṣḥ</td></tr><tr><td><code>kapi up</code></td><td>f̣ịṛṣṭ, ạṇḍ ạg̣ạịṇ ẉịṭḥ ṭḥẹ ṛẹṣụḷṭṣ</td><td>ạṣ ọṇẹ p̣ạṛṭ ọf̣ ṭḥẹ ọp̣ẹṇịṇg̣ p̣ụṣḥ, ṭḥẹṇ ẉḥạṭ ṭḥẹ ṛụṇ ṛẹçọṛḍẹḍ ạṭ ṭḥẹ ẹṇḍ</td></tr></tbody></table>
+<p>Ạ ḍṛỵ ṛụṇ, ạ p̣ṛẹṿịẹẉ, ạ p̣ụḷḷ ạṭ ạ ṛẹḷẹạṣẹ ṭạg̣ ạṇḍ ạ p̣ụḷḷ ọf̣ ạ ḅụṇḍḷẹ ẹx̣çḥạṇg̣ẹ
+ṇọṇẹ. Ṇẹịṭḥẹṛ ḍọẹṣ ạ p̣ṛọj̣ẹçṭ ọụṭṣịḍẹ ạ ẉọṛḳṣp̣ạçẹ, ọṛ ạ ṣẹṛṿẹṛ ẉịṭḥọụṭ ṭḥẹ
+ṛọụṭẹṣ. Ṭḥẹ ṛẹp̣ọṛṭ ṇạṃẹṣ ṭḥạṭ ṛẹạṣọṇ ạṣ <code>skipped</code>.</p>
+<p>Ṭḥẹ çọṇṭṛạçṭṣ ạṛẹ:</p>
+<ul>
+<li class=""><strong>Ạ f̣ạịḷẹḍ ṛẹạḍ ṇẹṿẹṛ f̣ạịḷṣ ạ p̣ụḷḷ.</strong> Ṭḥẹ p̣ụḷḷ ṛẹp̣ọṛṭṣ ẉḥỵ ụṇḍẹṛ <code>not_read</code>
+ạṇḍ çọṇṭịṇụẹṣ ẉịṭḥ ṭḥẹ çọṇṭẹx̣ṭ ṭḥịṣ ṃạçḥịṇẹ ṛẹạḍ ḷạṣṭ.</li>
+<li class=""><strong>Ạ p̣ụṣḥ ṣẹṇḍṣ ṇọṭḥịṇg̣ ẉḥẹṇ ịṭ çọụḷḍ ṇọṭ ṛẹạḍ.</strong> Ṭḥẹ ṭẹṛṃṣ ịṭ ṣẹṇḍṣ ạṛẹ ṭḥẹ
+ḍịf̣f̣ẹṛẹṇçẹ ḅẹṭẉẹẹṇ ṭḥẹ ḷọçạḷ ṭẹṛṃṣ ạṇḍ ẉḥạṭ ṭḥẹ ṣẹṛṿẹṛ ḥọḷḍṣ. Ẉịṭḥọụṭ ṭḥẹ
+ṛẹạḍ, ạ çḥạṇg̣ẹ ạṇọṭḥẹṛ ṃẹṃḅẹṛ ṃạḍẹ ẉọụḷḍ ḅẹ ṣẹṇṭ ạṣ ṭḥịṣ ṃẹṃḅẹṛ&#x27;ṣ ẹḍịṭ.</li>
+<li class=""><strong>Ạ ṭẹṛṃ ạṇọṭḥẹṛ ṃẹṃḅẹṛ çḥạṇg̣ẹḍ ịṣ ṇẹṿẹṛ ṣẹṇṭ ḅạçḳ.</strong> Ṭḥẹ çọṃp̣ạṛịṣọṇ ṭṛẹạṭṣ
+ọp̣ẹṛạṭịọṇṣ ṛẹạḍ f̣ṛọṃ ṭḥẹ ṣẹṛṿẹṛ ạṣ p̣ạṛṭ ọf̣ ṭḥẹ ṣẹṛṿẹṛ&#x27;ṣ ṣṭạṭẹ
+(<code>projector.TermsArrived</code>).</li>
+<li class=""><strong>Ṇọṭḥịṇg̣ ịṣ ṣẹṇṭ ẉḥịḷẹ ạ çḥọịçẹ ịṣ ọp̣ẹṇ.</strong> Ẉḥẹṇ ṭẉọ ṃẹṃḅẹṛṣ çḥạṇg̣ẹḍ ọṇẹ f̣ịẹḷḍ
+ọf̣ ạ ṭẹṛṃ ọṛ ạ ṿọịçẹ, ạ p̣ụṣḥ ẹṇḍṣ ẉịṭḥ ṭḥẹ çọḍẹ <code>both_changed</code>, ḅọṭḥ ṿẹṛṣịọṇṣ
+ạṇḍ ṭḥẹ çọṃṃạṇḍ ṭḥạṭ ḳẹẹp̣ṣ ẹạçḥ. Ạ p̣ụḷḷ ṛẹp̣ọṛṭṣ ṭḥẹ ṣạṃẹ ụṇḍẹṛ <code>conflicts</code> ạṇḍ
+ṣụççẹẹḍṣ (<a class="" href="/qpa/contribute/architecture/context/terms#changed-in-two-places">Ṭẹṛṃṣ</a>).</li>
+<li class=""><strong>Ạ ṭẹṛṃ ẹḍịṭ ṇạṃẹṣ ẉḥạṭ ịṭ çḥạṇg̣ẹṣ.</strong> Ṭḥẹ ṣẹṛṿẹṛ ṃạḳẹṣ ṭḥọṣẹ çḥạṇg̣ẹṣ ịṇ ṭḥẹ
+çọṇçẹp̣ṭ ạṣ ịṭ ṣṭạṇḍṣ. Ịṭ ṛẹf̣ụṣẹṣ ạṇ ẹḍịṭ ẉịṭḥọụṭ ṭḥẹṃ ịf̣ ṭḥẹ ẹḍịṭ ḍịf̣f̣ẹṛṣ f̣ṛọṃ
+ṭḥẹ çọṇçẹp̣ṭ, ḅẹçạụṣẹ ṇọḅọḍỵ çạṇ ṭẹḷḷ ẉḥạṭ ịṭṣ ạụṭḥọṛ çḥạṇg̣ẹḍ.</li>
+<li class=""><strong>Ṭḥẹ çḷọṣịṇg̣ ṣẹṇḍ ọf̣ <code>kapi up</code> ḍọẹṣ ṇọṭ çḥạṇg̣ẹ ịṭṣ ẹx̣ịṭ çọḍẹ.</strong> Ạ f̣ạịḷụṛẹ
+ịṣ ṛẹp̣ọṛṭẹḍ ạṣ <code>send_error</code>, ạp̣ạṛṭ f̣ṛọṃ <code>sent</code>, ḅẹçạụṣẹ ẓẹṛọ ṣẹṇṭ ạḷṣọ ṃẹạṇṣ
+ṭḥạṭ ṭḥẹṛẹ ẉạṣ ṇọṭḥịṇg̣ ṭọ ṣẹṇḍ. Ṭḥẹ ọp̣ẹṛạṭịọṇṣ ṣṭạỵ ịṇ ṭḥẹ ḷọçạḷ ḷọg̣, ạṇḍ
+ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ṣẹṇḍṣ ṭḥẹṃ.</li>
+<li class=""><strong>Ạ ḍẹçịṣịọṇ ḷẹf̣ṭ ṭọ ạ ṛẹṿịẹẉẹṛ ịṣ ṇạṃẹḍ.</strong> Ṭḥẹ ṣẹṛṿẹṛ ṛẹçọṛḍṣ ạ ḍẹçịṣịọṇ ọṇ
+ạ ṛụḷẹ ạṣ ạ ṣụg̣g̣ẹṣṭịọṇ ẉḥịḷẹ
+<a class="" href="/qpa/contribute/architecture/context/terms#governed-writes-in-a-shared-log">ṣọṃẹḅọḍỵ ẹḷṣẹ&#x27;ṣ çḥạṇg̣ẹ ṭọ ṭḥẹ ṛụḷẹ ẉạịṭṣ</a>.
+Ṭḥẹ ṛẹp̣ọṛṭ ḷịṣṭṣ ṭḥẹ ṛụḷẹ ụṇḍẹṛ <code>left_to_review</code>, ạṇḍ ṭḥẹ p̣ụṣḥ ṣụççẹẹḍṣ.</li>
+<li class=""><strong>What the owner decided alone is named.</strong> Where nobody else may approve a
+change, the
+<a class="" href="/qpa/contribute/architecture/context/terms#an-owner-who-decides-alone">owner&#x27;s push puts it in force</a>.
+The report lists the terms and rules under <code>in_effect</code>.</li>
+<li class=""><strong>A term outside the pusher&#x27;s region is named.</strong> The server records a change
+as a suggestion when it
+<a class="" href="/qpa/contribute/architecture/context/context-operations#effect-reach">reaches a point the pusher does not manage</a>.
+The report lists the terms at those points under <code>outside_region</code>, only from
+what the push sent, so the person can send the others in a change of their
+own. An edit that stands as a suggestion is never counted as applied.</li>
+<li class=""><strong>A pull says what waits for approval.</strong> A rule applies in the checkout that
+wrote it until a pull reads that the server keeps it for approval. From then
+on a new rule is a suggestion there, a changed rule applies as it was before,
+and a removed rule applies again. The pull that reads this lists each change
+under <code>waiting</code>, and says what applies until somebody approves it. A machine
+that never had the change in force lists nothing.</li>
+<li class=""><strong>A refused context part is named.</strong> The server answers with a code. The
+message then states the number of operations and that nothing was stored,
+content included (<code>transfer.ContextRefusedError</code>).</li>
+<li class=""><strong>Rules files follow the context.</strong> A pull that read the context rewrites
+kapi&#x27;s own rules files when the rules changed, and names each file it wrote.
+With no change it writes nothing.</li>
+</ul>
+<p><code>connector.ContextExchange</code> ịṣ ṭḥẹ ṛẹp̣ọṛṭ, ẉịṭḥ ṭḥẹ ṣạṃẹ f̣ịẹḷḍṣ ọṇ ẹṿẹṛỵ
+ṣụṛf̣ạçẹ. Ạ p̣ḷụg̣ịṇ ṭḥạṭ ẹx̣çḥạṇg̣ẹṣ çọṇṭẹx̣ṭ ḍẹçḷạṛẹṣ ṭḥẹ ṃạṇịf̣ẹṣṭ f̣ẹạṭụṛẹ
+<code>context.exchange</code>. kapi p̣ṛịṇṭṣ ạ ṇọṭịçẹ ẉḥẹṇ ṭḥẹ ịṇṣṭạḷḷẹḍ p̣ḷụg̣ịṇ ḍọẹṣ ṇọṭ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="consequences">Çọṇṣẹq̣ụẹṇçẹṣ<a href="#consequences" class="hash-link" aria-label="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" title="Direct link to Çọṇṣẹq̣ụẹṇçẹṣ" translate="no">​</a></h2>
+<ul>
+<li class="">Ṣẹṿẹṛạḷ çḥẹçḳọụṭṣ, ṣụçḥ ạṣ ạ f̣ṛẹṣḥ çḷọṇẹ, ạ ḷạp̣ṭọp̣ ạṇḍ ạ p̣ịṇṇẹḍ ÇỊ ṛụṇṇẹṛ,
+çạṇ p̣ụṣḥ ṭḥẹ ṣạṃẹ p̣ṛọj̣ẹçṭ ẉịṭḥọụṭ ḍẹḷẹṭịṇg̣ ẹạçḥ ọṭḥẹṛ&#x27;ṣ ẉọṛḳ. Ṭḥẹ ṣẹṛṿẹṛ
+ṭṛẹạṭṣ ạ ṃịṣṣịṇg̣ ịṭẹṃ ạṣ ṛẹṃọṿẹḍ ọṇḷỵ ịṇṣịḍẹ ạ ḍẹçḷạṛẹḍ ṣçọp̣ẹ, ạṇḍ ạ ṃịṣṣịṇg̣
+p̣ṛọp̣ẹṛṭỵ ọṇḷỵ f̣ọṛ ḍẹçḷạṛẹḍ ḳẹỵṣ.</li>
+<li class="">Ạ f̣ịḷẹ ḍẹḷẹṭẹḍ ḅỵ ṃịṣṭạḳẹ, ọṛ ọṇ ạ ḅṛạṇçḥ ṃẹṛg̣ẹḍ ṭọọ ẹạṛḷỵ, çọṣṭṣ ṇọ
+ṭṛạṇṣḷạṭịọṇ. Ṛẹṣṭọṛịṇg̣ ṭḥẹ f̣ịḷẹ ạṇḍ p̣ụṣḥịṇg̣ ḅṛịṇg̣ṣ ṭḥẹ ṭṛạṇṣḷạṭịọṇṣ ḅạçḳ.</li>
+<li class="">Ạ ṛẹṭṛịẹḍ p̣ụṣḥ ṣẹṇḍṣ ạṭ ṃọṣṭ ṭḥẹ çḥụṇḳṣ ṭḥạṭ ṇẹṿẹṛ ạṛṛịṿẹḍ. Ịf̣ ṭḥẹ ṣẹṛṿẹṛ ḍịḍ
+ṇọṭ çọṇf̣ịṛṃ ạ p̣ụṣḥ, ṭḥẹ ṇẹx̣ṭ p̣ụṣḥ ṣẹṇḍṣ ṭḥẹ çọṇṭẹṇṭ ạg̣ạịṇ.</li>
+<li class="">Ạ p̣ụṣḥ ṭạḳẹṣ ạṣ ḷọṇg̣ ạṣ ṭḥẹ ṣẹṛṿẹṛ ṇẹẹḍṣ ṭọ ạp̣p̣ḷỵ ịṭ. Ạ ḅụịḷḍ ṭḥạṭ p̣ụṣḥẹṣ
+f̣ạịḷṣ ẉḥẹṇ ṭḥẹ ṣẹṛṿẹṛ ṛẹf̣ụṣẹṣ ịṭṣ p̣ụṣḥ, ạṇḍ ṇọṭ ạṭ ạ ḷạṭẹṛ ṛụṇ.</li>
+<li class="">Ḍụṛịṇg̣ ạ ṣẹṛṿẹṛ ọụṭạg̣ẹ, ạ ḅụịḷḍ ụṣẹṣ ṭḥẹ ḷạṣṭ ḳṇọẉṇ ṭṛạṇṣḷạṭịọṇṣ ạṇḍ ḍọẹṣ
+ṇọṭ f̣ạịḷ.</li>
+<li class="">Ạṇ ẹḍịṭ ṃạḍẹ ọṇ ṭḥẹ ṣẹṛṿẹṛ ạṇḍ ọṇẹ ṃạḍẹ ịṇ ạ çḥẹçḳọụṭ ṭọ ṭḥẹ ṣạṃẹ ḅḷọçḳ ḅọṭḥ
+ṣṭạṇḍ ụṇḷẹṣṣ ṭḥẹỵ çḥạṇg̣ẹ ṭḥẹ ṣạṃẹ f̣ịẹḷḍ. Ạ p̣ẹṛṣọṇ ḍẹçịḍẹṣ ọṇḷỵ ṭḥẹ f̣ịẹḷḍṣ
+ḅọṭḥ ṣịḍẹṣ çḥạṇg̣ẹḍ ḍịf̣f̣ẹṛẹṇṭḷỵ.</li>
+<li class="">Ạ ṣẹṛṿẹṛ ṃụṣṭ ḥạṣḥ, ṣçọp̣ẹ ạṇḍ g̣ṛạḍẹ ẹx̣ạçṭḷỵ ạṣ <code>core/venue</code> ḍọẹṣ, ạṇḍ ṃụṣṭ
+ṣṭọṛẹ ạ ḅḷọçḳ ẉịṭḥọụṭ ḷọṣṣ, ọṇ ḅọṭḥ ẉịṛẹṣ. Ṭḥẹ ṣḥạṛẹḍ f̣ịx̣ṭụṛẹ ịṇ
+<code>core/venue/venuetest</code> çọṇṭạịṇṣ ẹṿẹṛỵ f̣ịẹḷḍ, ṛụṇ ḳịṇḍ ạṇḍ ọṿẹṛḷạỵ ḳịṇḍ ạ
+ḅḷọçḳ çạṇ ḥạṿẹ, ạṇḍ ẹṿẹṛỵ f̣ịẹḷḍ ọf̣ ẹạçḥ ṛụṇ, ṣụçḥ ạṣ ṭḥẹ ṃạṛḳ ọṇ ṭẹx̣ṭ ḳẹp̣ṭ
+ạṣ ẉṛịṭṭẹṇ. Ạ ṣẹṛṿẹṛ&#x27;ṣ ọẉṇ ṛọụṇḍ-ṭṛịp̣ ṭẹṣṭ çạṇ ụṣẹ ịṭ (<a class="" href="/qpa/contribute/implementation/foundations/content-parity">Ṇọṭẹ: Çọṇṭẹṇṭ-ṃọḍẹḷ p̣ạṛịṭỵ</a>).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="related">Ṛẹḷạṭẹḍ<a href="#related" class="hash-link" aria-label="Direct link to Ṛẹḷạṭẹḍ" title="Direct link to Ṛẹḷạṭẹḍ" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/qpa/contribute/architecture/server/server-protocol">Ṣẹṛṿẹṛ p̣ṛọṭọçọḷ</a></li>
+<li class=""><a class="" href="/qpa/contribute/architecture/server/streams-and-previews">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</a></li>
+<li class=""><a class="" href="/qpa/contribute/architecture/context/block-state-and-decisions">Ḅḷọçḳ ṣṭạṭẹ ạṇḍ ṭḥẹ ḍẹçịṣịọṇ ṛẹçọṛḍ</a></li>
+<li class=""><a class="" href="/qpa/contribute/architecture/context/freshness">F̣ṛẹṣḥṇẹṣṣ ạṇḍ ṭḥẹ çọṃp̣ọṣịṭẹ ṛẹf̣</a></li>
+<li class=""><a class="" href="/qpa/contribute/architecture/engine/the-change-contract">Ṭḥẹ çḥạṇg̣ẹ çọṇṭṛạçṭ</a>: ḥọẉ ạ
+çḥẹçḳọụṭ çḥạṇg̣ẹṣ çọṇṭẹṇṭ ḷọçạḷḷỵ ḅẹf̣ọṛẹ ịṭ p̣ụṣḥẹṣ.</li>
+<li class=""><a class="" href="/qpa/contribute/architecture/surfaces/context-centric-review">Ṭḥẹ ṛẹṿịẹẉ ṃọḍẹḷ</a></li>
+<li class=""><a class="" href="/qpa/contribute/implementation/context/decision-ledger#a-venue-answers-a-pushed-record">Ṇọṭẹ: Ḍẹçịṣịọṇ ḷẹḍg̣ẹṛ</a></li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ" title="Direct link to Ịṃp̣ḷẹṃẹṇṭạṭịọṇ ṇọṭẹṣ" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/qpa/contribute/implementation/server/server-wire#push">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</a>: ṭḥẹ ṭṛẹẹ, ṛẹf̣, p̣ụṣḥ ạṇḍ p̣ụḷḷ ṛọụṭẹṣ ạṇḍ ṭḥẹịṛ ḅọḍịẹṣ, çọṇṭẹx̣ṭ ọḅj̣ẹçṭṣ ạṇḍ ạṣṣẹṭṣ.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/server/push-and-pull.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/qpa/contribute/implementation/server/server-wire"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/qpa/contribute/architecture/server/streams-and-previews"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Ṣṭṛẹạṃṣ ạṇḍ p̣ṛẹṿịẹẉṣ</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Ṣụṃṃạṛỵ</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Çọṇṭẹx̣ṭ</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Ḍẹçịṣịọṇ</a><ul><li><a href="#identity-on-the-wire" class="table-of-contents__link toc-highlight">Ịḍẹṇṭịṭỵ ịṇ ṭḥẹ p̣ṛọṭọçọḷ</a></li><li><a href="#the-tree" class="table-of-contents__link toc-highlight">Ṭḥẹ ṭṛẹẹ</a></li><li><a href="#the-push" class="table-of-contents__link toc-highlight">Ṭḥẹ p̣ụṣḥ</a></li><li><a href="#what-a-push-carries" class="table-of-contents__link toc-highlight">P̣ụṣḥ çọṇṭẹṇṭṣ</a></li><li><a href="#translations-in-files" class="table-of-contents__link toc-highlight">Translations in files of their own</a></li><li><a href="#the-scope" class="table-of-contents__link toc-highlight">Scope</a></li><li><a href="#recorded-marks" class="table-of-contents__link toc-highlight">Notes and marks on a sentence</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Retired items</a></li><li><a href="#guards" class="table-of-contents__link toc-highlight">Guards</a></li><li><a href="#writes-during-a-push" class="table-of-contents__link toc-highlight">Other writes during a push</a></li><li><a href="#concurrent-edits" class="table-of-contents__link toc-highlight">Concurrent edits</a></li><li><a href="#verdicts" class="table-of-contents__link toc-highlight">Verdicts</a></li><li><a href="#the-pull" class="table-of-contents__link toc-highlight">The pull</a></li><li><a href="#the-pull-gate" class="table-of-contents__link toc-highlight">Pull gate</a></li><li><a href="#translations-a-file-lacks" class="table-of-contents__link toc-highlight">Translations a file lacks</a></li><li><a href="#targets-in-another-format" class="table-of-contents__link toc-highlight">Targets in another format</a></li><li><a href="#pull-levels" class="table-of-contents__link toc-highlight">Pull levels</a></li><li><a href="#shared-context" class="table-of-contents__link toc-highlight">Shared context</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Çọṇṣẹq̣ụẹṇçẹṣ</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Ṛẹḷạṭẹḍ</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/qpa/contribute/implementation/server/server-wire">Ṭḥẹ ṣẹṛṿẹṛ p̣ṛọṭọçọḷ ẉịṛẹ</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/qpa/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:54 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

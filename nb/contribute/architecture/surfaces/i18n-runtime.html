@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="nb" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/architecture/surfaces/i18n-runtime" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">The i18n runtime for React | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/nb/contribute/architecture/surfaces/i18n-runtime"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The i18n runtime for React | neokapi"><meta data-rh="true" name="description" content="@neokapi/i18n-react extracts translatable content from JSX and TypeScript at build time into the framework&#x27;s own Run sequences. It keys each block on its text and not on the tree, renders translations through React elements, and supports review on the running app through DOM stamps and a dev-server write-back."><meta data-rh="true" property="og:description" content="@neokapi/i18n-react extracts translatable content from JSX and TypeScript at build time into the framework&#x27;s own Run sequences. It keys each block on its text and not on the tree, renders translations through React elements, and supports review on the running app through DOM stamps and a dev-server write-back."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,i18n-react,JSX extraction,Run,content hash,ICU,in-context review,DOM stamping,CSS Custom Highlight"><link data-rh="true" rel="icon" href="/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/nb/contribute/architecture/surfaces/i18n-runtime"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/surfaces/i18n-runtime" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/surfaces/i18n-runtime" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/surfaces/i18n-runtime" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/surfaces/i18n-runtime" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/surfaces/i18n-runtime" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The i18n runtime for React","item":"https://neokapi.github.io/nb/contribute/architecture/surfaces/i18n-runtime"}]}</script><link rel="stylesheet" href="/nb/assets/css/styles.c417c505.css">
+<script src="/nb/assets/js/runtime~main.9d44c467.js" defer="defer"></script>
+<script src="/nb/assets/js/main.d81bd2bd.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/nb/img/logo.png"><div role="region" aria-label="Gå til hovedinnhold"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Gå til hovedinnhold</a></div><nav aria-label="Hoved" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Vis/skjul navigasjonslinjen" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/nb/"><div class="navbar__logo"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/nb/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/nb/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/nb/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/nb/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/nb/commands">Commands</a></li><li><a class="dropdown__link" href="/nb/formats">Formats</a></li><li><a class="dropdown__link" href="/nb/tools">Tools</a></li><li><a class="dropdown__link" href="/nb/models">AI Models</a></li><li><a class="dropdown__link" href="/nb/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/nb/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/nb/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/nb/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/nb/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/nb/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/nb/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/nb/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/nb/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/nb/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/architecture/surfaces/i18n-runtime" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/architecture/surfaces/i18n-runtime">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/architecture/surfaces/i18n-runtime">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Norsk (bokmål)</a><ul class="dropdown__menu"><li><a href="/contribute/architecture/surfaces/i18n-runtime" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/architecture/surfaces/i18n-runtime" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/architecture/surfaces/i18n-runtime" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/architecture/surfaces/i18n-runtime" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Bytt mellom mørk og lys utseende (nå system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Rull tilbake til toppen" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Dokumenter sidefelt" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/nb/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/kapi-cli"><span class="linkLabel_KJ0M">The kapi CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/kapi-desktop"><span class="linkLabel_KJ0M">Kapi Desktop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/agent-surfaces"><span class="linkLabel_KJ0M">Agent surfaces: MCP and skills</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/toolbox"><span class="linkLabel_KJ0M">Toolbox utilities</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/nb/contribute/architecture/surfaces/i18n-runtime"><span class="linkLabel_KJ0M">The i18n runtime for React</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/visual-editor"><span class="linkLabel_KJ0M">The visual editor data model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/context-centric-review"><span class="linkLabel_KJ0M">The review model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/in-app-help"><span class="linkLabel_KJ0M">In-app help</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/shared-project-screens"><span class="linkLabel_KJ0M">Shared project screens</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/surfaces/passages"><span class="linkLabel_KJ0M">Passages: a place in its document</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Søkvei"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Hjemmeside" class="breadcrumbs__link" href="/nb/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Surfaces</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">The i18n runtime for React</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">På denne siden</button></div><div class="theme-doc-markdown markdown"><header><h1>The i18n runtime for React</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direkte lenke til Summary" title="Direkte lenke til Summary" translate="no">​</a></h2>
+<p><code>@neokapi/i18n-react</code> extracts translatable content directly from React and JSX
+source at build time. It produces <code>Block</code> records whose source edition is a
+typed <code>Run[]</code>, the framework&#x27;s canonical inline-content model
+(<a class="" href="/nb/contribute/architecture/foundations/content-model">the content model</a>). An inline JSX element
+with children becomes a paired open/close run triple in its parent&#x27;s sequence.
+So <code>&lt;p&gt;Click &lt;a href=&quot;/docs&quot;&gt;here&lt;/a&gt; to read.&lt;/p&gt;</code> extracts as <strong>one</strong> block,
+and in every language the translator keeps the link around the right word. A
+small runtime puts the original React elements back at the marker positions. A
+lint package (<code>@neokapi/i18n-react-lint</code>) keeps the source extractable. A
+review layer lets a person fix a translation <strong>on the running app</strong>. The fix is
+written back into the same interchange files that the pipeline already uses.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
+<p>Multilingual React apps have two hard problems, and a third that appears later.</p>
+<p><strong>Authoring.</strong> Developers write JSX. Translators need sentences with their
+inline structure intact (links, emphasis, variables, icons), and not opaque
+placeholders or fragments. If every string must go through a <code>t(&quot;hello-key&quot;)</code>
+call, the component&#x27;s reading order breaks and inline structure moves into
+separate sub-keys.</p>
+<p><strong>Runtime.</strong> The translated string must be combined with the original React
+elements, and keep their event handlers, refs and props. A round-trip through an
+HTML string loses the handlers and bypasses reconciliation.</p>
+<p><strong>Review.</strong> The file format loses context. A reviewer looking at a spreadsheet
+row cannot see that a word ended up on a forty-pixel button, that the German
+wraps to two lines, or that the register is wrong for a destructive-action
+dialog. Whether a translation is right or wrong depends on <em>where it renders</em>,
+and extraction removes exactly that information.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="build-time-extraction-into-run">Build-time extraction into <code>Run[]</code><a href="#build-time-extraction-into-run" class="hash-link" aria-label="Direkte lenke til build-time-extraction-into-run" title="Direkte lenke til build-time-extraction-into-run" translate="no">​</a></h3>
+<p>An SWC-AST walker (<code>src/extract/walker.ts</code>) walks each module to find
+translatable JSX. The element vocabulary, plus the user-supplied <code>componentMap</code>
+and <code>rules</code>, determine what is translatable. For each translatable element, the
+walker emits a block whose source run sequence <code>extract/runs.ts</code> builds. The
+blocks are written as KBF schema 2.0 (<code>@neokapi/kapi-format</code>). There, a block
+stores its content as peer editions: the source under the empty edition key,
+and each translation under its locale.</p>
+<p>The element vocabulary has one definition. <code>plugin/defaults.ts</code> contains the
+W3C HTML5 translatability table. It lists which elements&#x27; text is for the
+translator, which elements must stay byte for byte, and which attributes
+contain visible copy. <code>scripts/gen-translatability.ts</code> writes it as
+<code>core/translatability/data/w3c.json</code> for the markdown and MDX readers. So the
+Go side classifies the same elements the same way, and
+<code>make check-translatability</code> fails if the two drift apart.</p>
+<p>TypeScript modules are extracted too. A <code>.ts</code> file is parsed for <code>t()</code> calls.
+Its extension sets the syntax, in one function that the extractor and the
+transform share, so the two cannot disagree. <code>tsx</code> is enabled only for <code>.tsx</code>,
+because in a <code>.ts</code> file <code>&lt;Foo&gt;x</code> is a type assertion. A file the parser cannot
+read is reported as a failure, and never as a file with nothing to translate.</p>
+<p>The main rule: <strong>an inline JSX element with at least one child becomes a paired
+inline code in its parent&#x27;s run sequence.</strong></p>
+<div class="language-tsx codeBlockContainer_RAxh theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_b1p4"><pre tabindex="0" class="prism-code language-tsx codeBlock_wHi8 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_V5XO"><div class="token-line" style="color:#393A34"><span class="token tag punctuation" style="color:#393A34">&lt;</span><span class="token tag" style="color:#00009f">p</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token plain-text"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain-text">  Click </span><span class="token tag punctuation" style="color:#393A34">&lt;</span><span class="token tag" style="color:#00009f">a</span><span class="token tag" style="color:#00009f"> </span><span class="token tag attr-name" style="color:#00a4db">href</span><span class="token tag attr-value punctuation attr-equals" style="color:#393A34">=</span><span class="token tag attr-value punctuation" style="color:#393A34">&quot;</span><span class="token tag attr-value" style="color:#e3116c">/docs</span><span class="token tag attr-value punctuation" style="color:#393A34">&quot;</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token plain-text">here</span><span class="token tag punctuation" style="color:#393A34">&lt;/</span><span class="token tag" style="color:#00009f">a</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token plain-text"> to read the docs.</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain-text"></span><span class="token tag punctuation" style="color:#393A34">&lt;/</span><span class="token tag" style="color:#00009f">p</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><br></div></code></pre></div></div>
+<p>This extracts as one block whose source is a <code>TextRun</code>, a <code>PcOpenRun</code>, a
+<code>TextRun</code>, a <code>PcCloseRun</code>, and a <code>TextRun</code>. Type and subtype follow the JSX
+vocabulary in <code>@neokapi/kapi-format</code>. Every JSX element uses
+<code>type: &quot;jsx:element&quot;</code>, with the resolved HTML tag, or the unmapped React
+component name, in <code>subType</code>. The vocabulary entry controls editor rendering,
+chip labels and editing constraints
+(<a class="" href="/nb/contribute/architecture/surfaces/visual-editor">the visual editor data model</a>).</p>
+<p>Pairs nest last-in-first-out. Inner content can contain text, expressions,
+placeholders or more pairs:</p>
+<table><thead><tr><th>Source</th><th>Runs</th></tr></thead><tbody><tr><td><code>&lt;a&gt;here&lt;/a&gt;</code></td><td>open + text + close</td></tr><tr><td><code>&lt;a&gt;&lt;Icon/&gt;&lt;/a&gt;</code></td><td>open + placeholder + close</td></tr><tr><td><code>&lt;strong&gt;{count}&lt;/strong&gt;</code></td><td>open + placeholder + close</td></tr><tr><td><code>&lt;a&gt;read &lt;em&gt;the&lt;/em&gt; docs&lt;/a&gt;</code></td><td>open + text + open + text + close + text + close</td></tr></tbody></table>
+<p>This leaves the choice to the translator. A German translation can put the link
+around a different word, and a French one can move it to another place in the
+sentence.</p>
+<p>Constructs without children become a single placeholder run instead, typed
+<code>jsx:element</code>, <code>jsx:var</code>, or <code>jsx:node</code>. These are self-closing icons, line
+breaks, unmapped components with no children, expression containers and
+conditional nodes. Variable containers keep the JavaScript identifier as their
+equivalence text. So the flat form reads naturally to a translator, and at
+runtime it is substituted through the standard named-parameter path.</p>
+<p>A container element with at least one direct non-whitespace text child and
+only inline children is promoted to translatable automatically. Promotion is
+silent, because the pattern is too common in real interfaces to warn on each
+case. To opt out, use <code>translate=&quot;no&quot;</code> or a <code>rules</code> entry. Fragment roots are
+extracted on the same terms, under a reserved descriptor in place of the tag
+they lack. Authors use a fragment for &quot;inline content where I cannot add a
+wrapper&quot;. If fragments were skipped, authors would add a <code>&lt;span&gt;</code> they do not
+want in the DOM.</p>
+<p>Translatable attributes come from two vocabularies with different scopes. The
+HTML and ARIA names (<code>alt</code>, <code>title</code>, <code>placeholder</code>, <code>aria-label</code>, …) are
+standardised as user-visible text, so they are extracted on <strong>any</strong> element.
+React&#x27;s prop-name conventions (<code>label</code>, <code>description</code>, <code>heading</code>, <code>helpText</code>,
+…) are extracted on <strong>PascalCase components only</strong>. The conventional names are
+not reserved. On a plain HTML element, <code>label</code> or <code>heading</code> is far more often a
+DOM prop, an enum key or a data-binding field than copy. Extracting them put
+unwanted strings into the catalog. One predicate makes the choice, and both the
+walker and the transform call it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-key-is-the-text">Text-based keys<a href="#the-key-is-the-text" class="hash-link" aria-label="Direkte lenke til Text-based keys" title="Direkte lenke til Text-based keys" translate="no">​</a></h3>
+<p><strong>The key is FNV-1a 64 over <code>JSON.stringify(flatText) + &quot;|&quot; + desc</code>,
+base62-encoded.</strong> <code>flatText</code> is the block&#x27;s flat template (text verbatim,
+expressions as <code>{name}</code>, inline elements as <code>{=mN}</code>), and <code>desc</code> is a
+structural descriptor.</p>
+<p>The descriptor is the element&#x27;s <strong>own resolved tag</strong>: <code>&quot;p&quot;</code>, <code>&quot;button&quot;</code>,
+<code>&quot;fragment&quot;</code>, or a context-qualified form for an explicit <code>t()</code> call. It
+deliberately leaves out ancestors.</p>
+<p>The key is the contract with the translator. The requirement is that <strong>a key
+changes when, and only when, a translator should look at the string again.</strong>
+Rewording changes the key. Moving a paragraph into a new wrapper does not,
+because that is a layout refactor and the German text is still correct.</p>
+<p>Two alternatives were rejected for specific reasons. A <strong>full ancestor path</strong>
+would make every layout refactor silently orphan many strings. If you wrap a
+section in one new <code>&lt;div&gt;</code>, every string below it gets a new key, loses its
+translation, and falls back to source without notice. Structure changes more
+often than anything else in a React codebase, so a key based on it would be the
+least stable choice. <strong>Flat text alone</strong> gives <code>&lt;p&gt;Save&lt;/p&gt;</code> and
+<code>&lt;button&gt;Save&lt;/button&gt;</code> the same key, so a translator could never use different
+words for the noun and the verb. The immediate tag is the cheapest
+disambiguator that survives refactoring and reflects a real difference.</p>
+<p>When the tag is not enough, for example two buttons that both read &quot;Open&quot;, one
+a verb and one a state, the disambiguator is <em>explicit</em>: a <code>data-i18n-note</code>
+attribute or a context argument, added to the descriptor. The author, who knows
+that the two strings differ, makes the choice, and an incidental detail of the
+DOM tree does not.</p>
+<p>The hash is 64 bits. With a 32-bit hash, the chance of a birthday collision is
+about even at around eighty thousand strings, which a large application can
+reach. 64 bits leaves room for corpora of a million strings.</p>
+<p><code>componentMap</code> and <code>rules</code> are inputs to the hash, so the extract CLI and the
+build plugin <strong>must</strong> use the same configuration. A mismatch gives no error:
+both sides run and compute different keys, and every affected string falls back
+to source. Projects should keep one configuration file that both sides read.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="one-template-builder-two-consumers">Shared template builder<a href="#one-template-builder-two-consumers" class="hash-link" aria-label="Direkte lenke til Shared template builder" title="Direkte lenke til Shared template builder" translate="no">​</a></h3>
+<p>Extract and transform must produce the same flat template <strong>byte for byte</strong>.
+Extract hashes it into the interchange file, and transform hashes it to look up
+the translation. Two independent walks over the same AST would drift apart
+without any error, because nothing compares them. Examples are a paired inline
+element that leaks a literal close token into the DOM, or a plural that emits
+unparseable JSX.</p>
+<p>So the code structure enforces agreement. <code>extract/runs.ts</code> contains the single
+<code>buildRuns()</code> builder, and the transform <strong>calls</strong> it. The transform takes both
+the flat text and a list of occurrence spans, one per appearance, and maps them
+back onto the source to rewrite the JSX. Parity comes from the code structure,
+and does not depend on two authors keeping two walks in sync. Any future front
+end connects at the same point.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="runtime-rendering">Runtime rendering<a href="#runtime-rendering" class="hash-link" aria-label="Direkte lenke til Runtime rendering" title="Direkte lenke til Runtime rendering" translate="no">​</a></h3>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:1143px"><svg viewBox="0 0 1143 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: JSX source then buildRuns then Block + hash then Translate then Dictionary then Render"><defs><marker id="kdx-arrow-_R_8mhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="10" width="98" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="63" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">JSX source</text><text x="63" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">SWC AST</text><line x1="112" y1="39" x2="150" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow-_R_8mhralaqkd_)"></line></g><g><rect x="154" y="10" width="134" height="58" rx="9" class="kdx-box"></rect><text x="221" y="33" text-anchor="middle" font-size="12.5" class="kdx-label">buildRuns</text><text x="221" y="47" text-anchor="middle" font-size="9" class="kdx-sub">extract/runs.ts</text><text x="221" y="59" text-anchor="middle" font-size="8" class="kdx-chan">one builder</text><line x1="288" y1="39" x2="326" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow-_R_8mhralaqkd_)"></line></g><g><rect x="330" y="10" width="163" height="58" rx="9" class="kdx-box kdx-box--annotate"></rect><text x="411.5" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Block + hash</text><text x="411.5" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--annotate">Run[] → interchange</text><line x1="493" y1="39" x2="531" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow-_R_8mhralaqkd_)"></line></g><g><rect x="535" y="10" width="148" height="58" rx="9" class="kdx-box kdx-box--translate"></rect><text x="609" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Translate</text><text x="609" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--translate">the kapi pipeline</text><line x1="683" y1="39" x2="721" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow-_R_8mhralaqkd_)"></line></g><g><rect x="725" y="10" width="170" height="58" rx="9" class="kdx-box"></rect><text x="810" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Dictionary</text><text x="810" y="52" text-anchor="middle" font-size="9" class="kdx-sub">hash → flat template</text><line x1="895" y1="39" x2="933" y2="39" class="kdx-channel" marker-end="url(#kdx-arrow-_R_8mhralaqkd_)"></line></g><g><rect x="937" y="10" width="192" height="58" rx="9" class="kdx-box kdx-box--io"></rect><text x="1033" y="38" text-anchor="middle" font-size="12.5" class="kdx-label">Render</text><text x="1033" y="52" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--io">elements re-interleaved</text></g></svg></div></div><p class="kdx-caption">Extraction and rendering share the flat template. The same builder produces the text that is hashed, translated and parsed back.</p></div>
+<p>At extract time, the transform replaces the original JSX with a runtime call
+site. It bundles a per-locale dictionary that maps each hash to a translation
+in the <strong>runtime textual projection</strong>. This is a flattened string where
+variables are <code>{identifier}</code>, standalone JSX placeholders are <code>{=mN}</code> with no
+matching close, and paired elements are <code>{=mN}</code> … <code>{/=mN}</code> around their inner
+content. The runtime parses only this textual form. Every other consumer uses
+one of the framework&#x27;s other projections.</p>
+<p>Compiling a dictionary also compares each target with its source in that
+flattened form. The placeholder and marker tokens are counted, and a match
+requires the same counts. One token where the source had two still loses a
+value, and a token the source never had renders as a literal brace. A
+translation whose tokens do not match the source is left out of the dictionary,
+and the compile output lists it. The runtime then falls back to source for that
+key. The reader sees pending target-language work, and not a sentence with a
+missing count, name or link.</p>
+<p>The runtime resolves the hash, substitutes the named-variable tokens, and walks
+the remaining markers. It scans the resolved text once to find pair scopes. An
+open token with a matching close in the same scope forms a <strong>paired</strong> range.
+An open token without one is <strong>standalone</strong>. For a paired range, the runtime
+renders the text between the tokens as children and clones the original element
+with those children, keeping its handlers and props. For a standalone token, it
+substitutes the element directly. The output is a fragment of interleaved
+strings and elements with no wrapping <code>&lt;span&gt;</code>. Layouts that rely on spacing
+between direct children are not affected.</p>
+<p>ICU is inside the translated string. Plural forms resolve through the CLDR
+plural rules compiled into the runtime. Select forms resolve by the value.
+Number, date and time skeletons resolve through the matching <code>Intl</code> formatters.
+The runtime includes its own plural rules because Hermes, the React Native
+engine, has no <code>Intl.PluralRules</code>. The format is in the <em>string</em>, so a
+translator can add one to a target without a source change. For example,
+German uses a grouped number where English did not.</p>
+<p>A translator can also turn a flat target into a plural when the target
+language needs categories that the source did not. The target becomes a
+<code>plural</code> run on a placeholder that the source already has, and the source stays
+flat. <code>upgradeTargetToPlural</code> and <code>downgradePluralTarget</code> in
+<code>@neokapi/kapi-format</code> are the data-model operations that an editor calls to
+make this change for one locale and to undo it. <code>PluralTargetEditor</code> in
+<code>@neokapi/ui-primitives</code>, which kapi-desktop uses, calls them.
+<code>neokapi-i18n compile</code> accepts the plural over a flat source and writes it as
+an ICU plural on that placeholder.</p>
+<p><strong>Inline mode</strong> writes the translation into the JSX at build time. For rich
+text, this means <em>rebuilding</em> the element. The pairs in the translated template
+are matched last-in-first-out. Each range is wrapped again in the original
+child&#x27;s opening and closing tags, with props and handlers kept verbatim.
+Standalone tokens insert the child&#x27;s source. The translator can reorder and
+renest, and the JSX follows. Anything the builder cannot match is escaped as
+text, and never emitted raw. An interchange token leaking into the DOM must
+never happen.</p>
+<p>ICU is the documented exception. A plural depends on a runtime value, so no
+build step can choose the form. Blocks with ICU therefore keep a runtime call
+<strong>even in inline mode</strong>, with the translated template written in as the call&#x27;s
+fallback. The dictionary fetch goes away, and the small resolver stays.
+Emitting the source-locale form would be silently wrong, and inlining a runtime
+choice would produce invalid JSX.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="entry-points">Entry points<a href="#entry-points" class="hash-link" aria-label="Direkte lenke til Entry points" title="Direkte lenke til Entry points" translate="no">​</a></h3>
+<p>The package exposes one build adapter per bundler (<code>./vite</code>, <code>./webpack</code>,
+<code>./rollup</code>, <code>./esbuild</code>), the runtime (<code>./runtime</code>, with <code>./runtime/pseudo</code> for
+the pseudo locale), the head hooks (<code>./head</code>), the review layer (<code>./review</code>,
+<code>./review/hosted</code>, <code>./review/manifest</code>), the ship-status picker (<code>./ship</code>, with
+<code>./ship/react</code>), and two more entry points for hosts that the adapters cannot
+reach:</p>
+<ul>
+<li class=""><code>./loader</code> is a plain webpack loader, referenced by a path string in
+<code>module.rules</code>. It is for a host that evaluates its config through a
+transpiler that cannot load the unplugin adapter. Docusaurus is the current
+case. The loader contains only the per-file transform. So inline mode works
+exactly as it does through the adapter. Runtime mode&#x27;s chunk manifest and the
+review overlay&#x27;s script injection work at bundle level, and are not
+available.</li>
+<li class=""><code>./storybook</code> provides a locale toolbar and a decorator that applies a
+dictionary to a story, so a published Storybook renders in each locale.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="lint-keeps-the-source-extractable">Lint for extractable source<a href="#lint-keeps-the-source-extractable" class="hash-link" aria-label="Direkte lenke til Lint for extractable source" title="Direkte lenke til Lint for extractable source" translate="no">​</a></h3>
+<p><code>@neokapi/i18n-react-lint</code> is a source-authoring plugin. It works unchanged
+with both ESLint flat config and oxlint. oxlint&#x27;s plugin API is a strict subset
+of ESLint&#x27;s, so no adapter is needed. It ships shareable <code>recommended</code> and
+<code>recommended-strict</code> configurations.</p>
+<p>Its rules flag patterns that would fragment extraction or escape it: a
+non-literal first argument to <code>t()</code>, concatenation or interpolation inside
+<code>t()</code>, concatenation or a ternary in a translatable attribute, a bare string
+literal in a JSX expression container, a ternary with string-literal branches
+as a child, and label props or expressions that should be wrapped. It validates
+the <em>source</em> and not the translated output. Translation checks run through
+kapi, and the compile step only flattens target runs into per-locale
+dictionaries.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="head-strings-have-no-dom-node">Head strings<a href="#head-strings-have-no-dom-node" class="hash-link" aria-label="Direkte lenke til Head strings" title="Direkte lenke til Head strings" translate="no">​</a></h3>
+<p>A <code>&lt;title&gt;</code>, a meta description or a card title is page metadata, and is not
+rendered content. There is nothing to hover over or outline, yet these are
+often the most important strings on the page. You reach them through the
+opt-in head hooks. A head string never gets a DOM text node, so the build
+transform cannot rewrite it the way it rewrites a call site.</p>
+<p>Instead, the hook <strong>computes its own hash</strong> of its source at render time. It
+uses a browser port of the build hasher over a dedicated head descriptor
+channel, and looks up the translation in the runtime dictionary. The extractor
+recognises the same hook calls and emits a matching block. So the hash that the
+hook computes and the block hash that the extractor writes are identical by
+construction. This extends the hash-parity invariant to the head, and a test
+checks it.</p>
+<p>When the hook applies the string, it registers its kind, hash and source in a
+small framework-free registry that the review overlay reads. So head strings are
+listed and edited through the same write-back as a body string. Nothing scrapes
+arbitrary head markup. Only strings that the pipeline translated are
+registered, and a page with none shows no panel.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="review-on-the-running-app">Review on the running app<a href="#review-on-the-running-app" class="hash-link" aria-label="Direkte lenke til Review on the running app" title="Direkte lenke til Review on the running app" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="stamp-the-dom-at-build-time">DOM stamps at build time<a href="#stamp-the-dom-at-build-time" class="hash-link" aria-label="Direkte lenke til DOM stamps at build time" title="Direkte lenke til DOM stamps at build time" translate="no">​</a></h3>
+<p>Under <code>review: true</code> (or <code>KAPI_REVIEW=1</code>), the transform adds three attributes
+to each extracted element:</p>
+<table><thead><tr><th>Attribute</th><th>Contains</th></tr></thead><tbody><tr><td><code>data-kapi-id</code></td><td>the block hash</td></tr><tr><td><code>data-kapi-loc</code></td><td><code>file:line</code>, for jump-to-source</td></tr><tr><td><code>data-kapi-attr</code></td><td>the hashes of the element&#x27;s translatable attributes</td></tr></tbody></table>
+<p>The identifier goes in an <em>attribute</em>, and never in the text. Two other
+mechanisms were considered and rejected. <strong>Fiber inspection</strong>, which reads
+React&#x27;s internal tree for debug source information, does not work, because
+React 19 exposes none. <strong>In-band markers</strong>, which are invisible characters or
+private-use code points inside the rendered text, need no build step. But then
+the rendered string differs from the string the application computed. Equality
+comparisons, measurement and copy/paste all see the marker. An attribute value
+also has no text node to put a marker in. Review must not change what it
+observes: the application under review must behave exactly as it does in
+production.</p>
+<p>The build already has a chance to write an attribute, so an attribute works as
+an out-of-band channel. The rendered string stays byte-identical, <code>===</code> still
+works, and attribute blocks can be addressed the same way as children. The
+plugin already visits every extracted element to rewrite it. So the stamp needs
+no extra traversal and no runtime identification code.</p>
+<p>This feature is for development and staging, and requires an explicit flag. It
+puts source paths in the DOM and mounts a middleware that writes to disk.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-dev-server-serves-the-interchange-tree">Dev-server review middleware<a href="#the-dev-server-serves-the-interchange-tree" class="hash-link" aria-label="Direkte lenke til Dev-server review middleware" title="Direkte lenke til Dev-server review middleware" translate="no">​</a></h3>
+<p>The build plugin mounts a review middleware on the dev server over the local
+interchange directory. The middleware reads a block, writes a target back into
+the block&#x27;s file, serves the stand-off findings, and broadcasts changes to every
+open tab. The routes are described in
+<a class="" href="/nb/contribute/implementation/surfaces/i18n-runtime#review-middleware">the i18n runtime note</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="a-review-is-a-diff">Reviews as diffs<a href="#a-review-is-a-diff" class="hash-link" aria-label="Direkte lenke til Reviews as diffs" title="Direkte lenke til Reviews as diffs" translate="no">​</a></h3>
+<p>A reviewed target is written into the block&#x27;s own file as the block&#x27;s edition
+for that locale, and recorded as a person&#x27;s edit. The obvious alternative, a
+review database with comments, states and an approve button, was rejected.</p>
+<p>That file tree is <em>already</em> the contract between developers and translators.
+Extraction produces it, translation fills it, the checks read it, and
+compilation ships it. Writing a reviewed target into it makes the review a
+<strong>git diff</strong>. You can review it in a pull request, revert it and attribute it,
+and the next compile uses it with no sync step. A reviewer&#x27;s fix follows the
+same path as a translator&#x27;s, because it is the same artifact. Review also needs
+no server, no account and no network.</p>
+<p>The cost is that local review has no workflow state (assignment, approval,
+threaded comments). This is deliberate. Those features belong to a platform
+tier, and the same stamps and hashes move the overlay there unchanged.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="reading-a-string-inside-the-component-that-ships-it">Strings in their components<a href="#reading-a-string-inside-the-component-that-ships-it" class="hash-link" aria-label="Direkte lenke til Strings in their components" title="Direkte lenke til Strings in their components" translate="no">​</a></h3>
+<p>A catalog shows a reviewer the text of a string. The component shows how it
+looks in the button. In a JSX project, the component is usually already
+published as a story. The two are joined by convention, at the time someone
+looks. A bundle records the component file that each block came from, and a
+Storybook&#x27;s index records the file that each story was written in. No story id
+is written into the catalog. That would couple the extractor to the way the
+consuming Storybook derives ids, and fix a stale id into every bundle.</p>
+<p>The review surface posts the translation in, and does not read it from the
+published build. A story renders the dictionary it was built with. So the
+review surface sends the reviewer&#x27;s current text, drafts included, and the
+<code>./storybook</code> decorator merges it over what the story already had. The strings
+under review come from the reviewer, and everything else stays translated
+instead of falling back to source. The runtime looks up a string by its block
+hash. The KBF reader copies the hash into block properties, so a block in a
+bundle has the same address inside a running page.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="content-addressing-makes-review-render-mode-independent">Render-mode-independent review<a href="#content-addressing-makes-review-render-mode-independent" class="hash-link" aria-label="Direkte lenke til Render-mode-independent review" title="Direkte lenke til Render-mode-independent review" translate="no">​</a></h3>
+<p><code>data-kapi-id</code> is the block&#x27;s content hash. The build computes it the same way
+whether it <strong>inlines</strong> the translation for a static or server-rendered page or
+emits a <strong>runtime</strong> call. This is the same hash-parity invariant. The stamp does
+not depend on a runtime dictionary.</p>
+<p>To make a statically rendered page self-sufficient, the plugin emits a
+read-only review manifest whenever review is on. The manifest depends on review
+and not on mode, so an inline build emits it as well as a runtime build. A
+<strong>hosted overlay</strong> fetches that manifest and finds elements by <code>data-kapi-id</code>.
+It needs neither a dev server nor the application&#x27;s i18n runtime. Deep-linking
+to a single block, a whole-page index and read-only inspection all work on a
+plain static deploy. With editing enabled, the overlay writes through the same
+<code>PUT</code> protocol and repaints by patching the element&#x27;s text directly. It patches
+text only, so blocks with inline codes or ICU plurals are saved to the store
+but not repainted live. Richer manifests, covering every locale and the term
+and check annotations, still come from the compile step over the whole tree.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="findings-are-painted-beside-the-dom">Findings drawn beside the DOM<a href="#findings-are-painted-beside-the-dom" class="hash-link" aria-label="Direkte lenke til Findings drawn beside the DOM" title="Direkte lenke til Findings drawn beside the DOM" translate="no">​</a></h3>
+<p>Terminology and check findings are stand-off annotations anchored to run-index
+ranges, the framework&#x27;s existing overlay model
+(<a class="" href="/nb/contribute/architecture/foundations/content-model">the content model</a>). The browser renders
+them through the CSS Custom Highlight API. <code>Range</code> objects are registered in
+named highlights and styled with <code>::highlight(kapi-term)</code> and
+<code>::highlight(kapi-check)</code>.</p>
+<p>Nothing is inserted into the DOM. The classic approach wraps matched text in a
+styled <code>&lt;span&gt;</code>. That changes the tree that React manages, which causes layout
+shifts and hydration mismatches, and a re-render silently removes the
+highlights. Custom Highlight paints in the text renderer, <em>beside</em> the DOM.
+React&#x27;s tree is unchanged, so the reviewer sees the application without any
+added instrumentation. Mapping a stand-off range to a <code>Range</code> is direct, because
+both are offsets into the same flat text that the block already contains.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="shipping-a-locale">Shipping a locale<a href="#shipping-a-locale" class="hash-link" aria-label="Direkte lenke til Shipping a locale" title="Direkte lenke til Shipping a locale" translate="no">​</a></h3>
+<p>A separate subpath turns the project&#x27;s ship status into a render model for a
+language picker. The CLI emits a minimal manifest. For each locale it records
+whether the locale is <em>shippable</em> (nothing withholds it, so it is safe to
+offer) and its ship state. The states are <code>established</code> when the locale passes
+its approval gate, <code>established_gate</code> (a person approved the content),
+<code>translated</code> when it passes its ship gate only, <code>withheld</code>, or <code>not_gated</code> when
+no gate matches it. A not-gated locale is offered unless the caller requests
+gated locales only. A locale that ships but is not approved is AI work. It is
+the only case that this layer marks with a badge. Display labels come from each
+locale code&#x27;s endonym through <code>Intl.DisplayNames</code>, so no per-locale label table
+is needed. An explicit label still takes priority, for the codes that <code>Intl</code>
+cannot name. See
+<a class="" href="/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>
+for the meaning of the gates.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direkte lenke til Consequences" title="Direkte lenke til Consequences" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>One block per translatable element.</strong> Inline structure stays inside the
+block. So the content memory keys on whole sentences, and translators see
+sentences with their context. Model and machine-translation quality is
+better for sentences with inline links and emphasis than for the fragments
+that a sub-key scheme produces.</li>
+<li class=""><strong>One emit path.</strong> An inline element with children always becomes a pair,
+whatever its content. There is no special case for &quot;only an icon inside&quot; or
+&quot;only one variable inside&quot;.</li>
+<li class=""><strong>One textual grammar.</strong> The vocabulary consists of named variables, an
+element token and its closing half. The runtime finds out whether a token is
+standalone or paired by looking for a matching close in scope, so no separate
+marker prefix is needed.</li>
+<li class=""><strong>Keys that survive refactors.</strong> Rewording orphans a translation, and
+restructuring does not. This keeps a large React codebase manageable.</li>
+<li class=""><strong>One translatability table.</strong> The JSX transform and the Go readers classify
+the same elements the same way, and a change on either side fails a gate.</li>
+<li class=""><strong>A broken target never ships silently.</strong> A target that lost a placeholder is
+left out and listed. The reader sees the source sentence and not a broken
+one.</li>
+<li class=""><strong>The framework convention covers JSX.</strong> The output uses the same <code>Run[]</code>
+model as the HTML reader, the same paired-code semantics and the same
+projections at boundaries. The visual editor, interchange round-trip, memory
+matching and translation tools work on it with no special cases.</li>
+<li class=""><strong>The reviewer sees the application.</strong> Truncation, wrapping, tone in place,
+and a term that reads wrong next to the button beside it are all visible at
+review time.</li>
+<li class=""><strong>Review is a diff.</strong> The local tier needs no import, export or sync step,
+and no platform dependency.</li>
+<li class=""><strong>Checks and terminology become visual.</strong> The checks that kapi already runs
+become marks on the words they refer to, instead of a list of line numbers.
+Reviewers act on them only in that form.</li>
+<li class=""><strong>The stamp connects the tiers.</strong> The same identifier lets a local overlay
+and a hosted overlay find a block. A platform tier is a different backend
+behind the same client contract, and not a different feature.</li>
+<li class=""><strong>Enable review on purpose.</strong> It puts <code>file:line</code> in the DOM, mounts a writer
+and writes a manifest. Use it for development and preview deploys, and turn
+it off for the production build that end users get.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="related">Related<a href="#related" class="hash-link" aria-label="Direkte lenke til Related" title="Direkte lenke til Related" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/nb/contribute/architecture/foundations/content-model">The content model</a>: run sequences, inline codes, stand-off overlays, projections at boundaries</li>
+<li class=""><a class="" href="/nb/contribute/architecture/foundations/identity">Identity</a>: content-addressed block identity</li>
+<li class=""><a class="" href="/nb/contribute/architecture/engine/format-system">The format system</a>: how an extractor connects to the pipeline, and the readers that share the translatability table</li>
+<li class=""><a class="" href="/nb/contribute/architecture/engine/tool-system">The tool system</a>: the tools that consume extracted blocks</li>
+<li class=""><a class="" href="/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>: the ship and established gates the picker reads</li>
+<li class=""><a class="" href="/nb/contribute/architecture/multilingual/content-packages">Content packages</a>: the interchange files review reads and writes</li>
+<li class=""><a class="" href="/nb/contribute/architecture/surfaces/visual-editor">The visual editor data model</a>: the vocabulary that styles these runs</li>
+<li class=""><a class="" href="/nb/react/introduction">React i18n guide</a>: the user-facing documentation</li>
+<li class=""><a class="" href="/nb/react/in-context-review">In-context review</a>: the review guide</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direkte lenke til Implementation notes" title="Direkte lenke til Implementation notes" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/nb/contribute/implementation/surfaces/i18n-runtime">i18n runtime: review middleware</a>: the dev-server routes in-context review uses</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/i18n-runtime.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/implementation/surfaces/toolbox"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Toolbox utilities: dispatch and batch output</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/implementation/surfaces/i18n-runtime"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">i18n runtime: review middleware</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#build-time-extraction-into-run" class="table-of-contents__link toc-highlight">Build-time extraction into <code>Run[]</code></a></li><li><a href="#the-key-is-the-text" class="table-of-contents__link toc-highlight">Text-based keys</a></li><li><a href="#one-template-builder-two-consumers" class="table-of-contents__link toc-highlight">Shared template builder</a></li><li><a href="#runtime-rendering" class="table-of-contents__link toc-highlight">Runtime rendering</a></li><li><a href="#entry-points" class="table-of-contents__link toc-highlight">Entry points</a></li><li><a href="#lint-keeps-the-source-extractable" class="table-of-contents__link toc-highlight">Lint for extractable source</a></li><li><a href="#head-strings-have-no-dom-node" class="table-of-contents__link toc-highlight">Head strings</a></li></ul></li><li><a href="#review-on-the-running-app" class="table-of-contents__link toc-highlight">Review on the running app</a><ul><li><a href="#stamp-the-dom-at-build-time" class="table-of-contents__link toc-highlight">DOM stamps at build time</a></li><li><a href="#the-dev-server-serves-the-interchange-tree" class="table-of-contents__link toc-highlight">Dev-server review middleware</a></li><li><a href="#a-review-is-a-diff" class="table-of-contents__link toc-highlight">Reviews as diffs</a></li><li><a href="#reading-a-string-inside-the-component-that-ships-it" class="table-of-contents__link toc-highlight">Strings in their components</a></li><li><a href="#content-addressing-makes-review-render-mode-independent" class="table-of-contents__link toc-highlight">Render-mode-independent review</a></li><li><a href="#findings-are-painted-beside-the-dom" class="table-of-contents__link toc-highlight">Findings drawn beside the DOM</a></li><li><a href="#shipping-a-locale" class="table-of-contents__link toc-highlight">Shipping a locale</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/nb/contribute/implementation/surfaces/i18n-runtime">i18n runtime: review middleware</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:47 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

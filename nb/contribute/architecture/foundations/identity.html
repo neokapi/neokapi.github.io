@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="nb" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/architecture/foundations/identity" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Identity | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/nb/contribute/architecture/foundations/identity"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Identity | neokapi"><meta data-rh="true" name="description" content="How the framework follows blocks across moves and edits, checks the revision behind a decision and finds stored overlays."><meta data-rh="true" property="og:description" content="How the framework follows blocks across moves and edits, checks the revision behind a decision and finds stored overlays."><meta data-rh="true" name="keywords" content="entity ID,base62,crypto/rand,block identity,block key,edition revision,content hash,context hash,reconcile,store key,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/nb/contribute/architecture/foundations/identity"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/foundations/identity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/foundations/identity" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/foundations/identity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/foundations/identity" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/foundations/identity" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Identity","item":"https://neokapi.github.io/nb/contribute/architecture/foundations/identity"}]}</script><link rel="stylesheet" href="/nb/assets/css/styles.c417c505.css">
+<script src="/nb/assets/js/runtime~main.9d44c467.js" defer="defer"></script>
+<script src="/nb/assets/js/main.d81bd2bd.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/nb/img/logo.png"><div role="region" aria-label="Gå til hovedinnhold"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Gå til hovedinnhold</a></div><nav aria-label="Hoved" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Vis/skjul navigasjonslinjen" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/nb/"><div class="navbar__logo"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/nb/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/nb/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/nb/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/nb/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/nb/commands">Commands</a></li><li><a class="dropdown__link" href="/nb/formats">Formats</a></li><li><a class="dropdown__link" href="/nb/tools">Tools</a></li><li><a class="dropdown__link" href="/nb/models">AI Models</a></li><li><a class="dropdown__link" href="/nb/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/nb/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/nb/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/nb/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/nb/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/nb/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/nb/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/nb/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/nb/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/nb/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/architecture/foundations/identity" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/architecture/foundations/identity">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/architecture/foundations/identity">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Norsk (bokmål)</a><ul class="dropdown__menu"><li><a href="/contribute/architecture/foundations/identity" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/architecture/foundations/identity" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/architecture/foundations/identity" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/architecture/foundations/identity" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Bytt mellom mørk og lys utseende (nå system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Rull tilbake til toppen" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Dokumenter sidefelt" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/nb/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/foundations/framework-and-modules"><span class="linkLabel_KJ0M">The framework and its modules</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/foundations/content-model"><span class="linkLabel_KJ0M">The content model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/nb/contribute/architecture/foundations/identity"><span class="linkLabel_KJ0M">Identity</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/foundations/wire-schema"><span class="linkLabel_KJ0M">The content-model wire schema</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Søkvei"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Hjemmeside" class="breadcrumbs__link" href="/nb/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Foundations</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Identity</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">På denne siden</button></div><div class="theme-doc-markdown markdown"><header><h1>Identity</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direkte lenke til Summary" title="Direkte lenke til Summary" translate="no">​</a></h2>
+<p>The framework has four identity primitives. Each one serves a different purpose.</p>
+<ul>
+<li class=""><strong>Entity IDs</strong> (<code>core/id</code>) are 8-character base62 strings from <code>crypto/rand</code>.
+Use them for short, opaque handles.</li>
+<li class=""><strong>Block identity</strong> (<code>core/model.BlockIdentity</code>) pairs a content hash of the
+source text with a context hash of the name, type and identifying properties.</li>
+<li class=""><strong>Reconciled identity</strong> (<code>core/reconcile</code>) connects a block to its history.
+The reconciler compares those hashes with a previous read and assigns <code>Block.Key</code>.</li>
+<li class="">An <strong>edition revision</strong> (<code>model.EditionRevision</code>) identifies one edition&#x27;s
+key and runs. A change or decision can record the revision it saw.</li>
+</ul>
+<p>The block store (<code>core/blockstore</code>) uses a separate key to find overlays under
+the source file that produced them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context">Context<a href="#context" class="hash-link" aria-label="Direkte lenke til Context" title="Direkte lenke til Context" translate="no">​</a></h2>
+<p>Suppose two files both start with a unit called <code>tu1</code> that says “Save”. A
+reader can preserve <code>tu1</code> as <code>Block.ID</code> in each file. A memory lookup can reuse
+the text across files. A reviewer still needs to know which button a decision
+belongs to and whether its text or inline codes have changed.</p>
+<table><thead><tr><th>Change to the source</th><th>What changes</th><th>What can stay the same</th></tr></thead><tbody><tr><td>Rename the button, keeping “Save”</td><td>Context hash</td><td>Content hash and source revision</td></tr><tr><td>Change “Save” to “Save draft” in place</td><td>Content hash and source revision</td><td>Context hash and reconciled key</td></tr><tr><td>Change only a link destination in an inline code</td><td>Source revision and record hash</td><td>Both block hashes and reconciled key</td></tr><tr><td>A reader marks the block not translatable</td><td>Record hash</td><td>Both block hashes, source revision and reconciled key</td></tr><tr><td>Give the text another colour, or add a row to its table</td><td>Record hash</td><td>Both block hashes, source revision and reconciled key</td></tr><tr><td>Move the file without changing its contents</td><td>File namespace in the store</td><td>Document and block keys after a rename match</td></tr></tbody></table>
+<p>This separates the question of which block to follow from the question of
+whether a decision about its previous wording still applies.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direkte lenke til Decision" title="Direkte lenke til Decision" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="short-base62-ids">Short base62 IDs<a href="#short-base62-ids" class="hash-link" aria-label="Direkte lenke til Short base62 IDs" title="Direkte lenke til Short base62 IDs" translate="no">​</a></h3>
+<p><code>core/id.New()</code> draws eight URL-safe characters from a base62 alphabet.
+That gives <code>62⁸</code> possible IDs, about 47.6 bits of entropy. The generator uses
+<code>crypto/rand</code> and <a class="" href="/nb/contribute/implementation/foundations/identity-in-code#generating-an-id">rejection sampling</a>
+to give each symbol equal probability. It requires no external dependency
+and keeps no registry of previous values.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="content-addressable-block-identity">Content-addressable block identity<a href="#content-addressable-block-identity" class="hash-link" aria-label="Direkte lenke til Content-addressable block identity" title="Direkte lenke til Content-addressable block identity" translate="no">​</a></h3>
+<p><code>ComputeIdentity</code> derives two signals from a block independently of its reader ID.</p>
+<div class="language-go codeBlockContainer_RAxh theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_b1p4"><pre tabindex="0" class="prism-code language-go codeBlock_wHi8 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_V5XO"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> BlockIdentity </span><span class="token keyword" style="color:#00009f">struct</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ContentHash </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// SHA-256 of the normalized source text</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ContextHash </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// SHA-256 of name, type, and identifying properties</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">func</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">ComputeIdentity</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">b </span><span class="token operator" style="color:#393A34">*</span><span class="token plain">Block</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">*</span><span class="token plain">BlockIdentity</span><br></div></code></pre></div></div>
+<p><code>ComputeContentHash</code> normalizes only by trimming leading and trailing
+whitespace. Case and interior spacing are part of the content. Equal trimmed
+strings share a content hash across sources, even if their contexts differ. This
+normalization is part of the wire contract. Adding case folding or Unicode
+normalization could change stored hashes. A golden test pins the exact output
+for a known input.</p>
+<p><code>ComputeContextHash</code> includes the block&#x27;s name, type, and properties, sorted
+deterministically. A structural change therefore changes the context hash, even
+when the source text is the same. Properties whose key begins with <code>@</code> are
+<strong>advisory</strong> and are excluded. They are derived locators, such as a line number
+or a byte offset. A locator changes whenever anything above it changes. If the
+hash included one, adding a blank line early in the file would mark every later
+block as changed.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-record-hash-what-a-transfer-compares">The record hash<a href="#the-record-hash-what-a-transfer-compares" class="hash-link" aria-label="Direkte lenke til The record hash" title="Direkte lenke til The record hash" translate="no">​</a></h3>
+<p>A third value is derived and not stored beside the pair.
+<code>model.ComputeRecordHash</code> combines both hashes with the revision of the block&#x27;s
+source (<code>model.RunsRevision</code>, which covers the inline codes with their data and
+attributes). For a block that is not translatable it folds one more part; a
+translatable block folds none, so its record hash is the same with or without
+the flag. For a block that stands in a table, has a look of its own or is not
+shown on a page, it folds a short hash of these facts (<code>model.ComputeLayoutHash</code>).
+The rest of the blocks fold none.
+It controls <strong>transfer</strong>: it shows whether the other side already
+has the current state of a block. A revision covers the key it is computed
+under, so both sides of a transfer compute it under the project&#x27;s source
+language (<code>venue.RecordHash</code>).</p>
+<p>For example, if a reader starts recording a new identifying property, the
+context hash changes even when the text stays the same. If the destination
+of an inline link changes, the source revision captures that change even
+when both block hashes stay the same. If a reader starts marking a value as not
+translatable, or a person colours a cell, only the record hash changes. Each of
+these changes makes the record eligible for transfer. A shift in a derived locator alone leaves the record hash intact.</p>
+<p>A field outside these inputs cannot trigger a transfer on its own.
+Readers should reserve the advisory prefix for metadata that can tolerate
+that behavior.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="edition-revisions">Edition revisions<a href="#edition-revisions" class="hash-link" aria-label="Direkte lenke til Edition revisions" title="Direkte lenke til Edition revisions" translate="no">​</a></h3>
+<p>A block stores its content as peer editions (<a class="" href="/nb/contribute/architecture/foundations/content-model">the content model</a>).
+A change or a decision is about one of them. <code>model.EditionRevision(block, key)</code>
+identifies an edition&#x27;s content. Its value is <code>r:</code> followed by the first 16 hex
+digits of a SHA-256. The hash input is the edition key&#x27;s canonical text, a zero
+byte, and the edition&#x27;s runs as canonical JSON (<code>model.RunsRevision</code>,
+<code>model.CanonicalRunsJSON</code>). Every key for the same edition gives the same
+revision. For an edition the block does not have, the value is <code>absent</code>
+(<code>model.AbsentRevision</code>).</p>
+<p>What the revision covers is chosen for its uses:</p>
+<ul>
+<li class=""><strong>Inline codes count.</strong> A changed link target or a removed link changes the
+revision. The content hash, which covers trimmed plain text, stays the same.</li>
+<li class=""><strong>Status and origin are excluded.</strong> A review decision changes them and changes
+no words. So the decision binds to the revision it saw and does not change it.</li>
+<li class=""><strong>Other editions are excluded.</strong> A derived edition stores the revision of its
+source edition separately, as its derivation (<code>Edition.Derived</code>). So a fix to
+the source wording does not block a concurrent save of a translation. When the
+source edition&#x27;s revision changes, the derivation is marked stale
+(<code>Block.DerivationStanding</code>).</li>
+</ul>
+<p>The same edition key and runs give the same revision in a file, on a server
+or in a store. A change set puts the
+revision it read in each operation&#x27;s <code>if_match</code>. The operation applies only
+while the edition still has that revision
+(<a class="" href="/nb/contribute/architecture/engine/the-change-contract#addressing-and-revisions">the change contract</a>).
+A recorded decision pairs two revisions: the edition it approves (<code>Revision</code>) and
+the authoritative edition that edition was made from (<code>Basis</code>). It applies to the
+block only where both revisions still match
+(<a class="" href="/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>).
+Different readers of one document can file its source under different keys. So
+<code>Block.SourceRevisions</code> lists the source&#x27;s revision under each key, and a basis
+computed under any of them matches.</p>
+<p>The revision and the identity pair have different uses. The content hash and the
+context hash identify which block a read is. Sync, the content memory and
+reconciliation match on them. The revision identifies which content of which
+edition a write or a decision was made against.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="two-producers-two-vintages">Producers at different versions<a href="#two-producers-two-vintages" class="hash-link" aria-label="Direkte lenke til Producers at different versions" title="Direkte lenke til Producers at different versions" translate="no">​</a></h3>
+<p>If a newer producer sends a new field to stored content, an <em>older</em> producer
+might remove it again. Not every machine runs the same version. A CI runner
+pinned to an older release, or a laptop that has not upgraded, reads the same
+files with a reader that records less.</p>
+<p>Two mechanisms prevent this. Which one applies depends on whether the data can
+be merged.</p>
+<p><strong>Fields are declared, and a missing field is not a deletion.</strong> A push declares
+the property keys its readers write. The list is computed over every block the
+push read, including blocks it did not send. The receiving side treats the push
+as authoritative for those keys and leaves the other properties of a stored block
+alone. So a note deleted in the source is deleted on the receiving side, and a
+key this producer does not declare is kept. A producer that declares nothing
+adds and updates properties and removes none. No version is involved. A reader
+that starts to record something new needs no coordination.</p>
+<p><strong>Structure is versioned, and a downgrade is rejected.</strong> Segmentation, the run
+model, overlays and block naming cannot be merged in part. So the framework
+defines a <strong>content-model epoch</strong>. The stream records the highest epoch of the
+content it holds, whether a push brought it or the server read the file itself.
+A push from a lower epoch is rejected at init, before it uploads anything.
+<code>kapi push --force</code> overrides the check, because a deliberate downgrade is
+legitimate and an accidental one is not. The epoch changes only when
+produced content gains fidelity that an older kapi cannot reproduce from the same
+file. A new block property never changes it.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="identity-across-revisions">Identity across revisions<a href="#identity-across-revisions" class="hash-link" aria-label="Direkte lenke til Identity across revisions" title="Direkte lenke til Identity across revisions" translate="no">​</a></h3>
+<p>The two hashes show whether content is the same at one point in time. An
+iterative project also needs to know whether a block is the same block as
+before. Neither hash can show that alone, and neither can a name:</p>
+<ul>
+<li class=""><strong>Position.</strong> A reader without a natural key numbers blocks in order
+(<code>para3</code>, <code>line5</code>, <code>tu2</code>). If an earlier block is deleted, every block below
+it gets a new name. A decision recorded for one paragraph then points to
+another, with no warning.</li>
+<li class=""><strong>Content.</strong> A name derived from the text fails in the opposite case. Fixing a
+typo renames the block. The block then looks like a deletion plus an addition,
+and its history is lost. It also makes the context hash repeat the content
+hash. The pair is meant to give two independent signals, and it would then
+give one.</li>
+</ul>
+<p>Each choice only changes how identity fails. So identity is not a naming scheme.
+It is the <strong>result of matching</strong> a read against the previous one, the way
+rename detection works on files. <code>core/reconcile</code> keeps both signals and grades
+the pair.</p>
+<table><thead><tr><th>Content</th><th>Context in this document</th><th>Match</th><th>Key</th></tr></thead><tbody><tr><td>Same</td><td>Same</td><td>Unchanged</td><td>Reuse prior key</td></tr><tr><td>Same</td><td>Different</td><td>Moved or reused</td><td>Reuse prior key</td></tr><tr><td>Different</td><td>Same</td><td>Edited in place</td><td>Reuse prior key</td></tr><tr><td>Different</td><td>Different</td><td>New</td><td>Assign new key</td></tr></tbody></table>
+<p>These grades describe the two signals. Even an unchanged match can have a
+new source revision. Whether the target is stale depends on its recorded basis.</p>
+<p>Each call to <code>reconcile.Blocks</code> claims each prior key at most once. A caller
+can supply the project&#x27;s priors to let a block moved between files keep its
+history. Separate calls start with independent pools. A repeated phrase can
+therefore match the same prior in different documents
+(<a class="" href="/nb/contribute/implementation/foundations/identity-in-code#the-reconciliation-passes">the passes</a>).</p>
+<p><strong>The block&#x27;s own document is searched before the rest of the project.</strong> Short
+strings repeat across a project. A change to the context signal breaks the exact
+match for all of them at once. If the search were project-wide first, each block
+would take the first unmatched prior with the same words, often from another
+document. The translation and review attached to that prior would then move to a
+different file. When the block&#x27;s own document is searched first, the block keeps
+its own key.</p>
+<p><strong>Repeated text keeps its keys in document order.</strong> When a paragraph is added
+above two equal texts, the second one can get the name the first one had. The
+name and the words then match the wrong prior. Equal texts are therefore matched
+first, by their order between the texts that occur once. A caller supplies the
+place of each prior in its document, which a server records with every push and
+every file it reads. When the number of equal texts in one place changes,
+nothing says which one was added or deleted. They keep their keys only when the
+same was decided about all of them. Otherwise each gets a new key, so no decision
+moves to another text. A format that names its blocks by keys of its own needs
+none of this, except for the items of a list.</p>
+<p><strong>Content is graded before context.</strong> This resolves the ambiguous case. Suppose
+a paragraph is deleted and the one below moves into its place. Its words match
+the old lower block, and its position matches the deleted one. Grading content
+first treats this as a move, which is correct. Grading context first would treat
+it as a rewrite, and the neighbour&#x27;s history would go to the next block that
+arrived. An edit in place reaches the context pass if the new words have no available
+content match.</p>
+<p>Blocks that match nothing get a new key, built from both hashes and the
+document&#x27;s path. So a project with no history reconciles to the same keys on a
+second run. Identical blocks in one document get an ordinal. A new key never
+repeats a key that another block of the same read already has.</p>
+<p><strong>Matching uses the scope and new keys use the path.</strong> The path part of
+a new key is <code>reconcile.DocumentKeyFor(path)</code>, the key a producer gives a
+document it reads for the first time. Matching runs in the document&#x27;s resolved
+scope (see below). On a server, the scope is the item&#x27;s own id. Two streams can
+store one file under two item rows, for example a pull request&#x27;s overlay and
+main. A key built from the scope would therefore differ between them. A decision
+made on a new file in the overlay would then point to a block that main never
+stores. The path is the same on every stream and on both sides of a push. So a
+producer and a server, or an overlay and main, build the same key for the same new
+block. Only blocks that match nothing get a new key, so no key that a server
+already stores changes. A file that moves keeps the keys of its blocks. A block
+that is new in the moved file gets a key built from the new path.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vfwQ" id="scope-and-why-documents-have-identity-too">Scope and document identity<a href="#scope-and-why-documents-have-identity-too" class="hash-link" aria-label="Direkte lenke til Scope and document identity" title="Direkte lenke til Scope and document identity" translate="no">​</a></h4>
+<p>Different files can give a paragraph the same name. Matching on context
+alone across the project could attach one paragraph&#x27;s history to the other.
+<code>reconcile.Identify(scope, block)</code> stores the document scope alongside the
+two hashes from <code>model.ComputeIdentity</code>. Context matches require the same
+scope. The content pass can still find a sentence moved to another file.</p>
+<p>The scope is the document&#x27;s resolved key. Resolving documents before blocks
+lets a file keep its scope when it moves.</p>
+<p><code>reconcile.Documents</code> prioritizes path matches.</p>
+<ol>
+<li class="">Same path, same contents.</li>
+<li class="">Same path, changed contents.</li>
+<li class="">New path, recognisable contents.</li>
+</ol>
+<p>Path is graded first because a path does identify a document, and <code>para1</code> does
+not. Two files never share a path. A file that stays in place while its contents
+change is much more common than a rename. For a new path, the best unclaimed
+prior needs a similarity of at least one half (<code>RenameThreshold</code>). The score
+counts shared blocks relative to the larger file. A partial rewrite can
+qualify. Files that share enough boilerplate can also look like a rename.</p>
+<p>None of this affects readers. Their positional names stay as they are, and
+reconciliation uses them as the context signal. Reconciliation runs beside the
+readers, outside them, so readers keep reporting what the file contains.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vfwQ" id="where-the-key-lands">Storing the key<a href="#where-the-key-lands" class="hash-link" aria-label="Direkte lenke til Storing the key" title="Direkte lenke til Storing the key" translate="no">​</a></h4>
+<p><code>host.ResolveIdentity(byPath, priors)</code> runs both gradings for a tree of
+documents. It grades documents first, then each document&#x27;s blocks against the
+whole prior set. It processes paths in a fixed order, so two runs over the same
+tree produce the same keys. The resolved key is written to the block as
+<code>Block.Key</code> (<a class="" href="/nb/contribute/architecture/foundations/content-model">the content model</a>). <code>convergence.BlockKey</code> reads
+it, and falls back to the name when it is empty. The priors come from the
+server&#x27;s own tree (<code>venue.Tree.Priors()</code>), fetched before a push declares its
+contents. They do not come from a local store, so a fresh clone resolves the same
+way as an existing checkout. A block that matches a prior takes that prior&#x27;s key.
+When neither signal finds an available candidate, reconciliation assigns a new key.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vfwQ" id="identity-across-languages">Identity across languages<a href="#identity-across-languages" class="hash-link" aria-label="Direkte lenke til Identity across languages" title="Direkte lenke til Identity across languages" translate="no">​</a></h4>
+<p>The sections above match blocks within one language. Pairing a source file with
+its translation is a different problem, and a structural name cannot solve it.
+Ancestors&#x27; text is a valid input to a name. It makes <code>getting-started/install/p</code>
+readable to a translator who opens the extracted file. But that text is in the
+document&#x27;s own language, so the translation refers to the same paragraph
+<code>kom-i-gang/installer/p</code>. Matching on the name alone reached only the blocks
+above the first heading.</p>
+<p>So each name has a <strong>translation-invariant twin</strong>. It is the same structural
+path, with every segment taken from another block&#x27;s text replaced by that block&#x27;s
+own structural identity. A heading is already addressed by its parent trail and
+its ordinal among siblings. This is so that rewording a heading changes one
+signal and not two. Writing sections the same way gives <code>h/h#2/p</code>, which is the
+same in every language. Readers build it beside the name and store it on the
+block as <code>model.StructureAnnotation.Address</code> (<code>convergence.BlockAddress</code>). Only
+formats whose names include ancestor text build one. A key path, an element path
+or a catalog id is already invariant, so those formats build none.</p>
+<p>The address is used only to pair blocks across languages. Everything keyed by
+the name stays on the name: the context hash and the XLIFF <code>name</code>
+attribute. The file-scan pairing (<code>host.OverlayTargets</code>) therefore matches on the
+name first, then on the address. As a last resort, for formats with no address,
+it falls back to document position, guarded by a check that both files have the
+same block count.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-store-key">The store key<a href="#the-store-key" class="hash-link" aria-label="Direkte lenke til The store key" title="Direkte lenke til The store key" translate="no">​</a></h3>
+<p>Reconciled identity determines which block is which. The block-addressed store
+(<code>core/blockstore</code>) also needs one string that keys a block and its overlays
+within a project. That string must stay stable across re-reads.</p>
+<p><code>blockstore.StoreKey</code> combines the source path with the reader&#x27;s <code>Block.ID</code>.
+The two <code>tu1</code> units in the example have different store keys because they come
+from different files. If a reader supplies no ID, the source text takes its
+place. Two such blocks with identical text in one file share a store key even
+if reconciliation gave them distinct keys. Editing the text can change that
+fallback key
+(<a class="" href="/nb/contribute/implementation/foundations/identity-in-code#seeding-the-store-key">how the key is seeded</a>).</p>
+<p>Both ends of a split run must spell the path the same way. <code>blockstore.ProjectRel</code>
+exists for this reason. It returns the file&#x27;s path relative to the project root,
+in exactly the spelling the store&#x27;s keys use. It returns an error when it cannot,
+and does not fall back to another spelling. A run that cannot spell its file&#x27;s
+path the same way merge does has nowhere to put its work. If the two sides
+disagree, there is no error. Merge finds no translation for any block, treats
+that as pending work, and writes source text into every target file with a zero
+exit code.</p>
+<p>A <code>Store</code> opens <code>Session</code> transactions. Tools can write <code>Overlay</code> layers
+for targets, annotations and skeletons keyed by <code>(kind, blockHash)</code>. See
+<a class="" href="/nb/contribute/architecture/context/project-model">the project model</a> and
+<a class="" href="/nb/contribute/architecture/context/context-store-and-graph">the context store and graph</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="operation-ids-and-content-addresses">Operation ids and content addresses<a href="#operation-ids-and-content-addresses" class="hash-link" aria-label="Direkte lenke til Operation ids and content addresses" title="Direkte lenke til Operation ids and content addresses" translate="no">​</a></h3>
+<p>Every change to a project&#x27;s context is an operation in the workspace&#x27;s log
+(<a class="" href="/nb/contribute/architecture/context/context-operations#operation-ids">Context operations</a>). An
+operation has two identities.</p>
+<ul>
+<li class="">Its <strong>id</strong> is time-ordered with a random suffix (<code>workspace.NewOpID</code>). Logs
+from two machines therefore merge by union and sort into one order. A person
+can type its first characters to refer to it, as with a commit.</li>
+<li class="">Its optional <strong>content address</strong> identifies its content. If a log already
+contains an operation with the same address, the two are the same operation.</li>
+</ul>
+<p>A decision&#x27;s operation (<code>decision.record</code>) contains the ledger entry&#x27;s own
+content address (<a class="" href="/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>),
+scoped by project. Large payloads that operations refer to are blobs, addressed
+by the SHA-256 of their bytes.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direkte lenke til Consequences" title="Direkte lenke til Consequences" translate="no">​</a></h2>
+<ul>
+<li class="">Paths and command output stay short and readable (<code>aB3xK9mL</code> in place of a
+36-character canonical UUID).</li>
+<li class="">ID generation needs no external dependency (<code>crypto/rand</code> is the only
+requirement), and rejection sampling keeps the distribution uniform.</li>
+<li class="">Callers that require uniqueness must account for possible random collisions.</li>
+<li class="">Repeated text can share a content hash across sources. Matching also considers
+the block&#x27;s context and the set of priors available.</li>
+<li class="">A paragraph edited in place can keep its history. A change in revision still
+matters to a decision made against the earlier wording.</li>
+<li class="">The store separates file-local IDs by path. Readers need distinct IDs to
+address repeated identical text separately within a file.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="see-also">See also<a href="#see-also" class="hash-link" aria-label="Direkte lenke til See also" title="Direkte lenke til See also" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/nb/contribute/architecture/foundations/framework-and-modules">The framework and its modules</a></li>
+<li class=""><a class="" href="/nb/contribute/architecture/foundations/content-model">The content model</a>: where <code>BlockIdentity</code> sits on a Block</li>
+<li class=""><a class="" href="/nb/contribute/architecture/engine/format-system">The format system</a>: where reader-assigned IDs come from</li>
+<li class=""><a class="" href="/nb/contribute/architecture/context/project-model">The project model</a>: the store the keys address</li>
+<li class=""><a class="" href="/nb/contribute/architecture/context/context-store-and-graph">The context store and graph</a>: the durable content key in the graph</li>
+<li class=""><a class="" href="/nb/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>: what is recorded against a reconciled block</li>
+<li class=""><a class="" href="/nb/contribute/architecture/engine/the-change-contract">The change contract</a>: how a change records the revision it read</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direkte lenke til Implementation notes" title="Direkte lenke til Implementation notes" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/nb/contribute/implementation/foundations/identity-in-code">Identity in code (core/id, core/reconcile, core/blockstore)</a>: ID generation, the reconciliation passes and the store key seed</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/foundations/identity.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/implementation/foundations/content-model-in-go"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">The content model in core/model</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/implementation/foundations/identity-in-code"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Identity in code</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#short-base62-ids" class="table-of-contents__link toc-highlight">Short base62 IDs</a></li><li><a href="#content-addressable-block-identity" class="table-of-contents__link toc-highlight">Content-addressable block identity</a></li><li><a href="#the-record-hash-what-a-transfer-compares" class="table-of-contents__link toc-highlight">The record hash</a></li><li><a href="#edition-revisions" class="table-of-contents__link toc-highlight">Edition revisions</a></li><li><a href="#two-producers-two-vintages" class="table-of-contents__link toc-highlight">Producers at different versions</a></li><li><a href="#identity-across-revisions" class="table-of-contents__link toc-highlight">Identity across revisions</a></li><li><a href="#the-store-key" class="table-of-contents__link toc-highlight">The store key</a></li><li><a href="#operation-ids-and-content-addresses" class="table-of-contents__link toc-highlight">Operation ids and content addresses</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/nb/contribute/implementation/foundations/identity-in-code">Identity in code</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:47 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

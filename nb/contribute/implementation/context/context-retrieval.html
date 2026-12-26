@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="nb" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/implementation/context/context-retrieval" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Context retrieval | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/nb/contribute/implementation/context/context-retrieval"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context retrieval | neokapi"><meta data-rh="true" name="description" content="The contents of the by-location writing brief and when it includes notes, how the rules files are resolved, rendered, capped and refreshed, how coverage, suggestions and provenance are computed, and which tools each MCP tool set serves."><meta data-rh="true" property="og:description" content="The contents of the by-location writing brief and when it includes notes, how the rules files are resolved, rendered, capped and refreshed, how coverage, suggestions and provenance are computed, and which tools each MCP tool set serves."><meta data-rh="true" name="keywords" content="context retrieval,writing brief,rules files,AGENTS.md,CLAUDE.md,coverage,suggestions,provenance,MCP tool sets,implementation note,neokapi"><link data-rh="true" rel="icon" href="/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/nb/contribute/implementation/context/context-retrieval"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/context/context-retrieval" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/implementation/context/context-retrieval" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/implementation/context/context-retrieval" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/implementation/context/context-retrieval" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/context/context-retrieval" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Context retrieval","item":"https://neokapi.github.io/nb/contribute/architecture/context/retrieval"},{"@type":"ListItem","position":2,"name":"Context retrieval","item":"https://neokapi.github.io/nb/contribute/implementation/context/context-retrieval"}]}</script><link rel="stylesheet" href="/nb/assets/css/styles.c417c505.css">
+<script src="/nb/assets/js/runtime~main.9d44c467.js" defer="defer"></script>
+<script src="/nb/assets/js/main.d81bd2bd.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/nb/img/logo.png"><div role="region" aria-label="Gå til hovedinnhold"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Gå til hovedinnhold</a></div><nav aria-label="Hoved" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Vis/skjul navigasjonslinjen" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/nb/"><div class="navbar__logo"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/nb/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/nb/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/nb/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/nb/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/nb/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/nb/commands">Commands</a></li><li><a class="dropdown__link" href="/nb/formats">Formats</a></li><li><a class="dropdown__link" href="/nb/tools">Tools</a></li><li><a class="dropdown__link" href="/nb/models">AI Models</a></li><li><a class="dropdown__link" href="/nb/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/nb/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/nb/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/nb/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/nb/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/nb/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/nb/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/nb/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/nb/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/nb/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/nb/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/implementation/context/context-retrieval" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/implementation/context/context-retrieval">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/implementation/context/context-retrieval">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Norsk (bokmål)</a><ul class="dropdown__menu"><li><a href="/contribute/implementation/context/context-retrieval" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/implementation/context/context-retrieval" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/implementation/context/context-retrieval" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/implementation/context/context-retrieval" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Bytt mellom mørk og lys utseende (nå system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Rull tilbake til toppen" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Dokumenter sidefelt" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/nb/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/project-model"><span class="linkLabel_KJ0M">The project model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/coordinates-and-governance"><span class="linkLabel_KJ0M">Coordinates and governance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/context-store-and-graph"><span class="linkLabel_KJ0M">The context store and graph</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/block-state-and-decisions"><span class="linkLabel_KJ0M">Block state and the decision record</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/freshness"><span class="linkLabel_KJ0M">Freshness and the composite ref</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/nb/contribute/architecture/context/retrieval"><span class="linkLabel_KJ0M">Context retrieval</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/voice-profiles"><span class="linkLabel_KJ0M">Voice profiles</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/terms"><span class="linkLabel_KJ0M">Terms</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/content-memory"><span class="linkLabel_KJ0M">Content memory</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/redaction"><span class="linkLabel_KJ0M">Redaction and clearance</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/context-operations"><span class="linkLabel_KJ0M">Context operations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/places"><span class="linkLabel_KJ0M">Places</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/nb/contribute/architecture/context/surface-profiles"><span class="linkLabel_KJ0M">Surface profiles</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/nb/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/nb/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Søkvei"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Hjemmeside" class="breadcrumbs__link" href="/nb/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Context</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/nb/contribute/architecture/context/retrieval"><span>Context retrieval</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Context retrieval</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">På denne siden</button></div><div class="theme-doc-markdown markdown"><header><h1>Context retrieval</h1></header>
+<p>Implements <a class="" href="/nb/contribute/architecture/context/retrieval">Context retrieval</a>.</p>
+<p>The AD describes the primitives, their parity and their scope. This note
+describes the contents of each response.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-writing-brief">The writing brief<a href="#the-writing-brief" class="hash-link" aria-label="Direkte lenke til The writing brief" title="Direkte lenke til The writing brief" translate="no">​</a></h2>
+<p>The Markdown response provides a writing brief:</p>
+<ul>
+<li class="">the <strong>voice</strong> in a sentence or two: its name, its description, and the tone
+and style fields the profile sets, with no line for a field it leaves unset.
+Then its patterns, comment limits, examples and shared constraints
+(<code>profile.RenderVoiceBrief</code>);</li>
+<li class="">one list, <strong>Say this, not that</strong>. It merges the terms that apply at the
+point, the rules established and widened to the workspace, and the terms of a
+starter pack bound as the voice at render time. The list is keyed by the
+wording to use. A rule stored in two places is one line that lists where it
+is stored (<code>from</code>) (<code>host/contextrules.go</code>). Storage keeps the three sources
+separate;</li>
+<li class=""><strong>Keep as it is</strong>: every rule in the same terms store that applies at another
+place of the project (a collection item&#x27;s files) and not at this point. Each
+line gives the wording that stays correct here, and the places where the rule
+applies (<code>host/contextelsewhere.go</code>). For example, a rename kept for <code>help/</code>
+gives the response for <code>api/workspaces.md</code> the line <code>&quot;Workspace&quot; is correct here; do not rename it to &quot;Space&quot;. That rename holds only in help/.</code> An agent reads silence at an
+out-of-scope point as permission, and an agent told to rename everywhere
+renames there too. The listed wording is only the rule&#x27;s old wording. The new
+name&#x27;s own spelling variants (<code>Space-Admin</code> for <code>Space Admin</code>) are wrong
+everywhere and never listed. <code>kapi check</code> applies the same line: the new
+wording in a file where the old one is correct is a <code>terms.vocabulary</code>
+finding there, which fails unless the concept is advisory
+(<code>checkTerms.keepAt</code>);</li>
+<li class=""><strong>Established notes</strong>: the prose notes that a person kept and that apply at
+the point, with the same scope and window matching as a suggested note. A note
+states no rule, so no store contains it. The response takes it from the
+operation log (<a class="" href="/nb/contribute/architecture/context/context-operations#keeping-writes-through-the-existing-appliers">Context operations</a>),
+and the rules files list it (<a href="#rules-files" class="">below</a>);</li>
+<li class="">the suggestions under <strong>Suggested, not yet established</strong>, except those the
+list already states;</li>
+<li class="">a closing line that points to <code>context_note</code> (and <code>kapi context note</code>), for
+recording what the reader observes while working.</li>
+</ul>
+<p>Notes appear in the prose only when a person or an agent must act before
+relying on the response. The cases are: a checkout whose context nobody has
+imported into the store; a voice or terms binding that failed to load; a
+governance change since the last read; or a location claimed by a profile,
+where only the listed rules apply and a rule stored elsewhere does not apply.
+The JSON contains them as <code>attention</code>. Everything else, the point, the binding field, the
+scope, the provenance and every other note, is in the JSON and in <code>--explain</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="rules-files">Rules files<a href="#rules-files" class="hash-link" aria-label="Direkte lenke til Rules files" title="Direkte lenke til Rules files" translate="no">​</a></h2>
+<p>kapi also writes the response to files that an agent reads without asking
+(<code>host/rulesfiles.go</code>). kapi resolves the response at the project&#x27;s default
+point and at every place a collection item reads (one response per distinct
+point), and writes these files:</p>
+<ul>
+<li class="">
+<p>the <strong>root</strong> file, <code>.kapi/rules.md</code>. It contains the voice brief, the rules
+that apply at the default point, the <strong>Notes a person kept</strong> that apply
+there, one line for each folder with its own rules that points to that
+folder&#x27;s file, the <code>kapi check</code> line, and the <code>kapi context note</code> line for a
+name or word the file does not list;</p>
+</li>
+<li class="">
+<p>a <strong>folder&#x27;s</strong> file, <code>.claude/rules/kapi-&lt;slug&gt;.md</code>, for each folder whose
+response differs from the root&#x27;s. It starts with a <code>paths:</code> frontmatter list
+that contains one glob, <code>&lt;folder&gt;/**</code>. This glob makes Claude Code load the
+file when it reads a file in the folder, and not elsewhere. The slug is the
+folder&#x27;s path in lower case, with every run of other characters replaced by
+one hyphen. Folders whose slugs collide get a suffix from a hash of the path.
+The file contains:</p>
+<ul>
+<li class="">the rules the root file does not state;</li>
+<li class="">its voice, when it differs from the root&#x27;s;</li>
+<li class="">the <strong>Keep as it is</strong> lines (a root rule that does not apply there, and
+every rule stored elsewhere);</li>
+<li class="">the notes a person kept that apply there and are absent from the root&#x27;s
+file;</li>
+<li class="">the root&#x27;s notes that do not apply there;</li>
+<li class="">the <code>kapi check</code> line.</li>
+</ul>
+<p>A folder with files at several points gets a heading per pattern. A rule that
+applies at any of those points is written under its pattern, and never also
+listed under <strong>Keep as it is</strong> under another pattern. The folder&#x27;s file has
+one entry for each wording. A folder whose file would repeat the file of the
+nearest folder above it with its own rules gets no file, because the folder
+above scopes its file to every folder below it.</p>
+</li>
+</ul>
+<p>The files contain the rules that an agent writing the source can break: rules
+in the project&#x27;s source languages that give a wording to avoid, a capitalised
+name, or a name to leave untranslated. A target language&#x27;s rules are left out,
+because kapi&#x27;s loop writes that language. A term that only identifies a concept
+is also left out. A pattern&#x27;s examples are whole words. A pattern over the
+endings of one word (<code>glossar(y|ies)</code>) shows no examples. Stored em dashes are
+written as a colon or a comma.</p>
+<p>The prose notes come from the response&#x27;s <strong>Established notes</strong>: the notes a
+person kept whose scope and window cover the point, resolved for the same point
+as the rules beside them. A note whose evidence is in one campaign&#x27;s pages is
+written into that campaign folder&#x27;s file. A note scoped to the project&#x27;s default
+point is written into the root&#x27;s file. Each note is one line under <strong>Notes a
+person kept</strong>, with its text as recorded. A folder&#x27;s file also lists any root
+note whose scope excludes the folder, under <strong>The project&#x27;s notes that do not
+hold for these files</strong>, in the same way that <strong>Keep as it is</strong> lists a root
+rule. Notes with identical text are written as one line.</p>
+<p>An instruction file is a privileged surface, because every agent in the tree
+loads it and acts on it. Only content that applies is written there: the terms
+store, the rules a person established or widened, the notes a person kept, and
+the voice. A note that an agent recorded stays a suggestion until a person
+keeps it. <code>kapi context &lt;path&gt;</code> and review list it. Stored text (a term, a note,
+the voice brief) is written as plain lines. Comment delimiters, code fences and
+a leading heading marker are removed, and each line has a length cap. A stored
+value therefore cannot open a comment or read as a separate instruction.</p>
+<p>Each list has a cap, with the rules that exclude a wording listed first. A line
+gives the command that lists the rest, so a file stays short enough to load in
+every session. Notes are listed newest first, by operation id. Operation ids are
+time-ordered and identical on every machine that has the log. Past the cap, the
+older notes are omitted and counted on a line that points to
+<code>kapi context &lt;path&gt;</code>, which lists them all. The output is a pure function of
+the context and <code>kapi.yaml</code>, ordered by folder, rule and note. A refresh with no
+change to either therefore writes identical bytes.</p>
+<p>kapi owns these files as a whole (<code>core/agentrules</code>), and each file contains the
+mark <code>&lt;!-- kapi:owned ... --&gt;</code>. When a folder has no rules of its own any more,
+its file is deleted. A file in <code>.claude/rules/</code> without the mark belongs to a
+person and is left unchanged. A person&#x27;s <code>AGENTS.md</code> and <code>CLAUDE.md</code> at the root
+load the root file with one import line, <code>@.kapi/rules.md</code>. Claude Code and
+other agents expand it relative to the file that contains it. A <code>CLAUDE.md</code> that
+imports <code>@AGENTS.md</code>, or is the same file, gets no line of its own. The rules
+files are never content (<code>core/ignore</code> ignores <code>.kapi</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>
+and <code>.claude/rules/kapi-*.md</code>), so a collection that globs <code>**/*.md</code> does not
+read them.</p>
+<p>Two kinds of write change these files. Only one of them edits a file a person
+wrote:</p>
+<ul>
+<li class=""><strong>Setting up</strong> writes kapi&#x27;s files and adds the import line to the root&#x27;s
+<code>AGENTS.md</code> and <code>CLAUDE.md</code>, creating them when they do not exist. It also
+removes the delimited section (<code>&lt;!-- kapi:rules --&gt;</code> to
+<code>&lt;!-- /kapi:rules --&gt;</code>, or an older <code>&lt;!-- kapi:voice --&gt;</code> pointer) that
+earlier versions wrote inside <code>AGENTS.md</code> and <code>CLAUDE.md</code> files. A file that
+contained only that section is deleted. <code>kapi init</code>, <code>kapi connect</code>,
+<code>kapi context sync --files-only</code> and Kapi Desktop&#x27;s Connect and <strong>Write
+them now</strong> run setup, each started by a person.</li>
+<li class=""><strong>Refreshing</strong> writes kapi&#x27;s files and nothing else. A project with a
+<code>.kapi/rules.md</code>, or with a root file that still contains the old section, is
+refreshed whenever the rules in force change. A context call refreshes when it
+ends if it writes a rule into a store, removes one, or keeps or drops a note
+(a keep, a drop, a choice, a widening, a reset, settling). A review round
+refreshes once at its end. <code>kapi context sync</code>, <code>kapi up</code> and a <code>kapi pull</code>
+that read the context refresh after they run. <code>kapi store import</code> refreshes when it read a source or bound a
+voice. An import that read nothing leaves the files unchanged. Kapi Desktop&#x27;s
+decisions go through the same host calls, and saving a voice there also
+refreshes. A refresh that finds the old section reports the files that
+contain it and the command that moves it. A project with neither file was set
+up without rules files, and no refresh creates them.</li>
+<li class="">A checkout that has not read the project&#x27;s context is not refreshed. Its
+stores contain no concept, voice profile or recorded decision, and its log
+contains no context operation, as in a fresh clone before
+<code>kapi context sync</code>. Content memory does not count, because it states no rule
+and <code>kapi up</code> fills it from the committed translations alone. The response
+for such a checkout would contain none of the rules in the committed files, so
+a refresh there would delete every folder&#x27;s file (<code>App.holdsProjectContext</code>).</li>
+<li class="">A folder&#x27;s file that no folder requires any more is deleted only when the
+checkout&#x27;s context is known to be complete (<code>App.contextComplete</code>). That is
+the case when the project keeps its context on this machine, or when the last
+sync reached the backend without an error and left nothing to pull. Otherwise
+the file stays, and the result marks it as possibly stale (<code>maybe_stale</code>),
+with a warning to run <code>kapi context sync</code>.</li>
+</ul>
+<p>The split keeps an unattended run, such as a nightly <code>kapi context sync</code> in
+CI, inside the files kapi owns. The run can be checked by path, and a
+hand-written file changes only when a person asks.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="coverage-and-suggestions">Coverage and suggestions<a href="#coverage-and-suggestions" class="hash-link" aria-label="Direkte lenke til Coverage and suggestions" title="Direkte lenke til Coverage and suggestions" translate="no">​</a></h2>
+<p>Every response includes a <code>coverage</code> grade based on the kinds of context
+available for that query:</p>
+<table><thead><tr><th>Primitive</th><th>What is counted</th></tr></thead><tbody><tr><td>By location</td><td>applicable voice profile, terms, and established or workspace-wide rules</td></tr><tr><td>By content</td><td>matching terms and approved wording from earlier work</td></tr></tbody></table>
+<p>Two or more kinds produce <code>covered</code>, one produces <code>thin</code>, and none produces
+<code>empty</code>. The grade describes the response and not the whole project.
+Unreviewed suggestions raise <code>empty</code> to <code>thin</code> but cannot produce <code>covered</code>.</p>
+<p>Suggestions appear in a separate <code>suggestions</code> list, apart from established
+context. Each entry includes its status, rule or note, actor, session, evidence
+and operation id. Contested entries also list the conflicting operations in
+<code>contested_by</code>. A term suggestion includes its <code>standing</code>: the evidence for and
+against it as plain counts (sessions that recorded it, corrections toward it,
+uses in content, merges that included it). The Markdown line ends with the same
+counts: <code>seen in 3 sessions · merged in #412</code>. Standing is never reduced to a
+score. Markdown renders these entries under <strong>Suggested, not yet established</strong>.</p>
+<p>By-location queries resolve suggestions through <code>App.ContextRulesAt</code>, the same
+function that checks use. By-content queries match the query against term forms,
+replacements and note text. Agents can use earlier observations as context.
+Only a signal from a person establishes them as rules
+(<a class="" href="/nb/contribute/architecture/context/context-operations">Context operations</a>).</p>
+<p>Thin and empty by-location responses explain the available coverage and ask for
+observations about project names, spelling and writing style. If suggestions
+are pending, the note reports their count and review status. By-content
+responses include this note only when the result is empty.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="provenance">Provenance<a href="#provenance" class="hash-link" aria-label="Direkte lenke til Provenance" title="Direkte lenke til Provenance" translate="no">​</a></h2>
+<p>Every response includes <code>provenance</code>: the project identity, workspace operation
+log revision and projection freshness. These fields appear in JSON and in the
+CLI&#x27;s <code>--explain</code> output.</p>
+<p>The identity distinguishes projects. The revision identifies the workspace
+state used for the response. Reopening a project records a new operation only
+if its registration changed, so the revision stays the same for unchanged
+context.</p>
+<p>Projection freshness is checked against extraction stamps using file metadata,
+with a hash comparison when the metadata changes. It requires no directory
+walk. A stale projection means term usage counts may describe an earlier
+version of the content files.</p>
+<p>Provenance describes the current read. The separate freshness notice
+(<a class="" href="/nb/contribute/architecture/context/freshness">Freshness and the composite ref</a>)
+reports changes since the previous read by that process. Neither check updates
+the underlying content.</p>
+<p>Before the first extraction, the projection is reported as stale and term usage
+counts are empty. Voice and terminology guidance remain available.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="tool-sets">Tool sets<a href="#tool-sets" class="hash-link" aria-label="Direkte lenke til Tool sets" title="Direkte lenke til Tool sets" translate="no">​</a></h2>
+<p>MCP serves <strong>tool sets</strong> (<a class="" href="/nb/contribute/architecture/surfaces/agent-surfaces">Agent surfaces: MCP and skills</a>).
+The writing set is the default. It contains the two retrieval primitives with
+<code>context_read</code>, the tool form of the by-location resource. It also contains the
+context write tools and the session read (<code>context_note</code>,
+<code>context_session_summary</code>,
+<a class="" href="/nb/contribute/architecture/context/context-operations">Context operations</a>),
+<code>check_file</code>, and the edit contract (<code>read_blocks</code>, <code>apply_edits</code>,
+<code>describe_format</code>). The content, translation and review sets contain the rest of
+the porcelain, with three registry tools that have no porcelain equivalent
+(<code>translate</code>, <code>term-check</code>, <code>redact</code>). <code>kapi mcp --all-tools</code> adds the full
+generated surface for debugging and power use.</p>
+<p><strong>That flag does not include the tools that execute arbitrary commands and
+scripts.</strong> <em>Show me every tool</em> and <em>let a caller run anything</em> are different
+classes of decision. If they were bundled, enabling the first would silently
+grant the second (<a class="" href="/nb/contribute/architecture/engine/execution-trust">Execution trust</a>).
+These tools are not exposed over MCP at all. <code>kapi exec</code> still runs them.</p>
+<p>Cutting MCP exposure removes nothing from the CLI: <code>kapi exec &lt;tool&gt;</code> runs every
+registry tool regardless.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="code-map">Code map<a href="#code-map" class="hash-link" aria-label="Direkte lenke til Code map" title="Direkte lenke til Code map" translate="no">​</a></h2>
+<p>This table lists where the parts of <a class="" href="/nb/contribute/architecture/context/retrieval">Context retrieval</a>
+are in the code:</p>
+<table><thead><tr><th>Concept</th><th>Code</th></tr></thead><tbody><tr><td>The by-location resolution</td><td><code>KapiProject.ResolveGovernanceFor</code>, which returns the result of <code>KapiProject.TraceGovernance</code></td></tr><tr><td>Writing the rules files</td><td><code>host/rulesfiles.go</code>; the owned block and its <code>kapi:owned</code> marker are in <code>core/agentrules</code></td></tr><tr><td>Keeping a registry tool from shadowing the primitives</td><td><code>host/mcp_tools_curation_test.go</code></td></tr><tr><td>The scope of a response</td><td><code>host.ContextScope</code></td></tr><tr><td>Suggestions at a point</td><td><code>App.ContextRulesAt</code>, the function checks use</td></tr><tr><td>The atlas</td><td><code>host.App.ContextAtlas</code></td></tr><tr><td>The navigation questions</td><td><code>core/contextnav</code>; a checkout assembles its sources in <code>host.App.ContextNavSources</code></td></tr><tr><td>Voice, term rules and fingerprint on a server</td><td><code>core/governing</code></td></tr><tr><td>Impact over a <code>kapi.yaml</code></td><td><code>contextnav.RecipeImpact</code></td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/context-retrieval.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/implementation/context/context-atlas"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Context atlas</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/architecture/context/voice-profiles"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Voice profiles</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-writing-brief" class="table-of-contents__link toc-highlight">The writing brief</a></li><li><a href="#rules-files" class="table-of-contents__link toc-highlight">Rules files</a></li><li><a href="#coverage-and-suggestions" class="table-of-contents__link toc-highlight">Coverage and suggestions</a></li><li><a href="#provenance" class="table-of-contents__link toc-highlight">Provenance</a></li><li><a href="#tool-sets" class="table-of-contents__link toc-highlight">Tool sets</a></li><li><a href="#code-map" class="table-of-contents__link toc-highlight">Code map</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/nb/contribute/architecture/context/retrieval">Context retrieval</a></li></ul><p>Implementation notes</p><ul><li><a href="/nb/contribute/implementation/context/context-atlas">Context atlas</a></li><li aria-current="page">Context retrieval</li><li><a href="/nb/contribute/implementation/context/context-graph">Context graph</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:47 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

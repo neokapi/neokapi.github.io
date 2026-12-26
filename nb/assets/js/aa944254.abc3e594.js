@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkneokapi_docs=globalThis.webpackChunkneokapi_docs||[]).push([[48923],{8558(s){s.exports=JSON.parse('{"labId":"segmentation"}')}}]);

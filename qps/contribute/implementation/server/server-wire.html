@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/implementation/server/server-wire" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/qps/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/qps/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/qps/contribute/implementation/server/server-wire"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qps"><meta data-rh="true" name="docsearch:language" content="qps"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé | neokapi"><meta data-rh="true" name="description" content="Îḿṕĺéḿéñťàťîöñ ñöťé öñ ťĥé ĤŤŤṔ ŵîŕé ḃéťŵééñ ḱàṕî&#x27;š šéŕṽéŕ ćĺîéñť (ĥöšť/ṽéñüé/ćĺîéñť, ĥöšť/ṽéñüé/àüťĥ) àñḋ à šéŕṽéŕ: ŕöüťé ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ, šîĝñ-îñ, ṕŕöĵéćťš àñḋ ŵöŕḱšṕàćéš, ťĥé ṕüšĥ àñḋ ṕüĺĺ ŕöüťéš àñḋ ťĥéîŕ ḃöḋîéš, šťŕéàḿš, ŕüñš öḟ ťĥé üṕḋàťé ĺööṕ, ćöñťéẋť öḃĵéćťš, ťĥé ŕéàḋ ṽîéŵš, éŕŕöŕ ḃöḋîéš, àñḋ ťĥé ḟàĺĺḃàćḱš ḱàṕî üšéš ŵîťĥ àñ öĺḋéŕ šéŕṽéŕ."><meta data-rh="true" property="og:description" content="Îḿṕĺéḿéñťàťîöñ ñöťé öñ ťĥé ĤŤŤṔ ŵîŕé ḃéťŵééñ ḱàṕî&#x27;š šéŕṽéŕ ćĺîéñť (ĥöšť/ṽéñüé/ćĺîéñť, ĥöšť/ṽéñüé/àüťĥ) àñḋ à šéŕṽéŕ: ŕöüťé ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ, šîĝñ-îñ, ṕŕöĵéćťš àñḋ ŵöŕḱšṕàćéš, ťĥé ṕüšĥ àñḋ ṕüĺĺ ŕöüťéš àñḋ ťĥéîŕ ḃöḋîéš, šťŕéàḿš, ŕüñš öḟ ťĥé üṕḋàťé ĺööṕ, ćöñťéẋť öḃĵéćťš, ťĥé ŕéàḋ ṽîéŵš, éŕŕöŕ ḃöḋîéš, àñḋ ťĥé ḟàĺĺḃàćḱš ḱàṕî üšéš ŵîťĥ àñ öĺḋéŕ šéŕṽéŕ."><meta data-rh="true" name="keywords" content="server protocol,wire,REST,host/venue/client,push init,push commit,upload grant,tree,ref,pull,streams,tags,update loop,runs,SSE,context objects,error envelope,implementation note"><link data-rh="true" rel="icon" href="/qps/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/qps/contribute/implementation/server/server-wire"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/implementation/server/server-wire" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Šéŕṽéŕ ṕŕöťöćöĺ","item":"https://neokapi.github.io/qps/contribute/architecture/server/server-protocol"},{"@type":"ListItem","position":2,"name":"Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé","item":"https://neokapi.github.io/qps/contribute/implementation/server/server-wire"}]}</script><link rel="stylesheet" href="/qps/assets/css/styles.abf93a0e.css">
+<script src="/qps/assets/js/runtime~main.99e74e29.js" defer="defer"></script>
+<script src="/qps/assets/js/main.d79ec308.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/qps/img/logo.png"><div role="region" aria-label="Šḱîṕ ťö ḿàîñ ćöñťéñť"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Šḱîṕ ťö ḿàîñ ćöñťéñť</a></div><nav aria-label="Ḿàîñ" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Ťöĝĝĺé ñàṽîĝàťîöñ ḃàŕ" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/qps/"><div class="navbar__logo"><img src="/qps/img/logo.png" alt="ñéöḱàṕî" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/qps/img/logo.png" alt="ñéöḱàṕî" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">ñéöḱàṕî</b></a><a class="navbar__item navbar__link" href="/qps/kapi/overview">Ḱàṕî</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ĺéàŕñ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/learn">Ĺéàŕñ ḱàṕî</a></li><li><a class="dropdown__link" href="/qps/learn/northsea-project">Šťàŕť ĥéŕé: ýöüŕ ŵŕîťîñĝ</a></li><li><a class="dropdown__link" href="/qps/learn/compass-axis">Àḋḋ ĺàñĝüàĝéš</a></li><li><a class="dropdown__link" href="/qps/learn/mart-formats">Ťĥé ćöñťéñť éñĝîñé</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ŕéḟéŕéñćé</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/reference">Ŕéḟéŕéñćé Öṽéŕṽîéŵ</a></li><li><a class="dropdown__link" href="/qps/commands">Ćöḿḿàñḋš</a></li><li><a class="dropdown__link" href="/qps/formats">Ḟöŕḿàťš</a></li><li><a class="dropdown__link" href="/qps/tools">Ťööĺš</a></li><li><a class="dropdown__link" href="/qps/models">ÀÎ Ḿöḋéĺš</a></li><li><a class="dropdown__link" href="/qps/reference/project-manifest">Ṕŕöĵéćť ḿàñîḟéšť</a></li><li><a class="dropdown__link" href="/qps/reference/serialization/overview">ḱàṕî šéŕîàĺîžàťîöñ ḟöŕḿàťš</a></li><li><a class="dropdown__link" href="/qps/reference/mcp">ḾĆṔ Šéŕṽéŕ</a></li><li><a class="dropdown__link" href="/qps/reference/cli-contract">Šćŕîṕťîñĝ &amp; ĴŠÖÑ ćöñťŕàćť</a></li><li><a class="dropdown__link" href="/qps/reference/telemetry">Ťéĺéḿéťŕý</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ťööĺḃöẋ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/toolbox/overview">ĆĹÎ ťööĺš</a></li><li><a class="dropdown__link" href="/qps/react/introduction">ñéöḱàṕî-î18ñ</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/qps/framework/architecture">Ḟŕàḿéŵöŕḱ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/framework/architecture">Öṽéŕṽîéŵ</a></li><li><a class="dropdown__link" href="/qps/framework/explorers">Éñĝîñé éẋṕĺöŕéŕš</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/qps/contribute/architecture/index">Àŕćĥîťéćťüŕé</a></li><li><a class="dropdown__link" href="/qps/contribute/tool-authoring">Éẋťéñḋîñĝ ťĥé ḟŕàḿéŵöŕḱ</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/implementation/server/server-wire" class="navbar__link" aria-haspopup="true" aria-label="Ḋöćüḿéñťàťîöñ ćĥàññéĺ">Šťàḃĺé <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/implementation/server/server-wire">Šťàḃĺé <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/implementation/server/server-wire">Ñéẋť</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Ṕšéüḋö Éñĝĺîšĥ</a><ul class="dropdown__menu"><li><a href="/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/implementation/server/server-wire" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="šýšťéḿ ḿöḋé" aria-label="Šŵîťćĥ ḃéťŵééñ ḋàŕḱ àñḋ ĺîĝĥť ḿöḋé (ćüŕŕéñťĺý šýšťéḿ ḿöḋé)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Šćŕöĺĺ ḃàćḱ ťö ťöṕ" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Ḋöćš šîḋéḃàŕ" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qps/contribute/architecture/index"><span class="linkLabel_KJ0M">Öṽéŕṽîéŵ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Ḟöüñḋàťîöñš</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Éñĝîñé</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Ćöñťéẋť</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Šüŕḟàćéš</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Ḿüĺťîĺîñĝüàĺ</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Àššüŕàñćé</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/qps/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Šéŕṽéŕ</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qps/contribute/architecture/server/server-protocol"><span class="linkLabel_KJ0M">Šéŕṽéŕ ṕŕöťöćöĺ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qps/contribute/architecture/server/push-and-pull"><span class="linkLabel_KJ0M">Ṕüšĥ, ṕüĺĺ àñḋ ťĥé šýñć ťŕéé</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qps/contribute/architecture/server/streams-and-previews"><span class="linkLabel_KJ0M">Šťŕéàḿš àñḋ ṕŕéṽîéŵš</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qps/contribute/architecture/server/server-convergence"><span class="linkLabel_KJ0M">Ťĥé üṕḋàťé ĺööṕ öñ ťĥé šéŕṽéŕ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/server/content-delivery"><span class="linkLabel_KJ0M">Ćöñťéñť ḋéĺîṽéŕý</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qps/contribute/implementation/index"><span class="linkLabel_KJ0M">Àĺĺ îḿṕĺéḿéñťàťîöñ ñöťéš</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Ḃŕéàḋćŕüḿḃš"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Ĥöḿé ṕàĝé" class="breadcrumbs__link" href="/qps/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Šéŕṽéŕ</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/qps/contribute/architecture/server/server-protocol"><span>Šéŕṽéŕ ṕŕöťöćöĺ</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">Öñ ťĥîš ṕàĝé</button></div><div class="theme-doc-markdown markdown"><header><h1>Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé</h1></header>
+<p>Îḿṕĺéḿéñťš <a class="" href="/qps/contribute/architecture/server/server-protocol">ťĥé šéŕṽéŕ ṕŕöťöćöĺ</a>, <a class="" href="/qps/contribute/architecture/server/push-and-pull">ṕüšĥ, ṕüĺĺ àñḋ ťĥé šýñć ťŕéé</a>, <a class="" href="/qps/contribute/architecture/server/streams-and-previews">šťŕéàḿš àñḋ ṕŕéṽîéŵš</a> àñḋ <a class="" href="/qps/contribute/architecture/server/server-convergence">ťĥé üṕḋàťé ĺööṕ öñ ťĥé šéŕṽéŕ</a>.</p>
+<p>Ťĥîš ñöťé ĺîšťš ŵĥàť ťĥé šéŕṽéŕ ćĺîéñť îñ <code>host/venue/client</code> àñḋ
+<code>host/venue/auth</code> šéñḋš ťö à šéŕṽéŕ àñḋ ŵĥàť îť ŕéàḋš ḃàćḱ, àť ḟîéĺḋ ĺéṽéĺ. Ťĥé
+Ĝö ťýṕéš ĺîšťéḋ ĥéŕé àŕé ťĥé šöüŕćé öḟ ťŕüťĥ. Éṽéŕý ḃöḋý îš ĴŠÖÑ üñĺéšš
+šťàťéḋ öťĥéŕŵîšé.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="base">Ḃàšé, ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ<a href="#base" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḃàšé, ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ" title="Ḋîŕéćť ĺîñḱ ťö Ḃàšé, ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ" translate="no">​</a></h2>
+<p>Éṽéŕý ŕöüťé îš üñḋéŕ <code>&lt;server&gt;/api/v1</code>. À ṕŕöĵéćť ŕöüťé ĥàš öñé öḟ ťŵö
+ṕŕéḟîẋéš:</p>
+<table><thead><tr><th>Ṕŕéḟîẋ</th><th>Üšéḋ ḟöŕ</th><th>Àüťĥöŕîžàťîöñ</th></tr></thead><tbody><tr><td><code>/api/v1/&lt;ws&gt;/&lt;project&gt;</code></td><td>à ṕŕöĵéćť îñ à ŵöŕḱšṕàćé (<code>&lt;ws&gt;</code> îš ťĥé ŵöŕḱšṕàćé šĺüĝ)</td><td><code>Authorization: Bearer &lt;access token or API token&gt;</code></td></tr><tr><td><code>/api/v1/projects/&lt;project&gt;</code></td><td>à ṕŕöĵéćť îñ ñö ŵöŕḱšṕàćé, öŕ à ťöḱéñ ĥöĺḋéŕ ŵîťĥöüť ťĥé ŵöŕḱšṕàćé šĺüĝ</td><td><code>Authorization: ClaimToken &lt;claim token&gt;</code>, öŕ à ḃéàŕéŕ ťöḱéñ</td></tr></tbody></table>
+<p>Ḃéĺöŵ, <code>&lt;P&gt;</code> îš ťĥé ṕŕöĵéćť ṕŕéḟîẋ àñḋ <code>&lt;ref&gt;</code> îš ťĥé šťŕéàḿ ñàḿé, ṕàťĥ-éšćàṕéḋ,
+<code>main</code> ḃý ḋéḟàüĺť. Šýñć ŕöüťéš àŕé üñḋéŕ <code>&lt;P&gt;/sync/&lt;ref&gt;</code> àñḋ àššéť ŕöüťéš üñḋéŕ
+<code>&lt;P&gt;/assets/&lt;ref&gt;</code>. À šťŕéàḿ îš àĺŵàýš à ṕàťĥ šéĝḿéñť. Îť îš ñéṽéŕ šéñť àš à ĥéàḋéŕ.</p>
+<p>Ŵĥéñ à ŕéq̇üéšť ĝéťš à 401 ŕéšṕöñšé, ḱàṕî ŕéḟŕéšĥéš ťĥé ťöḱéñ öñćé (šéé
+<a href="#sign-in" class="">Šîĝñ-îñ</a>) àñḋ šéñḋš ťĥé ŕéq̇üéšť àĝàîñ ŵîťĥ îťš ḃöḋý. Ŵĥîĺé ḱàṕî ĥàš à
+ťöḱéñ, îť ŕéĵéćťš à ŕéḋîŕéćť ťö àñöťĥéŕ šćĥéḿé öŕ ĥöšť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="sign-in">Šîĝñ-îñ<a href="#sign-in" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Šîĝñ-îñ" title="Ḋîŕéćť ĺîñḱ ťö Šîĝñ-îñ" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>/api/v1/auth/device/start</code></td><td>ṔÖŠŤ, ḟöŕḿ</td><td><code>client_id=kapi-cli</code> → <code>{device_code, user_code, verification_uri, expires_in, interval}</code> (ŔḞĆ 8628)</td></tr><tr><td><code>/api/v1/auth/device/poll</code></td><td>ṔÖŠŤ, ḟöŕḿ</td><td><code>client_id</code>, <code>device_code</code>, <code>grant_type=urn:ietf:params:oauth:grant-type:device_code</code> → <code>{access_token, token_type, refresh_token, expires_in, id_token}</code>; <code>error</code> = <code>authorization_pending</code>, <code>slow_down</code> öŕ <code>expired_token</code> ŵĥîĺé ñöť ḋöñé</td></tr><tr><td><code>/api/v1/auth/desktop/login</code></td><td>ĜÉŤ, ḃŕöŵšéŕ</td><td>q̇üéŕý <code>redirect_uri</code> (ĺööṕḃàćḱ), <code>code_challenge</code>, <code>code_challenge_method=S256</code>, <code>state</code>, <code>response_mode=code</code>; ťĥé šéŕṽéŕ ŕéḋîŕéćťš ťö <code>redirect_uri</code> ŵîťĥ <code>code</code> àñḋ <code>state</code>, öŕ <code>error</code></td></tr><tr><td><code>/api/v1/auth/desktop/token</code></td><td>ṔÖŠŤ</td><td><code>{code, code_verifier, redirect_uri}</code> → ťĥé ťöḱéñ ŕéšṕöñšé àḃöṽé</td></tr><tr><td><code>/api/v1/auth/refresh</code></td><td>ṔÖŠŤ</td><td><code>{refresh_token}</code> → <code>{access_token, refresh_token}</code>; àñý ñöñ-200 éñḋš ťĥé šîĝñ-îñ</td></tr><tr><td><code>/api/v1/auth/me</code></td><td>ĜÉŤ</td><td><code>{id, email, name, avatar_url}</code></td></tr></tbody></table>
+<p>Ťĥé ŕéḟŕéšĥ ťöḱéñ îš šîñĝĺé üšé. Ŵĥéñ šéṽéŕàĺ ćöñćüŕŕéñť ŕéq̇üéšťš ḟîñḋ àñ
+éẋṕîŕéḋ ťöḱéñ, ḱàṕî ŕéḟŕéšĥéš öñćé ḟöŕ àĺĺ öḟ ťĥéḿ. Îť ŕéŕéàḋš ťĥé ḱéýćĥàîñ
+ḃéḟöŕé îť ŕéḟŕéšĥéš.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="projects">Ṕŕöĵéćťš, ŵöŕḱšṕàćéš àñḋ ťöḱéñš<a href="#projects" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ṕŕöĵéćťš, ŵöŕḱšṕàćéš àñḋ ťöḱéñš" title="Ḋîŕéćť ĺîñḱ ťö Ṕŕöĵéćťš, ŵöŕḱšṕàćéš àñḋ ťöḱéñš" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>/api/v1/workspaces</code></td><td>ĜÉŤ</td><td><code>[{id, name, slug, type}]</code> ťĥé ćàĺĺéŕ ḿàý üšé</td></tr><tr><td><code>/api/v1/workspaces</code></td><td>ṔÖŠŤ</td><td><code>{name, slug}</code> → à ŵöŕḱšṕàćé</td></tr><tr><td><code>/api/v1/join/&lt;invite code&gt;</code></td><td>ṔÖŠŤ</td><td>ĵöîñš à ŵöŕḱšṕàćé</td></tr><tr><td><code>/api/v1/projects/anonymous</code></td><td>ṔÖŠŤ, ñö àüťĥ</td><td><code>{id?, context_key?, name, default_source_language, target_languages?, email?}</code> → <code>{project_id, context_key, claim_token}</code></td></tr><tr><td><code>/api/v1/&lt;ws&gt;/projects</code></td><td>ṔÖŠŤ</td><td>ťĥé šàḿé ḟîéĺḋš → <code>{id, workspace_slug, context_key}</code></td></tr><tr><td><code>/api/v1/projects/claim</code></td><td>ṔÖŠŤ</td><td><code>{claim_token}</code> → <code>{project_id, workspace_slug}</code>; šéé <a href="#claim" class="">Ćĺàîḿîñĝ à ṕŕöĵéćť</a></td></tr><tr><td><code>/api/v1/projects/&lt;project&gt;</code></td><td>ĜÉŤ, ḊÉĹÉŤÉ</td><td><code>{id, name, default_source_language, target_languages, workspace_id}</code></td></tr><tr><td><code>&lt;P&gt;</code></td><td>ĜÉŤ</td><td><code>{id, name, default_source_language, target_languages, properties}</code></td></tr><tr><td><code>/api/v1/&lt;ws&gt;/&lt;project&gt;?view=summary</code></td><td>ĜÉŤ</td><td>ćöñťàîñš <code>context_key</code>, ťĥé ḱéý ťĥé ćĥéćḱöüť àḋöṕťš</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/tokens</code></td><td>ĜÉŤ, ṔÖŠŤ</td><td><code>{name, expire_days?, tool_name?}</code> → <code>{id, name, tool_name, token_prefix, token, scopes, expires_at, created_at}</code>; ťĥé ṕĺàîñťéẋť ťöḱéñ îš îñ ťĥé ćŕéàťé ŕéšṕöñšé öñĺý</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/tokens/&lt;id&gt;</code></td><td>ḊÉĹÉŤÉ</td><td></td></tr></tbody></table>
+<p>Ŵĥéñ ťĥé šéŕṽéŕ àććéṕťš ťĥé <code>id</code> îñ à ṕŕöĵéćť ćŕéàťé ŕéq̇üéšť, ťĥé ñéŵ ṕŕöĵéćť
+ḱééṕš îť. À šîĝñéḋ-îñ ŕéq̇üéšť ćàñ ŕéćöṽéŕ ťĥé ćàĺĺéŕ&#x27;š ṕŕöĵéćť îñ ťĥé šàḿé
+ŵöŕḱšṕàćé. Àñöñýḿöüš ćŕéàťîöñ ŵîťĥ àñ éẋîšťîñĝ îḋ ŕéťüŕñš à ćöñḟĺîćť.</p>
+<p>Àñ àñöñýḿöüš ŕéšṕöñšé îñćĺüḋéš à <code>context_key</code>. Ťĥé ćĥéćḱöüť àḋöṕťš îť àñḋ
+šťöŕéš ťĥé ćĺàîḿ ťöḱéñ îñ îťš šýñć šťàťé. Ťĥé ḋîŕéćť ÜŔĹ
+<code>&lt;server&gt;/projects/&lt;project&gt;</code> ĥàš ñö ŵöŕḱšṕàćé ḟöŕ ťĥé ćöñťéẋť öḃĵéćť ŕöüťéš.
+Ťĥé ḟîŕšť ćöññéćťîöñ šḱîṕš ťĥàť ŕéàḋ. Àḟťéŕ à šüććéššḟüĺ <code>kapi auth claim</code> îñ
+ťĥé ṕŕöĵéćť, <code>kapi.yaml</code> ṕöîñťš ťö <code>&lt;server&gt;/&lt;ws&gt;/&lt;project&gt;</code> àñḋ ťĥé ćĥéćḱöüť
+ćàñ ṕüĺĺ ťĥé ĺöĝ öñ ťĥé ñéẋť šýñć.</p>
+<p><code>properties</code> ćöñťàîñš šéťťîñĝš à ṕéŕšöñ šéťš öñ ťĥé šéŕṽéŕ, šüćĥ àš
+<code>redraft_on_contract_change</code> (<code>venue.PropertyRedraftOnContractChange</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="claim">Ćĺàîḿîñĝ à ṕŕöĵéćť<a href="#claim" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćĺàîḿîñĝ à ṕŕöĵéćť" title="Ḋîŕéćť ĺîñḱ ťö Ćĺàîḿîñĝ à ṕŕöĵéćť" translate="no">​</a></h3>
+<p>Ťĥé ṕŕöĵéćť àñḋ îťš ćĺàîḿ ťöḱéñ àŕé îñ ťŵö šťöŕéš, šö à ćĺàîḿ ŕüñš îñ šťéṕš ťĥàť
+ćàñ éàćĥ ḃé ŕéṕéàťéḋ:</p>
+<ol>
+<li class="">Ŕéàḋ ťĥé ťöḱéñ, àñḋ ťĥé ṕéŕšöñ&#x27;š öŵñ ŵöŕḱšṕàćé.</li>
+<li class="">Ḿöṽé ťĥé ṕŕöĵéćť ťĥéŕé. Ťĥé éḋîť ĥöĺḋš ťĥé ṕŕöĵéćť&#x27;š ŕöŵ, šö öḟ ťŵö ṕéöṕĺé
+ŵîťĥ öñé ťöḱéñ ťĥé ḟîŕšť ĝéťš ťĥé ṕŕöĵéćť.</li>
+<li class="">Ŕéćöŕḋ ŵĥö ŕéḋééḿéḋ ťĥé ćĺàîḿ. Ťĥàť ṕéŕšöñ ćöñťîñüéš ťĥé ŵŕîťéŕ îḋš ťĥé
+ćĥéćḱöüť ṕüšĥéḋ üñḋéŕ.</li>
+<li class="">Àḋḋ ŵĥàť à ṕŕöĵéćť ćŕéàťéḋ îñ à ŵöŕḱšṕàćé ĥàš: ťĥé ḋéḟàüĺť ćöĺĺéćťîöñ, àñḋ
+ťĥé ṕéŕšöñ àš à ḿéḿḃéŕ ŵĥö ćàñ ŕéṽîéŵ.</li>
+<li class="">Ḋéĺéťé ťĥé ťöḱéñ.</li>
+</ol>
+<p>À šťéṕ ťĥàť ḟàîĺš ĝîṽéš <code>project_claim_failed</code>, àñḋ ťĥé ñéẋť àťťéḿṕť ĝöéš
+ťĥŕöüĝĥ ťĥé šťéṕš àĝàîñ. <code>Server.openClaim</code> ŕéšöĺṽéš ťĥé ťöḱéñ ḟöŕ éṽéŕý öťĥéŕ
+ŕéq̇üéšť. Îť ŕéḟüšéš à ťöḱéñ ŵĥöšé ṕŕöĵéćť îš îñ à ŵöŕḱšṕàćé, šö à ćĺàîḿ ťĥàť
+šťöṕṕéḋ àḟťéŕ šťéṕ 2 ĺéàṽéš ñöťĥîñĝ öṕéñ.</p>
+<p><code>kapi auth claim</code> ŕéàḋš ťĥé àñšŵéŕ:</p>
+<table><thead><tr><th>Àñšŵéŕ</th><th>Šťàťüš</th><th>Ŵĥàť ḱàṕî ḋöéš</th></tr></thead><tbody><tr><td><code>invalid claim token</code>, <code>claim token expired</code></td><td>400</td><td>ĺööḱš ḟöŕ ťĥé ṕŕöĵéćť îñ ťĥé ṕéŕšöñ&#x27;š ŵöŕḱšṕàćéš àñḋ ćöññéćťš ťĥé ćĥéćḱöüť ťö îť, öŕ šàýš ĥöŵ ťö šťàŕť àĝàîñ</td></tr><tr><td><code>project_claimed_by_another</code></td><td>409</td><td>šàýš ťö àšḱ ťĥé ṕéŕšöñ ŵĥö ćĺàîḿéḋ îť</td></tr><tr><td><code>no personal workspace found</code></td><td>400</td><td>ṕŕîñťš ťĥé šéñťéñćé öḟ ťĥé àñšŵéŕ</td></tr><tr><td><code>project_claim_failed</code></td><td>503</td><td>ṕŕîñťš ťĥé šéñťéñćé öḟ ťĥé àñšŵéŕ</td></tr></tbody></table>
+<p>Ťĥé ćĥéćḱöüť ḱééṕš îťš ťöḱéñ îñ éṽéŕý ćàšé éẋćéṕť à ćĺàîḿ ťĥàť îš ḋöñé.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="tree-and-ref">Ťĥé ťŕéé àñḋ ťĥé ŕéḟ<a href="#tree-and-ref" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ťĥé ťŕéé àñḋ ťĥé ŕéḟ" title="Ḋîŕéćť ĺîñḱ ťö Ťĥé ťŕéé àñḋ ťĥé ŕéḟ" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/tree</code></td><td>ĜÉŤ, öŕ ṔÖŠŤ ŵîťĥ <code>{scope: [...], languages: [...]}</code></td><td><code>{ref, root_hash, languages, refused_languages, items: [{path, id, keys, content, record, context, ordered, decided, lacks}]}</code> (<code>client.TreeResponse</code>, <code>venue.TreeItem</code>)</td></tr><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/tree?overlay=1</code></td><td>àš àḃöṽé</td><td>ťĥé ṕŕéṽîéŵ ťŕéé: ḿàîñ&#x27;š îťéḿš ŵîťĥ ťĥé ṕŕéṽîéŵ šťŕéàḿ&#x27;š îťéḿš öṽéŕ ťĥéḿ</td></tr><tr><td><code>&lt;P&gt;/sync/&lt;ref&gt;/ref</code></td><td>ĜÉŤ</td><td><code>{content, context, terms, decisions}</code> (<code>ref.Ref</code>)</td></tr></tbody></table>
+<p>Ťĥé ĺîšťš öḟ àñ îťéḿ ĥàṽé öñé éñťŕý ḟöŕ éàćĥ ḃĺöćḱ, îñ ḋöćüḿéñť öŕḋéŕ. <code>ordered</code>
+îš ťŕüé ŵĥéñ ťĥé šéŕṽéŕ ḱñöŵš ťĥé ṕĺàćé öḟ éṽéŕý ḃĺöćḱ (<code>blocks.position</code>), àñḋ îš
+ĺéḟť öüť öťĥéŕŵîšé. <code>decided</code> ñàḿéš ťĥé ṽéŕḋîćťš öñ éàćĥ ḃĺöćḱ îñ à ḟöŕḿ ťĥàť îš
+éq̇üàĺ ḟöŕ ḃĺöćḱš ŵîťĥ ťĥé šàḿé ṽéŕḋîćťš, ŵîťĥ àñ éḿṕťý šťŕîñĝ ḟöŕ à ḃĺöćḱ ŵîťĥöüť
+öñé. Îť îš ĺéḟť öüť ŵĥéñ ñö ḃĺöćḱ öḟ ťĥé îťéḿ ĥàš à ṽéŕḋîćť. Ťĥé ÉŤàĝ ćöṽéŕš ťĥé
+ćöñťéñť, ťĥé öŕḋéŕ, ťĥé ṽéŕḋîćťš àñḋ ťĥé ḿîššîñĝ ťŕàñšĺàťîöñš
+(<code>bowsync.TreeTag</code>).</p>
+<p><code>languages</code> îñ ťĥé ŕéq̇üéšť àšḱš ŵĥîćĥ ḃĺöćḱš ĥàṽé ñö ťŕàñšĺàťîöñ îñ éàćĥ öḟ ťĥéḿ.
+Ťĥé ŕéšṕöñšé ŕéṕéàťš ťĥé ĺàñĝüàĝéš îť àñšŵéŕš ḟöŕ. Îť ñàḿéš îñ
+<code>refused_languages</code> ťĥöšé ťĥé ćàĺĺéŕ ḿàý ñöť ťŕàñšĺàťé îñťö. <code>lacks</code> ḿàṕš à
+ĺàñĝüàĝé ťö ṕöšîťîöñš îñ <code>keys</code>, ŵŕîťťéñ àš ṕàîŕš: ťĥé ḟîŕšť àñḋ ťĥé ĺàšť
+ṕöšîťîöñ öḟ éàćĥ üñḃŕöḱéñ šťŕéťćĥ. Ḟöŕ éẋàḿṕĺé, <code>{&quot;nb&quot;: [0, 3, 7, 7]}</code> šťàñḋš ḟöŕ
+ťĥé ḃĺöćḱš 0 ťö 3 àñḋ 7. Àḟťéŕ 20,000 šťŕéťćĥéš, ťĥé šéŕṽéŕ àñšŵéŕš ŵîťĥ öñé
+šťŕéťćĥ ṕéŕ îťéḿ àñḋ ĺàñĝüàĝé, ḟŕöḿ ťĥé ḟîŕšť šüćĥ ḃĺöćḱ ťö ťĥé ĺàšť. Ťĥàť
+šťŕéťćĥ ćàñ ćöṽéŕ à ḃĺöćḱ ťĥàť ĥàš à ťŕàñšĺàťîöñ, àñḋ ťĥé šéŕṽéŕ ćöḿṕàŕéš àĝàîñ
+ŵĥéñ îť àṕṕĺîéš ťĥé ṕüšĥ. Àñ öṽéŕĺàý ĥàš ñö ťŕàñšĺàťîöñš öḟ îťš öŵñ, šö îťš ťŕéé
+àñšŵéŕš ḟöŕ ñö ĺàñĝüàĝé. À ćĺîéñť šéñḋš ñö ťŕàñšĺàťîöñš îñťö à ĺàñĝüàĝé ťĥé
+ŕéšṕöñšé ḋöéš ñöť ñàḿé.</p>
+<p>À ćĺîéñť ťĥàť ḋöéš ñöť šéñḋ öŕ ŕéàḋ ťĥéšé ḟîéĺḋš ḿàťćĥéš éq̇üàĺ ťéẋťš ḃý ťĥéîŕ
+ñàḿéš àĺöñé.</p>
+<p>Ťĥé šćöṕé îš šéñť îñ ťĥé ḃöḋý ḃéćàüšé à ĺöñĝ šćöṕé éẋćééḋš ÜŔĹ ĺéñĝťĥ ĺîḿîťš.
+Îḟ ťĥé šéŕṽéŕ ŕéťüŕñš 404 öŕ 405 ťö ťĥé ṔÖŠŤ, ḱàṕî šéñḋš ťĥé šćöṕé àš ŕéṕéàťéḋ
+<code>scope</code> q̇üéŕý ṕàŕàḿéťéŕš.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="push">Ṕüšĥ<a href="#push" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ṕüšĥ" title="Ḋîŕéćť ĺîñḱ ťö Ṕüšĥ" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-init">Îñîť<a href="#push-init" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Îñîť" title="Ḋîŕéćť ĺîñḱ ťö Îñîť" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/init</code> ŵîťĥ <code>client.PushInitRequest</code>:</p>
+<table><thead><tr><th>Ḟîéĺḋ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>project_id</code>, <code>stream</code></td><td>ťĥé ťàŕĝéť</td></tr><tr><td><code>item_hashes</code>, <code>root_hash</code></td><td>ćĥàñĝé îñḋîćàťöŕš öṽéŕ ťĥé ćĥàñĝéḋ šüḃšéť, ñéṽéŕ à ŵĥöĺé-ṕŕöĵéćť Ḿéŕḱĺé ŕööť</td></tr><tr><td><code>context_hash</code></td><td><code>venue.ContextHashOf</code> ťĥé ḋéćĺàŕéḋ ćöĺĺéćťîöñš; éḿṕťý ŵĥéñ ťĥé ṕüšĥ ḋöéš ñöť ŕéṕöŕť ťĥéḿ</td></tr><tr><td><code>collections</code></td><td>ťĥé ćöĺĺéćťîöñ ñàḿéš <code>kapi.yaml</code> ḋéćĺàŕéš</td></tr><tr><td><code>content_model_epoch</code>, <code>allow_model_downgrade</code></td><td>ťĥé ṕŕöḋüćéŕ&#x27;š éṕöćĥ, àñḋ <code>--force</code></td></tr><tr><td><code>source_language</code></td><td>ťĥé šöüŕćé ĺàñĝüàĝé àť ťĥé ťîḿé ťĥé šöüŕćé ŕéṽîšîöñš ŵéŕé ťàḱéñ</td></tr><tr><td><code>preview</code>, <code>origin</code></td><td>à ṕŕéṽîéŵ ṕüšĥ àñḋ îťš öŕîĝîñ <code>{kind, ref}</code></td></tr></tbody></table>
+<p>Ťĥé ŕéšṕöñšé, <code>client.PushInitResponse</code>:</p>
+<table><thead><tr><th>Ḟîéĺḋ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>upload_id</code></td><td>îḋéñťîḟîéš ťĥé ṕüšĥ îñ ťĥé ŕöüťéš ťĥàť ḟöĺĺöŵ</td></tr><tr><td><code>status</code></td><td><code>unchanged</code> öŕ <code>diff_computed</code></td></tr><tr><td><code>context_changed</code></td><td>ťĥé ḋéćĺàŕéḋ ćöñťéẋť ḋîḟḟéŕš ḟŕöḿ ťĥé šéŕṽéŕ&#x27;š</td></tr><tr><td><code>undeclared_collections</code></td><td><code>kapi.yaml</code>-öŵñéḋ ćöĺĺéćťîöñš ḿîššîñĝ ḟŕöḿ ťĥé ṕüšĥ; ŕéṕöŕťéḋ öñĺý</td></tr><tr><td><code>transport</code></td><td><code>direct</code> (ṕŕéšîĝñéḋ üṕĺöàḋš) öŕ <code>proxy</code> (ťĥŕöüĝĥ ťĥé ÀṔÎ)</td></tr><tr><td><code>ref</code></td><td>ťĥé šťŕéàḿ&#x27;š ḟŕéšĥñéšš ŕéḟ; ťĥé ćöḿḿîť ćĥéćḱš îť</td></tr><tr><td><code>parts</code></td><td>ťĥé ṕàŕťš àṕṕĺîéḋ ḃéšîḋé ćöñťéñť: <code>terms</code>, <code>context_objects</code></td></tr></tbody></table>
+<p><code>changed_items</code>, <code>new_items</code>, <code>deleted_items</code> àñḋ <code>unchanged_item_count</code> ḿàý ḃé
+ṕŕéšéñť. Ťĥé ćĺîéñť ŕéàḋš ñöñé öḟ ťĥéḿ.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-upload">Üṕĺöàḋ<a href="#push-upload" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Üṕĺöàḋ" title="Ḋîŕéćť ĺîñḱ ťö Üṕĺöàḋ" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/uploads</code> ŵîťĥ <code>{hashes: [...]}</code> ŕéťüŕñš
+<code>{transport, urls: {hash: url}, have: [hash]}</code>. À ĥàšĥ îñ <code>have</code> îš ñöť šéñť
+àĝàîñ. À ĥàšĥ îñ <code>urls</code> îš šéñť ŵîťĥ <code>PUT &lt;url&gt;</code>, <code>Content-Type: application/octet-stream</code> àñḋ ñö àüťĥöŕîžàťîöñ ĥéàḋéŕ. Ŵîťĥ ṕŕöẋý ťŕàñšṕöŕť,
+öŕ ŵĥéñ ťĥé ĝŕàñť ŕöüťé îš ḿîššîñĝ, éàćĥ ćĥüñḱ ĝöéš ťö
+<code>PUT &lt;P&gt;/sync/&lt;ref&gt;/push/chunks/&lt;upload id&gt;/&lt;index&gt;</code>.</p>
+<p>À ćĥüñḱ îš à ṕŕöťöḃüḟ <code>SyncChunk</code> (<code>core/proto/sync/v1</code>) ŵîťĥ <code>content_type</code>
+<code>blocks</code> öŕ <code>translations</code> àñḋ àť ḿöšť 500 ŕéćöŕḋš, öṕťîöñàĺĺý žšťḋ-ćöḿṕŕéššéḋ.
+Îťš ĥàšĥ îš ťĥé ŠĤÀ-256 öḟ ťĥé ḃýťéš šéñť. Ťĥŕöüĝĥ ťĥé ṕŕöẋý à ćĥüñḱ šťàýš üñḋéŕ
+2 ḾîḂ.</p>
+<p>À ŕéćöŕḋ öḟ à <code>translations</code> ćĥüñḱ îš à <code>SyncTranslation</code>
+(<code>venue.FileTranslation</code>): <code>item_name</code>, <code>unit</code> (ťĥé ḃĺöćḱ ḱéý), <code>variant</code> (ťĥé
+ĺàñĝüàĝé) àñḋ <code>content</code> (ťĥé šéĝḿéñťš öḟ à ťŕàñšĺàťîöñ îñ à <code>SyncBlock</code>, ŵîťĥ
+šťàťüš àñḋ ḋéŕîṽàťîöñ). À ŕéćöŕḋ ŵîťĥöüť öñé öḟ ťĥé ḟîŕšť ťĥŕéé ḟàîĺš ťĥé ṕüšĥ. À
+ŕéćöŕḋ öḟ à ḃĺöćḱ ťĥé šéŕṽéŕ ḋöéš ñöť ḱñöŵ îš ĺéḟť öüť.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-commit">Ćöḿḿîť<a href="#push-commit" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćöḿḿîť" title="Ḋîŕéćť ĺîñḱ ťö Ćöḿḿîť" translate="no">​</a></h3>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/push/commit</code> ŵîťĥ <code>client.PushCommitRequest</code>:</p>
+<table><thead><tr><th>Ḟîéĺḋ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>upload_id</code>, <code>project_id</code>, <code>stream</code>, <code>workspace_slug</code>, <code>actor_id</code></td><td>ťĥé ṕüšĥ</td></tr><tr><td><code>chunks</code></td><td><code>[{index, content_type, hash, record_count, byte_size}]</code></td></tr><tr><td><code>items</code></td><td><code>[{name, format, block_index_json, preview_html, collection}]</code>, àĺîĝñéḋ ŵîťĥ <code>SyncItemMeta</code></td></tr><tr><td><code>scope</code>, <code>tree</code></td><td><code>venue.Scope</code> àñḋ <code>venue.Tree</code> (<a class="" href="/qps/contribute/architecture/server/push-and-pull#the-scope">Ṕüšĥ, ṕüĺĺ àñḋ ťĥé šýñć ťŕéé</a>)</td></tr><tr><td><code>whole_recipe</code></td><td>ťĥé šćöṕé îš ťĥé ŵĥöĺé ṕŕöĵéćť ḿàñîḟéšť ŕàťĥéŕ ťĥàñ ñàḿéḋ ṕàťĥš, šö ťĥé šéŕṽéŕ ŕéṕöŕťš ťĥé îťéḿš îť ĺéàṽéš öüť</td></tr><tr><td><code>block_property_keys</code></td><td>ťĥé ṕŕöṕéŕťý ḱéýš ťĥîš ṕŕöḋüćéŕ&#x27;š ŕéàḋéŕš éḿîť</td></tr><tr><td><code>contexts</code></td><td><code>SyncContextEntry</code> ĺîšť, šéñť öñĺý ŵĥéñ <code>context_changed</code></td></tr><tr><td><code>decisions</code></td><td><code>venue.UnitDecision</code> ĺîšť</td></tr><tr><td><code>writes</code></td><td><code>venue.EditionWrite</code> ĺîšť</td></tr><tr><td><code>terms</code></td><td><code>client.TermsEdits</code>: ćöñćéṕť àñḋ ŕéĺàťîöñ éḋîťš, àñḋ à ĝöṽéŕñéḋ <code>proposal</code> ŵîťĥ <code>expected_terms_ref</code>. À ñéŵ ćöñćéṕť öŕ ŕéĺàťîöñ ñàḿéš îťš <code>id</code></td></tr><tr><td><code>context_objects</code></td><td><code>[{name, data}]</code>, ḋàťà ḃàšé64</td></tr><tr><td><code>expected_ref</code></td><td>ťĥé ćöḿṕàŕé-àñḋ-šŵàṕ ŕéḟ</td></tr><tr><td><code>content_model_epoch</code></td><td>ŕéćöŕḋéḋ öñ ťĥé šťŕéàḿ, îñ ťĥé ťŕàñšàćťîöñ ťĥàť šťöŕéš ťĥé ćöñťéñť</td></tr><tr><td><code>preview</code>, <code>origin</code>, <code>head</code></td><td>à ṕŕéṽîéŵ ṕüšĥ</td></tr></tbody></table>
+<p>Ťĥé ŕéšṕöñšé îš 202 ŵîťĥ <code>{stored, new_cursor, push_id, governance}</code>.
+<code>governance</code> îš <code>venue.PushGovernance</code>: ťĥé ŕéĵéćťîöñš ťĥé šéŕṽéŕ ćàñ àĺŕéàḋý
+ḋéťéŕḿîñé àť ćöḿḿîť ťîḿé.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="push-status">Šťàťüš<a href="#push-status" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Šťàťüš" title="Ḋîŕéćť ĺîñḱ ťö Šťàťüš" translate="no">​</a></h3>
+<p><code>GET &lt;P&gt;/sync/&lt;ref&gt;/status?push_id=&lt;id&gt;</code> ŕéťüŕñš <code>client.PushStatusResponse</code>:
+<code>status</code> (<code>no_jobs</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>), ĵöḃ ćöüñťš,
+<code>reason</code> ḟöŕ à ḟàîĺüŕé, <code>governance</code> (<code>venue.PushGovernance</code>: <code>refusals</code>,
+<code>units</code>, <code>units_truncated</code>, <code>proposed</code>), àñḋ <code>terms</code>, <code>translations</code> àñḋ <code>ledger</code>
+(ťĥé öüťćöḿéš öḟ ťĥé ṕüšĥ&#x27;š ṕàŕťš) öñćé àṕṕĺîéḋ. <code>translations</code>
+(<code>venue.PushTranslations</code>) îš <code>{taken, refused}</code>, ťŵö ćöüñťš ḃý ĺàñĝüàĝé. Îñ <code>terms</code>
+(<code>venue.PushTermsOutcome</code>), <code>keeps_ids</code> šàýš ťĥé šéŕṽéŕ ĥöĺḋš ťĥé ḋîŕéćť éḋîťš
+üñḋéŕ ťĥé îḋš ťĥé ṕüšĥ ñàḿéḋ, éẋćéṕť ťĥöšé ĺîšťéḋ îñ <code>suggested</code>. Ťĥé ṕüšĥ îḋ
+<code>unchanged</code> îḋéñťîḟîéš à
+ṕüšĥ ťĥàť éñḋéḋ àť ñéĝöťîàťîöñ. Îť ĥàš ñö šťàťüš ťö q̇üéŕý.</p>
+<p>ḱàṕî àšḱš éṽéŕý šéćöñḋ, àñḋ éṽéŕý ḟîṽé šéćöñḋš àḟťéŕ ťĥé ḟîŕšť ḿîñüťé. Îť
+šťöṕš àḟťéŕ 15 ḿîñüťéš, àḟťéŕ öñé ḿîñüťé ŵîťĥöüť àñ àñšŵéŕ, àñḋ àḟťéŕ à ḟéŵ
+šéćöñḋš ŵĥéñ ťĥé šéŕṽéŕ ĺîšťš ñö ĵöḃ ḟöŕ ťĥé ṕüšĥ. Àñ àñšŵéŕ ťĥàť à ŕéṕéàťéḋ
+q̇üéšťîöñ ćàññöť ćĥàñĝé, šüćĥ àš 403, éñḋš ťĥé ŵàîť àť öñćé. Ťĥé ṕüšĥ îť šťîĺĺ
+ŵàîťš ḟöŕ îš <code>open_push</code> îñ ťĥé šýñć ćàćĥé. Ťĥé ḾĆṔ ťööĺ <code>project_push</code> šťöṕš 45
+šéćöñḋš àḟťéŕ îť ŵàš ćàĺĺéḋ, ḃéćàüšé šéṽéŕàĺ àĝéñťš éñḋ à ćàĺĺ àḟťéŕ 60.</p>
+<p>Ťĥŕéé ḿöŕé ḟîéĺḋš ŕéṕöŕť ťĥé <a class="" href="/qps/contribute/architecture/server/push-and-pull#retired-items">ŕéťîŕéḋ îťéḿš</a>.
+<code>retired</code> àñḋ <code>returned</code> ĺîšť îťéḿ ṕàťĥš îñ ṕàťĥ öŕḋéŕ. <code>outside_recipe</code> îš
+<code>{count, items}</code> ḟöŕ à <code>whole_recipe</code> ṕüšĥ, ŵĥéŕé <code>items</code> ĥöĺḋš ťĥé ḟîŕšť 20
+ṕàťĥš.</p>
+<p>Ťĥé šćöṕé ćàŕŕîéš ťĥé ćĥéćḱöüť&#x27;š ḋéćĺàŕàťîöñ öḟ ŵĥàť îť ŕéàḋ. <code>kapi push</code> šéñḋš
+à ṕàťťéŕñ ťĥàť ḿàťćĥéḋ ñö ḟîĺé, àñḋ éàćĥ ḿîššîñĝ ḟîĺé ĝîť šťîĺĺ ťŕàćḱš, àš àñ
+éẋćĺüšîöñ (<code>!&lt;path&gt;</code>). Ťĥé šéŕṽéŕ àṕṕĺîéš ťĥé šàḿé ŕüĺé ťö ťĥé ṕàťťéŕñš öḟ à
+ćĺîéñť ťĥàť ḋöéš ñöť (<code>venue.Scope.Enumerated</code>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="bases-and-merges">Ḃàšéš àñḋ ćöñḟĺîćťš<a href="#bases-and-merges" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḃàšéš àñḋ ćöñḟĺîćťš" title="Ḋîŕéćť ĺîñḱ ťö Ḃàšéš àñḋ ćöñḟĺîćťš" translate="no">​</a></h2>
+<p>Ťĥîš šéćťîöñ îḿṕĺéḿéñťš
+<a class="" href="/qps/contribute/architecture/server/push-and-pull#concurrent-edits">ćöñćüŕŕéñť éḋîťš</a>.</p>
+<p><strong>Ťĥé ḃàšéš.</strong> <code>pushed_blocks</code> ĥöĺḋš öñé ŕöŵ ṕéŕ ḃĺöćḱ öḟ à šťŕéàḿ, ḱéýéḋ ḃý
+<code>project_id</code>, <code>stream</code> àñḋ <code>block_id</code>. À ŕöŵ ĥöĺḋš ĥàšĥéš, ñöť ťéẋť:</p>
+<table><thead><tr><th>Ćöĺüḿñ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>source_revision</code></td><td>ťĥé šöüŕćé ŕüñš ŵîťĥ ťĥéîŕ ćöḋéš (<code>venue.SourceRevision</code>), üñḋéŕ ťĥé ṕŕöĵéćť&#x27;š šöüŕćé ĺàñĝüàĝé</td></tr><tr><td><code>content_hash</code>, <code>context_hash</code>, <code>translatable</code></td><td>ťĥé ŕéšť öḟ ŵĥàť ťĥé ḃĺöćḱ&#x27;š ŕéćöŕḋ ĥàšĥ ćöṽéŕš, šö ťĥé šéŕṽéŕ ćàñ ćöḿṕüťé ťĥé ŕéćöŕḋ à ḟîĺé ťĥàť ĥöĺḋš ťĥé ḃàšé ŵöüĺḋ šéñḋ. Ťĥé ĥàšĥ öḟ ťĥé ṕĺàćé îñ à ťàḃĺé, öḟ ťĥé ĺööḱ àñḋ öḟ ŵĥàť îš ñöť šĥöŵñ îš ťĥé <code>@layout</code> ṕŕöṕéŕťý öḟ ťĥé šťöŕéḋ ḃĺöćḱ.</td></tr><tr><td><code>gone</code></td><td>ťĥé ḟîĺé ñö ĺöñĝéŕ ĥöĺḋš ťĥé ḃĺöćḱ, àñḋ ťĥé šéŕṽéŕ ḱééṕš îť ḃéćàüšé öḟ à ćĥàñĝé ḿàḋé ťĥéŕé</td></tr></tbody></table>
+<p>Ťŵö šöüŕćé ťéẋťš àŕé ťĥé šàḿé ťéẋť ŵĥéñ ťĥéîŕ <code>source_revision</code> îš. Ťĥé ḋîĝéšť
+ĺéàṽéš öüť ťĥé ḃĺöćḱ&#x27;š ñàḿé, ṕŕöṕéŕťîéš àñḋ öṽéŕĺàýš. À ŕéàḋéŕ ťĥàť šťàŕťš ťö
+ŕéṕöŕť àñ îñĺîñé ćöḋé ḋîḟḟéŕéñťĺý ĝîṽéš à ḃĺöćḱ àñöťĥéŕ ḋîĝéšť ťĥöüĝĥ ñöḃöḋý
+éḋîťéḋ ťĥé ḟîĺé. Ḟöŕ à ćöŕŕéćťéḋ ḃĺöćḱ ťĥàť öṕéñš à ćöñḟĺîćť, àñḋ éṽéŕý öťĥéŕ
+ḃĺöćḱ ťàḱéš ťĥé ñéŵ ŕéàḋîñĝ.</p>
+<p><strong>Ťĥé šéŕṽéḋ ťŕéé.</strong> <code>POST …/tree</code> ĺîšťš à ḃĺöćḱ ŵîťĥ à ćöŕŕéćťîöñ ťŵîćé üñḋéŕ
+öñé ḱéý: àš îť îš šťöŕéḋ, ťĥéñ àš îťš ḟîĺé ĺàšť ṕüšĥéḋ îť. À ṕŕöḋüćéŕ ťĥéŕéḟöŕé
+ŕéćöĝñîšéš à ḟîĺé ťĥàť ĥöĺḋš éîťĥéŕ ťéẋť àñḋ šéñḋš ñéîťĥéŕ. Îť ŕéšöĺṽéš ťĥé
+ḃĺöćḱ&#x27;š ḱéý àĝàîñšť ḃöťĥ ťéẋťš, šö à ḃĺöćḱ ŵĥöšé ḱéý ćöḿéš ḟŕöḿ îťš ťéẋť, šüćĥ
+àš à Ḿàŕḱḋöŵñ ṕàŕàĝŕàṕĥ, šťàýš öñé ḃĺöćḱ. À ḃĺöćḱ ḿàŕḱéḋ <code>gone</code> îš ñöť ĺîšťéḋ.</p>
+<p><strong>Àṕṕĺý.</strong> Ťĥé ŵöŕḱéŕ šéťťĺéš ťĥé šöüŕćéš (<code>jobs.mergeSources</code>) àḟťéŕ îť ĥàš ŕéàḋ
+ťĥé šťöŕéḋ ŕöŵš àñḋ ḃéḟöŕé ťĥé ŕéṽîéŵ ĝàťé. Ŵĥéñ ťĥé šťöŕéḋ ťéẋť šťàýš, ťĥé
+ŵöŕḱéŕ ṕüťš îť îñťö ťĥé ṕüšĥéḋ ḃĺöćḱ ŵîťĥ îťš šťàťüš, îťš öŕîĝîñ àñḋ îťš šöüŕćé
+öṽéŕĺàýš, šö ťĥé ĝàťé ĵüḋĝéš ťĥé šöüŕćé ťĥé šťŕéàḿ ŵîĺĺ ĥöĺḋ. À šťöŕéḋ
+ťŕàñšĺàťîöñ ŕéṕĺàćéš ťĥé ṕüšĥéḋ öñé, ŵîťĥ îťš ḋéćîšîöñ àñḋ îťš éḋîťîöñ ŵŕîťé,
+ŵĥéñ îť ŵàš ḋéŕîṽéḋ ḟŕöḿ ťĥàť ťéẋť, ŵĥéñ îť šťàñḋš àṕṕŕöṽéḋ, öŕ ŵĥéñ ḃöťĥ ĥàṽé
+ťĥé šàḿé ŵöŕḋš. Àñý öťĥéŕ ṕüšĥéḋ ťŕàñšĺàťîöñ ĝéťš ťĥé ḟîĺé&#x27;š <code>source_revision</code>
+àš îťš ḋéŕîṽàťîöñ, àñḋ à šťàťüš àḃöṽé <code>translated</code> îš ĺöŵéŕéḋ. Ťĥé <code>basis</code> öḟ à
+ḋéćîšîöñ ťĥàť ĥàš ñöñé ḃéćöḿéš ťĥé ḟîĺé&#x27;š <code>source_revision</code>, àĺšö ḟöŕ à ḋéćĺàŕéḋ
+ḃĺöćḱ ťĥé ṕüšĥ ḋîḋ ñöť šéñḋ. À ḋéćîšîöñ öñ ťĥé šöüŕćé ťéẋť îťšéĺḟ îš ĺéḟť öüť,
+ḃéćàüšé ťĥé šťŕéàḿ ḋöéš ñöť ĥöĺḋ ťĥé ťéẋť îť àṕṕŕöṽéš.</p>
+<p>Ťĥé ñüḿḃéŕ öḟ šťàťéḿéñťš ḋöéš ñöť ĝŕöŵ ŵîťĥ ťĥé ṕüšĥ: öñé ŕéàḋ öḟ ťĥé ḃĺöćḱš ťö
+šéťťĺé, öñé öḟ ťĥé ĥîšťöŕý ḟöŕ ťĥé ḃĺöćḱš ŵîťĥöüť à ḃàšé, öñé öḟ ťĥé àñšŵéŕéḋ
+ćöñḟĺîćťš, àñḋ öñé ŵŕîťé éàćĥ ḟöŕ ḃàšéš, ñéŵ ćöñḟĺîćťš àñḋ éñḋéḋ öñéš.</p>
+<p>Ťĥé ŕéàḋ öḟ ťĥé ḃĺöćḱš ťö šéťťĺé (<code>HeldSources</code>) ćöḿṕàŕéš éàćĥ šťöŕéḋ ḃĺöćḱ öḟ
+ťĥé ḋéćĺàŕéḋ ḟîĺéš ŵîťĥ îťš ḃàšé îñ ťĥé ḋàťàḃàšé. Îť ŕéťüŕñš ťĥé ḃĺöćḱš ťĥé ṕüšĥ
+šéñť, ťĥöšé ŵîťĥöüť à ḃàšé, ťĥöšé ŵĥöšé ťéẋť ḋîḟḟéŕš ḟŕöḿ ťĥé ḃàšé, ťĥöšé ḿàŕḱéḋ
+<code>gone</code>, àñḋ ťĥöšé ŵîťĥ àñ öṕéñ ćöñḟĺîćť. Éṽéŕý öťĥéŕ ḃĺöćḱ ĥöĺḋš ŵĥàť îťš ḟîĺé
+ĺàšť ṕüšĥéḋ àñḋ ñéṽéŕ ŕéàćĥéš ťĥé ŵöŕḱéŕ, šö à ṕüšĥ ťĥàť ćĥàñĝéš ñöťĥîñĝ ḃŕîñĝš
+ḃàćḱ ñö ŕöŵš.</p>
+<ul>
+<li class=""><strong>À ṕüšĥéḋ ḃĺöćḱ</strong> îš ćöḿṕàŕéḋ ḃý <code>source_revision</code>. À ḃĺöćḱ ťĥàť ñàḿéš ťĥé
+šťöŕéḋ ĥàšĥ îñ <code>expected_hash</code> šťàťéš ťĥàť îťš ťéẋť ŵàš ŵŕîťťéñ öṽéŕ ťĥé
+šťöŕéḋ öñé, šö îť ĺàñḋš.</li>
+<li class=""><strong>À ḋéćĺàŕéḋ ḃĺöćḱ ťĥé ṕüšĥ ḋîḋ ñöť šéñḋ</strong> ĥàš öñĺý ťĥé ćöñťéñť ĥàšĥ öḟ îťš
+ťéẋť îñ ťĥé ḿàñîḟéšť. Ťĥàť ĥàšĥ ḋöéš ñöť ćöṽéŕ îñĺîñé ćöḋéš. Îḟ ťĥé šťöŕéḋ
+ťéẋť àñḋ ťĥé ḃàšé ḋîḟḟéŕ îñ à ćöḋé àĺöñé, ťĥé ḟîĺé ćöüñťš àš ĥöĺḋîñĝ ťĥé ḃàšé
+üñťîĺ ťĥé ñéẋť ṕüšĥ ťĥàť šéñḋš ťĥé ḃĺöćḱ.</li>
+<li class=""><strong>À ḃĺöćḱ ťĥé ḋéćĺàŕéḋ ťŕéé ñö ĺöñĝéŕ ĺîšťš</strong> îš ḱéṕť ŵĥéñ îťš šťöŕéḋ ťéẋť
+ḋîḟḟéŕš ḟŕöḿ ťĥé ḃàšé.</li>
+</ul>
+<p><strong>À ḃĺöćḱ ŵîťĥöüť à ḃàšé.</strong> Ťĥé ŵöŕḱéŕ ŕéàḋš ťĥé ĺàšť šöüŕćé ŕöŵ öḟ ťĥé ḃĺöćḱ îñ
+<code>change_log</code>, àñḋ ťĥé <code>audit_log</code> ŕéćöŕḋ ŵîťĥ ťĥé šàḿé <code>correlation_id</code>. À
+ŕéćöŕḋ öḟ ťĥé ťýṕé <code>content.changed</code> ḿéàñš àñ éḋîť öñ ťĥé šéŕṽéŕ. À ŕöĺĺḃàćḱ
+öḟ à ťŕàñšĺàťîöñ ŵŕîťéš ñö šöüŕćé ŕöŵ, šö îť ḋöéš ñöť ĥîḋé àñ éàŕĺîéŕ éḋîť.
+Ñéîťĥéŕ ĺöĝ ḿàý ĺöšé ťĥöšé ŕöŵš ḃéḟöŕé ťĥé ḟîŕšť ṕüšĥ àḟťéŕ ťĥé üṕĝŕàḋé.
+À šéŕṽéŕ&#x27;š àüḋîť ŕéťéñťîöñ ćüťš <code>audit_log</code>, šö àñ éḋîť öĺḋéŕ ťĥàñ ťĥé ŕéťéñťîöñ
+ŕéàḋš àš à ṕüšĥ àñḋ ťĥé ḟîĺé&#x27;š ťéẋť ŕéṕĺàćéš îť. Éḋîťš ḿàḋé ḃéḟöŕé
+ťĥé ćĥàñĝé ĺöĝ ŕéćöŕḋéḋ ćöŕŕéĺàťîöñ îḋš ŕéàḋ ťĥé šàḿé ŵàý.</p>
+<p><strong>Ťĥé àñšŵéŕ.</strong> <code>PushStatusResponse</code> ĥàš <code>merges</code>, à <code>venue.PushMerges</code>, ṕŕéšéñť
+ŵĥéñ ťĥé ṕüšĥ ḿéť à ćöŕŕéćťîöñ:</p>
+<table><thead><tr><th>Ḟîéĺḋ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>kept</code></td><td>ĥöŵ ḿàñý ḃĺöćḱš ḱééṕ ťĥé šéŕṽéŕ&#x27;š ťéẋť ŵĥîĺé ťĥé ḟîĺé ĥöĺḋš ťĥé ḃàšé</td></tr><tr><td><code>kept_units</code></td><td><code>[{item, unit}]</code>, ťĥöšé ḃĺöćḱš, üṕ ťö <code>venue.MergedUnitLimit</code></td></tr><tr><td><code>conflicts</code></td><td>ĥöŵ ḿàñý ḃĺöćḱš ĥàṽé àñ öṕéñ ćöñḟĺîćť</td></tr><tr><td><code>conflict_units</code></td><td><code>[{item, unit, id, field}]</code>, ťĥöšé ḃĺöćḱš, üṕ ťö ťĥé šàḿé ĺîḿîť</td></tr></tbody></table>
+<p><strong>Ťĥé ćöñḟĺîćťš.</strong> <code>block_conflicts</code> ĥöĺḋš <code>id</code>, <code>project_id</code>, <code>stream</code>,
+<code>block_id</code>, <code>field</code> (<code>source</code>, öŕ <code>removed</code> ḟöŕ à ḃĺöćḱ îťš ḟîĺé ḋŕöṕṕéḋ),
+<code>server_revision</code>, <code>pushed_revision</code>, <code>pushed_content_hash</code>, <code>pushed_source</code>
+(ťĥé ḟîĺé&#x27;š ŕüñš), <code>pushed_by</code>, <code>push_id</code>, <code>status</code> (<code>open</code>, <code>resolved</code>, <code>ended</code>),
+<code>resolution</code> (<code>server</code>, <code>pushed</code>, <code>text</code>), <code>resolved_by</code> àñḋ ťĥé ťîḿéš. Ťĥé
+šéŕṽéŕ&#x27;š ťéẋť îš ťĥé šťöŕéḋ ḃĺöćḱ&#x27;š, šö ťĥé ŕöŵ ĥöĺḋš öñĺý ťĥé ṕüšĥéḋ öñé. Ťĥé
+ťéẋť öḟ ťĥé ḃàšé îš ñöť ḱéṕť àñýŵĥéŕé. À üñîq̇üé îñḋéẋ öñ ťĥé öṕéñ ŕöŵš ḱééṕš
+öñé öṕéñ ćöñḟĺîćť ṕéŕ ḃĺöćḱ. À ṕüšĥ ťĥàť ŕéṕéàťš à ṕàîŕ öḟ ŕéṽîšîöñš à ṕéŕšöñ
+àñšŵéŕéḋ ŵîťĥ <code>server</code> ḋöéš ñöť öṕéñ îť àĝàîñ.</p>
+<p><strong>Ŕéàḋîñĝ àñḋ àñšŵéŕîñĝ.</strong> <code>platstore.ConflictStore</code> ćöüñťš, ṕàĝéš àñḋ àñšŵéŕš
+ťĥé öṕéñ ćöñḟĺîćťš. <code>GET …/review/queue</code> ĺîšťš ťĥéḿ àš éñťŕîéš öḟ ťĥé ḱîñḋ
+<code>conflict</code> ḟöŕ à ḿéḿḃéŕ ŵĥö ḿàý éḋîť ťĥé šöüŕćé, éàćĥ ŵîťĥ ḃöťĥ ťéẋťš àš ŕüñš
+(<code>server_runs</code>, <code>pushed_runs</code>) àñḋ à <code>revision</code> ťĥàť ñàḿéš ťĥé ťŵö ťöĝéťĥéŕ. À
+ćöñḟĺîćť ŵĥöšé ḃĺöćḱ ĥàš ťĥé ḟîĺé&#x27;š ťéẋť ḃý ñöŵ îš ĺéḟť öüť üñťîĺ ťĥé ñéẋť ṕüšĥ
+éñḋš îť. <code>POST /:ws/:id/conflicts/:conflict/decide</code> ťàḱéš
+<code>{answer, runs, shown}</code>:</p>
+<table><thead><tr><th><code>answer</code></th><th>Ŵĥàť îš šťöŕéḋ</th></tr></thead><tbody><tr><td><code>server</code></td><td>ñö ćöñťéñť. Ťĥé ŕéšöĺṽéḋ ŕöŵ îš ťĥé ŕéćöŕḋ öḟ ťĥé ḋéćîšîöñ.</td></tr><tr><td><code>pushed</code></td><td>ťĥé ḟîĺé&#x27;š ŕüñš, àš ťĥé ḿéḿḃéŕ&#x27;š éḋîť ťĥŕöüĝĥ ťĥé ćĥàñĝé šéŕṽîćé, ŵîťĥ <code>gate: report</code>. Ḟöŕ à <code>removed</code> ćöñḟĺîćť, ťĥé ḃĺöćḱ îš ḋéĺéťéḋ àñḋ <code>block.deleted</code> îš àññöüñćéḋ.</td></tr><tr><td><code>text</code></td><td><code>runs</code>, àš ťĥé ḿéḿḃéŕ&#x27;š éḋîť, ŵîťĥ <code>gate: enforce</code>. À ćöḋé îš ñàḿéḋ ḃý îťš îḋ îñ öñé öḟ ťĥé ťŵö ťéẋťš, àñḋ îťš ñàťîṽé ḟöŕḿ îš ťàḱéñ ḟŕöḿ ťĥéŕé. À ťéẋť ťĥàť îš ťĥé šéŕṽéŕ&#x27;š àĺŕéàḋý îš šťöŕéḋ àš ťĥé àñšŵéŕ <code>server</code>.</td></tr></tbody></table>
+<p><code>shown</code> îš ťĥé <code>revision</code> ťĥé ḿéḿḃéŕ ŕéàḋ. Îḟ à ťéẋť ćĥàñĝéḋ šîñćé, ťĥé àñšŵéŕ
+îš <code>409</code> ŵîťĥ ťĥé ćöḋé <code>stale</code> àñḋ ťĥé éñťŕý àš îť ŕéàḋš ñöŵ. À šéťťĺéḋ ćöñḟĺîćť
+àñšŵéŕš <code>404</code> ŵîťĥ ťĥé ćöḋé <code>conflict_ended</code>, ťĥé šéćöñḋ öḟ ťŵö éq̇üàĺ àñšŵéŕš
+ťöö. À ṕüšĥ ťĥàť îš ḃéîñĝ àṕṕĺîéḋ ḿàḱéš ťĥé àñšŵéŕ ŵàîť, üṕ ťö ťĥé ĺîḿîť öḟ à
+ŕéq̇üéšť&#x27;š ŵŕîťé, àñḋ ťĥéñ <code>503</code> ŵîťĥ <code>Retry-After</code>.</p>
+<p>Öñé éẋṕŕéššîöñ, <code>sourceEditable</code>, ĥöĺḋš ťĥé ŕüĺéš öḟ à ŕéšťŕîćťéḋ àñḋ öḟ à
+ṕüḃĺîšĥéḋ ḃĺöćḱ. Ťĥé q̇üéüé&#x27;š ćöüñť àñḋ îťš ṕàĝéš àṕṕĺý îť, šö ťĥéý ĥöĺḋ öñĺý
+ŵĥàť ťĥé ḿéḿḃéŕ ćàñ àñšŵéŕ. Ťĥé ŕöüťé àṕṕĺîéš îť ťö ťĥé ćöñḟĺîćť&#x27;š öŵñ ḃĺöćḱ
+ťŵîćé: ŵĥéñ îť ŕéàḋš ťĥé ćöñḟĺîćť, àñḋ îñ <code>answerConflictTx</code>, ŵĥîćĥ ĥöĺḋš ťĥé
+ŕöŵ üñťîĺ ťĥé àñšŵéŕ ćöḿḿîťš. Àñ àñšŵéŕ ťĥàť ŵŕîťéš à šöüŕćé àĺšö ṕàššéš ťĥé
+šťŕéàḿ ṕöĺîćý, àš éṽéŕý éḋîť ḋöéš. Ťĥéŕé, <code>streamPolicy.settlesPush</code> ĺîḟťš ťĥé
+ŕüĺé ḟöŕ à šýñćéḋ šöüŕćé. Ḃöťĥ ťĥé q̇üéüé àñḋ ťĥé ŕöüťé àšḱ ḟöŕ ṕéŕḿîššîöñ ťö
+ṽîéŵ ťĥé ṕŕöĵéćť&#x27;š ćöñťéñť ťöö.</p>
+<p><code>store.WithConflictAnswer</code> ṕüťš ťĥé àñšŵéŕ öñ ťĥé ḃĺöćḱ ŵŕîťé ťĥàť ćàŕŕîéš îť
+öüť. <code>BeginBlockWrite</code> ťàḱéš ťĥé šťŕéàḿ&#x27;š šĥàŕéḋ ŵŕîťé ĺöćḱ, ćĥéćḱš ḃöťĥ
+ŕéṽîšîöñš, ŕéšöĺṽéš ťĥé ćöñḟĺîćť àñḋ šéťš ťĥé ḃàšé ťö <code>pushed_revision</code>. Ťĥé
+éḋîť ḟöĺĺöŵš öñ ťĥé šàḿé ťŕàñšàćťîöñ, àñḋ à ŕéḟüšéḋ éḋîť ťàḱéš ťĥé àñšŵéŕ ḃàćḱ.
+<code>AnswerConflict</code> ḋöéš ťĥé šàḿé ḟöŕ àñ àñšŵéŕ ťĥàť ŵŕîťéš ñö šöüŕćé.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="retired-items">Ŕéťîŕéḋ îťéḿš îñ ťĥé šťöŕé<a href="#retired-items" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ŕéťîŕéḋ îťéḿš îñ ťĥé šťöŕé" title="Ḋîŕéćť ĺîñḱ ťö Ŕéťîŕéḋ îťéḿš îñ ťĥé šťöŕé" translate="no">​</a></h2>
+<p>Ťĥé ṔöšťĝŕéŠQ̇Ĺ ḃàćḱéñḋ ḱééṕš à ŕéťîŕéḋ îťéḿ&#x27;š ŕöŵ öñ ḿàîñ ŵîťĥ
+<code>items.retired_at</code> šéť, ḃéćàüšé ḋéćîšîöñš àŕé ḱéýéḋ öñ ťĥé îťéḿ. Ťĥé ŕöŵš öḟ îťš
+ḃĺöćḱš ḿöṽé ťö ťĥé ŕéšéŕṽéḋ šťŕéàḿ ṽàĺüé <code>~retired</code> (<code>store.StreamRetired</code>):
+<code>blocks</code>, <code>translations</code>, <code>annotations</code>, <code>overlays_ext</code>, <code>block_history</code>,
+<code>proposed_source_changes</code> àñḋ <code>pre_reviews</code>. À ŕéàḋ öḟ ćöñťéñť ñàḿéš îťš
+šťŕéàḿ, šö îť ñéṽéŕ ḿééťš ťĥéḿ. À ŕéàḋ öḟ <code>items</code> ćàŕŕîéš ťĥé ćöñḋîťîöñ
+<code>retired_at IS NULL</code>.
+<code>TestEveryStoreReadLeavesARetiredItemOut</code> ćàĺĺš éṽéŕý ŕéàḋ ḿéťĥöḋ öḟ ťĥé šťöŕé
+àñḋ ḟàîĺš ŵĥéñ öñé ŕéťüŕñš à ŕéťîŕéḋ îťéḿ.</p>
+<p>À ŕéťüŕñîñĝ ḟîĺé ťàḱéš îťš ḃĺöćḱš ḃàćḱ ḃý ḱéý, ťĥéñ ḃý ćöñťéñť àñḋ ćöñťéẋť. À
+ŕéťîŕéḋ ḃĺöćḱ ťĥàť ñöťĥîñĝ ḿàťćĥéš šťàýš üñḋéŕ <code>~retired</code>, ŵĥéŕé à ĺàťéŕ ṕüšĥ
+öḟ ťĥé šàḿé ŵöŕḋš ḟîñḋš îť. Îḟ ḿàîñ àĺŕéàḋý ĥöĺḋš à ḃĺöćḱ àť ťĥé ḱéý, îťš
+ťŕàñšĺàťîöñ öḟ à ĺàñĝüàĝé šťàñḋš, àñḋ ťĥé ŕéťîŕéḋ öñé ḟîĺĺš à ḿîššîñĝ ĺàñĝüàĝé.</p>
+<p><code>store.PlanReturn</code> ḿàḱéš ťĥéšé ḋéćîšîöñš. Ťĥé ṕüšĥ ŵöŕḱéŕ ŕéťüŕñš éṽéŕýťĥîñĝ à
+ṕüšĥ ḃŕîñĝš ḃàćḱ (<code>PushApplier.ReturnItem</code>) ŕîĝĥť àḟťéŕ îťš ŕéñàḿéš, àñḋ ḃéḟöŕé
+ťĥé ŕéṽîéŵ ĝàťé. À ḃĺöćḱ ŵŕîťťéñ ĺàťéŕ ťĥàť ŵöüĺḋ šťîĺĺ ḃŕîñĝ ŕéťîŕéḋ ćöñťéñť
+ḃàćḱ ḟàîĺš ťĥé ṕüšĥ (<code>StoreBlocksForItem</code>). À ŕéťîŕéḋ ŕöŵ ťĥàť ḟîĺĺš à ŕöŵ ḿàîñ
+ĥöĺḋš ťàḱéš, ḟöŕ éàćĥ ĺàñĝüàĝé îť ḟîĺĺš, îťš ĥîšťöŕý àñḋ, üñḋéŕ à ćĥàñĝéḋ ḱéý,
+îťš ḋéćîšîöñ àñḋ ťĥé ŕéćöŕḋ öḟ ŵĥö ŵŕöťé îť ḃý ĥàñḋ.</p>
+<p>Ḃéḟöŕé ťĥé ĝàťé, ťĥé ŵöŕḱéŕ ŕéàḋš éàćĥ ṕüšĥéḋ ḟîĺé&#x27;š ŕöŵš öñ ťĥé šàḿé
+ťŕàñšàćťîöñ, üñḋéŕ ťĥé šťŕéàḿ&#x27;š ĺöćḱ. À ḃĺöćḱ&#x27;š <code>expected_hash</code> îš ćöḿṕàŕéḋ ŵîťĥ
+ťĥé ĥàšĥ öḟ îťš ŕöŵ, ḟöüñḋ ḃý ťĥé ŕöŵ îḋ öŕ ḃý ťĥé ḱéý ťĥé šťöŕé ḟîĺéš ťĥé ŕöŵ
+üñḋéŕ (<code>source_id</code>: ťĥé ḃĺöćḱ&#x27;š üñîť, ťĥéñ îťš ñàḿé, ťĥéñ îťš îḋ). À ḿîšḿàťćĥ
+ḟàîĺš ťĥé ṕüšĥ. Šťöŕéḋ ṕŕöṕéŕťîéš ťĥàť ťĥé ṕüšĥ ḋöéš ñöť ĺîšť îñ
+<code>block_property_keys</code> àŕé ćöṕîéḋ öñťö ťĥé ḃĺöćḱ, šö à ŕöŵ ťĥàť ŕéťüŕñš ḱééṕš îťš
+ṕŕöṕéŕťîéš. À ḃĺöćḱ öḟ ñö îťéḿ ñàḿéš îťš ŕöŵ ḃý îḋ àĺöñé.</p>
+<p>Ťĥé ĝàťé ťĥéñ ŕéàḋš, öñ ťĥé ṕüšĥ&#x27;š ťŕàñšàćťîöñ (<code>PushApplier.GetBlocks</code>,
+<code>UnitDecisionsOf</code>, <code>EditionWriters</code> àñḋ <code>LastTargetAuthors</code>): ťĥé ĺîṽé àñḋ ťĥé
+ŕéťîŕéḋ ŕöŵš öḟ éàćĥ ḟîĺé à ṕüšĥ ćàŕŕîéš, ťĥé ĺéḋĝéŕ éñťŕý öḟ éàćĥ üñîť à
+ḋéćîšîöñ ñàḿéš, àñḋ ŵĥö ŵŕöťé éàćĥ ťŕàñšĺàťîöñ. À ŵîťĥḋŕàŵàĺ îš ŕéḟüšéḋ éṽéñ
+ŵĥéñ ñö ŕöŵ öḟ ťĥé ḃĺöćḱ éẋîšťš. À ḃĺöćḱ öḟ ñö îťéḿ ñàḿéš îťš ŕöŵ ḃý îḋ. Öñ
+ḿàîñ, à ŕéťîŕéḋ ŕöŵ ŵîťĥ ťĥàť îḋ îš ĵüḋĝéḋ àš ťĥé ŕöŵ ťĥé ḃĺöćḱ ŵŕîťéš, ŵîťĥ ťĥé
+šťàťüš ťĥé ĺéḋĝéŕ ĝàṽé îť ŵĥîĺé îť ŵàš ŕéťîŕéḋ, üñĺéšš ḿàîñ ĥöĺḋš ťĥé îḋ öŕ à
+ḟîĺé&#x27;š ŕöŵš îñćĺüḋé îť. Ṕéŕḿîššîöñš àñḋ ťĥé šéṕàŕàťîöñ-öḟ-ḋüťîéš ḿöḋé àŕé
+ĺööḱéḋ üṕ ḃéḟöŕé ťĥé ťŕàñšàćťîöñ (<code>review.LanguagePermits.Prepare</code>).</p>
+<p>Ñö šťŕéàḿ ćàñ ḃé ñàḿéḋ <code>~retired</code>. Ťĥé ÀṔÎ, ťĥé ḾĆṔ šéŕṽéŕ, ťĥé ṕüšĥ ŵöŕḱéŕ àñḋ
+ťĥé šťöŕé ŕéḟüšé îť, àñḋ ťĥé <code>streams</code> ťàḃĺé ĥàš à ćĥéćḱ ćöñšťŕàîñť. Ĝîť ŕéḟüšéš
+<code>~</code> îñ à ḃŕàñćĥ ñàḿé, šö ñö ḃŕàñćĥ ṕŕöḋüćéš îť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="pull">Ṕüĺĺ<a href="#pull" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ṕüĺĺ" title="Ḋîŕéćť ĺîñḱ ťö Ṕüĺĺ" translate="no">​</a></h2>
+<p>Ťĥé <a href="https://github.com/neokapi/neokapi/blob/main/host/venue/client/client.go" target="_blank" rel="noopener noreferrer" class="">ćĺîéñť</a>
+šéñḋš <code>GET &lt;P&gt;/sync/&lt;ref&gt;/pull?cursor=&lt;n&gt;</code> ŵîťĥ <code>Accept-Encoding: zstd, gzip</code>.
+Öṕťîöñàĺ <code>limit</code> ćàṕš ťĥé ṕàĝé šîžé àñḋ <code>locales</code> ĺîšťš ŕéq̇üéšťéḋ ĺàñĝüàĝéš,
+šéṕàŕàťéḋ ḃý ćöḿḿàš. Ťĥé ťĥŕéé ḿéťĥöḋš šéĺéćť ḋîḟḟéŕéñť ŕéàḋš.</p>
+<table><thead><tr><th>Ḿéťĥöḋ</th><th>Àḋḋîťîöñàĺ q̇üéŕý</th><th>Ŕéšüĺť</th></tr></thead><tbody><tr><td><code>PullSince</code></td><td><code>decisions_since=&lt;n&gt;</code></td><td>À ĺîṽé ṕàĝé ŵîťĥ ḋéćîšîöñš ḟŕöḿ ťĥé ĝîṽéñ ĺéḋĝéŕ ṕöšîťîöñ. Žéŕö ŕéq̇üéšťš ťĥé ŵĥöĺé ĺéḋĝéŕ.</td></tr><tr><td><code>Pull</code></td><td>Ñöñé</td><td>À ĺîṽé ṕàĝé ŵîťĥ ťĥé ŵĥöĺé ĺéḋĝéŕ ŵĥéñ àṽàîĺàḃĺé.</td></tr><tr><td><code>PullAt</code></td><td><code>at=&lt;tag&gt;</code></td><td>À ṕàĝé öḟ ťĥé ťàĝ&#x27;š ťŕàñšĺàťîöñš. Ťĥé ćüŕšöŕ šťàŕťš àť žéŕö ŵîťĥîñ ťĥé ťàĝ.</td></tr></tbody></table>
+<p><a href="https://github.com/neokapi/neokapi/blob/main/host/venue/client/sync_types.go" target="_blank" rel="noopener noreferrer" class=""><code>client.RichPullResponse</code></a>
+ĥàš ťĥé ḟöĺĺöŵîñĝ ḟîéĺḋš.</p>
+<table><thead><tr><th>Ḟîéĺḋ</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>cursor</code>, <code>has_more</code></td><td>Ťĥé ñéẋť ćöñťéñť ćüŕšöŕ àñḋ ŵĥéťĥéŕ ťĥéŕé îš àñöťĥéŕ ṕàĝé.</td></tr><tr><td><code>blocks</code></td><td><code>SyncBlock</code> ŕéćöŕḋš ŵîťĥ ŕüñš, ťàŕĝéťš ṕéŕ ĺöćàĺé, öṽéŕĺàýš, šḱéĺéťöñ, ṕŕöṕéŕťîéš àñḋ <code>unit</code>.</td></tr><tr><td><code>terms</code>, <code>media</code></td><td>Ťéŕḿîñöĺöĝý àñḋ àššéť éñťŕîéš.</td></tr><tr><td><code>contexts</code></td><td>Àṽàîĺàḃĺé ćöĺĺéćťîöñš ŵîťĥ ťĥéîŕ <code>owner</code>, öñ éṽéŕý ĺîṽé ṕàĝé.</td></tr><tr><td><code>decisions</code></td><td>Ťĥé ŕéćöŕḋš ḟöŕ ťĥîš ŕéàḋ, ŵĥîćĥ ćàñ îñćĺüḋé ŕéćöŕḋš àĺŕéàḋý šééñ.</td></tr><tr><td><code>decisions_position</code></td><td>Àñ öṕàq̇üé ṕöšîťîṽé <code>int64</code> ťö ṕàšš àš <code>decisions_since</code> öñ ťĥé ñéẋť ŕéq̇üéšť.</td></tr><tr><td><code>ref</code></td><td>Ťĥé šťŕéàḿ&#x27;š ŕéḟ öñ ťĥé ĺàšť ĺîṽé ṕàĝé ŵĥéñ àṽàîĺàḃĺé. Àñ àḃšéñť ŕéḟ ĺéàṽéš ṕŕîöŕ öḃšéŕṽàťîöñš àĺöñé. Àñ éḿṕťý ćöñťéẋť öŕ ḋéćîšîöñš ćöḿṕöñéñť öḟ à šüṕṕĺîéḋ ŕéḟ ćĺéàŕš ťĥàť öḃšéŕṽàťîöñ.</td></tr><tr><td><code>at</code></td><td>Ťĥé ŕéq̇üéšťéḋ ťàĝ. <code>PullAt</code> ŕéĵéćťš à ḿîššîñĝ öŕ ḋîḟḟéŕéñť ṽàĺüé.</td></tr></tbody></table>
+<p>Ťĥé ṔöšťĝŕéŠQ̇Ĺ ŕéàḋéŕ šéĺéćťš ŕöŵš ŵîťĥ <code>written_xid &gt;= decisions_since</code>
+àñḋ ŕéťüŕñš ťĥé šñàṕšĥöť&#x27;š <code>xmin</code>. À ťŕàñšàćťîöñ šťîĺĺ öṕéñ àť ťĥé ŕéàḋ
+ćàñ ćöḿḿîť àḟťéŕŵàŕḋš àñḋ àṕṕéàŕ îñ ťĥé ñéẋť ŕéàḋ. Ťĥîš îñćĺüšîṽé ḃöüñḋ
+ćàñ ŕéṕéàť ŕöŵš. À ḿàĺḟöŕḿéḋ öŕ ñéĝàťîṽé îñṕüť, žéŕö, öŕ à ṕöšîťîöñ ḃéýöñḋ
+ťĥé šñàṕšĥöť&#x27;š <code>xmax</code> ŕéq̇üéšťš ťĥé ŵĥöĺé ĺéḋĝéŕ.</p>
+<p>Ŵĥéñ à ćĺîéñť öḿîťš <code>decisions_since</code> öŕ à šťöŕé šüṕṕöŕťš öñĺý ŵĥöĺé-ĺéḋĝéŕ
+ŕéàḋš, ťĥé šéŕṽéŕ ŕéťüŕñš ťĥé àṽàîĺàḃĺé ĺéḋĝéŕ ŵîťĥöüť à ṕöšîťîöñ. À
+ḟàîĺéḋ ĺéḋĝéŕ ŕéàḋ ĺéàṽéš ḃöťĥ ḋéćîšîöñ ḟîéĺḋš àḃšéñť. Ťĥé šéŕṽéŕ ćàñ
+šťîĺĺ ḋéĺîṽéŕ ťĥé ćöñťéñť. Ťĥé <a class="" href="/qps/contribute/implementation/context/checkout-state#resuming-a-live-pull">ćĥéćḱöüť</a>
+ťĥéñ àšḱš ḟöŕ ťĥé ŵĥöĺé ĺéḋĝéŕ öñ îťš ñéẋť ṕüĺĺ.</p>
+<p><code>GET &lt;P&gt;/sync/&lt;ref&gt;/blocks?item_name=&lt;path&gt;</code> ŕéàḋš öñé îťéḿ&#x27;š ḃĺöćḱš.</p>
+<p><code>POST &lt;P&gt;/sync/&lt;ref&gt;/wordings</code> šàýš ŵĥîćĥ ŵöŕḋîñĝš ťĥé šéŕṽéŕ ñéṽéŕ ĥàḋ, ḟöŕ ťĥé
+<a class="" href="/qps/contribute/architecture/server/push-and-pull#the-pull-gate">ṕüĺĺ ĝàťé</a>.</p>
+<table><thead><tr><th>Ṕàŕť</th><th>Šĥàṕé</th></tr></thead><tbody><tr><td>Ŕéq̇üéšť</td><td><code>{language, wordings: [{item, unit, hash}]}</code>, àť ḿöšť <code>venue.MaxAskedWordings</code> ŵöŕḋîñĝš</td></tr><tr><td>Ŕéšṕöñšé</td><td><code>{never: [&lt;position&gt;, ...]}</code>, ṕöšîťîöñš îñ ťĥé ŕéq̇üéšť, ḟŕöḿ žéŕö</td></tr></tbody></table>
+<p><code>hash</code> îš <code>venue.WordingHash</code>: ťĥé ŠĤÀ-256 öḟ ťĥé ťéẋť ŵîťĥ éṽéŕý ŕüñ öḟ šṕàćéš àš
+öñé šṕàćé. Ťĥé ćĺîéñť ťàḱéš ťĥé ťéẋť ŵîťĥ îťš ćĥàŕàćťéŕ ŕéḟéŕéñćéš ŕéàḋ àš
+ćĥàŕàćťéŕš, àñḋ ťĥé šéŕṽéŕ ćöḿṕàŕéš îť ŵîťĥ ḃöťĥ ŕéàḋîñĝš.</p>
+<p>Ťĥé šéŕṽéŕ ḟîŕšť ĺööḱš îñ ťĥé ñàḿéḋ ťéẋť&#x27;š öŵñ ŕöŵš öḟ <code>block_history</code>, öñ éṽéŕý
+šťŕéàḿ, àñḋ ŕéàḋš ťĥéḿ ḟöŕ éàćĥ ŕéq̇üéšť. Îť àñšŵéŕš ťĥàť îť ĥàḋ ťĥé ŵöŕḋîñĝ ŵĥéñ
+ťĥé ťéẋť ĥàš à ťŕàñšĺàťîöñ ťĥé ĥîšťöŕý ḋöéš ñöť šĥöŵ. Öñĺý à ŵöŕḋîñĝ ťĥàť îš ñöť
+ťĥéŕé îš ĺööḱéḋ ḟöŕ îñ ťĥé ŵĥöĺé ṕŕöĵéćť. Ñö îñḋéẋ ĺéàḋš ťö à ŵöŕḋîñĝ, šö ťĥé
+šéŕṽéŕ ŕéàḋš éṽéŕý ťŕàñšĺàťîöñ öḟ ťĥé ṕŕöĵéćť îñťö ťĥé ĺàñĝüàĝé öñćé àñḋ ḱééṕš ťĥé
+ḟîŕšť 8 ḃýťéš öḟ éàćĥ ĥàšĥ îñ ḿéḿöŕý ḟöŕ ḟîṽé ḿîñüťéš. Ŕéq̇üéšťš ťĥàť ñééḋ ťĥé šàḿé
+ŕéàḋ šĥàŕé îť. À ṕŕöĵéćť ŵîťĥ ḿöŕé ťĥàñ à ḿîĺĺîöñ ťŕàñšĺàťîöñš îñťö ťĥé ĺàñĝüàĝé îš
+ñöť šéàŕćĥéḋ, àñḋ ťĥé ťéẋť&#x27;š öŵñ ĥîšťöŕý àñšŵéŕš àĺöñé.</p>
+<p>À ŕéq̇üéšť ťĥàť ĥàš ŵàîťéḋ 40 šéćöñḋš ḟöŕ ťĥé ŕéàḋ ĝéťš ťĥé ćöḋé
+<code>wordings_pending</code>. Ťĥé ŕéàḋ ĝöéš öñ, àñḋ ťĥé ćĺîéñť àšḱš àĝàîñ üṕ ťö ḟîṽé ťîḿéš.</p>
+<p>Ćĥàñĝéš ťö <code>kapi.yaml</code> àṕṕŕöṽéḋ öñ ťĥé šéŕṽéŕ:</p>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes</code></td><td>ĜÉŤ</td><td><code>[{id, path, value, was, status, created_by, created_at}]</code>, öĺḋéšť ḟîŕšť; 404 ḿéàñš ñöñé</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes/&lt;id&gt;/applied</code></td><td>ṔÖŠŤ</td><td>200 öŕ 204; ḿàŕḱîñĝ ťŵîćé îš ĥàŕḿĺéšš</td></tr></tbody></table>
+<p><code>was</code> îš ŵĥàť ťĥé ḟîéĺḋ ĥéĺḋ ḃéḟöŕé ťĥé ćĥàñĝé, öŕ ḃéḟöŕé ťĥé ḟîŕšť öḟ šéṽéŕàĺ
+ťĥàť ñö ṕüĺĺ ťööḱ îñ ḃéťŵééñ. Îť îš àḃšéñť ŵĥéŕé ñöḃöḋý ŕéćöŕḋéḋ îť. Öñćé à
+ṕüšĥ ĥàš ŵŕîťťéñ ťĥé ṕŕöĵéćť&#x27;š ĝöṽéŕñàñćé, à ćĥàñĝé ťö <code>kapi.yaml</code> ťĥàť ťĥé
+ṕŕöĵéćť ñö ĺöñĝéŕ ŕüñš ḃý îš ĺéḟť öüť öḟ ťĥé ĺîšť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="assets">Àššéťš<a href="#assets" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Àššéťš" title="Ḋîŕéćť ĺîñḱ ťö Àššéťš" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/upload-url</code></td><td>ṔÖŠŤ</td><td><code>{blob_key, content_type, size}</code> → <code>{upload_url, exists}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;</code></td><td>ṔÖŠŤ</td><td><code>client.AssetInput</code> → <code>client.AssetResponse</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;?item_name=&lt;path&gt;</code></td><td>ĜÉŤ</td><td><code>{assets: [...]}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/&lt;asset id&gt;/variants</code></td><td>ĜÉŤ</td><td><code>{variants: [...]}</code></td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="streams">Šťŕéàḿš<a href="#streams" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Šťŕéàḿš" title="Ḋîŕéćť ĺîñḱ ťö Šťŕéàḿš" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/streams</code></td><td>ĜÉŤ, <code>?include_archived=true</code></td><td><code>[{name, parent, base_cursor, archived, description, created_at, created_by}]</code></td></tr><tr><td><code>&lt;P&gt;/streams</code></td><td>ṔÖŠŤ</td><td><code>{name, parent?, description?}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;/diff?offset=&lt;n&gt;</code></td><td>ĜÉŤ</td><td><code>{stream_name, parent_name, added, modified, removed, changes: [{change_type, place: {doc, block, edition?}, locale?, source, text?, was?}]}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;/merge</code></td><td>ṔÖŠŤ</td><td><code>{dry_run}</code> → <code>{merged_blocks, added_blocks, modified_blocks, removed_blocks}</code></td></tr><tr><td><code>&lt;P&gt;/streams/&lt;name&gt;</code></td><td>ḊÉĹÉŤÉ</td><td>àŕćĥîṽéš ťĥé šťŕéàḿ; îťš ĥîšťöŕý šťàýš</td></tr><tr><td><code>&lt;P&gt;/tags</code></td><td>ṔÖŠŤ</td><td><code>{name, stream, kind: &quot;release&quot;}</code> → <code>{name, stream, kind, cursor, snapshot, created_by, created_at}</code>; ḱàṕî ŕéṕöŕťš à ťàĝ ŵîťĥ <code>snapshot: false</code></td></tr></tbody></table>
+<p>À ćöḿṕàŕîšöñ ñàḿéš éàćĥ ťéẋť àñḋ éàćĥ ťŕàñšĺàťîöñ ťĥàť ŕéàḋš ḋîḟḟéŕéñťĺý, öŕ
+ťĥàť öñĺý öñé öḟ ťĥé ťŵö šťŕéàḿš ĥàš. <code>change_type</code> îš <code>added</code> ḟöŕ ŵĥàť öñĺý ťĥé
+šťŕéàḿ ĥàš, <code>removed</code> ḟöŕ ŵĥàť öñĺý îťš ṕàŕéñť ĥàš, àñḋ <code>modified</code>. <code>source</code>,
+<code>text</code> àñḋ <code>was</code> àŕé ĺîšťš öḟ ŕüñš: ťĥé öŕîĝîñàĺ, ťĥé ťŕàñšĺàťîöñ ťĥàť <code>locale</code>
+ñàḿéš, àñḋ ŵĥàť ťĥé ṕàŕéñť šàýš. Ťĥé ćĥàñĝéš ćöḿé ḃý ḋöćüḿéñť, îñ ŕéàḋîñĝ öŕḋéŕ.
+<code>added</code>, <code>modified</code> àñḋ <code>removed</code> ćöüñť àĺĺ öḟ ťĥéḿ. Àñ àñšŵéŕ ćàñ ĺîšť ḟéŵéŕ, šö
+à ćĺîéñť àšḱš àĝàîñ ḟŕöḿ ťĥé <code>offset</code> àḟťéŕ ťĥé ĺàšť öñé îť ĥàš.</p>
+<p>À šéŕṽéŕ ŕéḿöṽéš à ṕŕéṽîéŵ šťŕéàḿ ŵĥéñ îťš ṕüĺĺ ŕéq̇üéšť ćĺöšéš, àñḋ àḟťéŕ à
+ṕéŕîöḋ ŵîťĥ ñö ṕŕéṽîéŵ ṕüšĥ. Ťĥé ŕéḟéŕéñćé šéŕṽéŕ ťĥàť ḱàṕî îš ḋéṽéĺöṕéḋ àĝàîñšť
+üšéš 14 ḋàýš.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="convergence">Ŕüñš<a href="#convergence" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ŕüñš" title="Ḋîŕéćť ĺîñḱ ťö Ŕüñš" translate="no">​</a></h2>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/convergence/estimate?stream=&lt;s&gt;</code></td><td>ĜÉŤ</td><td><code>{source: {gate, total, ready, held}, locales: [{locale, pending, via_memory, via_ai, token_estimate}], totals, credits, note}</code></td></tr><tr><td><code>&lt;P&gt;/convergence/runs</code></td><td>ṔÖŠŤ</td><td><code>{trigger, locales?, stream?, scope?, confirmed?}</code> → à ŕüñ; 201 ŵĥéñ šťàŕťéḋ, 200 ŵîťĥ ťĥé ŕüñ àĺŕéàḋý ĝöîñĝ</td></tr><tr><td><code>&lt;P&gt;/convergence/runs?limit=&lt;n&gt;</code></td><td>ĜÉŤ</td><td>ŕüñš, ñéŵéšť ḟîŕšť</td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;</code></td><td>ĜÉŤ</td><td>à ŕüñ</td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;/cancel</code></td><td>ṔÖŠŤ</td><td></td></tr><tr><td><code>&lt;P&gt;/convergence/runs/&lt;id&gt;/events</code></td><td>ĜÉŤ, <code>Accept: text/event-stream</code></td><td>ťĥé ŕüñ&#x27;š éṽéñťš; šéé ḃéĺöŵ</td></tr><tr><td><code>&lt;P&gt;/convergence/streams/&lt;stream&gt;?limit=1</code></td><td>ĜÉŤ</td><td>ťĥé šťŕéàḿ šťàťé; 404 ḟŕöḿ à šéŕṽéŕ ŵîťĥöüť îť</td></tr></tbody></table>
+<p>À ŕüñ (<code>client.ConvergenceRun</code>) ćöñťàîñš <code>id</code>, <code>project_id</code>, <code>stream</code>,
+<code>trigger</code>, <code>state</code> (<code>running</code>, <code>converged</code>, <code>parked</code>, <code>canceled</code>, <code>failed</code>),
+<code>passes</code>, <code>locales</code> (<code>convergence.LocaleStanding</code>), <code>failing_checks</code>, <code>error</code>,
+<code>stall_reason</code>, <code>current_stage</code>, <code>current_locale</code>, <code>blocked_on_source</code>,
+<code>created_at</code> àñḋ <code>finished_at</code>.</p>
+<p>Éàćĥ éñťŕý öḟ <code>locales</code> ćöñťàîñš <code>locale</code>, <code>state</code> (<code>shippable</code>, <code>parked</code> öŕ
+<code>pending</code>), <code>units</code>, <code>produced</code>, <code>via_memory</code>, <code>via_ai</code>, <code>via_drafts</code> àñḋ
+<code>failing_checks</code>, öṽéŕ àĺĺ ṕàššéš öḟ ťĥé ŕüñ. Îñ ťĥé éṽéñťš ťĥé šàḿé ćöüñťš àŕé
+ťĥöšé öḟ öñé ṕàšš, àñḋ <code>pass_done</code> ćöñťàîñš <code>failing_by_locale</code> ḃéšîḋé
+<code>failing_checks</code>. Àñ éàŕĺîéŕ ṕàšš ťĥàť ŕéćýćĺéḋ à ťéẋť ĺéàṽéš îť ťö ťĥé ñéẋť öñé
+àš à ḋŕàḟť îť ḟîñḋš, šö à šéŕṽéŕ ćöüñťš îť üñḋéŕ <code>via_drafts</code> ťĥéŕé. À ĺöćàĺ ŕüñ
+ŕéćýćĺéš éṽéŕý ťéẋť àĝàîñ îñ éàćĥ ṕàšš àñḋ ćöüñťš îť üñḋéŕ <code>via_memory</code> àĝàîñ.
+<code>Standing</code> àććöüñťš ḟöŕ ḃöťĥ.</p>
+<p>Ťĥé éṽéñť šťŕéàḿ îš šéŕṽéŕ-šéñť éṽéñťš. Éàćĥ ḟŕàḿé îš <code>id: &lt;seq&gt;</code> àñḋ
+<code>data: &lt;convergence.Event JSON&gt;</code>. À ćĺîéñť ťĥàť ŕéćöññéćťš šéñḋš
+<code>Last-Event-ID</code> ŵîťĥ ťĥé ĺàšť îḋ îť šàŵ, àñḋ ťĥé šéŕṽéŕ ŕéṕĺàýš ťĥé éṽéñťš
+àḟťéŕ îť. Ćöḿḿéñť ḟŕàḿéš ḱééṕ àñ îḋĺé ćöññéćťîöñ öṕéñ. Ťĥé šťŕéàḿ éñḋš àḟťéŕ
+ťĥé éṽéñť ŵĥöšé <code>type</code> îš <code>done</code>. À ćĺéàñ ćĺöšé ḃéḟöŕé ťĥàť éṽéñť ćöüñťš àš à
+ḋŕöṕṕéḋ ćöññéćťîöñ, àñḋ ťĥé ćĺîéñť ŕéćöññéćťš. À šťŕéàḿ ḿàý àĺšö éñḋ ŵîťĥ à
+ḟŕàḿé ťĥàť ćöñťàîñš öñĺý <code>event: closed</code>: ťĥé ćàĺĺéŕ ḿàý ñö ĺöñĝéŕ ŕéàḋ ťĥé ŕüñ,
+àñḋ à ñéŵ ŕéq̇üéšť ŕéćéîṽéš ťĥé ŕéḟüšàĺ.</p>
+<p>À šťŕéàḿ šťàťé (<code>client.ConvergenceStream</code>) ćöñťàîñš <code>state</code> (<code>working</code>,
+<code>held</code>, <code>needs_person</code>, <code>behind</code>, <code>converged</code>), <code>hold_reason</code>, <code>work</code>
+(<code>needs_work</code>, <code>unread</code>, <code>held</code>, <code>held_reasons</code>, <code>needs_person</code>), <code>languages</code>
+(<code>[{locale, state}]</code>, <code>passed</code> öŕ <code>behind</code>) àñḋ <code>latest_run</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context-objects">Ćöñťéẋť öḃĵéćťš<a href="#context-objects" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćöñťéẋť öḃĵéćťš" title="Ḋîŕéćť ĺîñḱ ťö Ćöñťéẋť öḃĵéćťš" translate="no">​</a></h2>
+<p>Ťĥé šĥàŕéḋ ćöñťéẋť ḃàćḱéñḋ
+(<a class="" href="/qps/contribute/architecture/context/context-store-and-graph#sharing-through-a-backend-and-a-remote">ťĥé ćöñťéẋť šťöŕé àñḋ ĝŕàṕĥ</a>)
+šťöŕéš ťĥé ćöñťéẋť ĺàýöüť&#x27;š öḃĵéćťš àť <code>/api/v1/&lt;ws&gt;/&lt;project&gt;/context/objects</code>:</p>
+<table><thead><tr><th>Ŕöüťé</th><th>Ḿéťĥöḋ</th><th>Ḃöḋý àñḋ ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>…/context/objects?dir=&lt;dir&gt;</code></td><td>ĜÉŤ</td><td><code>{names: [...]}</code>, šöŕťéḋ</td></tr><tr><td><code>…/context/objects?dir=&lt;dir&gt;&amp;since=&lt;position&gt;</code></td><td>ĜÉŤ</td><td><code>{names: [...], position, changes}</code></td></tr><tr><td><code>…/context/objects/&lt;name&gt;</code></td><td>ĜÉŤ</td><td>ťĥé öḃĵéćť&#x27;š ḃýťéš</td></tr><tr><td><code>…/context/objects/read?names=&lt;a,b,…&gt;</code></td><td>ĜÉŤ</td><td>ḟŕàḿéḋ öḃĵéćťš, <code>Content-Type: application/vnd.kapi.context-objects</code></td></tr><tr><td><code>…/context/authors?entries=&lt;id,id,…&gt;</code></td><td>ĜÉŤ</td><td><code>{authors: {&lt;id&gt;: &lt;display name&gt;}}</code>, ḟöŕ àť ḿöšť 200 éñťŕîéš öḟ ťĥé ṕŕöĵéćť&#x27;š ĺöĝ</td></tr><tr><td><code>…/context/objects</code></td><td>ṔÖŠŤ</td><td><code>{objects: [{name, data}]}</code>, ḋàťà ḃàšé64; öñé ťŕàñšàćťîöñ ṕéŕ ḃàťćĥ. 204, öŕ 200 <code>{terms, left_to_review, outside_region, in_effect}</code> ŵĥéñ ťĥé ḃàťćĥ ĺéḟť šöḿéťĥîñĝ ťö à ŕéṽîéŵéŕ, öŕ àñ öŵñéŕ ḋéćîḋéḋ šöḿéťĥîñĝ îñ îť àĺöñé</td></tr></tbody></table>
+<p>À ĺîšť ŵîťĥ <code>since</code>, éḿṕťý öŕ ñöť, ŕéťüŕñš ťĥé <code>position</code> ťö šéñḋ ñéẋť ťîḿé.
+Ŵîťĥ <code>changes: true</code>, <code>names</code> ćöñťàîñš öñĺý ťĥé öḃĵéćťš ćŕéàťéḋ šîñćé ťĥé
+ṕöšîťîöñ îñ ťĥé ŕéq̇üéšť. Ŵîťĥöüť îť, <code>names</code> îš ťĥé ŵĥöĺé ḋîŕéćťöŕý: <code>since</code>
+ŵàš éḿṕťý, öŕ ťĥé šéŕṽéŕ ḋöéš ñöť ŕéćöĝñîšé ťĥé ṕöšîťîöñ. À ṕöšîťîöñ îš öṕàq̇üé
+ťö ťĥé ćĺîéñť. Ťĥé ṔöšťĝŕéŠQ̇Ĺ šťöŕé üšéš à ťŕàñšàćťîöñ îḋ
+(<code>context_objects.written_xid</code>), àš îť ḋöéš ḟöŕ ťĥé ḋéćîšîöñ ĺéḋĝéŕ, šö à ŵŕîťé
+ťĥàť ćöḿḿîťš ĺàťé îš šťîĺĺ ĺîšťéḋ. Àñ öḃĵéćť ćàñ ḃé ĺîšťéḋ ťŵîćé.</p>
+<p>Îñ à 200 àñšŵéŕ ťö à ŵŕîťé, <code>terms</code> îš ťĥé ṕüšĥ&#x27;š ťéŕḿš öüťćöḿé
+(<code>venue.PushTermsOutcome</code>), öŕ ñüĺĺ ŵĥéñ ñöťĥîñĝ öḟ ťĥé ṕüšĥéŕ&#x27;š ŵàîťš ḟöŕ
+ŕéṽîéŵ. Îťš <code>changeset_id</code> ñàḿéš ťĥé ṕüšĥéŕ&#x27;š öṕéñ ćĥàñĝé-šéť ḟöŕ ťĥé ṕŕöĵéćť àñḋ
+<code>waiting</code> ñàḿéš éṽéŕý ĝöṽéŕñéḋ ťéŕḿ öḟ ťĥéîŕš ťĥàť ŵàîťš îñ îť, ñöť öñĺý ťĥöšé
+öḟ ťĥîš ḃàťćĥ. Ťĥé ćĺîéñť ḱééṕš ťĥé ĺàťéšť àñšŵéŕ öḟ à šýñć
+(<code>contextremote.Remote.WaitingForReview</code>), àñḋ ťĥé ŕéṽîéŵ ṕàĝé îš
+<code>&lt;server&gt;/&lt;ws&gt;/context/changes/&lt;changeset_id&gt;</code>. Ťĥé ćĥàñĝé-šéť ĥöĺḋš ťĥé
+ŕéĺéàšé àš öñé <code>log.release</code> öṕéŕàťîöñ, <code>{project_id, ops, changes, digest, terms}</code>, ŵĥéŕé <code>terms</code> šàýš ťĥàť <code>changes</code> ĥöĺḋš ťĥé ťéŕḿš îťš àṕṕŕöṽàĺ ŵŕîťéš. À
+ćĥàñĝé îš <code>{kind, id, locale, text, before, after, stated}</code>. <code>stated</code> ḿàŕḱš à ťéŕḿ
+ťĥàť à ŕüĺé àḿöñĝ ťĥé ćĥàñĝéš šťàťéš îñ ḟüĺĺ, àñḋ à ćĺîéñť šĥöŵš éṽéŕý ćĥàñĝé
+ŵîťĥöüť îť.
+Öñĺý ťĥé šéŕṽéŕ ŵŕîťéš öñé: à ćĺîéñť öṕéŕàťîöñ öḟ ťĥàť ťýṕé îš ŕéḟüšéḋ.</p>
+<p><code>POST /:ws/changesets/:id/approve</code> ťàḱéš <code>{comment, shown}</code>. <code>shown</code> ĺîšťš ťĥé
+ḋîĝéšť öḟ éṽéŕý <code>log.release</code> îñ ťĥé ćĥàñĝé-šéť àš ťĥé ćĺîéñť ḋîšṕĺàýéḋ îť. Ḟöŕ à
+ćĥàñĝé-šéť ťĥàť ĥöĺḋš öñé, àñ àṕṕŕöṽàĺ ŵîťĥöüť <code>shown</code> ĝéťš 428 <code>update_app</code>, àñḋ
+öñé ŵîťĥ öťĥéŕ ḋîĝéšťš 409 <code>change_edited</code>. À ḿéŕĝé öḟ à ŕéĺéàšé ŵĥöšé ḋîḟḟéŕéñćé
+ḿöṽéḋ šîñćé ťĥé àṕṕŕöṽàĺ ĝéťš 409 <code>stale</code>: ťĥé šéŕṽéŕ šťöŕéš ťĥé ñéŵ ḋîḟḟéŕéñćé îñ
+ťĥé öṕéŕàťîöñ, àñḋ ťĥé ćĥàñĝé-šéť ĝöéš ḃàćḱ ťö <code>in_review</code>. Šö ḋöéš à ćĥàñĝé-šéť
+ŵîťĥ à ŕéĺéàšé ŵĥöšé öťĥéŕ öṕéŕàťîöñš ćöñḟĺîćť ŵîťĥ àñ éḋîť šîñćé.</p>
+<p><code>left_to_review</code> ñàḿéš, ḃý ŵĥàť ťĥéý šàý, ťĥé ŕüĺéš ťĥàť à ḋéćîšîöñ îñ ťĥîš
+ḃàťćĥ ŵàš àḃöüť ŵĥéñ ťĥé šéŕṽéŕ ŕéćöŕḋéḋ ťĥàť ḋéćîšîöñ àš à šüĝĝéšťîöñ ḃéćàüšé
+<a class="" href="/qps/contribute/architecture/context/terms#governed-writes-in-a-shared-log">šöḿéḃöḋý éĺšé&#x27;š ćĥàñĝé ťö ťĥé ŕüĺé ŵàîťš</a>.
+Ťĥé ĺéḋĝéŕ öüťćöḿé öḟ à ćöñťéñť ṕüšĥ (<code>venue.PushLedgerOutcome</code>) ćàŕŕîéš ťĥé
+šàḿé ĺîšť. <code>kapi context sync</code>, <code>kapi push</code> àñḋ <code>kapi up</code> ṕŕîñť îť.</p>
+<p><code>outside_region</code> ñàḿéš, ḃý îťš ḟîŕšť ťéŕḿ, éàćĥ ćöñćéṕť öḟ ťĥé ḃàťćĥ àť à ṕöîñť
+<a class="" href="/qps/contribute/architecture/context/context-operations#effect-reach">öüťšîḋé ťĥé ŕéĝîöñ</a>
+îťš ṕüšĥéŕ ḿàñàĝéš ťéŕḿš îñ. Ťĥé šéŕṽéŕ ŕéćöŕḋéḋ ťĥé ćĥàñĝé ťĥàť ĥöĺḋš îť àš à
+šüĝĝéšťîöñ. <code>venue.PushLedgerOutcome</code> àñḋ <code>venue.PushTermsOutcome</code> ćàŕŕý ťĥé
+šàḿé ĺîšť, ḟöŕ ťĥé ćöñťéẋť ĺöĝ àñḋ ḟöŕ ťĥé ťéŕḿîñöĺöĝý éḋîťš öḟ à ćöñťéñť ṕüšĥ.</p>
+<p><code>in_effect</code> ñàḿéš, ḃý ŵĥàť ťĥéý šàý, ťĥé ťéŕḿš àñḋ ŕüĺéš ťĥàť ťĥé ḃàťćĥ ṕüť îñ
+ḟöŕćé ŵîťĥöüť à ŕéṽîéŵéŕ, ḃéćàüšé îťš ṕüšĥéŕ
+<a class="" href="/qps/contribute/architecture/context/terms#an-owner-who-decides-alone">öŵñš ťĥé ŵöŕḱšṕàćé àñḋ ñöḃöḋý éĺšé ḿàý àṕṕŕöṽé ťĥéḿ</a>.
+<code>venue.PushLedgerOutcome</code> ćàŕŕîéš ťĥé šàḿé ĺîšť.</p>
+<p>À ŕéàḋ ŕéq̇üéšťš àť ḿöšť 200 ñàḿéš àñḋ àḃöüť 6 ḰîḂ öḟ q̇üéŕý. Ťĥé ŕéšṕöñšé îš à
+šéq̇üéñćé öḟ ḟŕàḿéš îñ ñàḿé öŕḋéŕ: à 4-ḃýťé ḃîĝ-éñḋîàñ ñàḿé ĺéñĝťĥ, ťĥé ñàḿé, àñ
+8-ḃýťé ḃîĝ-éñḋîàñ ḋàťà ĺéñĝťĥ, ťĥé ḋàťà. À ḟŕàḿé ŵîťĥ ñàḿé ĺéñĝťĥ 0 éñḋš ťĥé
+ŕéšṕöñšé. À ñàḿé ťĥàť ḋöéš ñöť éẋîšť îñ ťĥé ṕŕöĵéćť ĥàš ñö ḟŕàḿé.</p>
+<p>Ŕéĵéćťîöñš ćöñťàîñ à <code>code</code>: <code>object_exists</code> (409, ťĥé ñàḿé éẋîšťš ŵîťĥ öťĥéŕ ḃýťéš),
+<code>no_object</code> (404), <code>invalid_name</code> (400), <code>no_project</code> (404),
+<code>project_key_mismatch</code> (409), <code>checkout_key</code> (422), <code>outside_reach</code> (403),
+<code>invalid_segment</code> (400), <code>operation_conflict</code> (409), <code>governance_moved</code>
+(409) àñḋ <code>both_changed</code> (409, šöḿéḃöḋý éĺšé ćĥàñĝéḋ à ḟîéĺḋ ťĥàť ťĥé ṕüšĥ
+ćĥàñĝéš ťöö).</p>
+<p>Ťĥé àüťĥöŕš ŕöüťé ñàḿéš ŵĥö ṕüšĥéḋ àñ éñťŕý, šö ťĥàť à ćĥéćḱöüť ćàñ šàý ŵĥö
+ŵŕöťé ťĥé öťĥéŕ ṽéŕšîöñ öḟ à ḟîéĺḋ. Îť ñééḋš ťĥé ṕéŕḿîššîöñ ťö ṽîéŵ ťĥé ṕŕöĵéćť&#x27;š
+ćöñťéñť, ĺéàṽéš öüť àñ éñťŕý ťĥé ṕŕöĵéćť&#x27;š ĺöĝ ḋöéš ñöť ĥöĺḋ, àñḋ ñéṽéŕ ŕéťüŕñš
+àñ éḿàîĺ àḋḋŕéšš.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="read-views">Ŕéàḋ ṽîéŵš<a href="#read-views" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ŕéàḋ ṽîéŵš" title="Ḋîŕéćť ĺîñḱ ťö Ŕéàḋ ṽîéŵš" translate="no">​</a></h2>
+<p>Ḱàṕî Ḋéšḱťöṕ šĥöŵš à ćöññéćťéḋ ṕŕöĵéćť àš îť îš öñ ťĥé šéŕṽéŕ, ťĥŕöüĝĥ ḟöüŕ
+ŕöüťéš ťĥàť ŕéťüŕñ ťĥé šćŕééñ ťýṕéš îñ <code>host/screens</code>, àñḋ öñé ťĥàť ŕéťüŕñš à
+ṕàššàĝé:</p>
+<table><thead><tr><th>Ŕöüťé</th><th>Ŕéšṕöñšé</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/map/&lt;ref&gt;</code></td><td>ťĥé Öṽéŕṽîéŵ (<code>OverviewSummaryDTO</code>)</td></tr><tr><td><code>&lt;P&gt;/reader/&lt;ref&gt;?item=&lt;path&gt;</code></td><td>öñé îťéḿ îñ ťĥé Ŕéàḋéŕ (<code>ReaderFileDTO</code>), ŵîťĥ ťĥé ŕüĺéš ḟöŕ ťéẋť îñ ťĥé šöüŕćé ĺàñĝüàĝé, öŕ îñ ťĥé öñé <code>language=</code> ñàḿéš</td></tr><tr><td><code>&lt;P&gt;/rules/&lt;ref&gt;/decide</code></td><td>q̇üéšťîöñš ŵàîťîñĝ ḟöŕ à ḋéćîšîöñ (<code>RulesDecideViewDTO</code>)</td></tr><tr><td><code>&lt;P&gt;/rules/&lt;ref&gt;/kept</code></td><td>ťĥé ŕüĺéš îñ ḟöŕćé àñḋ ŵĥö ḱéṕť éàćĥ (<code>KeptRuleDTO</code> ĺîšť)</td></tr><tr><td><code>POST</code> <a class="" href="/qps/contribute/implementation/surfaces/passages#a-stream">ťĥé ṕàššàĝé ŕöüťé</a></td><td>à ṕĺàćé îñ îťš ḋöćüḿéñť (<code>passage.Passage</code>)</td></tr></tbody></table>
+<p>Ťĥé ŵéḃ àṕṕĺîćàťîöñ àĺšö ćöüñťš ŵĥàť à ḟöŕḿ à ṕéŕšöñ ťýṕéš ŵöüĺḋ ťüŕñ îñťö à
+ḟîñḋîñĝ: <code>POST &lt;P&gt;/rules/&lt;ref&gt;/decide/consequence</code> ŵîťĥ <code>{&quot;id&quot;, &quot;form&quot;}</code> îñ ťĥé
+ḃöḋý.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vfwQ" id="decide-counts">Ćöüñť öṽéŕ à šťŕéàḿ<a href="#decide-counts" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćöüñť öṽéŕ à šťŕéàḿ" title="Ḋîŕéćť ĺîñḱ ťö Ćöüñť öṽéŕ à šťŕéàḿ" translate="no">​</a></h4>
+<p>À ćöüñť ŕéàḋš ťĥé šöüŕćé ťéẋť öḟ éṽéŕý ḃĺöćḱ öḟ ťĥé šťŕéàḿ, öñé ŕöŵ àť à ťîḿé,
+àñḋ ṕîćḱš ťĥé ťéẋťš ťĥàť ḿàý ŵŕîťé öñé öḟ ťĥé ŵöŕḋîñĝš àšḱéḋ àḃöüť. Ŵîťĥ
+<code>?counts=false</code> ťĥé <code>decide</code> ŕöüťé àñšŵéŕš ŵîťĥöüť îť. Îť ťĥéñ ŕéàḋš ťĥé ḟîŕšť
+50 ḟîĺéš ťĥé šüĝĝéšťîöñš ŵéŕé šééñ îñ, àñḋ ḿàŕḱš éàćĥ q̇üéšťîöñ ŵîťĥ à ćöüñť ťö
+ćöḿé <code>uncounted</code>.</p>
+<p>Ŕéq̇üéšťš ťĥàť àšḱ àḃöüť ťĥé šàḿé ŵöŕḋîñĝš öḟ ťĥé šàḿé šťŕéàḿ ŵĥîĺé ťĥé ťéẋťš àŕé
+ḃéîñĝ ŕéàḋ šĥàŕé öñé ŕéàḋ. À šéŕṽéŕ ṕŕöćéšš ŕüñš ťŵö šüćĥ ŕéàḋš àť à ťîḿé, àñḋ
+ťĥé öťĥéŕš ŵàîť. Ťĥé ŕéàḋ ĥöĺḋš ťéẋťš àñḋ ñö àñšŵéŕ: ŵĥàť à ḿéḿḃéŕ ḿàý šéé îš
+ḋéćîḋéḋ ḟöŕ éàćĥ ŕéq̇üéšť. Îť éñḋš ŵĥéñ ťĥé ĺàšť ŕéq̇üéšť ťĥàť ŵàîťš ḟöŕ îť ḋöéš,
+àñḋ à ŕéq̇üéšť îťš ćĺîéñť ćĺöšéḋ îš ĺöĝĝéḋ ŵîťĥ šťàťüš 499. À ŕéq̇üéšť ťĥàť ĵöîñéḋ
+à ŕéàḋ üñḋéŕ ŵàý àšḱš ḟöŕ ťĥé ḿàŕḱ ḃéĺöŵ ŵĥéñ ťĥé ŕéàḋ éñḋš, àñḋ ŕéàḋš àĝàîñ ŵĥéñ
+à ťéẋť ŵàš ŵŕîťťéñ îñ ḃéťŵééñ.</p>
+<p>Ťĥé ṕîćḱéḋ ťéẋťš šťàý îñ ťĥé ṕŕöćéšš ḟöŕ ťĥé ñéẋť ćöüñť. Ḃéḟöŕé éàćĥ ćöüñť ťĥé
+ḋàťàḃàšé àñšŵéŕš à ḿàŕḱ öḟ ťĥé šťŕéàḿ&#x27;š šöüŕćé ťéẋťš (<code>SourceTextMark</code>), àñḋ ťĥé
+ḱéṕť ťéẋťš àŕé üšéḋ öñĺý üñḋéŕ ťĥé ḿàŕḱ ťĥéý ŵéŕé ŕéàḋ ŵîťĥ. Ťĥé ḿàŕḱ îš à ĥàšĥ öḟ ťĥé ćöĺüḿñš à ťéẋť îš
+ŕéàḋ ḟŕöḿ àñḋ öḟ îťš ṕĺàćé îñ ťĥé öŕḋéŕ, öṽéŕ ťĥé šàḿé ŕöŵš àš ťĥé ŕéàḋ. Îť îš
+ťĥé šàḿé àḟťéŕ à ťŕàñšĺàťîöñ, àñ àṕṕŕöṽàĺ öŕ à ćĥàñĝé öḟ à ḃĺöćḱ&#x27;š àććéšš, šö à
+ḋŕàḟťîñĝ ŕüñ ŕéàḋš ñö ťéẋť àĝàîñ. Ťĥé ḋàťàḃàšé ĝöéš ťĥŕöüĝĥ ťĥé ŕöŵš ḟöŕ îť àñḋ
+šéñḋš ñöñé. À q̇üéšťîöñ ŵîťĥ à ŵöŕḋîñĝ ťĥé ḱéṕť ťéẋťš ŵéŕé ñöť ŕéàḋ ḟöŕ îš ŕéàḋ
+ḟöŕ, ŵĥàťéṽéŕ îťš šṕéĺĺîñĝ ĥàš îñ ćöḿḿöñ ŵîťĥ ťĥéîŕš.</p>
+<p>À ṕŕöćéšš ḱééṕš 32 ḾḂ öḟ ťéẋťš îñ àĺĺ àñḋ 8 ḾḂ ḟöŕ öñé šťŕéàḿ. Ťĥé šťŕéàḿ ĺöñĝéšť
+ŵîťĥöüť üšé ḿàḱéš ŕööḿ, à šťŕéàḿ öṽéŕ îťš šĥàŕé îš ŕéàḋ ḟöŕ éàćĥ ćöüñť, àñḋ ťéẋťš
+ñöḃöḋý ćöüñťéḋ öṽéŕ ḟöŕ ťéñ ḿîñüťéš àŕé ḋŕöṕṕéḋ.</p>
+<p>Ťĥé ŵöŕḱšṕàćé&#x27;š ťéŕḿš àŕé ŕéàḋ àñḋ ćüŕàťéḋ üñḋéŕ <code>/api/v1/&lt;ws&gt;/concepts</code>,
+<code>/api/v1/&lt;ws&gt;/changesets</code> àñḋ <code>/api/v1/&lt;ws&gt;/graph</code>. <code>client/knowledge.go</code> ĺîšťš
+éàćĥ ŕöüťé ḃéšîḋé ťĥé ḿéťĥöḋ ťĥàť ćàĺĺš îť. À ĝöṽéŕñéḋ éḋîť šéñť ťö àñ
+öŕḋîñàŕý ŕöüťé ĝéťš à 409 ŕéšṕöñšé. Ĝöṽéŕñéḋ éḋîťš ĝö îñ à ćĥàñĝé šéť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="errors">Éŕŕöŕš<a href="#errors" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Éŕŕöŕš" title="Ḋîŕéćť ĺîñḱ ťö Éŕŕöŕš" translate="no">​</a></h2>
+<p>À ŕéĵéćťîöñ ĥàš à ĴŠÖÑ ḃöḋý <code>{&quot;error&quot;: &lt;code&gt;, &quot;message&quot;: &lt;sentence&gt;, &quot;reference&quot;: &lt;request id&gt;, …}</code>. <code>client.StatusError</code> ḋéćöḋéš îť, àñḋ ťŕéàťš à
+4ẋẋ öťĥéŕ ťĥàñ 408 àñḋ 429 àš ṕéŕḿàñéñť. Ćöḋéš à ćĺîéñť ćàñ ŕéćéîṽé:</p>
+<table><thead><tr><th>Ćöḋé</th><th>Šťàťüš</th><th>Ḿéàñîñĝ</th></tr></thead><tbody><tr><td><code>client_too_old</code></td><td>426</td><td>ťĥé ŕöüťé ḃéĺöñĝš ťö à ŕéťîŕéḋ ṕŕöťöćöĺ; ťĥé ḃöḋý ñàḿéš <code>minimum_version</code> àñḋ <code>install</code></td></tr><tr><td><code>governance_moved</code></td><td>409</td><td>à ćöḿṕàŕé-àñḋ-šŵàṕ ḟàîĺéḋ; ťĥé ḃöḋý ćöñťàîñš <code>component</code></td></tr><tr><td><code>stream_lookup_failed</code></td><td>503</td><td>ťĥé šéŕṽéŕ ćöüĺḋ ñöť ŕéàḋ ťĥé šťŕéàḿ ťĥé ŕéq̇üéšť ťüŕñš öñ; ťĥé ŕéq̇üéšť ćàñ ḃé šéñť àĝàîñ</td></tr><tr><td><code>source_owner_lookup_failed</code></td><td>503</td><td>ťĥé šéŕṽéŕ ćöüĺḋ ñöť ŕéàḋ ŵĥö öŵñš ťĥé ṕŕöĵéćť&#x27;š šöüŕćé, šö îť ťàḱéš ñö ćĥàñĝé öḟ îť; ťĥé ŕéq̇üéšť ćàñ ḃé šéñť àĝàîñ</td></tr><tr><td><code>claim_lookup_failed</code></td><td>503</td><td>ťĥé šéŕṽéŕ ćöüĺḋ ñöť ćĥéćḱ ťĥé ćĺàîḿ ťöḱéñ öḟ ťĥé ŕéq̇üéšť, ŵĥîćĥ ḿàý šťîĺĺ ŵöŕḱ; ťĥé ŕéq̇üéšť ćàñ ḃé šéñť àĝàîñ</td></tr><tr><td><code>project_claim_failed</code></td><td>503</td><td>à ćĺàîḿ ḋîḋ ñöť ḟîñîšĥ; ťĥé šàḿé ťöḱéñ šťîĺĺ ćĺàîḿš ťĥé ṕŕöĵéćť</td></tr><tr><td><code>project_claimed_by_another</code></td><td>409</td><td>ťĥé ṕŕöĵéćť öḟ ťĥé ćĺàîḿ ťöḱéñ îš îñ šöḿéḃöḋý éĺšé&#x27;š ŵöŕḱšṕàćé</td></tr><tr><td><code>wordings_pending</code></td><td>503</td><td>ťĥé šéŕṽéŕ îš šťîĺĺ ŕéàḋîñĝ ťĥé ṕŕöĵéćť&#x27;š ťŕàñšĺàťîöñš; ťĥé šàḿé q̇üéšťîöñ ĝéťš îťš àñšŵéŕ ĺàťéŕ</td></tr><tr><td><code>ai_unavailable</code></td><td>503</td><td>ťĥé ÀÎ ṕŕöṽîḋéŕ îš ḋöŵñ; <code>Retry-After</code> ĝîṽéš ťĥé ťîḿé ťö ŕéťŕý</td></tr><tr><td><code>authorization_pending</code>, <code>slow_down</code>, <code>expired_token</code></td><td>4ẋẋ</td><td>ḋéṽîćé-ĝŕàñť ṕöĺĺîñĝ, àš ḋéḟîñéḋ îñ ŔḞĆ 8628</td></tr><tr><td>ťĥé ćöñťéẋť öḃĵéćť ćöḋéš</td><td>àš ĺîšťéḋ</td><td>šéé <a href="#context-objects" class="">Ćöñťéẋť öḃĵéćťš</a></td></tr></tbody></table>
+<p>À ŕéàḋ öŕ à ŵŕîťé ťĥàť ḟàîĺš öñ ťĥé šéŕṽéŕ îš à 500 ŵîťĥ ťĥé ŕéq̇üéšť ŕéḟéŕéñćé,
+öŕ à 503 ŵĥéŕé ťĥé ťàḃĺé ñàḿéš à ćöḋé.</p>
+<p>À ṕüšĥ ćàñ ḃé ŕéĵéćťéḋ ḟöŕ àñ öĺḋéŕ ćöñťéñť-ḿöḋéĺ éṕöćĥ, à šöüŕćé-ĺàñĝüàĝé
+ḿîšḿàťćĥ, öŕ à ṕŕéṽîéŵ îñťö ťĥé ŵŕöñĝ šťŕéàḿ ḱîñḋ. Ťĥéšé ŕéĵéćťîöñš àŕé 400 öŕ
+409 ŵîťĥ à ḿéššàĝé ḟöŕ à ṕéŕšöñ ťö ŕéàḋ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="fallbacks">Ḟàĺĺḃàćḱš ḟöŕ öĺḋéŕ šéŕṽéŕš<a href="#fallbacks" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḟàĺĺḃàćḱš ḟöŕ öĺḋéŕ šéŕṽéŕš" title="Ḋîŕéćť ĺîñḱ ťö Ḟàĺĺḃàćḱš ḟöŕ öĺḋéŕ šéŕṽéŕš" translate="no">​</a></h2>
+<table><thead><tr><th>Ŵĥéñ ťĥé šéŕṽéŕ</th><th>ḱàṕî</th></tr></thead><tbody><tr><td>ŕéťüŕñš 404 öŕ 405 ťö <code>POST …/tree</code></td><td>šéñḋš ťĥé šćöṕé îñ ťĥé q̇üéŕý</td></tr><tr><td>ḟàîĺš ťĥé üṕĺöàḋ ĝŕàñť</td><td>üṕĺöàḋš ťĥŕöüĝĥ ťĥé ṕŕöẋý ŕöüťé</td></tr><tr><td>ŕéťüŕñš ñö <code>parts</code> àť îñîť</td><td>ŕéĵéćťš à ṕüšĥ ťĥàť ćöñťàîñš ťéŕḿš öŕ ćöñťéẋť öḃĵéćťš</td></tr><tr><td>öḿîťš <code>keeps_ids</code> ḟöŕ ťĥé ťéŕḿš îť àṕṕĺîéḋ</td><td>šéñḋš ťĥé ñéŵ ćöñćéṕťš àñḋ ŕéĺàťîöñš àĝàîñ üñťîĺ à ṕüĺĺ</td></tr><tr><td>ŕéťüŕñš 404 öŕ 405 ťö <code>…/context/objects/read</code></td><td>ŕéàḋš öḃĵéćťš öñé àť à ťîḿé</td></tr><tr><td>ŕéťüŕñš 404, 405 öŕ 501 ťö <code>POST …/wordings</code></td><td>ṕüĺĺš ŵîťĥöüť ťĥé <code>unsent</code> ŕüĺé</td></tr><tr><td>ŕéťüŕñš ñö <code>position</code> ḟöŕ à ĺîšť ŵîťĥ <code>since</code></td><td>ćöḿṕàŕéš ťĥé ŵĥöĺé ĺîšť öñ éṽéŕý ṕüĺĺ</td></tr><tr><td>ŕéťüŕñš 404 ťö <code>…/recipe-changes</code></td><td>ťŕéàťš îť àš ñöťĥîñĝ ṕéñḋîñĝ</td></tr><tr><td>ŕéťüŕñš 404 ťö <code>…/convergence/streams/&lt;s&gt;</code></td><td>ŕéàḋš ťĥé ŕüñ ĺîšť îñšťéàḋ</td></tr><tr><td>öḿîťš <code>ref</code></td><td>ťŕéàťš ťĥé ŕéḟ àš ñöť ŕéṕöŕťéḋ, àñḋ ñéṽéŕ àš éḿṕťý</td></tr><tr><td>öḿîťš <code>at</code> öñ à ṕüĺĺ àť à ťàĝ</td><td>ŕéĵéćťš ťĥé ṕàĝé</td></tr><tr><td>ḿàḱéš à ťàĝ ŵîťĥ <code>snapshot: false</code></td><td>ŕéṕöŕťš ťĥàť à ṕüĺĺ àť ťĥàť ťàĝ ćàññöť ḃé ŕéàḋ</td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/server/server-wire.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Éḋîť ťĥîš ṕàĝé</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Ḋöćš ṕàĝéš"><a class="pagination-nav__link pagination-nav__link--prev" href="/qps/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Ṕŕéṽîöüš</div><div class="pagination-nav__label">Šéŕṽéŕ ṕŕöťöćöĺ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/qps/contribute/architecture/server/push-and-pull"><div class="pagination-nav__sublabel">Ñéẋť</div><div class="pagination-nav__label">Ṕüšĥ, ṕüĺĺ àñḋ ťĥé šýñć ťŕéé</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#base" class="table-of-contents__link toc-highlight">Ḃàšé, ṕŕéḟîẋéš àñḋ àüťĥöŕîžàťîöñ</a></li><li><a href="#sign-in" class="table-of-contents__link toc-highlight">Šîĝñ-îñ</a></li><li><a href="#projects" class="table-of-contents__link toc-highlight">Ṕŕöĵéćťš, ŵöŕḱšṕàćéš àñḋ ťöḱéñš</a><ul><li><a href="#claim" class="table-of-contents__link toc-highlight">Ćĺàîḿîñĝ à ṕŕöĵéćť</a></li></ul></li><li><a href="#tree-and-ref" class="table-of-contents__link toc-highlight">Ťĥé ťŕéé àñḋ ťĥé ŕéḟ</a></li><li><a href="#push" class="table-of-contents__link toc-highlight">Ṕüšĥ</a><ul><li><a href="#push-init" class="table-of-contents__link toc-highlight">Îñîť</a></li><li><a href="#push-upload" class="table-of-contents__link toc-highlight">Üṕĺöàḋ</a></li><li><a href="#push-commit" class="table-of-contents__link toc-highlight">Ćöḿḿîť</a></li><li><a href="#push-status" class="table-of-contents__link toc-highlight">Šťàťüš</a></li></ul></li><li><a href="#bases-and-merges" class="table-of-contents__link toc-highlight">Ḃàšéš àñḋ ćöñḟĺîćťš</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Ŕéťîŕéḋ îťéḿš îñ ťĥé šťöŕé</a></li><li><a href="#pull" class="table-of-contents__link toc-highlight">Ṕüĺĺ</a></li><li><a href="#assets" class="table-of-contents__link toc-highlight">Àššéťš</a></li><li><a href="#streams" class="table-of-contents__link toc-highlight">Šťŕéàḿš</a></li><li><a href="#convergence" class="table-of-contents__link toc-highlight">Ŕüñš</a></li><li><a href="#context-objects" class="table-of-contents__link toc-highlight">Ćöñťéẋť öḃĵéćťš</a></li><li><a href="#read-views" class="table-of-contents__link toc-highlight">Ŕéàḋ ṽîéŵš</a></li><li><a href="#errors" class="table-of-contents__link toc-highlight">Éŕŕöŕš</a></li><li><a href="#fallbacks" class="table-of-contents__link toc-highlight">Ḟàĺĺḃàćḱš ḟöŕ öĺḋéŕ šéŕṽéŕš</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Îḿṕĺéḿéñťàťîöñ ñöťéš"><p>Decisions</p><ul><li><a href="/qps/contribute/architecture/server/server-protocol">Šéŕṽéŕ ṕŕöťöćöĺ</a></li><li><a href="/qps/contribute/architecture/server/push-and-pull">Ṕüšĥ, ṕüĺĺ àñḋ ťĥé šýñć ťŕéé</a></li><li><a href="/qps/contribute/architecture/server/streams-and-previews">Šťŕéàḿš àñḋ ṕŕéṽîéŵš</a></li><li><a href="/qps/contribute/architecture/server/server-convergence">Ťĥé üṕḋàťé ĺööṕ öñ ťĥé šéŕṽéŕ</a></li></ul><p>Îḿṕĺéḿéñťàťîöñ ñöťéš</p><ul><li aria-current="page">Ťĥé šéŕṽéŕ ṕŕöťöćöĺ ŵîŕé</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Ḋöćüḿéñťàťîöñ</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/get-started/first-project">Ĝéť šťàŕťéḋ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/overview">Ḱàṕî</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/framework/architecture">Ḟŕàḿéŵöŕḱ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/desktop/overview">Ḱàṕî Ḋéšḱťöṕ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/cli">Ćöḿḿàñḋ ĺîñé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/toolbox/overview">ĆĹÎ ťööĺš</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/react/introduction">ñéöḱàṕî-î18ñ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/reference">Ŕéḟéŕéñćé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/formats">Ḟöŕḿàť Ŕéḟéŕéñćé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/format-maturity">Ḟöŕḿàť ḿàťüŕîťý</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Ḿöŕé</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">ĜîťĤüḃ<svg width="13.5" height="13.5" aria-label="(öṕéñš îñ ñéŵ ťàḃ)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Ĥöḿéḃŕéŵ Ťàṕ<svg width="13.5" height="13.5" aria-label="(öṕéñš îñ ñéŵ ťàḃ)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Ćöṕýŕîĝĥť © 2026 ñéöḱàṕî ćöñťŕîḃüťöŕš. Ḃüîĺť ŵîťĥ Ḋöćüšàüŕüš. · ḃüîĺť 2026-12-26 00:42 ÜŤĆ · 59é4ḋḃ7ḟ</div></div></div></footer></div>
+</body>
+</html>

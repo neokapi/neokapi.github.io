@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/implementation/engine/comment-layer" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">The comment layer (core/comment) | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/contribute/implementation/engine/comment-layer"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The comment layer (core/comment) | neokapi"><meta data-rh="true" name="description" content="How each comment provider locates comments in Go, plugin languages, YAML, XML, HTML, Markdown, MDX, PO and properties files, how directives are set aside, how a comment is rewritten and checked against its formatter, and the canaries that guard a rewrite."><meta data-rh="true" property="og:description" content="How each comment provider locates comments in Go, plugin languages, YAML, XML, HTML, Markdown, MDX, PO and properties files, how directives are set aside, how a comment is rewritten and checked against its formatter, and the canaries that guard a rewrite."><meta data-rh="true" name="keywords" content="core/comment,comment provider,directives,comment rewrite,Contain,formatter,write canary,sourcecode plugin,implementation note"><link data-rh="true" rel="icon" href="/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/contribute/implementation/engine/comment-layer"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/engine/comment-layer" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/implementation/engine/comment-layer" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/implementation/engine/comment-layer" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/implementation/engine/comment-layer" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/engine/comment-layer" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The format system","item":"https://neokapi.github.io/contribute/architecture/engine/format-system"},{"@type":"ListItem","position":2,"name":"The comment layer","item":"https://neokapi.github.io/contribute/implementation/engine/comment-layer"}]}</script><link rel="stylesheet" href="/assets/css/styles.c417c505.css">
+<script src="/assets/js/runtime~main.f4cb4020.js" defer="defer"></script>
+<script src="/assets/js/main.52aab32c.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/img/logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/commands">Commands</a></li><li><a class="dropdown__link" href="/formats">Formats</a></li><li><a class="dropdown__link" href="/tools">Tools</a></li><li><a class="dropdown__link" href="/models">AI Models</a></li><li><a class="dropdown__link" href="/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/implementation/engine/comment-layer" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/implementation/engine/comment-layer">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/implementation/engine/comment-layer">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/contribute/implementation/engine/comment-layer" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li><li><a href="/nb/contribute/implementation/engine/comment-layer" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/implementation/engine/comment-layer" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/implementation/engine/comment-layer" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/processing-engine"><span class="linkLabel_KJ0M">The processing engine</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/contribute/architecture/engine/format-system"><span class="linkLabel_KJ0M">The format system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/tool-system"><span class="linkLabel_KJ0M">The tool system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/flows-and-io-binding"><span class="linkLabel_KJ0M">Flows and I/O binding</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/plugin-system"><span class="linkLabel_KJ0M">The plugin system</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/contribute/architecture/engine/execution-trust"><span class="linkLabel_KJ0M">Execution trust</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/model-providers"><span class="linkLabel_KJ0M">Model and translation providers</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/document-structure-tiers"><span class="linkLabel_KJ0M">Document structure tiers</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/the-change-contract"><span class="linkLabel_KJ0M">The change contract</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/engine/check-functions"><span class="linkLabel_KJ0M">Check functions</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Engine</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/contribute/architecture/engine/format-system"><span>The format system</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">The comment layer</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>The comment layer</h1></header>
+<p>Implements <a class="" href="/contribute/architecture/engine/format-system">the format system</a> and <a class="" href="/contribute/architecture/engine/execution-trust">Execution trust</a>.</p>
+<p>The comment layer (<code>core/comment</code>) locates each comment with a half-open byte
+span and an inclusive line range, and builds a block from it for checking.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-go-provider">Go provider<a href="#the-go-provider" class="hash-link" aria-label="Direct link to Go provider" title="Direct link to Go provider" translate="no">​</a></h2>
+<p>A file that no format reader covers goes to the layer through a language
+provider. The Go provider uses two standard library packages: <code>go/parser</code> for
+positions and <code>go/doc/comment</code> for the comment text. It classifies directives,
+generated files, the cgo preamble and example output as not addressable. It
+turns code blocks and references to declarations into placeholders, so a
+check reads only sentences. The parser consumes the marker of a list item. So
+each item starts with a placeholder of type <code>list:item</code> (<code>comment.TypeListItem</code>),
+which separates the prose of one item from the next.</p>
+<p>A provider is a separate thing from a format, and the format registry has no
+entry for it. A <code>kapi.yaml</code> declares such files with <code>comments: true</code> on a content
+item. Every path that reads values then skips the file
+(<code>ResolvedFile.CommentsOnly</code>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="plugin-providers">Plugin providers<a href="#plugin-providers" class="hash-link" aria-label="Direct link to Plugin providers" title="Direct link to Plugin providers" translate="no">​</a></h2>
+<p>A plugin can also supply language providers. The sourcecode plugin lists its
+languages in its manifest, such as TypeScript, Python and CSS. For the
+extensions of each language, the host registers a provider. The provider sends
+the file&#x27;s bytes to the plugin and reads back the located comments.</p>
+<p>The plugin parses each file with the tree-sitter grammar of its language. So a
+marker inside a string, a template literal, a regular expression, JSX text, a
+heredoc or an unquoted CSS <code>url()</code> counts as content. The plugin sets aside:</p>
+<ul>
+<li class="">the directives that the language&#x27;s tools read, such as <code>eslint-disable</code>,
+<code># noqa</code>, <code># shellcheck</code> and the shebang;</li>
+<li class="">every comment in a file whose header marks it as generated;</li>
+<li class="">blank comment lines.</li>
+</ul>
+<p>Doc comments differ by language:</p>
+<ul>
+<li class="">In TypeScript and JavaScript, a <code>/** */</code> block is a doc comment only when
+only whitespace separates it from a declaration. Its tags, inline links and
+code spans become placeholders.</li>
+<li class="">In Rust, <code>///</code> and <code>/** */</code> document the next item. <code>//!</code> and <code>/*! */</code>
+document the enclosing module.</li>
+<li class="">Java&#x27;s Javadoc and C#&#x27;s XML documentation comments document the next
+declaration. Their HTML and XML tags become placeholders.</li>
+</ul>
+<p>C and C++ files are also read by a lexical scan that is independent of the
+grammar. kapi locates a C or C++ file only when the tree reports a comment at
+exactly the spans that the scan finds. If macros leave syntax errors in the
+tree, the file is still located. If the grammar misplaces any comment, the
+file is not located. A comment gets the subject <code>comment</code> and documents
+nothing when its declaration, or a declaration in its subject path, contains a
+syntax error.</p>
+<p>For a Ruby file that the sourcecode format reads, the same plugin&#x27;s comment
+provider reads its declared comments, next to the format&#x27;s strings. A format
+that supplies no comments of its own falls back to the provider for the file&#x27;s
+language. If the grammar cannot parse a whole file, the file is not located,
+and its comment check reports that it did not run. The canary comes from the
+plugin&#x27;s manifest and goes through the plugin together with every real file.
+If no installed plugin reads the language of a declared file, a project check
+reports the file as unread and gives the plugin to install.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="format-providers">Format providers<a href="#format-providers" class="hash-link" aria-label="Direct link to Format providers" title="Direct link to Format providers" translate="no">​</a></h2>
+<p>A format whose reader parses a file can also supply the file&#x27;s comments. Such
+a provider scans the bytes. It rejects a document when its scan and the
+format&#x27;s parser find different comments, so every comment is placed exactly.
+The YAML format scans for comments outside quoted scalars and block scalar
+bodies. It checks the scan against the comment lines that the YAML parser
+reports.</p>
+<p>Every format whose reader reads a plain XML file shares the provider of the
+XML format, registered under the name of each format. The provider scans for
+<code>&lt;!-- --&gt;</code> outside tags, CDATA sections, processing instructions and
+declarations. It checks each comment against the offsets that <code>encoding/xml</code>
+reports. It rejects a document that the parser rejects. Examples are a
+document with <code>--</code> inside a comment, which the XML specification forbids, and
+a document with a comment inside its DOCTYPE, which the parser reads as part
+of the declaration. Each comment&#x27;s id comes from the element it
+belongs to, as in <code>comment/resources/string[greeting]</code>. A line of commented-out markup
+becomes a placeholder. The suppressions that Prettier, the JetBrains IDEs and
+ReSharper read are directives. A format that stores its XML inside an archive
+supplies no comments, because a comment there has no span in the file.</p>
+<p>The HTML format reads comments by the rules of the HTML tokenizer. It scans
+for <code>&lt;!--</code> outside tags, doctypes, bogus comments and the text of raw text
+elements such as <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> and <code>&lt;textarea&gt;</code>. It closes a comment
+on <code>--&gt;</code> or <code>--!&gt;</code>, and reads <code>&lt;!--&gt;</code> and <code>&lt;!---&gt;</code> as empty comments. It
+checks each comment against two other results: the offsets that the
+<code>x/net/html</code> tokenizer reports, and the comments that the HTML parser finds.
+The parser reads SVG and MathML content by its own rules. The provider rejects
+a document where the three results differ, and a document that ends inside a
+comment. Each comment&#x27;s id comes from the next element, as in
+<code>comment/p[greeting]</code>. Conditional comments, server-side includes,
+markdownlint instructions and the markers that React writes into a
+server-rendered page are directives.</p>
+<p>The Markdown format reads a document in the same way as its reader. It sets
+the front matter aside, and the Markdown parser parses the body. A comment is
+an inline HTML comment, or a comment inside an HTML block, which the HTML
+format&#x27;s scan locates. Every <code>&lt;!--</code> in the body must open one of those, or be
+part of content such as a code span, a fenced or indented code block, an HTML
+tag or a backslash escape. Otherwise the provider rejects the document. It
+also rejects a comment that closes on <code>--!&gt;</code>, because the Markdown parser and
+an HTML parser close it in different places. Each comment&#x27;s id comes from its
+section, as in <code>comment/install/from-homebrew</code>. These are directives:</p>
+<ul>
+<li class="">the Docusaurus <code>truncate</code> marker;</li>
+<li class="">kapi&#x27;s <code>kapi:owned</code> mark on its rules files, and the <code>kapi:rules</code> and
+<code>kapi:voice</code> sections that earlier versions wrote;</li>
+<li class="">the markers of a generated region;</li>
+<li class="">markdownlint and Prettier instructions.</li>
+</ul>
+<p>The MDX format reads a document with its reader&#x27;s own scan. The scan separates
+Markdown from ESM statements, JSX elements and top-level expressions. A
+comment is a top-level expression with one <code>/* */</code> comment, such as
+<code>{/* A note. */}</code>. Every <code>{/*</code> and <code>&lt;!--</code> in the file must open such a
+comment, be inside one, or be part of content. Content here means code or
+front matter in a Markdown span, which the Markdown format reads, code in the
+Markdown children of a JSX element, or an ESM statement. The provider rejects
+a document with any of these:</p>
+<ul>
+<li class="">an expression comment inside a JSX element or a paragraph;</li>
+<li class="">an HTML comment, which MDX does not allow;</li>
+<li class="">an expression with more than one comment.</li>
+</ul>
+<p>If the first comment in a file contains <code>DO NOT EDIT</code>, the file is generated,
+and its comments are set aside as generated. Prettier, Docusaurus <code>truncate</code>,
+markdownlint and ESLint instructions are directives.</p>
+<p>The PO format reads a comment as a line that starts with <code>#</code>, except the <code>#~</code>
+line of an obsolete entry. It checks its scan against the comments that the PO
+reader parses. Translator comments are prose, and each one&#x27;s id comes from its
+entry, as in <code>comment/menu/Goodbye</code>. The next extraction rewrites an extracted
+comment (<code>#.</code>), so the provider sets it aside as generated. gettext&#x27;s tools
+read references, flags and a previous msgid, so the provider sets them aside as
+directives. The provider rejects a file that the reader transcodes, such as a
+file in UTF-16, because a span in the transcoded text is not a span in the
+file.</p>
+<p>The properties format reads a comment as a line that starts with <code>#</code> or <code>!</code>
+outside a value&#x27;s continuation. It checks its scan against the lines that the
+properties reader reads as comments. Each comment&#x27;s id comes from the next key.
+Okapi&#x27;s extraction directives, such as <code>#_skip</code>, and IntelliJ&#x27;s
+<code># suppress inspection</code> are directives.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="declaring-comments-in-a-recipe">Declaring comments in a <code>kapi.yaml</code><a href="#declaring-comments-in-a-recipe" class="hash-link" aria-label="Direct link to declaring-comments-in-a-recipe" title="Direct link to declaring-comments-in-a-recipe" translate="no">​</a></h2>
+<p>For a file that its reader parses, <code>comments: true</code> adds the comment blocks to
+the reader&#x27;s blocks for checking. Its reader still reads
+and writes the file. <code>comments: {only: true}</code> makes the comment blocks the whole content
+of the file. The format&#x27;s provider locates them, and the reader never reads
+the values. A check that requests reader validation reports it as unsupported.</p>
+<p>One predicate, <code>ResolvedFile.CommentsOnly</code>, is true for such a file and for a
+file that no reader covers. Every path that reads values uses it to skip the
+file:</p>
+<ul>
+<li class="">extraction and drift detection (<code>project.ExtractToBlockStore</code>,
+<code>project.CompareSourceStamps</code>);</li>
+<li class="">the update loop, flow runs, merge and <code>kapi extract</code>;</li>
+<li class="">the source and target units behind coverage, the plan and the ship gates;</li>
+<li class="">the implicit inputs of <code>kapi inspect --stats</code> and <code>kapi inspect</code>;</li>
+<li class="">the scan that a push reads.</li>
+</ul>
+<p>A check reads such a file through <code>checkFormats.commentsOnly</code> and through a
+source unit narrowed by <code>VerifyUnit.OnlyComments</code>. For that unit,
+<code>readSource</code> reads no value. A check of files given on the command line or
+through MCP <code>check_file</code> also reads their values, at the point the content
+resolves to beyond the item (<code>KapiProject.ContentItemForPath</code>).</p>
+<p>An item declared for comments alone never claims the values of a file,
+wherever <code>kapi.yaml</code> lists it. The first other item that matches the file
+claims and reads its values. <code>ResolvedFile.CommentItem</code> returns the item that
+sets the point for the comments, so a check reads both layers of that file.
+Loading rejects <code>only</code> together with a target, target languages, a redaction,
+or a reader&#x27;s config or preset. If a declared format supplies no comments, the
+comment check does not run. If a format has no comment formatter, the check
+reports the formatter as unsupported.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-conformance-suite">Conformance suite<a href="#the-conformance-suite" class="hash-link" aria-label="Direct link to Conformance suite" title="Direct link to Conformance suite" translate="no">​</a></h2>
+<p>Every provider passes one conformance suite, <code>core/comment/commenttest</code>. A
+provider&#x27;s test supplies fixtures and its own scan of the same bytes, made
+without the provider. The suite compares what the provider located with that
+scan. It checks these rules:</p>
+<ul>
+<li class="">Each comment is in exactly one addressable comment or one exclusion.</li>
+<li class="">A span starts at the comment&#x27;s opening marker and ends with the comment.</li>
+<li class="">The line range is counted from the bytes.</li>
+<li class="">The runs contain no marker.</li>
+<li class="">A marker inside a string or other literal context is never a comment.</li>
+<li class="">The provider locates its canary, and the hygiene check flags the canary&#x27;s
+doubled word.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="directives">Directives<a href="#directives" class="hash-link" aria-label="Direct link to Directives" title="Direct link to Directives" translate="no">​</a></h2>
+<p>A provider sets aside the directives that its language&#x27;s toolchain reads. A
+project&#x27;s own tools may read other markers, such as the <code>okapi-skip:</code> lines
+that a contract audit collects. You declare these in <code>kapi.yaml</code>, under
+<code>defaults.comments.directives</code> or an item&#x27;s <code>comments: {directives: [...]}</code>.
+The layer then sets them aside in the same way for every provider
+(<code>comment.Locate</code>). Take the text of a comment line after its comment marker
+and leading whitespace. If that text starts with a declared marker, the line
+is an exclusion with <code>ReasonDirective</code> and the marker as its form.</p>
+<p>A marker inside a comment splits the comment. The provider reads the file a
+second time with the marker lines blanked. Each piece keeps the subject of the
+comment it came from. The layer compares the second reading with the first,
+byte for byte. Away from the markers, both readings must locate the same
+comments with the same bytes. Inside a split comment, the pieces and the
+markers together must cover every byte exactly once. If the readings differ,
+the file&#x27;s comments stay unlocated. The subject of each comment comes from the
+first reading. Blanking a line changes the text between a doc comment and its
+declaration, so a provider may attach the comment differently in the second
+reading. The provider&#x27;s part of this work is <code>LineText</code>, which reads one
+comment line and removes its marker. A line inside a multi-line delimited
+comment has no marker of its own, so a declared directive never matches it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="governance-point-and-comment-marks">Governance point and comment marks<a href="#governance-point-and-comment-marks" class="hash-link" aria-label="Direct link to Governance point and comment marks" title="Direct link to Governance point and comment marks" translate="no">​</a></h2>
+<p>A <code>kapi.yaml</code> can also place a file&#x27;s comments at a separate governance point, with
+an item&#x27;s <code>comments: {channel: ...}</code> or <code>defaults.comments.channel</code>. A check
+then applies the voice and terms of that point to each comment block. It
+applies the item&#x27;s point to each block that the reader extracts
+(<a class="" href="/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>).
+The layer marks its blocks (<code>comment.IsBlock</code>), and a check uses that mark to
+tell the two kinds apart.</p>
+<p>A block also records whether its comment documents a declaration
+(<code>comment.doc</code>), and whether it documents the package or module of its file
+(<code>comment.package</code>, <code>comment.PackageDoc</code>). The Go provider and the sourcecode
+plugin&#x27;s Java provider give that comment the subject <code>package</code>. The Rust
+provider gives a file&#x27;s inner doc comment the subject <code>module</code>. Other
+providers do not set this subject. The comment limits of a voice profile
+(<a class="" href="/framework/checks#the-check-families">Checks</a>) use both marks to choose the
+limit for a comment. <code>File.LineKinds</code> classifies each line of a file from the
+spans that a provider located: code, comment, package doc, set aside or blank.
+The density limit uses it to count the lines that a change adds.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="rewriting-a-comment">Rewriting a comment<a href="#rewriting-a-comment" class="hash-link" aria-label="Direct link to Rewriting a comment" title="Direct link to Rewriting a comment" translate="no">​</a></h2>
+<p>A comment can also be rewritten. A provider that implements <code>comment.Rewriter</code>
+renders prose into the comment syntax of its language. Before anything is
+written, <code>comment.Rewrite</code> checks the result with <code>comment.Contain</code>. Contain
+applies these rules:</p>
+<ul>
+<li class="">Every byte before and after the comment&#x27;s span must be identical.</li>
+<li class="">The provider must locate the same comments and set-aside lines in the
+rewritten file. They may move because of the rewrite, and must otherwise be
+equal.</li>
+<li class="">The rewritten comment must have the same subject, the same deprecation
+marker and the same placeholders: code blocks, links, references and list
+items.</li>
+<li class="">Where the language has a formatter, the formatter must accept the rewritten
+comment and every comment it accepted before. It must also leave unchanged
+every line of the file that it left unchanged before.</li>
+</ul>
+<p>The last rule protects code that a formatter aligns with a comment, such as
+the body of a one-line function after a <code>/* */</code> comment in its signature. If a
+rewrite breaks any rule, kapi rejects it with a reason and writes nothing.</p>
+<p>The Go provider rewrites line comments and <code>/* */</code> comments. It keeps the
+indentation and line ending of a line comment, and writes each line with the
+marker that gofmt uses. It reflows a paragraph or list item only when one of
+its lines is wider than the limit. The limit is the comment&#x27;s widest line or
+80 columns, whichever is wider. A comment in a position that gofmt reformats
+as a doc comment goes through the printer of <code>go/doc/comment</code>, as gofmt does.
+Directives, generated files, the cgo preamble and example output are not
+addressable. When kapi rejects a rewrite of one of them, the reason gives what
+the file sets aside.</p>
+<p>kapi writes a <code>/* */</code> comment in its existing layout. <code>comment.ParseLayout</code>
+reads the layout from the comment&#x27;s bytes. The layout consists of:</p>
+<ul>
+<li class="">the delimiters as written, such as <code>/**</code>, and the space next to them;</li>
+<li class="">whether the text starts on the opener&#x27;s line, or ends on the closer&#x27;s line;</li>
+<li class="">the prefix at the start of each line below the opener, such as <code>*</code>;</li>
+<li class="">how an empty line between paragraphs is written;</li>
+<li class="">the blank lines above and below the text;</li>
+<li class="">the line ending.</li>
+</ul>
+<p>The rest is the comment&#x27;s text. The Go provider reads the comment&#x27;s prose from
+that same text, so a check and a rewrite read a comment in the same way.
+Rendering a comment&#x27;s own text in its layout reproduces its bytes. A delimited
+comment ends at the first <code>*/</code>. So kapi rejects, as <code>terminator</code>, text that
+contains <code>*/</code>, or text whose first character forms <code>*/</code> with the prefix before
+it. Go comments have no escape for <code>*/</code>. A rewrite that changed the text to
+avoid <code>*/</code> would write prose that nobody wrote. A comment made of several
+comments, such as a <code>/* */</code> comment next to line comments in one group, has
+no single layout, and kapi rejects it as <code>layout</code>. <code>TestProseP3_go</code> rewrites
+every Go comment in the repository with its own prose. <code>TestProseP4_go</code> does
+the same for every <code>/* */</code> comment in the repository and in the Go
+toolchain&#x27;s source tree. Both tests require each file to stay byte-identical.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="rewriting-a-plugin-languages-comment">Rewriting a plugin language&#x27;s comment<a href="#rewriting-a-plugin-languages-comment" class="hash-link" aria-label="Direct link to Rewriting a plugin language&#x27;s comment" title="Direct link to Rewriting a plugin language&#x27;s comment" translate="no">​</a></h2>
+<p>kapi writes a comment in a language that the sourcecode plugin reads when the
+plugin&#x27;s manifest declares that language writable (<code>rewrite</code> on a
+<code>capabilities.comments</code> entry). The host writes the comment, and the plugin
+never does. The host reads the comment&#x27;s layout from the file&#x27;s bytes, using
+the markers in the manifest. It uses <code>comment.ParseLayout</code> for a delimited
+comment and <code>comment.ParseLineLayout</code> for a group of line comments. It renders
+the text into that layout and splices it in. <code>Contain</code> then asks the plugin to
+locate the rewritten file through <code>LocateComments</code>. So the rewrite check runs
+in the plugin&#x27;s grammar and shares no code with the renderer. The text is not
+reflowed, and the entry&#x27;s <code>width</code> does not apply.</p>
+<p>Such a rewrite is checked against the formatter of the file&#x27;s project. The
+formatter runs in the host, because its configuration and ignore files belong
+to the project, and the plugin receives only bytes. For each formatter in the
+manifest, the host looks for its marker files, such as <code>.prettierrc</code> or a
+<code>vite.config.ts</code> that loads vite-plus. It searches the file&#x27;s directory and
+the directories above it. It runs the command of the nearest formatter on the
+file&#x27;s bytes, from <code>node_modules/.bin</code> or <code>PATH</code>. The host resolves symbolic
+links in the path it passes to the formatter, because a formatter matches its
+ignore files against that path. Before kapi trusts the output, the formatter
+must rewrite the manifest&#x27;s formatter canary at the file&#x27;s own path. If the
+formatter is not configured, is not installed, or leaves the canary unchanged,
+it counts as not run. <code>Contain</code> returns <code>comment.ErrFormatterNotRun</code>. The
+entry reports did-not-run with the reason <code>formatter</code>, and writes nothing. A
+check of a file in such a language does not run the formatter, and reports it
+as unsupported.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-formatter-under-execution-trust">Formatter and execution trust<a href="#the-formatter-under-execution-trust" class="hash-link" aria-label="Direct link to Formatter and execution trust" title="Direct link to Formatter and execution trust" translate="no">​</a></h2>
+<p>The formatter runs code that the project controls. The project can install the
+executable in <code>node_modules/.bin</code>. A formatter installed anywhere loads the
+project&#x27;s configuration. For example, prettier imports a JavaScript
+configuration file and the plugins listed in a <code>.prettierrc</code>, and the
+vite-plus <code>oxfmt</code> evaluates <code>vite.config.ts</code>. So the formatter is an exec site
+under execution trust
+(<a class="" href="/contribute/architecture/engine/execution-trust">Execution trust</a>). kapi makes
+the trust decision when an edit would run the formatter.</p>
+<p>The trust record is keyed by the configuration file that selected the
+formatter. Its digest covers the formatter&#x27;s name and command, the bytes of the
+resolved executable and the bytes of that configuration file. So a new
+executable or an edited configuration requires a new trust decision. The
+digest also covers the interpreter that runs the executable, and every
+configuration file that the formatter can load between the edited file and the
+selecting file. The digest does not cover the modules that this code imports.</p>
+<p><code>kapi apply</code> runs the formatter in three cases: under <code>KAPI_TRUST_EXEC</code>, on a
+recorded allow, or after it asks a person at a terminal and records the
+answer. With a change set read from standard input, there is no one to ask.
+Comment edits run only through <code>kapi apply</code>, so the agent surface never starts
+a formatter. An agent that may write files can write the configuration that a
+formatter loads. Without trust, the edit reports did-not-run with the reason
+<code>formatter</code>, and no formatter process starts.</p>
+<p>When the host looks for the executable on <code>PATH</code>, it skips any entry that is
+not an absolute path, because such an entry is relative to the working
+directory. The not-installed detail lists the skipped entries. A Go comment is
+checked with <code>go/format</code>, the library that gofmt is built on, inside the kapi
+binary. So a Go edit runs no formatter executable.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="typescript-tsx-and-javascript">TypeScript, TSX and JavaScript<a href="#typescript-tsx-and-javascript" class="hash-link" aria-label="Direct link to TypeScript, TSX and JavaScript" title="Direct link to TypeScript, TSX and JavaScript" translate="no">​</a></h2>
+<p>TypeScript, TSX and JavaScript are declared writable. In a JSDoc block, the
+tags, their types and names, and the <code>{@link}</code> references are placeholders.
+So kapi rejects, as <code>structure</code>, a rewrite that drops or adds one. Consider an
+entry for a file whose comments only a plugin reads. If no such plugin is
+installed, the entry reports did-not-run with the reason <code>no-reader</code> and the
+command that installs the plugin. <code>TestProseP3_typescript</code>,
+<code>TestProseP3_tsx</code> and <code>TestProseP3_javascript</code> rewrite every comment of their
+language in the repository with its own prose, through the plugin. They
+require each file to stay byte-identical.</p>
+<p>kapi rewrites each comment form in these languages in its existing layout:</p>
+<ul>
+<li class="">groups of line comments, and comments after code;</li>
+<li class=""><code>/* */</code> comments on one line or several;</li>
+<li class="">JSDoc blocks, including blocks whose text starts on the opener&#x27;s line;</li>
+<li class="">comments inside JSX (<code>{/* */}</code>).</li>
+</ul>
+<p>kapi rejects text that contains <code>*/</code> in each delimited form. It writes such
+text in a line comment, where <code>*/</code> closes nothing. A legacy HTML-like comment
+(<code>&lt;!--</code>) in a script starts with a delimiter that the manifest does not
+declare. So it has no layout to keep, and kapi rejects it as <code>layout</code>. No code
+in this repository writes one. <code>TestProseP4_typescript</code>, <code>TestProseP4_tsx</code> and
+<code>TestProseP4_javascript</code> rewrite each form with exact bytes. The plugin reads
+the result, and oxfmt must accept the file.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="applying-a-rewrite">Applying a rewrite<a href="#applying-a-rewrite" class="hash-link" aria-label="Direct link to Applying a rewrite" title="Direct link to Applying a rewrite" translate="no">​</a></h2>
+<p><code>kapi apply</code> runs the rewrite through a <code>set_content</code> operation on the
+comment&#x27;s block. The operation addresses the block by file and the id that a
+check reports. Its <code>if_match</code> is the comment&#x27;s revision: <code>r:</code> and the first
+sixteen hex digits of the fingerprint. MCP <code>apply_edits</code> rejects a comment as
+<code>unsupported</code>.</p>
+<p>A check gives each finding on a comment a <code>location.comment_sha256</code>, the
+SHA-256 of the comment&#x27;s bytes (<code>comment.Fingerprint</code>). The entry sends it
+back as the guard. kapi rejects a comment whose bytes differ as changed. A
+comment that only moved to other lines is rewritten at its new position. An
+entry may send the prose as it was read, <code>current_text</code>, as the guard
+instead. kapi rejects an entry with neither guard before it applies any entry.</p>
+<p>Before kapi writes the first comment of a language in a run,
+<code>comment.VerifyRewriter</code> runs a write canary. The canary requires:</p>
+<ul>
+<li class="">a known comment, rewritten with its own prose, stays byte-identical;</li>
+<li class="">kapi rejects a known-bad text;</li>
+<li class="">kapi rejects a rewrite guarded by a fingerprint that the comment does not
+have;</li>
+<li class="">kapi rejects a splice one byte before the comment.</li>
+</ul>
+<p>For a language with <code>/* */</code> comments, the canary adds one such comment. It
+must also rewrite to itself, and kapi must reject text that contains its
+closer as <code>terminator</code>. If the canary fails, kapi writes no comment of that
+language. kapi applies a file&#x27;s edits from its last comment to its first. It
+reads the file again before it writes it. The result includes a check scoped
+to the written change.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/engine/comment-layer.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/contribute/implementation/engine/writer-edit-capabilities"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Edit capabilities of the built-in writers</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/contribute/architecture/engine/tool-system"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">The tool system</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-go-provider" class="table-of-contents__link toc-highlight">Go provider</a></li><li><a href="#plugin-providers" class="table-of-contents__link toc-highlight">Plugin providers</a></li><li><a href="#format-providers" class="table-of-contents__link toc-highlight">Format providers</a></li><li><a href="#declaring-comments-in-a-recipe" class="table-of-contents__link toc-highlight">Declaring comments in a <code>kapi.yaml</code></a></li><li><a href="#the-conformance-suite" class="table-of-contents__link toc-highlight">Conformance suite</a></li><li><a href="#directives" class="table-of-contents__link toc-highlight">Directives</a></li><li><a href="#governance-point-and-comment-marks" class="table-of-contents__link toc-highlight">Governance point and comment marks</a></li><li><a href="#rewriting-a-comment" class="table-of-contents__link toc-highlight">Rewriting a comment</a></li><li><a href="#rewriting-a-plugin-languages-comment" class="table-of-contents__link toc-highlight">Rewriting a plugin language&#39;s comment</a></li><li><a href="#the-formatter-under-execution-trust" class="table-of-contents__link toc-highlight">Formatter and execution trust</a></li><li><a href="#typescript-tsx-and-javascript" class="table-of-contents__link toc-highlight">TypeScript, TSX and JavaScript</a></li><li><a href="#applying-a-rewrite" class="table-of-contents__link toc-highlight">Applying a rewrite</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decisions</p><ul><li><a href="/contribute/architecture/engine/format-system">The format system</a></li><li><a href="/contribute/architecture/engine/execution-trust">Execution trust</a></li></ul><p>Implementation notes</p><ul><li><a href="/contribute/implementation/engine/implementing-formats">Implementing Formats</a></li><li><a href="/contribute/implementation/engine/skeleton-store">Skeleton store and streaming</a></li><li><a href="/contribute/implementation/engine/docx-paragraph-replay">Docx paragraph replay</a></li><li><a href="/contribute/implementation/engine/content-fidelity">Content-Fidelity Surfacing</a></li><li><a href="/contribute/implementation/engine/format-registry">The format registry, output chain and KBF editions</a></li><li><a href="/contribute/implementation/engine/writer-edit-capabilities">Edit capabilities of the built-in writers</a></li><li aria-current="page">The comment layer</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:44 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>

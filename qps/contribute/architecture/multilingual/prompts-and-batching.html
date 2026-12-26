@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/architecture/multilingual/prompts-and-batching" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/qps/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/qps/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/qps/contribute/architecture/multilingual/prompts-and-batching"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="qps"><meta data-rh="true" name="docsearch:language" content="qps"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ | neokapi"><meta data-rh="true" name="description" content="À ťýṕéḋ ḃüîĺḋéŕ ŕéñḋéŕš éṽéŕý ṕŕöḿṕť ḱàṕî šéñḋš ḟŕöḿ àťťŕîḃüťéḋ šéćťîöñš. Ḃàťćĥ šîžé ćöḿéš ḟŕöḿ ĥöŵ ḿüćĥ à ḿöḋéĺ ćàñ éḿîť, ŵîťĥ ñö ḟîẋéḋ ñüḿḃéŕ ťö ćöñḟîĝüŕé. Ťĥé ŕéṕĺý îš ĴŠÖÑ ḱéýéḋ ḃý îḋ, àñḋ à ťŕüñćàťéḋ ŕéṕĺý îš ŕéṕöŕťéḋ àš à šîĝñàĺ àñḋ ñéṽéŕ šàṽéḋ àš à ťŕàñšĺàťîöñ."><meta data-rh="true" property="og:description" content="À ťýṕéḋ ḃüîĺḋéŕ ŕéñḋéŕš éṽéŕý ṕŕöḿṕť ḱàṕî šéñḋš ḟŕöḿ àťťŕîḃüťéḋ šéćťîöñš. Ḃàťćĥ šîžé ćöḿéš ḟŕöḿ ĥöŵ ḿüćĥ à ḿöḋéĺ ćàñ éḿîť, ŵîťĥ ñö ḟîẋéḋ ñüḿḃéŕ ťö ćöñḟîĝüŕé. Ťĥé ŕéṕĺý îš ĴŠÖÑ ḱéýéḋ ḃý îḋ, àñḋ à ťŕüñćàťéḋ ŕéṕĺý îš ŕéṕöŕťéḋ àš à šîĝñàĺ àñḋ ñéṽéŕ šàṽéḋ àš à ťŕàñšĺàťîöñ."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,prompts,batching,output tokens,truncation,prompt injection,structured output"><link data-rh="true" rel="icon" href="/qps/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/qps/contribute/architecture/multilingual/prompts-and-batching"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/multilingual/prompts-and-batching" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/multilingual/prompts-and-batching" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/multilingual/prompts-and-batching" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ","item":"https://neokapi.github.io/qps/contribute/architecture/multilingual/prompts-and-batching"}]}</script><link rel="stylesheet" href="/qps/assets/css/styles.abf93a0e.css">
+<script src="/qps/assets/js/runtime~main.99e74e29.js" defer="defer"></script>
+<script src="/qps/assets/js/main.d79ec308.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/qps/img/logo.png"><div role="region" aria-label="Šḱîṕ ťö ḿàîñ ćöñťéñť"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Šḱîṕ ťö ḿàîñ ćöñťéñť</a></div><nav aria-label="Ḿàîñ" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Ťöĝĝĺé ñàṽîĝàťîöñ ḃàŕ" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/qps/"><div class="navbar__logo"><img src="/qps/img/logo.png" alt="ñéöḱàṕî" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/qps/img/logo.png" alt="ñéöḱàṕî" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">ñéöḱàṕî</b></a><a class="navbar__item navbar__link" href="/qps/kapi/overview">Ḱàṕî</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ĺéàŕñ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/learn">Ĺéàŕñ ḱàṕî</a></li><li><a class="dropdown__link" href="/qps/learn/northsea-project">Šťàŕť ĥéŕé: ýöüŕ ŵŕîťîñĝ</a></li><li><a class="dropdown__link" href="/qps/learn/compass-axis">Àḋḋ ĺàñĝüàĝéš</a></li><li><a class="dropdown__link" href="/qps/learn/mart-formats">Ťĥé ćöñťéñť éñĝîñé</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ŕéḟéŕéñćé</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/reference">Ŕéḟéŕéñćé Öṽéŕṽîéŵ</a></li><li><a class="dropdown__link" href="/qps/commands">Ćöḿḿàñḋš</a></li><li><a class="dropdown__link" href="/qps/formats">Ḟöŕḿàťš</a></li><li><a class="dropdown__link" href="/qps/tools">Ťööĺš</a></li><li><a class="dropdown__link" href="/qps/models">ÀÎ Ḿöḋéĺš</a></li><li><a class="dropdown__link" href="/qps/reference/project-manifest">Ṕŕöĵéćť ḿàñîḟéšť</a></li><li><a class="dropdown__link" href="/qps/reference/serialization/overview">ḱàṕî šéŕîàĺîžàťîöñ ḟöŕḿàťš</a></li><li><a class="dropdown__link" href="/qps/reference/mcp">ḾĆṔ Šéŕṽéŕ</a></li><li><a class="dropdown__link" href="/qps/reference/cli-contract">Šćŕîṕťîñĝ &amp; ĴŠÖÑ ćöñťŕàćť</a></li><li><a class="dropdown__link" href="/qps/reference/telemetry">Ťéĺéḿéťŕý</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Ťööĺḃöẋ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/toolbox/overview">ĆĹÎ ťööĺš</a></li><li><a class="dropdown__link" href="/qps/react/introduction">ñéöḱàṕî-î18ñ</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/qps/framework/architecture">Ḟŕàḿéŵöŕḱ</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/qps/framework/architecture">Öṽéŕṽîéŵ</a></li><li><a class="dropdown__link" href="/qps/framework/explorers">Éñĝîñé éẋṕĺöŕéŕš</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/qps/contribute/architecture/index">Àŕćĥîťéćťüŕé</a></li><li><a class="dropdown__link" href="/qps/contribute/tool-authoring">Éẋťéñḋîñĝ ťĥé ḟŕàḿéŵöŕḱ</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/architecture/multilingual/prompts-and-batching" class="navbar__link" aria-haspopup="true" aria-label="Ḋöćüḿéñťàťîöñ ćĥàññéĺ">Šťàḃĺé <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/architecture/multilingual/prompts-and-batching">Šťàḃĺé <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/architecture/multilingual/prompts-and-batching">Ñéẋť</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Ṕšéüḋö Éñĝĺîšĥ</a><ul class="dropdown__menu"><li><a href="/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li><li><a href="/nb/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/architecture/multilingual/prompts-and-batching" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="šýšťéḿ ḿöḋé" aria-label="Šŵîťćĥ ḃéťŵééñ ḋàŕḱ àñḋ ĺîĝĥť ḿöḋé (ćüŕŕéñťĺý šýšťéḿ ḿöḋé)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Šćŕöĺĺ ḃàćḱ ťö ťöṕ" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Ḋöćš šîḋéḃàŕ" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qps/contribute/architecture/index"><span class="linkLabel_KJ0M">Öṽéŕṽîéŵ</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Ḟöüñḋàťîöñš</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Éñĝîñé</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Ćöñťéẋť</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Šüŕḟàćéš</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/qps/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Ḿüĺťîĺîñĝüàĺ</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/bilingual-interop"><span class="linkLabel_KJ0M">Ḃîĺîñĝüàĺ ḟöŕḿàť îñťéŕöṕ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/segmentation"><span class="linkLabel_KJ0M">Šéĝḿéñťàťîöñ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/multimodal-content"><span class="linkLabel_KJ0M">Ḿüĺťîḿöḋàĺ ćöñťéñť</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/math-and-equations"><span class="linkLabel_KJ0M">Ḿàťĥ àñḋ éq̇̇üàťîöñš</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/qps/contribute/architecture/multilingual/prompts-and-batching"><span class="linkLabel_KJ0M">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/content-packages"><span class="linkLabel_KJ0M">Ćöñťéñť ṕàćḱàĝéš</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/qps/contribute/architecture/multilingual/metadata-i18n"><span class="linkLabel_KJ0M">Ḿéťàḋàťà îñ öťĥéŕ ĺàñĝüàĝéš</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Àššüŕàñćé</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/qps/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Šéŕṽéŕ</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/qps/contribute/implementation/index"><span class="linkLabel_KJ0M">Àĺĺ îḿṕĺéḿéñťàťîöñ ñöťéš</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Ḃŕéàḋćŕüḿḃš"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Ĥöḿé ṕàĝé" class="breadcrumbs__link" href="/qps/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Ḿüĺťîĺîñĝüàĺ</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">Öñ ťĥîš ṕàĝé</button></div><div class="theme-doc-markdown markdown"><header><h1>Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-three-questions">Ḋéšîĝñ q̇üéšťîöñš<a href="#the-three-questions" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḋéšîĝñ q̇üéšťîöñš" title="Ḋîŕéćť ĺîñḱ ťö Ḋéšîĝñ q̇üéšťîöñš" translate="no">​</a></h2>
+<p>ḱàṕî šéñḋš à üšéŕ&#x27;š ćöñťéñť ťö à ĺàñĝüàĝé ḿöḋéĺ ḟöŕ ťĥéḿ. Ťĥîš ŕàîšéš ťĥŕéé
+ḋéšîĝñ q̇üéšťîöñš. Îḟ éàćĥ ṕĺàćé îñ ťĥé ćöḋé ĥàñḋĺéš ťĥéḿ šéṕàŕàťéĺý, ťĥé šàḿé
+ḋéḟéćť àṕṕéàŕš îñ ťĥŕéé ṕĺàćéš:</p>
+<ol>
+<li class=""><strong>Ŵĥàť îš îñ à ṕŕöḿṕť, àñḋ ŵĥö öŵñš éàćĥ ṕàŕť öḟ îť?</strong> Îḟ à ṕŕöḿṕť îš ŵŕîťťéñ
+îñĺîñé ŵĥéŕé îť îš ćàĺĺéḋ, ťĥé üšéŕ, ťĥé ḋöćš àñḋ ťĥé ťéšťš ćàññöť šéé îť.</li>
+<li class=""><strong>Ĥöŵ ḿüćĥ ćöñťéñť ĝöéš îñťö öñé ćàĺĺ?</strong> À ḃàťćĥ šîžé šĥöŵñ àš à ḟöŕḿ ḟîéĺḋ
+àšḱš ťĥé üšéŕ à q̇üéšťîöñ ťĥàť ñöḃöḋý ĥàš ťĥé îñḟöŕḿàťîöñ ťö àñšŵéŕ.</li>
+<li class=""><strong>Ŵĥàť ĥàṕṕéñš ŵĥéñ ťĥé ćöñťéñť îš ĥöšťîĺé, öŕ öñĺý ĺööḱš ĥöšťîĺé?</strong> Îḟ ḱàṕî
+šéñḋš à ñüḿḃéŕéḋ ḃĺöćḱ öḟ ťéẋť àñḋ ḿàṕš ťĥé ŕéṕĺý ḃàćḱ ḃý ṕöšîťîöñ, ťĥé
+ćöñťéñť ćàñ îḿîťàťé ťĥé ñüḿḃéŕîñĝ.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="prompts-are-rendered-by-a-typed-builder">Ťĥé ṕŕöḿṕť ḃüîĺḋéŕ<a href="#prompts-are-rendered-by-a-typed-builder" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ťĥé ṕŕöḿṕť ḃüîĺḋéŕ" title="Ḋîŕéćť ĺîñḱ ťö Ťĥé ṕŕöḿṕť ḃüîĺḋéŕ" translate="no">​</a></h2>
+<p>À ťýṕéḋ ḃüîĺḋéŕ îñ <code>core/ai/prompt</code> ŕéñḋéŕš éṽéŕý ṕŕöḿṕť ḱàṕî šéñḋš ḟŕöḿ
+<strong>àťťŕîḃüťéḋ šéćťîöñš</strong>. Éàćĥ šéćťîöñ ĥàš à ḱîñḋ (ťàšḱ, ćöñšťŕàîñť,
+îñšťŕüćťîöñ, ṽöîćé, ťéŕḿîñöĺöĝý ḟŕöḿ ťĥé ťéŕḿš šťöŕé, ćöñťéẋť, àñḋ ťĥé ćöñťéñť
+îťšéĺḟ) àñḋ àñ öŕîĝîñ ťĥàť ŕéćöŕḋš ŵĥàť ṕŕöḋüćéḋ îť. Éṽéŕý ćàĺĺ àĺšö ĥàš à
+<strong>ṕŕöḿṕť îḋ</strong>, šö ḱàṕî ćàññöť üšé šöḿéöñé&#x27;š ćöñťéñť ŵîťĥöüť à ĺàḃéĺ.</p>
+<p>Ťĥé šĺöť à ḃĺöćḱ ḟîĺĺš ŕéàćĥéš ťĥé ṕŕöḿṕť àš ćöñšťŕàîñť šéćťîöñš: ťĥé
+šüŕḟàćé, ťĥé šĺöť ḱîñḋ, ťĥé ĥàŕḋ ĺîḿîťš àñḋ ťĥé ĝüîḋàñćé. À ñöťé ťĥàť à
+ćöñťéẋť ḟîĺé šťàťéš ḟöŕ ťĥé ḃĺöćḱ îš à šéćťîöñ öḟ îťš öŵñ, àťťŕîḃüťéḋ ťö ťĥé
+ćöñťéẋť ḟîĺé, àñḋ ťĥé ṕŕöḿṕť àšḱš ťĥé ḿöḋéĺ ťö ḟöĺĺöŵ îť
+(<a class="" href="/qps/contribute/architecture/context/coordinates-and-governance#context-files">Ćööŕḋîñàťéš àñḋ ĝöṽéŕñàñćé</a>).</p>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:460px;max-width:795px"><svg viewBox="0 0 795 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: typed builder then one rendering then config fingerprint"><defs><marker id="kdx-arrow-_R_1uhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><g><rect x="14" y="45" width="228" height="58" rx="9" class="kdx-box"></rect><text x="128" y="68" text-anchor="middle" font-size="12.5" class="kdx-label">typed builder</text><text x="128" y="82" text-anchor="middle" font-size="9" class="kdx-sub">core/ai/prompt</text><text x="128" y="94" text-anchor="middle" font-size="8" class="kdx-chan">attributed sections + origin</text><line x1="242" y1="74" x2="280" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1uhralaqkd_)"></line></g><g><g><text x="405" y="19" text-anchor="middle" font-size="8.5" class="kdx-note">three consumers, one source</text><rect x="303" y="20" width="204" height="108" rx="10" class="kdx-bracket"></rect><g><path d="M284,74 L310,39" class="kdx-thin kdx-thin--t"></path><path d="M500,39 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="26" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="38" text-anchor="middle" font-size="10.5" class="kdx-label">the call</text><text x="405" y="49" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">provider-neutral turns</text></g><g><path d="M284,74 L310,74" class="kdx-thin kdx-thin--t"></path><path d="M500,74 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="61" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="73" text-anchor="middle" font-size="10.5" class="kdx-label">--explain-prompts</text><text x="405" y="84" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">attributed, per run</text></g><g><path d="M284,74 L310,109" class="kdx-thin kdx-thin--t"></path><path d="M500,109 L526,74" class="kdx-thin kdx-thin--t"></path><rect x="310" y="96" width="190" height="26" rx="7" class="kdx-box kdx-box--annotate"></rect><text x="405" y="108" text-anchor="middle" font-size="10.5" class="kdx-label">/reference/prompts</text><text x="405" y="119" text-anchor="middle" font-size="8" class="kdx-sub kdx-sub--annotate">generated + drift-gated</text></g></g><line x1="526" y1="74" x2="564" y2="74" class="kdx-channel" marker-end="url(#kdx-arrow-_R_1uhralaqkd_)"></line></g><g><rect x="568" y="45" width="213" height="58" rx="9" class="kdx-box kdx-box--qa"></rect><text x="674.5" y="73" text-anchor="middle" font-size="12.5" class="kdx-label">config fingerprint</text><text x="674.5" y="87" text-anchor="middle" font-size="9" class="kdx-sub kdx-sub--qa">invalidates cached targets</text></g></svg></div></div><p class="kdx-caption">Ťĥé ṕŕöḿṕť ťĥé ḃîñàŕý šéñḋš, ťĥé ṕŕöḿṕť ťĥé üšéŕ šééš, àñḋ ťĥé ṕŕöḿṕť ťĥé ḋöćš ḋéšćŕîḃé àŕé ťĥé šàḿé öḃĵéćť.</p></div>
+<p>Ťĥîš ĝîṽéš ťĥŕéé ḃéñéḟîťš:</p>
+<ul>
+<li class=""><strong><code>--explain-prompts</code></strong> šĥöŵš ťĥé éẋàćť ṕŕöḿṕť öḟ à ŕéàĺ ŕüñ. Éàćĥ šéćťîöñ îš
+àťťŕîḃüťéḋ ťö ŵĥàť ṕŕöḋüćéḋ îť. Ťĥé ḃàŕé ḟĺàĝ ṕŕîñťš ťö šťḋéŕŕ. Ŵîťĥ à ṕàťĥ,
+îť ŵŕîťéš ťĥé éẋćĥàñĝéš àš ĴŠÖÑ.</li>
+<li class=""><strong>Ťĥé <a class="" href="/qps/reference/prompts">ṕŕöḿṕť ŕéḟéŕéñćé</a> îš ĝéñéŕàťéḋ</strong> ḟŕöḿ ťĥé šàḿé
+ḃüîĺḋéŕš ťĥé ḃîñàŕý üšéš. À ĆÎ ḋŕîḟť ćĥéćḱ ḟàîĺš ťĥé ḃüîĺḋ ŵĥéñ ťĥé ćöḿḿîťťéḋ
+ŕéḟéŕéñćé ḋöéš ñöť ḿàťćĥ. Ťĥé ḋöćš ťĥéŕéḟöŕé ćàññöť ḋéšćŕîḃé à ṕŕöḿṕť ḱàṕî
+ḋöéš ñöť šéñḋ. À ĥàñḋ-ŵŕîťťéñ ṕàĝé ćöüĺḋ, àñḋ à ŕéàḋéŕ ŵöüĺḋ ñöť šéé ťĥé
+éŕŕöŕš. Ḟöŕ éẋàḿṕĺé, îť ćöüĺḋ ćĺàîḿ ťĥàť à ṕŕöḿṕť îñćĺüḋéš šüŕŕöüñḋîñĝ ḃĺöćḱš
+öŕ ḿéḿöŕý ḿàťćĥéš ŵĥéñ îť ḋöéš ñöť.</li>
+<li class=""><strong>Ťĥé ṕŕöḿṕť&#x27;š ćöñťŕàćť îš ḟîñĝéŕṕŕîñťéḋ</strong> îñťö ťĥé ťŕàñšĺàťé ćöñḟîĝ. ḱàṕî
+ŕéüšéš à šťöŕéḋ ťŕàñšĺàťîöñ öñĺý ŵĥîĺé ťĥé ṕŕöḿṕť šťîĺĺ àšḱš ťĥé ḿöḋéĺ ḟöŕ
+ťĥé šàḿé ťĥîñĝ (<a href="#the-reuse-key-is-the-contract-not-the-wording" class="">Ťĥé ŕéüšé ḱéý</a>).</li>
+</ul>
+<p>Îť ḟöĺĺöŵš ťĥàť <strong>ṕŕöḿṕťš ñéṽéŕ ḋîḟḟéŕ ḃý ṕŕöṽîḋéŕ</strong>. Ṕŕöṽîḋéŕš ḋîḟḟéŕ îñ
+<em>ḿéćĥàñîšḿ</em> (öñé ćöñšťŕàîñš öüťṕüť ŵîťĥ à ĝŕàḿḿàŕ, àñöťĥéŕ ŵîťĥ à
+ŕéšṕöñšé-ḟöŕḿàť ṕàŕàḿéťéŕ) àñḋ îñ <em>ćàṕàḃîĺîťý</em> (šćĥéḿà šüḃšéťš, öüťṕüť
+ćéîĺîñĝš). Ťĥé šťŕüćťüŕéḋ-ćĥàť îñťéŕḟàćé àñḋ à ḋéćĺàŕéḋ ĺîḿîťš ŕéćöŕḋ ĥàñḋĺé
+ťĥéšé ḋîḟḟéŕéñćéš (<a class="" href="/qps/contribute/architecture/engine/model-providers">Ḿöḋéĺ àñḋ ťŕàñšĺàťîöñ ṕŕöṽîḋéŕš</a>).
+ḱàṕî ñéṽéŕ ŕéŵöŕḋš à ṕŕöḿṕť ťö ĥàñḋĺé ťĥéḿ. À ṕŕöḿṕť ḟöŕ öñé ṕŕöṽîḋéŕ ŵöüĺḋ
+ḃýṕàšš ťĥé ḋŕîḟť ćĥéćḱ, ťĥé ŕéḟéŕéñćé àñḋ ťĥé ḟîñĝéŕṕŕîñť ťöĝéťĥéŕ. Öñé
+ṕŕöṽîḋéŕ ćöüĺḋ ťĥéñ šéñḋ à ḋîḟḟéŕéñť ťŕàñšĺàťé ṕŕöḿṕť ḟŕöḿ àĺĺ ťĥé öťĥéŕš, àñḋ
+ñöťĥîñĝ ŵöüĺḋ ŕéṕöŕť îť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-reuse-key-is-the-contract-not-the-wording">Ťĥé ŕéüšé ḱéý<a href="#the-reuse-key-is-the-contract-not-the-wording" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ťĥé ŕéüšé ḱéý" title="Ḋîŕéćť ĺîñḱ ťö Ťĥé ŕéüšé ḱéý" translate="no">​</a></h2>
+<p>ḱàṕî ŕéüšéš à šťöŕéḋ ÀÎ ťŕàñšĺàťîöñ ŵĥéñ îťš ŕéüšé ḱéý ḿàťćĥéš ťĥé ḱéý ťĥé ŕüñ
+ćöḿṕüťéš. Ťĥé ḱéý ĥàšĥéš ťĥé îñṕüťš ťĥàť àḟḟéćť ťĥé ťŕàñšĺàťîöñ. Îť ĺéàṽéš öüť
+ťĥé ŵöŕḋîñĝ öḟ ťĥé ṕŕöḿṕť:</p>
+<table><thead><tr><th>Ćĥàñĝéš ťĥé ḱéý, šö ťĥé ťŕàñšĺàťîöñ îš ḋŕàḟťéḋ àĝàîñ</th><th>Ĺéàṽéš ťĥé ḱéý üñćĥàñĝéḋ, šö ťĥé ťŕàñšĺàťîöñ îš ŕéüšéḋ</th></tr></thead><tbody><tr><td>ťĥé šöüŕćé ťéẋť (ťĥé ḃĺöćḱ&#x27;š öŵñ ćöñťéñť ḱéý)</td><td>à ŕéŵöŕḋîñĝ öḟ ťĥé ṕŕöḿṕť&#x27;š îñšťŕüćťîöñš</td></tr><tr><td>ťĥé ĺöćàĺéš àñḋ ťĥé ṕŕöĵéćť ḿàñîḟéšť&#x27;š îñšťŕüćťîöñ</td><td>à ŕéŵöŕḋîñĝ öḟ ťĥé ṽöîćé šéćťîöñ</td></tr><tr><td>ťĥé ṽöîćé ṕŕöḟîĺé&#x27;š ćöñťéñť (<code>profile.VoiceKey</code>)</td><td>à ṕŕöṽîḋéŕ-ñéüťŕàĺ ćĥàñĝé ťö ĥöŵ ťüŕñš àŕé ĺàîḋ öüť</td></tr><tr><td>ťĥé ťéŕḿ ŕüĺéš àñḋ ťĥé ťéŕḿš ḱéṕť ṽéŕḃàťîḿ</td><td></td></tr><tr><td>ťĥé ṕŕöṽîḋéŕ àñḋ ťĥé ḿöḋéĺ</td><td></td></tr><tr><td>ťĥé ñéîĝĥḃöüŕ ćöñťéẋť àñḋ ŕéüšé šŵîťćĥéš</td><td></td></tr><tr><td>ťĥé ṕŕöḿṕť ćöñťŕàćť (<code>prompt.TranslateContract</code>)</td><td></td></tr></tbody></table>
+<p>Ťĥé <strong>ṕŕöḿṕť ćöñťŕàćť</strong> îš ťĥé ṽéŕšîöñ öḟ ŵĥàť ťĥé ťŕàñšĺàťé ṕŕöḿṕť àšḱš öḟ ťĥé
+ḿöḋéĺ: ťĥé ťàšḱ, ťĥé ćöñšťŕàîñťš, àñḋ ťĥé šĥàṕé öḟ ťĥé ŕéṕĺý. À ĝöĺḋéñ ťéšť
+šťöŕéš ťĥé ŕéñḋéŕéḋ ṕŕöḿṕť. Îť ḟàîĺš öñ àñý ćĥàñĝé ťö îť üñťîĺ ťĥé àüťĥöŕ
+ŕéćöŕḋš ťĥé ćĥàñĝé éîťĥéŕ àš ŵöŕḋîñĝ (ťĥé ćöñťŕàćť šťàýš ťĥé šàḿé) öŕ àš à
+ćöñťŕàćť ćĥàñĝé (àḟťéŕ ŕàîšîñĝ ťĥé ṽéŕšîöñ). Ťĥé ćöñťŕàćť ťĥéŕéḟöŕé ñéṽéŕ
+ćĥàñĝéš, öŕ šťàýš ťĥé šàḿé, ḃý àććîḋéñť.</p>
+<p>Ťĥé ṽöîćé šéćťîöñ ĥàš îťš öŵñ ṕàîŕ öḟ ḟüñćťîöñš.
+<code>profile.RenderVoiceGuideCompact</code> ṕŕöḋüćéš ťĥé ṕŕöḿṕť&#x27;š ŵöŕḋîñĝ öḟ à ṽöîćé
+ṕŕöḟîĺé. <code>profile.VoiceKey</code> ŕéñḋéŕš ťĥé šàḿé ḟîéĺḋš îñ à ḟŕöžéñ ḟöŕḿ, ḟîẋéḋ ḃý
+à ĝöĺḋéñ ťéšť. Ťĥé ŕéüšé ḱéý àñḋ ťĥé ćöñťéẋť ḟîñĝéŕṕŕîñť ŕéàḋ
+<code>profile.VoiceKey</code> (<a class="" href="/qps/contribute/architecture/context/freshness">Ḟŕéšĥñéšš</a>). Îḟ ýöü ŕéŵöŕḋ ťĥé ṽöîćé
+šéćťîöñ, ḱàṕî šťîĺĺ ŕéüšéš éṽéŕý šťöŕéḋ ťŕàñšĺàťîöñ àñḋ ḿàŕḱš ñöñé àš šťàĺé. À
+ñéŵ ṕŕöḟîĺé ḟîéĺḋ ťĥàť ŕéàćĥéš ťĥé ṕŕöḿṕť ḿüšť àĺšö ŕéàćĥ ťĥé ḱéý. À ťéšť
+ćĥéćḱš ťĥîš öñé ḟîéĺḋ àť à ťîḿé.</p>
+<p>Ŵĥéñ à ťŕàñšĺàťîöñ ŵàš ḿàḋé üñḋéŕ àñ öĺḋéŕ ćöñťŕàćť, à ṕéŕšöñ ḋéćîḋéš ŵĥàť ťö
+ḋö. ḱàṕî ñéṽéŕ ḋŕàḟťš îť àĝàîñ àüťöḿàťîćàĺĺý:</p>
+<ul>
+<li class=""><strong>Öñ ťĥîš ḿàćĥîñé</strong>, <code>kapi up</code> ṕŕöḿṕťš àť à ťéŕḿîñàĺ àñḋ öťĥéŕŵîšé ḱééṕš ťĥé
+ťŕàñšĺàťîöñ. <code>--redraft=keep</code> ŕéüšéš îť àñḋ šťàḿṕš îť ŵîťĥ ťĥé ćüŕŕéñť
+ćöñťŕàćť. <code>--redraft=redraft</code> ḋŕàḟťš îť àĝàîñ. <code>kapi up --plan</code> ŕéṕöŕťš ťĥé
+ćöüñť àñḋ ťĥé ćöšť öḟ ḋŕàḟťîñĝ ťĥéḿ àĝàîñ.</li>
+<li class=""><strong>Öñ à šéŕṽéŕ</strong>, ťĥé ṕŕöĵéćť šéťťîñĝ <code>redraft_on_contract_change</code> ćöñťŕöĺš
+ťĥé öüťćöḿé. <code>ask</code> (ťĥé ḋéḟàüĺť) ŵàîťš ḟöŕ à ṕéŕšöñ ťö ćĥööšé Ḱééṕ öŕ
+Ťŕàñšĺàťé àĝàîñ. <code>never</code> ḱééṕš ťĥé ťŕàñšĺàťîöñ. <code>always</code> ḋŕàḟťš îť àĝàîñ àť
+ťĥé îťéḿ&#x27;š ñéẋť ĵöḃ öŕ ŕéćĥéćḱ. Öñ à šéŕṽéŕ, <code>kapi up --redraft</code> ḿàḱéš
+ťĥé šàḿé ćĥöîćé ḟöŕ ťĥé ṕŕöĵéćť ḃéḟöŕé îťš ŕüñ àñḋ ŕéq̇üîŕéš ťĥé
+ḿàñàĝé-ṕŕöĵéćť ṕéŕḿîššîöñ. À ćöññéćťéḋ <code>kapi up --local</code> ŕéàḋš ťĥé šéťťîñĝ.</li>
+</ul>
+<p>À ŕéĺéàšé ťĥàť öñĺý ŕéŵöŕḋš ťĥé ṕŕöḿṕť ťĥéŕéḟöŕé ḋŕàḟťš ñöťĥîñĝ àĝàîñ. À
+ŕéĺéàšé ťĥàť ŕàîšéš ťĥé ćöñťŕàćť ḋŕàḟťš àĝàîñ öñĺý îñ ṕŕöĵéćťš ťĥàť öṕťéḋ îñ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="batch-size-is-derived-from-the-output-ceiling">Ḃàťćĥ šîžé<a href="#batch-size-is-derived-from-the-output-ceiling" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḃàťćĥ šîžé" title="Ḋîŕéćť ĺîñḱ ťö Ḃàťćĥ šîžé" translate="no">​</a></h2>
+<p><strong>Öüťṕüť ťöḱéñš ĺîḿîť à ḃàťćĥ ḿöŕé ťĥàñ ťĥé ćöñťéẋť ŵîñḋöŵ ḋöéš.</strong> Ḟöŕ
+ťŕàñšĺàťîöñ, öüťṕüť ḟöĺĺöŵš îñṕüť: ťŕàñšĺàťîñĝ Ñ ťöḱéñš ṕŕöḋüćéš àḃöüť Ñ
+ťöḱéñš. Ćüŕŕéñť ḟŕöñťîéŕ ḿöḋéĺš ćàñ ŕéàḋ àñ öŕḋéŕ öḟ ḿàĝñîťüḋé ḿöŕé ťĥàñ ťĥéý ćàñ
+éḿîť. Ťĥé ĺîḿîť öñ ĥöŵ ḿüćĥ ḱàṕî ćàñ ťŕàñšĺàťé îñ öñé ćàĺĺ îš ťĥéŕéḟöŕé ĥöŵ
+ḿüćĥ ťĥé ḿöḋéĺ ćàñ <em>ŵŕîťé</em>. Îḟ ýöü ḟîĺĺ à ĺàŕĝé ćöñťéẋť ŵîťĥ šöüŕćé ťéẋť ťĥàť
+ťĥé ḿöḋéĺ ćàññöť ťŕàñšĺàťé îñ öñé ŕéṕĺý, ťĥé ŕéṕĺý îš ťŕüñćàťéḋ.</p>
+<p><strong>À ḟîẋéḋ ḃĺöćḱ ćöüñť îš ťĥé ŵŕöñĝ üñîť.</strong> Ťĥé šàḿé ĥüñḋŕéḋ ḃĺöćḱš ćàñ ḃé à ḟéŵ
+ĥüñḋŕéḋ ťöḱéñš öḟ îñťéŕḟàćé šťŕîñĝš öŕ ĥüñḋŕéḋš öḟ ťĥöüšàñḋš öḟ ťöḱéñš öḟ
+ṕŕöšé. ḱàṕî ḟîĺĺš éàćĥ ćàĺĺ üṕ ťö à ťöḱéñ ḃüḋĝéť ḋéŕîṽéḋ ḟŕöḿ ťĥé ḿöḋéĺ&#x27;š
+ḋéćĺàŕéḋ öüťṕüť ĺîḿîť. À ĺîḿîť öñ ťĥé ñüḿḃéŕ öḟ ḃĺöćḱš àćťš àš à ḃàćḱšťöṕ. Ťĥé
+ḃàćḱšťöṕ îš à šàḟéťý ĺîḿîť. Ḟöŕ àñýťĥîñĝ ĺöñĝéŕ ťĥàñ àñ îñťéŕḟàćé šťŕîñĝ, ťĥé
+ťöḱéñ ḃüḋĝéť ťàḱéš éḟḟéćť ḟîŕšť.</p>
+<p><strong>À üšéŕ ćàññöť ćĥööšé ťĥé ŕîĝĥť ñüḿḃéŕ.</strong> Ťĥé ŕîĝĥť ćöüñť ḋéṕéñḋš öñ ťĥé
+ḿöḋéĺ&#x27;š ćéîĺîñĝ, öñ ťĥé ĺéñĝťĥ öḟ <em>ťĥéîŕ</em> šéĝḿéñťš, àñḋ öñ ĥöŵ q̇üàĺîťý ćĥàñĝéš
+ŵîťĥ Ñ. Ñöḃöḋý ĥàš ṕüḃĺîšĥéḋ ťĥàť ćüŕṽé ḟöŕ šéĝḿéñť ťŕàñšĺàťîöñ. À ḟöŕḿ ḟîéĺḋ
+ŵîťĥ à ḋéḟàüĺť ñüḿḃéŕ ĝîṽéš üšéŕš ñö ŕéàĺ ćöñťŕöĺ. Îť öñĺý ĝîṽéš ťĥéḿ à ŵàý ťö
+ḃŕéàḱ ťĥéîŕ ŕüñ. Ťĥé üšéŕ-ḟàćîñĝ ćĥöîćé îš ťĥéŕéḟöŕé <code>batching: auto | single</code>,
+ŵĥîćĥ à üšéŕ ćàñ àñšŵéŕ. À ĥîḋḋéñ ñüḿéŕîć öṽéŕŕîḋé éẋîšťš ḟöŕ à <code>kapi.yaml</code> ťĥàť
+ḿüšť ŕéṕŕöḋüćé à ṕàšť ŕüñ, àñḋ ḟöŕ ťĥé éṽàĺ šŵééṕ.</p>
+<p>Öñé ćàšé öṽéŕŕîḋéš ťĥé šéťťîñĝ îñ ťĥé öťĥéŕ ḋîŕéćťîöñ. Öñ-ḋéṽîćé ḿöḋéĺš
+ťŕàñšĺàťé ḿüćĥ ḃéťťéŕ öñé ḃĺöćḱ àť à ťîḿé ťĥàñ îñ öñé ĺöñĝ šťŕüćťüŕéḋ
+ĝéñéŕàťîöñ. À šḿàĺĺ ĺöćàĺ ḿöḋéĺ öḟťéñ îĝñöŕéš ťĥé &quot;ŕéťüŕñ ĴŠÖÑ&quot; îñšťŕüćťîöñ
+àñḋ éḿîťš ṕĺàîñ ñüḿḃéŕéḋ ťéẋť. ḱàṕî ťĥéŕéḟöŕé šéñḋš öñé ḃĺöćḱ ṕéŕ ćàĺĺ ťö à
+ĺöćàĺ ṕŕöṽîḋéŕ, üñĺéšš ťĥé üšéŕ éẋṕĺîćîťĺý àšḱéḋ ḟöŕ šöḿéťĥîñĝ šḿàĺĺéŕ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="a-truncated-reply-is-carried-as-a-signal">Ťŕüñćàťéḋ ŕéṕĺîéš<a href="#a-truncated-reply-is-carried-as-a-signal" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ťŕüñćàťéḋ ŕéṕĺîéš" title="Ḋîŕéćť ĺîñḱ ťö Ťŕüñćàťéḋ ŕéṕĺîéš" translate="no">​</a></h2>
+<p>Ŵĥéñ à ḿöḋéĺ šťöṕš àť îťš öüťṕüť ĺîḿîť, îť ĥàš ṕŕöḋüćéḋ öñĺý ťĥé <em>šťàŕť</em> öḟ àñ
+àñšŵéŕ. Üñḋéŕ à ĴŠÖÑ šćĥéḿà, ťĥé ŕéšüĺť îš îñṽàĺîḋ ĴŠÖÑ àñḋ ḟàîĺš ṽîšîḃĺý. Îñ
+ḟŕéé ťéẋť, ŵĥîćĥ ťĥé šîñĝĺé-ḃĺöćḱ ṕàťĥ öḟ à ĺöćàĺ ṕŕöṽîḋéŕ üšéš, ťĥé ŕéšüĺť îš
+à šĥöŕťéŕ ťŕàñšĺàťîöñ. Îť ĺööḱš ĺîḱé àñý öťĥéŕ ťŕàñšĺàťîöñ. Šàṽîñĝ îť ŵöüĺḋ
+ćöŕŕüṕť ťĥé ḋöćüḿéñť, àñḋ ñöťĥîñĝ ŵöüĺḋ ñöťîćé.</p>
+<p>ḱàṕî ťĥéŕéḟöŕé <strong>ŕéṕöŕťš ťŕüñćàťîöñ éẋṕĺîćîťĺý àñḋ ñéṽéŕ ĝüéššéš îť</strong>. Éṽéŕý
+ṕŕöṽîḋéŕ ŕéàḋš îťš ÀṔÎ&#x27;š ḟîñîšĥ šîĝñàĺ îñ éṽéŕý ḿéťĥöḋ îť îḿṕĺéḿéñťš (ḃĺöćḱîñĝ
+àñḋ šťŕéàḿîñĝ, ḟŕéé ťéẋť àñḋ šťŕüćťüŕéḋ). Îť ŕéṕöŕťš ťĥé šîĝñàĺ àš à ḟîéĺḋ öñ
+ťĥé ŕéšṕöñšé. Ŵĥéŕé ťĥé ŕéṕĺý ĥàš ñöťĥîñĝ ťö ŕéťüŕñ, îť ŕéṕöŕťš à šéṕàŕàťé
+éŕŕöŕ îñšťéàḋ. Ťĥé ťŕàñšĺàťé ŕéšṕöñšé ĥàš ťĥé šàḿé ḟîéĺḋ, ḃéćàüšé ťĥé
+ťŕàñšĺàťé ṕàťĥ ñéṽéŕ ŕéàḋš ťĥé ćĥàť ŕéšṕöñšé.</p>
+<p>Ťĥéŕé àŕé ťŵö ćàšéš, àñḋ ḱàṕî ĥàñḋĺéš ťĥéḿ ḋîḟḟéŕéñťĺý:</p>
+<ul>
+<li class=""><strong>À ḃàťćĥ</strong> ŵàš ḱàṕî&#x27;š ćĥöîćé, šö ḱàṕî ĥàñḋĺéš ťĥé ŕéšüĺť. Îť ĥàĺṽéš ťĥé
+ḃàťćĥ àñḋ šéñḋš ťĥé ŕéq̇üéšť àĝàîñ, ḋöŵñ ťö à šîñĝĺé ḃĺöćḱ.</li>
+<li class=""><strong>À šîñĝĺé ḃĺöćḱ</strong> àĺŕéàḋý ĥàš à ćàĺĺ öḟ îťš öŵñ àñḋ à ḃüḋĝéť šîžéḋ ḟöŕ îť.
+Ñö šḿàĺĺéŕ ŕéq̇üéšť îš ṕöššîḃĺé, šö ťĥé ŕüñ šťöṕš àñḋ ŕéṕöŕťš ťĥé ŕéàšöñ. À
+ḟàîĺéḋ ŕüñ ćàñ ḃé ŕéćöṽéŕéḋ. À ĥàĺḟ-ťŕàñšĺàťîöñ ťĥàť ĺööḱš ṕĺàüšîḃĺé àñḋ îš
+šàṽéḋ àš à ḋŕàḟť ćàññöť.</li>
+</ul>
+<p>Ťĥé ḃüḋĝéť ḟöĺĺöŵš ťĥé ṕàćḱéŕ. À ḃĺöćḱ ĝöéš îñťö à ḃàťćĥ öḟ îťš öŵñ éẋàćťĺý
+ŵĥéñ îťš éšťîḿàťéḋ öüťṕüť àĺöñé éẋćééḋš ťĥé ćàĺĺ ḃüḋĝéť. Ťĥé ḃĺöćḱš ťĥàť ŕéàćĥ
+ťĥé šîñĝĺé-ḃĺöćḱ ṕàťĥ àŕé ťĥéŕéḟöŕé ťĥé öñéš àĺŕéàḋý ḱñöŵñ ťö ḃé ĺàŕĝé. Ťĥàť
+ṕàťĥ ćöḿṕüťéš îťš öŵñ öüťṕüť ĺîḿîť ťĥé šàḿé ŵàý à ḃàťćĥ ḋöéš àñḋ ḋöéš ñöť ḟàĺĺ
+ḃàćḱ ťö à ṕŕöṽîḋéŕ&#x27;š ćöñšťŕüćťöŕ ḋéḟàüĺť. Ťĥé ćöḿṕüťàťîöñ öñĺý éṽéŕ <em>ŕàîšéš</em>
+ťĥé ĺîḿîť. À ŕéàšöñîñĝ ḿöḋéĺ üšéš ťĥé šàḿé àĺĺöŵàñćé ḟöŕ îťš ťĥîñḱîñĝ àñḋ îťš
+àñšŵéŕ, šö ŕéḋüćîñĝ à šĥöŕť ḃĺöćḱ&#x27;š ĺîḿîť ťö ŵĥàť îťš ŵöŕḋš ñééḋ ŵöüĺḋ ćàüšé à
+ñéŵ ḱîñḋ öḟ ťŕüñćàťîöñ.</p>
+<p>Ťĥé öüťṕüť ḃüḋĝéť àĺšö àććöüñťš ḟöŕ ťĥé <strong>šĥàṕé</strong> öḟ ťĥé ŕéṕĺý àš ŵéĺĺ àš îťš
+ŵöŕḋš. Ťĥé ĴŠÖÑ šťŕüćťüŕé ťĥàť ťĥé šćĥéḿà àḋḋš àŕöüñḋ éàćĥ îťéḿ ćöšťš ťöḱéñš
+ṕéŕ <em>îťéḿ</em>, ñöť ṕéŕ ŵöŕḋ. Îñ à ḃàťćĥ öḟ ḿàñý šĥöŕť îñťéŕḟàćé šťŕîñĝš, îť îš
+ḿöšť öḟ ťĥé ŕéṕĺý. À ḃüḋĝéť ťĥàť ćöüñťš öñĺý ťĥé ťŕàñšĺàťéḋ ŵöŕḋš ŵöüĺḋ šéť à
+ĺîḿîť šḿàĺĺéŕ ťĥàñ ťĥé ŕéṕĺý îť ŕéq̇üéšťéḋ. Îť ŵöüĺḋ ťŕüñćàťé îťšéĺḟ öñ ťĥé
+ćàťàĺöĝš ḱàṕî ṕŕöćéššéš ḿöšť öḟťéñ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-payload-is-id-keyed-json">Ṕàýĺöàḋ ḟöŕḿàť<a href="#the-payload-is-id-keyed-json" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ṕàýĺöàḋ ḟöŕḿàť" title="Ḋîŕéćť ĺîñḱ ťö Ṕàýĺöàḋ ḟöŕḿàť" translate="no">​</a></h2>
+<p>ḱàṕî ḿàṕš ťĥé ŕéṕĺý ḃàćḱ ḃý <strong>šéĝḿéñť îḋ</strong>, ñöť ḃý ṕöšîťîöñ, àñḋ àććéṕťš öñĺý
+ťĥé îḋš îť šéñť. À ḿîššîñĝ šéĝḿéñť îš ťĥéŕéḟöŕé à ḋéťéćťàḃĺé ĝàṕ ťĥàť ḱàṕî
+ŕéťŕîéš öñ îťš öŵñ. Îť ćàññöť ḃéćöḿé àñ öḟḟ-ḃý-öñé éŕŕöŕ ťĥàť šĥîḟťš éṽéŕý
+ĺàťéŕ ťŕàñšĺàťîöñ ŵîťĥöüť ŵàŕñîñĝ.</p>
+<p>Ťĥé ṕàýĺöàḋ îš <strong>ĴŠÖÑ</strong>. Îť ḋöéš ñöť üšé ñüḿḃéŕéḋ ĺîñéš öŕ ẊḾĹ ťàĝš, ḟöŕ ťŵö
+ŕéàšöñš. Ḟîŕšť, îñ à ṕàýĺöàḋ ḟŕàḿéḋ ḃý ḋéĺîḿîťéŕš, ćöñťéñť ťĥàť ćöñťàîñš à
+ḃŕàćḱéťéḋ ñüḿḃéŕ öŕ à ćĺöšîñĝ ťàĝ ćöüĺḋ îḿîťàťé à ḃöüñḋàŕý. Ťĥîš ñééḋš ñö
+àťťàćḱéŕ. À ñüḿḃéŕéḋ ĺîšť îñ ťĥé ćöñťéñť îš éñöüĝĥ. Šéćöñḋ, ťĥé ťéẋť ćöñťàîñš
+îñĺîñé ḿàŕḱüṕ àš ĺîťéŕàĺ ṕĺàćéĥöĺḋéŕ ťàĝš ťĥàť ťĥé ḿöḋéĺ ḿüšť ŕéṕŕöḋüćé
+éẋàćťĺý. ẊḾĹ-éšćàṕîñĝ ťĥé ṕàýĺöàḋ ŵöüĺḋ ćĥàñĝé éẋàćťĺý ťĥé ťàĝš ťĥé
+ťàĝ-ḟîḋéĺîťý ćöñšťŕàîñť ŕéq̇üîŕéš ťö šťàý îñťàćť. ĴŠÖÑ éšćàṕîñĝ îš ĺöššĺéšš, àñḋ
+ćöñťéñť îñšîḋé à ĴŠÖÑ šťŕîñĝ ćàññöť ḃŕéàḱ öüť öḟ îť.</p>
+<p>Ḟöŕ ťĥé šàḿé ŕéàšöñ, ḱàṕî ŵŕîťéš ťĥé ṕàýĺöàḋ <strong>ŵîťĥöüť ĤŤḾĹ éšćàṕîñĝ</strong>. Ḃý
+ḋéḟàüĺť, ťĥé šťàñḋàŕḋ éñćöḋéŕ éšćàṕéš àñĝĺé ḃŕàćḱéťš àñḋ àḿṕéŕšàñḋš. Ťĥàť
+ṕŕöťéćťš ĴŠÖÑ éḿḃéḋḋéḋ îñ à šćŕîṕť ťàĝ àñḋ ĥàš ñö üšé îñ à ṕŕöḿṕť. Ŵîťĥ
+éšćàṕîñĝ öñ, éṽéŕý ṕĺàćéĥöĺḋéŕ ťàĝ ŵöüĺḋ ŕéàćĥ ťĥé ḿöḋéĺ îñ éšćàṕéḋ ḟöŕḿ. Šöḿé
+ḿöḋéĺš ḋéćöḋé îť, àñḋ šöḿé ćöṕý ťĥé éšćàṕéš ḃàćḱ. Ťĥé šéćöñḋ ĝŕöüṕ ŵöüĺḋ
+ćöŕŕüṕť ťĥé ḿàŕḱüṕ öḟ éṽéŕý ťàĝĝéḋ šéĝḿéñť ťĥéý ťŕàñšĺàťé. Ťĥé ḿöḋéĺ ḿüšť
+ŕéṕŕöḋüćé à ťàĝ, šö ḱàṕî šĥöŵš îť à ťàĝ.</p>
+<p>Îḋš àŕé ĺöćàĺ ťö ťĥé ḃàťćĥ (<code>s1</code>, <code>s2</code>, …) îñšťéàḋ öḟ ťĥé ḃĺöćḱ&#x27;š ćöñťéñť ḱéý.
+Ćöñťéñť ḱéýš àŕé ḋéŕîṽéḋ ḟŕöḿ ćöñťéñť, šö ťŵö ḃĺöćḱš ŵîťĥ ťĥé šàḿé šöüŕćé ťéẋť
+šĥàŕé öñé. Îñ à ḃàťćĥ, ťĥàť îš à ćöĺĺîšîöñ àñḋ ćàññöť šéŕṽé àš àñ îḋéñťîḟîéŕ
+(<a class="" href="/qps/contribute/architecture/foundations/identity">Îḋéñťîťý</a>).</p>
+<p>À šîñĝĺé ḃĺöćḱ àĺšö üšéš à šćĥéḿà. Öñ à ĥöšťéḋ ṕŕöṽîḋéŕ (ÖṕéñÀÎ, Àžüŕé ÖṕéñÀÎ,
+Àñťĥŕöṕîć, Ĝéḿîñî), îťš ŕéṕĺý îš öñé öḃĵéćť ŵîťĥ öñé <code>translation</code> ḟîéĺḋ, àñḋ
+ťĥé ŵĥöĺé ŕéṕĺý ḿüšť ḃé ťĥàť öḃĵéćť. À ḟŕéé-ťéẋť ŕéṕĺý ĺéàṽéš ŕööḿ ḟöŕ ťĥé
+ḿöḋéĺ&#x27;š ŕéḿàŕḱš, à šéćöñḋ àťťéḿṕť öŕ à ĺîñé öḟ ŕéàšöñîñĝ ñéẋť ťö ťĥé
+ťŕàñšĺàťîöñ, àñḋ éṽéŕý ćàĺĺéŕ šàṽéš ŵĥàť ćöḿéš ḃàćḱ. Ĺöćàĺ àñḋ ćöḿḿàñḋ-ĺîñé
+ṕŕöṽîḋéŕš ḱééṕ ťĥé ḟŕéé-ťéẋť ŕéṕĺý, ḟöŕ ťĥé ŕéàšöñ ĝîṽéñ üñḋéŕ ḃàťćĥ šîžé.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="a-draft-is-validated-before-it-is-kept">Ḋŕàḟť ṽàĺîḋàťîöñ<a href="#a-draft-is-validated-before-it-is-kept" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḋŕàḟť ṽàĺîḋàťîöñ" title="Ḋîŕéćť ĺîñḱ ťö Ḋŕàḟť ṽàĺîḋàťîöñ" translate="no">​</a></h2>
+<p>À šćĥéḿà ḟîẋéš ŵĥéŕé ťĥé ťŕàñšĺàťîöñ ĝöéš, ḃüť ťĥé ḿöḋéĺ šťîĺĺ ćĥööšéš ŵĥàť
+ĝöéš îñ ťĥé ḟîéĺḋ. Ḃéḟöŕé ḱàṕî ŵŕîťéš àñý ŕéṕĺý, ḃàťćĥéḋ öŕ šîñĝĺé, îť ŕüñš ťĥé
+ćĥéćḱš ťĥàť à šťöŕéḋ ťŕàñšĺàťîöñ ŵöüĺḋ ḟàîĺ àñýŵàý: ṕĺàćéĥöĺḋéŕš àñḋ îñĺîñé
+ćöḋéš ṕŕéšéñť éẋàćťĺý öñćé, ñö àḋḋéḋ ĺîñé ḃŕéàḱš, à ĺîḿîťéḋ ĺéñĝťĥ, àñḋ ñö
+ťŕàćé öḟ ťĥé ḿöḋéĺ ŕéàšöñîñĝ àĺöüḋ. Ťĥé éẋàćť ćĥéćḱš àñḋ ťĥéîŕ ĺîḿîťš àŕé îñ
+<a class="" href="/qps/contribute/implementation/multilingual/prompts-and-batching#draft-validation">ťĥé ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ ñöťé</a>.</p>
+<p>Îḟ à šéĝḿéñť îñ à ḃàťćĥ ḟàîĺš, ḱàṕî ḋŕàḟťš îť öñ îťš öŵñ. Îḟ à šîñĝĺé ŕéṕĺý
+ḟàîĺš, ḱàṕî ŕéq̇üéšťš îť öñćé ḿöŕé àñḋ îñćĺüḋéš ťĥé ŕéĵéćťéḋ ŕéṕĺý àñḋ ťĥé
+ŕéàšöñ àš à ŕéĵéćťéḋ ḋŕàḟť. Îḟ ťĥé šéćöñḋ àťťéḿṕť àĺšö ḟàîĺš, ťĥé üñîť ĝéťš ñö
+ñéŵ ḋŕàḟť àñḋ ḱàṕî ŕéṕöŕťš ťĥé ŕéàšöñ. Ťĥé ŕüñ ćöñťîñüéš, àñḋ ťĥé üñîť šťàýš
+ṕéñḋîñĝ. À ŕéḋŕàḟť ḟöĺĺöŵš ťĥé šàḿé ṕàťĥ.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="what-the-model-is-told-besides-the-block">Ćöñťéẋť šéñť ŵîťĥ à ḃĺöćḱ<a href="#what-the-model-is-told-besides-the-block" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćöñťéẋť šéñť ŵîťĥ à ḃĺöćḱ" title="Ḋîŕéćť ĺîñḱ ťö Ćöñťéẋť šéñť ŵîťĥ à ḃĺöćḱ" translate="no">​</a></h2>
+<p>À ťŕàñšĺàťîöñ ṕŕöḿṕť ćàñ ćöñťàîñ ťŵö ṽéŕý ḋîḟḟéŕéñť ḱîñḋš öḟ ḿàťéŕîàĺ. Ḿîẋîñĝ
+ťĥéḿ üṕ ṕŕöḋüćéš à ŵöŕšé ťŕàñšĺàťîöñ àť à ĥîĝĥéŕ ćöšť:</p>
+<ul>
+<li class=""><strong>Šéĝḿéñťš ťĥé ḿöḋéĺ ḿüšť éḿîť.</strong> Éàćĥ öñé îš à ťàšḱ ťĥàť ćöḿṕéťéš ḟöŕ
+àťťéñťîöñ àñḋ ḋîšťŕàćťš ḟŕöḿ éṽéŕý öťĥéŕ. Àḋḋîñĝ ḿöŕé ĺöŵéŕš q̇üàĺîťý. Àť
+ĺàŕĝé šîžéš, ťĥé ḟàîĺüŕé îš ḋŕöṕṕéḋ öŕ ŕéñüḿḃéŕéḋ šéĝḿéñťš, ŵĥîćĥ îš ŵöŕšé
+ťĥàñ ćĺüḿšý ŵöŕḋîñĝ.</li>
+<li class=""><strong>Ŕéḟéŕéñćé ḿàťéŕîàĺ ťĥé ḿöḋéĺ ḿüšť ñöť ťŕàñšĺàťé.</strong> Ťĥîš ćöšťš ĺîťťĺé àñḋ
+ĥéĺṕš à ĺöť. Îť ŕéšöĺṽéš àḿḃîĝüîťý ŵîťĥöüť àḋḋîñĝ ŵöŕḱ.</li>
+</ul>
+<p>Ćöñťéẋť îš ťĥéŕéḟöŕé à šéṕàŕàťé ćöñḟîĝüŕàťîöñ šéťťîñĝ, <code>none | key | neighbours</code>, ŵîťĥ <code>key</code> àš ťĥé ḋéḟàüĺť:</p>
+<ul>
+<li class=""><strong><code>key</code></strong> šéñḋš ťĥé ḃĺöćḱ&#x27;š ḱéý öŕ ṕàťĥ. Îť îš ťĥé ćĥéàṕéšť ŵàý ťö ŕéšöĺṽé
+àḿḃîĝüîťý. Îť îš àĺŕéàḋý îñ ťĥé ḋöćüḿéñť, àñḋ îť îš <em>šťàḃĺé</em>: à ḃĺöćḱ&#x27;š ḱéý
+ḋéṕéñḋš öñĺý öñ ťĥé ḃĺöćḱ, šö šéñḋîñĝ îť ćàññöť ḿàḱé à ćàćĥéḋ ťŕàñšĺàťîöñ
+ŵŕöñĝ. À ḃàŕé &quot;Šàṽé&quot; ćöüĺḋ ḃé à ṽéŕḃ öŕ à ñöüñ, ŵîťĥ éq̇üàĺ öḋḋš.</li>
+<li class=""><strong><code>neighbours</code></strong> àḋḋš ťĥé šüŕŕöüñḋîñĝ šöüŕćé ḃĺöćḱš àš ŕéḟéŕéñćé. Îť ćöšťš
+ťöḱéñš. Îť àĺšö ḿàḱéš à ḃĺöćḱ&#x27;š ťŕàñšĺàťîöñ ḋéṕéñḋ öñ ťéẋť öüťšîḋé ťĥé ḃĺöćḱ.
+Ćàĺĺéŕš ťĥéŕéḟöŕé àḋḋ à ḋîĝéšť öḟ ťĥé ñéîĝĥḃöüŕîñĝ ḃĺöćḱš ťö ťĥé ćàćĥé ḱéý,
+àñḋ àñ éḋîť ťö öñé šťŕîñĝ ćàüšéš îťš ñéîĝĥḃöüŕš ťö ḃé ťŕàñšĺàťéḋ àĝàîñ. Ťĥàť
+îš ćöŕŕéćť, ḃüť îť ĥàš à ćöšť, šö îť îš öṕť-îñ.</li>
+</ul>
+<p>À šéĝḿéñť ćàñ àĺšö îñćĺüḋé à <strong><code>prior</code></strong>: ťĥé ḃĺöćḱ&#x27;š éàŕĺîéŕ ťéẋť àñḋ ťĥé
+ťŕàñšĺàťîöñ îť ĥàḋ àť ťĥàť ťîḿé, àš ťĥé ṕŕöĵéćť&#x27;š ŕéćöŕḋ öŕ ťĥé šéŕṽéŕ&#x27;š
+ṽéŕšîöñ ćĥàîñ ñàḿéš îť (<a class="" href="/qps/contribute/architecture/context/content-memory#version-chains-and-governed-reuse">Ćöñťéñť ḿéḿöŕý</a>).
+Îť îš ŕéḟéŕéñćé ḿàťéŕîàĺ öḟ ťĥé šéćöñḋ ḱîñḋ. Ťĥé ṕŕöḿṕť šťàťéš ťĥàť ťĥé ṕŕîöŕ
+îš ĥîšťöŕý àñḋ ñöť à šéĝḿéñť ťö éḿîť, àñḋ ťĥàť îťš ŵöŕḋîñĝ ḿüšť ñöť ḃé ŕéüšéḋ
+ŵĥéŕé ťĥé šöüŕćé ĥàš ćĥàñĝéḋ. ḱàṕî îñćĺüḋéš îť öñĺý ŵĥéñ ťĥé ḿéḿöŕý&#x27;š
+ĝöṽéŕñàñćé ĝàťé ćöñḟîŕḿš ťĥàť ťĥé éàŕĺîéŕ ťŕàñšĺàťîöñ ŵàš àṕṕŕöṽéḋ üñḋéŕ ŕüĺéš
+ťĥàť šťîĺĺ àṕṕĺý. Îť îš àḋḋéḋ ťö ťĥé ḟîñĝéŕṕŕîñť ĺîḱé éṽéŕý öťĥéŕ šéćťîöñ.</p>
+<p>À šéĝḿéñť ťĥàť à ŕéṽîéŵéŕ ŕéĵéćťéḋ îñćĺüḋéš <strong><code>rejected_drafts</code></strong>: ťĥé ĺàťéšť
+éàŕĺîéŕ ḋŕàḟťš öḟ ťĥàť ḃĺöćḱ ťĥàť à ŕéṽîéŵéŕ ŕéĵéćťéḋ, éàćĥ ŵîťĥ îťš ŕéàšöñš
+àñḋ ťĥé ŕéṽîéŵéŕ&#x27;š ñöťé. Ťĥé ĥöšť šüṕṕĺîéš ťĥéḿ ḟŕöḿ ťĥé ḋéćîšîöñ ĥîšťöŕý üñḋéŕ
+öñé ćöñḟîĝüŕàťîöñ ḱéý, <code>review_feedback</code>, ŵĥîćĥ öñĺý ťĥé ĥöšť ćàñ éñàḃĺé. Ťĥé
+šéćťîöñ šťàťéš ťĥàť ťĥé ñöťéš ḋéšćŕîḃé ŵĥàť ŵàš ŵŕöñĝ ŵîťĥ éàŕĺîéŕ ḋŕàḟťš àñḋ
+ḋö ñöť ćĥàñĝé ťĥé ṽöîćé àñḋ ťéŕḿš àḃöṽé îť. ḱàṕî ḋîšćàŕḋš à ñéŵ ḋŕàḟť ťĥàť
+ŕéṕéàťš ŕéĵéćťéḋ ŵöŕḋîñĝ. Ťĥé ḟééḋḃàćḱ îš àḋḋéḋ ťö ťĥé ḋŕàḟť&#x27;š ḟîñĝéŕṕŕîñť, šö
+à ćĥàñĝéḋ ñöťé ḿàḱéš ťĥàť üñîť šťàĺé àñḋ ñö öťĥéŕ. Àḟťéŕ à ĺîḿîťéḋ ñüḿḃéŕ öḟ
+ŕéĵéćťîöñš öḟ öñé šöüŕćé, ťĥé ĺööṕ ĺéàṽéš ťĥé üñîť ḟöŕ à ṕéŕšöñ. Ťĥé ĺîḿîťš,
+ťĥé öŕḋéŕîñĝ, ťĥé q̇üöťîñĝ àñḋ ťĥé ḟîñĝéŕṕŕîñť àŕé ḋéšćŕîḃéḋ îñ
+<a class="" href="/qps/contribute/implementation/multilingual/prompts-and-batching#review-feedback">ťĥé ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ ñöťé</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="prompt-injection-is-contained-structurally">Ṕŕöḿṕť îñĵéćťîöñ<a href="#prompt-injection-is-contained-structurally" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ṕŕöḿṕť îñĵéćťîöñ" title="Ḋîŕéćť ĺîñḱ ťö Ṕŕöḿṕť îñĵéćťîöñ" translate="no">​</a></h2>
+<p>Ťĥé ṕéŕšöñ ŕüññîñĝ ḱàṕî öḟťéñ ḋîḋ ñöť ŵŕîťé ťĥé ťéẋť ḱàṕî ťŕàñšĺàťéš. Ťĥé
+ṕŕöḿṕť šťàťéš ťĥé ḃöüñḋàŕý ḃéťŵééñ ḋàťà àñḋ îñšťŕüćťîöñš àš àñ àťťŕîḃüťéḋ
+ćöñšťŕàîñť. Ýöü ćàñ šéé îť îñ <code>--explain-prompts</code> àñḋ îñ ťĥé ŕéḟéŕéñćé. Îť îš
+öñĺý àñ <strong>éẋťŕà ĺàýéŕ öḟ ḋéḟéñćé</strong>. Ñö ŕüĺé îñ à ṕŕöḿṕť ŕéĺîàḃĺý šťöṕš à ḿöḋéĺ
+ḟŕöḿ ḟöĺĺöŵîñĝ àñ îñšťŕüćťîöñ éḿḃéḋḋéḋ îñ îťš îñṕüť, àñḋ ťĥîš ḋéšîĝñ ḋöéš ñöť
+ćĺàîḿ ťĥàť îť ḋöéš.</p>
+<p>Ťĥéšé ḿéàšüŕéš ĺîḿîť ťĥé ḋàḿàĝé:</p>
+<ul>
+<li class=""><strong>Ñö ćàṕàḃîĺîťý.</strong> Ťĥé ćàĺĺ ĥàš ñö ťööĺš, ñö ḟîĺéšýšťéḿ àñḋ ñö ñéťŵöŕḱ. Àñ
+îñĵéćťéḋ îñšťŕüćťîöñ ćàññöť àćť. Àť ŵöŕšť îť ṕŕöḋüćéš à ŵŕöñĝ ťŕàñšĺàťîöñ. Ťĥé
+ḋàḿàĝé îš ĺîḿîťéḋ ťö ćöñťéñť àñḋ ćàññöť éẋťéñḋ ťö àćťîöñš
+(<a class="" href="/qps/contribute/architecture/engine/execution-trust">Éẋéćüťîöñ ťŕüšť</a>).</li>
+<li class=""><strong>Ćöñšťŕàîñéḋ ḋéćöḋîñĝ.</strong> Ťĥé ṕŕöṽîḋéŕ&#x27;š öŵñ ḿéćĥàñîšḿ ćöñšťŕàîñš ťĥé ŕéṕĺý ťö à
+ĴŠÖÑ šćĥéḿà. Ťĥé ŕéṕĺý ćàñ ḟîĺĺ ťĥé šĥàṕé ḃüť ćàññöť ḃŕéàḱ öüť öḟ îť.</li>
+<li class=""><strong>Îḋ ṽàĺîḋàťîöñ.</strong> ḱàṕî ḋéťéćťš àñ îñĵéćťéḋ öḿîššîöñ àñḋ ḋöéš ñöť àććéṕť îť
+šîĺéñťĺý.</li>
+<li class=""><strong>À ḟŕàḿé ťĥé ćöñťéñť ćàññöť îḿîťàťé.</strong> Šéé ťĥé ṕàýĺöàḋ šéćťîöñ àḃöṽé.</li>
+</ul>
+<p>Ťĥé ŕéḿàîñîñĝ ŕîšḱ îš àñ îñĵéćťéḋ îñšťŕüćťîöñ ťĥàť ćöŕŕüṕťš ťĥé <em>ťéẋť</em> öḟ à
+ťŕàñšĺàťîöñ. Ťĥé ćĥéćḱš àñḋ ŕéṽîéŵ ṕàššéš àŕé ťĥéŕé ťö ćàťćĥ îť.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="consequences">Ćöñšéq̇üéñćéš<a href="#consequences" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ćöñšéq̇üéñćéš" title="Ḋîŕéćť ĺîñḱ ťö Ćöñšéq̇üéñćéš" translate="no">​</a></h2>
+<ul>
+<li class="">Ťö àḋḋ à ṕŕöḿṕť, ýöü àḋḋ îť ťö ťĥé ćàťàĺöĝ. À ĝüàŕḋ ťéšť ḟàîĺš öťĥéŕŵîšé, šö
+à ṕŕöḿṕť ćàññöť šĥîṕ ŵîťĥöüť ḋöćüḿéñťàťîöñ.</li>
+<li class="">Ťö àḋḋ à ṕŕöṽîḋéŕ, ýöü ḋéćĺàŕé îťš ĺîḿîťš. ḱàṕî ťŕéàťš à ṕŕöṽîḋéŕ ŵîťĥöüť
+ḋéćĺàŕéḋ ĺîḿîťš àš üñḱñöŵñ àñḋ ṕàćḱš îťš ḃàťćĥéš ćöñšéŕṽàťîṽéĺý. Ťĥé ŕéšüĺť
+îš šḿàĺĺéŕ ḃàťćĥéš àñḋ ñö ťŕüñćàťéḋ ŕéṕĺîéš.</li>
+<li class="">Ŕéŵöŕḋîñĝ à ṕŕöḿṕť ḱééṕš éṽéŕý ŕéüšé ḱéý àñḋ ḟàîĺš ťĥé ŕéḟéŕéñćé ḋŕîḟť ćĥéćḱ
+üñťîĺ ťĥé ḋöćš àŕé ŕéĝéñéŕàťéḋ. Ćĥàñĝîñĝ ŵĥàť à ṕŕöḿṕť àšḱš ŕàîšéš îťš
+ćöñťŕàćť. Éàćĥ ṕŕöĵéćť ťĥéñ ḋéćîḋéš ŵĥàť ĥàṕṕéñš ťö ťĥé ťŕàñšĺàťîöñš ḿàḋé
+üñḋéŕ ťĥé öĺḋéŕ ćöñťŕàćť.</li>
+<li class="">Ťĥé ḃĺöćḱ ĺîḿîť ćöḿéš ḟŕöḿ à ḿéàšüŕéḿéñť öḟ ťŕàñšĺàťîöñ îťšéĺḟ. Îť îš
+ḿéàšüŕéḋ àĝàîñ àš ḿöḋéĺš ćĥàñĝé, ḃéćàüšé à ĺîḿîť ćĥéćḱéḋ öñĺý öñćé ĝöéš öüť
+öḟ ḋàťé.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="measuring-the-ceiling">Ḿéàšüŕîñĝ ťĥé ćéîĺîñĝ<a href="#measuring-the-ceiling" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ḿéàšüŕîñĝ ťĥé ćéîĺîñĝ" title="Ḋîŕéćť ĺîñḱ ťö Ḿéàšüŕîñĝ ťĥé ćéîĺîñĝ" translate="no">​</a></h2>
+<p><code>make batch-eval</code> ŕüñš à šŵééṕ öḟ ḃĺöćḱš ṕéŕ ćàĺĺ öṽéŕ à ḟîẋéḋ ćöŕṕüš àñḋ
+šćöŕéš éàćĥ Ñ. Îť šćöŕéš <strong>šťŕüćťüŕàĺ îñťéĝŕîťý</strong>: ḋöéš éṽéŕý šéĝḿéñť ćöḿé
+ḃàćḱ, üñḋéŕ ťĥé îḋ îť ŵàš šéñť ŵîťĥ, ŵîťĥ îťš ṕĺàćéĥöĺḋéŕš àñḋ îñĺîñé ťàĝš
+îñťàćť? Îť ḋöéš ñöť šćöŕé ŵöŕḋîñĝ, ḟöŕ ťŵö ŕéàšöñš. Ťĥé ŕéšéàŕćĥ ĺîťéŕàťüŕé
+àťťŕîḃüťéš ťĥîš ḱîñḋ öḟ ḟàîĺüŕé ťö ḃàťćĥîñĝ. Îñ ťĥîš ṕîṕéĺîñé îť îš àĺšö à
+ćöŕŕéćťñéšš ḟàîĺüŕé àñḋ ñöť à ḿàťťéŕ öḟ šťýĺé. À ťŕàñšĺàťîöñ ḿîššîñĝ îťš
+ṕĺàćéĥöĺḋéŕ ćàññöť ḃé ŵŕîťťéñ ḃàćḱ îñťö ťĥé šöüŕćé ḟîĺé àť àĺĺ.</p>
+<p>Šćöŕîñĝ šťŕüćťüŕé ñééḋš ñö ŕéḟéŕéñćé ťŕàñšĺàťîöñš. Ýöü ćàñ ťĥéŕéḟöŕé ḿéàšüŕé
+ťĥé ćüŕṽé öñ àñý ćöŕṕüš, îñ àñý ĺàñĝüàĝé ṕàîŕ, ḟöŕ ťĥé ćöšť öḟ ťĥé ćàĺĺš.</p>
+<p><strong>Ťĥé ćöŕṕüš îš ṕàŕť öḟ ťĥé éẋṕéŕîḿéñť.</strong> À ćöŕṕüš šḿàĺĺéŕ ťĥàñ ťĥé ḃàťćĥ šîžé
+ťéĺĺš ýöü ñöťĥîñĝ àḃöüť ḃàťćĥîñĝ. Ŵîťĥ ťĥîŕťý ḃĺöćḱš, Ñ=32 îš ťĥé ŵĥöĺé
+ḋöćüḿéñť îñ öñé ćàĺĺ àñḋ ñöť à ḃàťćĥ öḟ ťĥîŕťý-ťŵö, àñḋ ťĥé šŵééṕ ŵöüĺḋ ŕéṕöŕť
+ťĥé <em>ćöŕṕüš&#x27;š</em> ĺîḿîť àš ťĥé ḿöḋéĺš&#x27; ĺîḿîť. Ťĥé ćöŕṕüš ťĥéŕéḟöŕé šćàĺéš üṕ. Îť
+ḱééṕš ťĥé ḿîẋ öḟ ḋîḟḟîćüĺť ćàšéš àḃöüť ťĥé šàḿé, àñḋ éṽéŕý ĝéñéŕàťéḋ ḃĺöćḱ îš
+ḋîšťîñćť. Ḋüṕĺîćàťé šöüŕćé ťéẋť ŵöüĺḋ ĺéť à ḿöḋéĺ ťŕàñšĺàťé öñé šéĝḿéñť àñḋ
+ćöṕý îť îñťö ťĥé ñéẋť, ŵĥîćĥ ŵöüĺḋ ćàüšé ťĥé éẋàćť ḟàîĺüŕé ťĥé éṽàĺ îš ḿéàñť ťö
+ḋéťéćť. Ťĥé ćöŕṕüš îñćĺüḋéš, öñ ṕüŕṕöšé, ťĥé ćàšéš ḃàťćĥîñĝ îš ḱñöŵñ ťö ḃŕéàḱ:
+ĺöñĝ ṕŕöšé, ṕĺàćéĥöĺḋéŕš àñḋ îñĺîñé ḿàŕḱüṕ, àñḋ ťĥé šàḿé šöüŕćé ťéẋť üñḋéŕ ťŵö
+ḋîḟḟéŕéñť ḱéýš. Ṕöšîťîöñàĺ ḃàťćĥ ḿàṕṕîñĝ ćöŕŕüṕťš ťĥé ĺàšť ćàšé ŵîťĥöüť àñý
+ŵàŕñîñĝ. Ťĥé ĥàñḋ-ŵŕîťťéñ ćöŕé öḟ ťĥé ćöŕṕüš ḱééṕš à šťàḃĺé ḋîĝéšť, šö
+ṕüḃĺîšĥéḋ ŕüñš šťàý ćöḿṕàŕàḃĺé.</p>
+<p>À ŕüñ àĝàîñšť ťĥé ḋéḿö šťüḃ ťéšťš ťĥé ŵîŕîñĝ àñḋ ḿéàšüŕéš ñöťĥîñĝ àḃöüť àñý
+ḿöḋéĺ. Šüćĥ ŕüñš àŕé ḿàŕḱéḋ àš šîḿüĺàťéḋ, šö ťĥàť ñöḃöḋý q̇üöťéš à šťüḃ&#x27;š
+ṕéŕḟéćť ćüŕṽé.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-measurement-is-kept">Ťĥé ḿéàšüŕéḿéñť ŕéćöŕḋ<a href="#the-measurement-is-kept" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ťĥé ḿéàšüŕéḿéñť ŕéćöŕḋ" title="Ḋîŕéćť ĺîñḱ ťö Ťĥé ḿéàšüŕéḿéñť ŕéćöŕḋ" translate="no">​</a></h3>
+<p>Ťĥé ṕüḃĺîšĥîñĝ ťàŕĝéť ŕüñš ťĥé šŵééṕ öñ ťĥé ŕéàĺ ḿöḋéĺš àñḋ àṕṕéñḋš ťĥé ŕéšüĺťš
+ťö à ćöḿḿîťťéḋ ĥîšťöŕý, <code>bench/results/batch-eval.json</code>. Ťĥé ĥîšťöŕý îš
+ḱéýéḋ ḃý ťĥé ćöŕṕüš ḋîĝéšť, šö ŕüñš öñ ḋîḟḟéŕéñť ćöŕṕöŕà šťàý šéṕàŕàťé
+éẋṕéŕîḿéñťš. Ťĥé ŵàý ťĥé ĥîšťöŕý îš šťöŕéḋ îš ḋéšćŕîḃéḋ îñ
+<a class="" href="/qps/contribute/implementation/multilingual/prompts-and-batching#batch-eval-record">ťĥé ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ ñöťé</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="what-the-sweep-found">Šŵééṕ ŕéšüĺťš<a href="#what-the-sweep-found" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Šŵééṕ ŕéšüĺťš" title="Ḋîŕéćť ĺîñḱ ťö Šŵééṕ ŕéšüĺťš" translate="no">​</a></h3>
+<p><strong>Ťĥéŕé îš ñö šüḋḋéñ ḋŕöṕ îñ q̇üàĺîťý àť ĺàŕĝé ḃàťćĥ šîžéš.</strong> Šťŕüćťüŕàĺ
+îñťéĝŕîťý šťàýš àḃöṽé 99% àť éṽéŕý ḃàťćĥ šîžé ťéšťéḋ. Ťĥîš îñćĺüḋéš šîẋ
+ĥüñḋŕéḋ šéĝḿéñťš àñšŵéŕéḋ îñ à šîñĝĺé ćàĺĺ, ŵîťĥ ñöťĥîñĝ ḋŕöṕṕéḋ, ḿéŕĝéḋ,
+ŕéñüḿḃéŕéḋ öŕ šťŕîṕṕéḋ öḟ à ṕĺàćéĥöĺḋéŕ. Ťĥé ḋéćĺîñé ŵîťĥ Ñ ťĥàť ťĥé
+ḃàťćĥ-ṕŕöḿṕťîñĝ ĺîťéŕàťüŕé ŕéṕöŕťš ḋöéš ñöť àṕṕĺý ťö ťŕàñšĺàťîöñ. Ťĥé ŕéàšöñ
+îš šîḿṕĺé: ťŕàñšĺàťîñĝ šéĝḿéñť 300 ḋöéš ñöť ḋéṕéñḋ öñ ćöŕŕéćť ŕéàšöñîñĝ àḃöüť
+šéĝḿéñť 299. Ťĥé îťéḿš àŕé îñḋéṕéñḋéñť. Ťĥé ĺîťéŕàťüŕé ḿéàšüŕéḋ îťš
+šḿàĺĺ-ḃàťćĥ ḟîĝüŕéš öñ ćĺàššîḟîćàťîöñ àñḋ ŕéàšöñîñĝ ťàšḱš, ŵĥéŕé îťéḿš àŕé ñöť
+îñḋéṕéñḋéñť.</p>
+<p><strong>Éŕŕöŕš ḋö ñöť îñćŕéàšé ŵîťĥ Ñ.</strong> Ťĥéšé àŕé šťöćĥàšťîć ḿöḋéĺš, àñḋ à šŵééṕ öḟ
+ťĥîš šîžé ḋŕöṕš à šéĝḿéñť šöḿéŵĥéŕé. Ḿéàšüŕéḋ àš éŕŕöŕš ṕéŕ 1,000 ḃĺöćḱš, ťĥé
+ťŕéñḋ ĝöéš ťĥé öťĥéŕ ŵàý: ťĥé šḿàĺĺ ḃàťćĥéš àŕé ŵöŕšé. Ťĥé éŕŕöŕš ťĥéŕé àŕé
+àĺšö ťĥé šéŕîöüš ḱîñḋ: ḃŕöḱéñ ṕĺàćéĥöĺḋéŕš àť ťĥé šḿàĺĺéšť šîžéš, àñḋ ñöñé àť
+àñý ĺàŕĝéŕ šîžé. Ḿöŕé ćàĺĺš ĝîṽé ḿöŕé ćĥàñćéš ťö ḃŕéàḱ à ṕĺàćéĥöĺḋéŕ àñḋ ĺéšš
+ćöñťéẋť ťö ŕéćöĝñîšé öñé. À ĺöŵ ḃĺöćḱ ĺîḿîť îš ḿéàñť ťö ṕŕéṽéñť ťĥé öṕṕöšîťé
+éḟḟéćť.</p>
+<p><strong>Ŵĥéťĥéŕ ḃàťćĥîñĝ šàṽéš ḿöñéý ḋéṕéñḋš öñ ťĥé ṕŕöṽîḋéŕ àñḋ îťš ṕŕîćîñĝ.</strong>
+Éṽéŕý ćàĺĺ ĥàš à ḟîẋéḋ öṽéŕĥéàḋ: ťĥé šýšťéḿ ṕŕöḿṕť ṕĺüš ťĥé ĴŠÖÑ šćĥéḿà ḟöŕ ťĥé
+ŕéṕĺý. Ťĥîš îš ṕàîḋ öñćé ṕéŕ ćàĺĺ, ĥöŵéṽéŕ ḿàñý ḃĺöćḱš ťĥé ćàĺĺ îñćĺüḋéš.
+Ŵĥéŕé ťĥé öṽéŕĥéàḋ îš ĺàŕĝé, ḃàťćĥîñĝ šṕŕéàḋš îť öüť, àñḋ ťĥé ćöšť ṕéŕ ťĥöüšàñḋ
+ŵöŕḋš ḋŕöṕš šťééṕĺý ŵîťĥ Ñ. Ŵĥéŕé ťĥé öṽéŕĥéàḋ îš šḿàĺĺ, ťĥéŕé îš ĺîťťĺé ťö
+šṕŕéàḋ. Ťĥé ḃàťćĥéḋ ŕéṕĺý ḿüšť àĺšö îñćĺüḋé àñ îḋ àñḋ à ĴŠÖÑ éñṽéĺöṕé ḟöŕ éàćĥ
+šéĝḿéñť, šö öüťṕüť ťöḱéñš ĝŕöŵ, àñḋ öüťṕüť ćöšťš šéṽéŕàĺ ťîḿéš àš ḿüćĥ àš
+îñṕüť. Ťĥé ťŵö éḟḟéćťš ćàñćéĺ öüť, àñḋ ťĥé ćöšť šťàýš ḟĺàť. Öñ <em>éṽéŕý</em>
+ṕŕöṽîḋéŕ, ḃàťćĥîñĝ îñćŕéàšéš ťĥŕöüĝĥṕüť.</p>
+<p>:::ñöťé[Ñöť ḃüîĺť ýéť]
+ḱàṕî ñéṽéŕ àšḱš à ṕŕöṽîḋéŕ ťö ćàćĥé ťĥé ḟîẋéḋ ṕàŕť öḟ à ṕŕöḿṕť. Ćàćĥîñĝ ćĥàŕĝéš
+ťĥé öṽéŕĥéàḋ öḟ éàćĥ ćàĺĺ àť à ḟŕàćťîöñ öḟ ťĥé îñṕüť ŕàťé. Îť îš ťĥé ĺàŕĝéšť
+šàṽîñĝ ťĥàť ťĥé ḿéàšüŕéḿéñťš šĥöŵ àñḋ ḱàṕî ḋöéš ñöť üšé. Îť ŵöüĺḋ àĺšö ŕéḋüćé
+ťĥé ćöšť àḋṽàñťàĝé öḟ ḃàťćĥîñĝ (<a href="https://github.com/neokapi/neokapi/issues/5325" target="_blank" rel="noopener noreferrer" class="">#5325</a>).
+:::</p>
+<p><strong>Ťĥé öüťṕüť ĺîḿîť ćöñšťŕàîñš à ḃàťćĥ îñ ṕŕàćťîćé, àñḋ îť ŕàîšéš ćöšť îñšťéàḋ
+öḟ ḃŕéàḱîñĝ öüťṕüť.</strong> À ḃĺöćḱîñĝ ćàĺĺ ćàñ éḿîť àť ḿöšť öüŕ öŵñ ñöñ-šťŕéàḿîñĝ
+ĺîḿîť. Ťĥîš îš ñöť à ḿöḋéĺ ĺîḿîť. Îť éẋîšťš ḃéćàüšé à šýñćĥŕöñöüš ĤŤŤṔ
+ćöññéćťîöñ ćàññöť šťàý öṕéñ ḟöŕ ḿîñüťéš. À ḃàťćĥ ŵĥöšé ŕéṕĺý ŵöüĺḋ éẋćééḋ îť
+ćöḿéš ḃàćḱ ťŕüñćàťéḋ. Üñḋéŕ à ĴŠÖÑ šćĥéḿà, à ḟŕàĝḿéñť îš îñṽàĺîḋ ĴŠÖÑ, šö ḱàṕî
+ĥàĺṽéš ťĥé ḃàťćĥ àñḋ ḋöéš ťĥé ŵöŕḱ àĝàîñ. Ñöťĥîñĝ îš ćöŕŕüṕťéḋ, ŵĥîćĥ îš ŵĥý
+ťĥé ṕŕöḃĺéḿ îš ĥàŕḋ ťö šéé: ťĥé îñťéĝŕîťý ĺîñé šťàýš àť 100% ŵĥîĺé ťĥé ćöšť
+ḋöüḃĺéš. Àñ öṽéŕšîžéḋ ḃàťćĥ îš ŵàšťéḟüĺ ḃüť ñöť ḋàñĝéŕöüš, àñḋ ťĥé ŵàšťé îš
+éàšý ťö ḿîšš.</p>
+<p>Ŕéàḋ ťĥé ŕéćöŕḋ àš <strong>ćöšť ṕéŕ ťĥöüšàñḋ šöüŕćé ŵöŕḋš àĝàîñšť Ñ</strong>. Îñťéĝŕîťý îš
+ñéàŕ 100% àť éṽéŕý ṕöîñť, šö à ćĥàŕť öḟ îñťéĝŕîťý àĝàîñšť Ñ îš à ḟĺàť ĺîñé àñḋ
+ĥîḋéš ťĥé šḿàĺĺ ŕéàĺ ṽàŕîàťîöñ. Ćöšť îš ťĥé ṽàĺüé ťĥàť ćĥàñĝéš. Îť ḟàĺĺš öñ ťĥé
+ĺéḟť àš ťĥé ṕéŕ-ćàĺĺ öṽéŕĥéàḋ îš šṕŕéàḋ öüť, ĥàš à ḃŕöàḋ šĥàĺĺöŵ ḿîñîḿüḿ, àñḋ
+ŕîšéš šĥàŕṕĺý öñ ťĥé ŕîĝĥť ŵĥéŕé ťĥé öüťṕüť ĺîḿîť ḟöŕćéš à šṕĺîť àñḋ ťĥé šàḿé
+ŵöŕḋš àŕé ṕàîḋ ḟöŕ ťŵîćé. Ŕéàḋ îñťéĝŕîťý àš <strong>éŕŕöŕš ṕéŕ ťĥöüšàñḋ ḃĺöćḱš</strong>. À
+ḿöḋéĺ ćàñ ĝéť ŵöŕšé ḃéĥîñḋ à šťàḃĺé àĺîàš ŵîťĥöüť àñý ñöťîćé, àñḋ à ŕéĝŕéššîöñ
+šĥöŵš öñ ťĥàť šćàĺé.</p>
+<p>Ťĥé ŕéćöŕḋ éẋîšťš ḃéćàüšé ḿöḋéĺ àĺîàšéš àŕé ñöť šťàḃĺé: ťĥé šàḿé àĺîàš ṕöîñťš
+ťö ḋîḟḟéŕéñť ŵéîĝĥťš öṽéŕ ťîḿé. Ŕüñ ťĥé šŵééṕ àĝàîñ ŵĥéñ ťĥé ḿöḋéĺš ćĥàñĝé.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="limits-of-the-measurement">Ĺîḿîťš öḟ ťĥé ḿéàšüŕéḿéñť<a href="#limits-of-the-measurement" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ĺîḿîťš öḟ ťĥé ḿéàšüŕéḿéñť" title="Ḋîŕéćť ĺîñḱ ťö Ĺîḿîťš öḟ ťĥé ḿéàšüŕéḿéñť" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Ŕöüťéš ḃîĺĺéḋ ḃý šüḃšćŕîṕťîöñ ĥàṽé ñö ćöšť ḟîĝüŕé.</strong> Ťĥéý àŕé ñöť ḃîĺĺéḋ
+ṕéŕ ťöḱéñ, àñḋ ťĥéîŕ ŕéṕöŕťéḋ ťöḱéñ ćöüñťš ḋö ñöť ḋéšćŕîḃé àñ ÀṔÎ ćàĺĺ. Ťĥéîŕ
+ćöšť ťàḱéš à šŵééṕ àĝàîñšť ťĥé ḿéťéŕéḋ ÀṔÎ.</li>
+<li class=""><strong>À ĥîĝĥéŕ öüťṕüť ĺîḿîť šĥöŵš ñö ḃéñéḟîť.</strong> Šťŕéàḿîñĝ ŵöüĺḋ àĺĺöŵ öñé, ḃüť ťĥé
+ḿéàšüŕéḋ ĝàîñš ḟŕöḿ ḃàťćĥîñĝ ĺéṽéĺ öḟḟ ḃéḟöŕé ťĥé ṕŕéšéñť ĺîḿîť.</li>
+<li class=""><strong>Ťĥéŕé îš öñé ťàŕĝéť ĺàñĝüàĝé.</strong> Ĝéŕḿàñ ŵàš ćĥöšéñ ťö ťéšť ťĥé öüťṕüť ḃüḋĝéť
+ŵîťĥ ŕéĺàťîṽéĺý ĺöñĝ ťŕàñšĺàťîöñš. Öťĥéŕ ĺàñĝüàĝéš ḿàý ĥàṽé ḋîḟḟéŕéñť ĺéñĝťĥ
+àñḋ ťöḱéñîžàťîöñ ćöšťš. Ťĥé ĥàŕñéšš àććéṕťš à ťàŕĝéť ḟĺàĝ ḟöŕ ḿöŕé
+ḿéàšüŕéḿéñťš.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="related">Ŕéĺàťéḋ<a href="#related" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Ŕéĺàťéḋ" title="Ḋîŕéćť ĺîñḱ ťö Ŕéĺàťéḋ" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/qps/contribute/architecture/foundations/identity">Îḋéñťîťý</a>: ŵĥý à ćöñťéñť ḱéý ćàññöť šéŕṽé àš à ḃàťćĥ-ĺöćàĺ îḋ</li>
+<li class=""><a class="" href="/qps/contribute/architecture/engine/execution-trust">Éẋéćüťîöñ ťŕüšť</a>: ťĥé ćàṕàḃîĺîťý ḃöüñḋàŕý ťĥàť ĺîḿîťš ťĥé ḋàḿàĝé àñ îñĵéćťîöñ ćàñ ḋö</li>
+<li class=""><a class="" href="/qps/contribute/architecture/engine/model-providers">Ḿöḋéĺ àñḋ ťŕàñšĺàťîöñ ṕŕöṽîḋéŕš</a>: ťĥé šťŕüćťüŕéḋ-ćĥàť îñťéŕḟàćé, ḋéćĺàŕéḋ ĺîḿîťš, àñḋ ḟîñîšĥ šîĝñàĺš</li>
+<li class=""><a class="" href="/qps/contribute/architecture/multilingual/multimodal-content">Ḿüĺťîḿöḋàĺ ćöñťéñť</a>: ťĥé ŕéḟîñéḿéñť ṕŕöḿṕťš ḟöŕ éàćĥ ḿöḋàĺîťý, ḃüîĺť ťĥé šàḿé ŵàý</li>
+<li class=""><a class="" href="/qps/contribute/architecture/context/voice-profiles">Ṽöîćé ṕŕöḟîĺéš</a>: ťĥé ṽöîćé šéćťîöñ öḟ à ṕŕöḿṕť</li>
+<li class=""><a class="" href="/qps/contribute/architecture/context/terms">Ťéŕḿš</a>: ťĥé ťéŕḿîñöĺöĝý šéćťîöñ öḟ à ṕŕöḿṕť</li>
+<li class=""><a class="" href="/qps/contribute/architecture/context/content-memory">Ćöñťéñť ḿéḿöŕý</a>: ťĥé ṽéŕšîöñ ćĥàîñ ťĥàť šüṕṕĺîéš à <code>prior</code> ŕéḟéŕéñćé</li>
+<li class=""><a class="" href="/qps/reference/prompts">Ṕŕöḿṕť ŕéḟéŕéñćé</a>: ťĥé ĝéñéŕàťéḋ ćàťàĺöĝ öḟ éṽéŕý ṕŕöḿṕť ḱàṕî šéñḋš, ćĥéćḱéḋ ḟöŕ ḋŕîḟť</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Îḿṕĺéḿéñťàťîöñ ñöťéš<a href="#implementation-notes" class="hash-link" aria-label="Ḋîŕéćť ĺîñḱ ťö Îḿṕĺéḿéñťàťîöñ ñöťéš" title="Ḋîŕéćť ĺîñḱ ťö Îḿṕĺéḿéñťàťîöñ ñöťéš" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/qps/contribute/implementation/multilingual/prompts-and-batching">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ: ćĥéćḱš, ḟééḋḃàćḱ àñḋ ťĥé éṽàĺ ŕéćöŕḋ</a>: ḋŕàḟť ćĥéćḱš, ŕéṽîéŵéŕ ḟééḋḃàćḱ ĺîḿîťš àñḋ ťĥé ḃàťćĥ-éṽàĺ ĥîšťöŕý</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/multilingual/prompts-and-batching.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Éḋîť ťĥîš ṕàĝé</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Ḋöćš ṕàĝéš"><a class="pagination-nav__link pagination-nav__link--prev" href="/qps/contribute/implementation/multilingual/omml-math"><div class="pagination-nav__sublabel">Ṕŕéṽîöüš</div><div class="pagination-nav__label">ÖḾḾĹ Ḿàťĥ Ćöñṽéŕšîöñ</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/qps/contribute/implementation/multilingual/prompts-and-batching"><div class="pagination-nav__sublabel">Ñéẋť</div><div class="pagination-nav__label">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ: ćĥéćḱš, ḟééḋḃàćḱ àñḋ ťĥé éṽàĺ ŕéćöŕḋ</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-three-questions" class="table-of-contents__link toc-highlight">Ḋéšîĝñ q̇üéšťîöñš</a></li><li><a href="#prompts-are-rendered-by-a-typed-builder" class="table-of-contents__link toc-highlight">Ťĥé ṕŕöḿṕť ḃüîĺḋéŕ</a></li><li><a href="#the-reuse-key-is-the-contract-not-the-wording" class="table-of-contents__link toc-highlight">Ťĥé ŕéüšé ḱéý</a></li><li><a href="#batch-size-is-derived-from-the-output-ceiling" class="table-of-contents__link toc-highlight">Ḃàťćĥ šîžé</a></li><li><a href="#a-truncated-reply-is-carried-as-a-signal" class="table-of-contents__link toc-highlight">Ťŕüñćàťéḋ ŕéṕĺîéš</a></li><li><a href="#the-payload-is-id-keyed-json" class="table-of-contents__link toc-highlight">Ṕàýĺöàḋ ḟöŕḿàť</a></li><li><a href="#a-draft-is-validated-before-it-is-kept" class="table-of-contents__link toc-highlight">Ḋŕàḟť ṽàĺîḋàťîöñ</a></li><li><a href="#what-the-model-is-told-besides-the-block" class="table-of-contents__link toc-highlight">Ćöñťéẋť šéñť ŵîťĥ à ḃĺöćḱ</a></li><li><a href="#prompt-injection-is-contained-structurally" class="table-of-contents__link toc-highlight">Ṕŕöḿṕť îñĵéćťîöñ</a></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Ćöñšéq̇üéñćéš</a></li><li><a href="#measuring-the-ceiling" class="table-of-contents__link toc-highlight">Ḿéàšüŕîñĝ ťĥé ćéîĺîñĝ</a><ul><li><a href="#the-measurement-is-kept" class="table-of-contents__link toc-highlight">Ťĥé ḿéàšüŕéḿéñť ŕéćöŕḋ</a></li><li><a href="#what-the-sweep-found" class="table-of-contents__link toc-highlight">Šŵééṕ ŕéšüĺťš</a></li><li><a href="#limits-of-the-measurement" class="table-of-contents__link toc-highlight">Ĺîḿîťš öḟ ťĥé ḿéàšüŕéḿéñť</a></li></ul></li><li><a href="#related" class="table-of-contents__link toc-highlight">Ŕéĺàťéḋ</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Îḿṕĺéḿéñťàťîöñ ñöťéš"><p>Îḿṕĺéḿéñťàťîöñ ñöťéš</p><ul><li><a href="/qps/contribute/implementation/multilingual/prompts-and-batching">Ṕŕöḿṕťš àñḋ ḃàťćĥîñĝ: ćĥéćḱš, ḟééḋḃàćḱ àñḋ ťĥé éṽàĺ ŕéćöŕḋ</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Ḋöćüḿéñťàťîöñ</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/get-started/first-project">Ĝéť šťàŕťéḋ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/overview">Ḱàṕî</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/framework/architecture">Ḟŕàḿéŵöŕḱ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/desktop/overview">Ḱàṕî Ḋéšḱťöṕ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/kapi/cli">Ćöḿḿàñḋ ĺîñé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/toolbox/overview">ĆĹÎ ťööĺš</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/react/introduction">ñéöḱàṕî-î18ñ</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/reference">Ŕéḟéŕéñćé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/formats">Ḟöŕḿàť Ŕéḟéŕéñćé</a></li><li class="footer__item"><a class="footer__link-item" href="/qps/format-maturity">Ḟöŕḿàť ḿàťüŕîťý</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Ḿöŕé</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">ĜîťĤüḃ<svg width="13.5" height="13.5" aria-label="(öṕéñš îñ ñéŵ ťàḃ)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Ĥöḿéḃŕéŵ Ťàṕ<svg width="13.5" height="13.5" aria-label="(öṕéñš îñ ñéŵ ťàḃ)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Ćöṕýŕîĝĥť © 2026 ñéöḱàṕî ćöñťŕîḃüťöŕš. Ḃüîĺť ŵîťĥ Ḋöćüšàüŕüš. · ḃüîĺť 2026-12-26 00:42 ÜŤĆ · 59é4ḋḃ7ḟ</div></div></div></footer></div>
+</body>
+</html>

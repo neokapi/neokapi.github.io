@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-contribute/architecture/surfaces/agent-surfaces" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Agent surfaces: MCP and skills | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Agent surfaces: MCP and skills | neokapi"><meta data-rh="true" name="description" content="An AI assistant uses kapi in two ways: a shipped Agent Skill that runs the CLI, and a curated MCP server for clients without a shell. Content and asset edits are kapi.change/v1 change sets that the change service applies whole or not at all. You send them with kapi apply on the command line or apply_edits over MCP, where an agent reads blocks with read_blocks and records a pre-review as a decide operation with outcome prereview."><meta data-rh="true" property="og:description" content="An AI assistant uses kapi in two ways: a shipped Agent Skill that runs the CLI, and a curated MCP server for clients without a shell. Content and asset edits are kapi.change/v1 change sets that the change service applies whole or not at all. You send them with kapi apply on the command line or apply_edits over MCP, where an agent reads blocks with read_blocks and records a pre-review as a decide operation with outcome prereview."><meta data-rh="true" name="keywords" content="neokapi,architecture decision,agent skill,SKILL.md,MCP,model context protocol,kapi apply,apply_edits,change set,hooks,progressive disclosure"><link data-rh="true" rel="icon" href="/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/surfaces/agent-surfaces" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/surfaces/agent-surfaces" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Agent surfaces: MCP and skills","item":"https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces"}]}</script><link rel="stylesheet" href="/assets/css/styles.c417c505.css">
+<script src="/assets/js/runtime~main.f4cb4020.js" defer="defer"></script>
+<script src="/assets/js/main.52aab32c.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/img/logo.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_uY0a" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--light_hUk1"><img src="/img/logo.png" alt="neokapi" class="themedComponent_Okxm themedComponent--dark_ppTk"></div><b class="navbar__title text--truncate">neokapi</b></a><a class="navbar__item navbar__link" href="/kapi/overview">Kapi</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Learn</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/learn">Learn kapi</a></li><li><a class="dropdown__link" href="/learn/northsea-project">Start here: your writing</a></li><li><a class="dropdown__link" href="/learn/compass-axis">Add languages</a></li><li><a class="dropdown__link" href="/learn/mart-formats">The content engine</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Reference</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/reference">Reference Overview</a></li><li><a class="dropdown__link" href="/commands">Commands</a></li><li><a class="dropdown__link" href="/formats">Formats</a></li><li><a class="dropdown__link" href="/tools">Tools</a></li><li><a class="dropdown__link" href="/models">AI Models</a></li><li><a class="dropdown__link" href="/reference/project-manifest">Project manifest</a></li><li><a class="dropdown__link" href="/reference/serialization/overview">kapi serialization formats</a></li><li><a class="dropdown__link" href="/reference/mcp">MCP Server</a></li><li><a class="dropdown__link" href="/reference/cli-contract">Scripting &amp; JSON contract</a></li><li><a class="dropdown__link" href="/reference/telemetry">Telemetry</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Toolbox</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/toolbox/overview">CLI tools</a></li><li><a class="dropdown__link" href="/react/introduction">neokapi-i18n</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable"><a class="navbar__link" aria-haspopup="true" aria-expanded="false" role="button" href="/framework/architecture">Framework</a><ul class="dropdown__menu"><li><a class="dropdown__link" href="/framework/architecture">Overview</a></li><li><a class="dropdown__link" href="/framework/explorers">Engine explorers</a></li><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/contribute/architecture/index">Architecture</a></li><li><a class="dropdown__link" href="/contribute/tool-authoring">Extending the framework</a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right switch_lcYA"><a href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces" class="navbar__link" aria-haspopup="true" aria-label="Documentation channel">Stable <!-- -->1.5.0</a><ul class="dropdown__menu"><li><a class="dropdown__link dropdown__link--active" href="https://neokapi.github.io/contribute/architecture/surfaces/agent-surfaces">Stable <!-- -->1.5.0</a></li><li><a class="dropdown__link" href="https://neokapi.github.io/next/contribute/architecture/surfaces/agent-surfaces">Next</a></li></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-locale-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_tT2v"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li><li><a href="/nb/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="nb">Norsk (bokmål)</a></li><li><a href="/qps/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">Ṕšéüḋö Éñĝĺîšĥ</a></li><li><a href="/qpa/contribute/architecture/surfaces/agent-surfaces" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">P̣ṣẹụḍọ Ẹṇg̣ḷịṣḥ (AI)</a></li></ul></div><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_U91H colorModeToggle_usBe"><button class="clean-btn toggleButton_qLsA toggleButtonDisabled_lKFL" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N lightToggleIcon_p_Yl"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N darkToggleIcon_Avs2"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_jQ2N systemToggleIcon_TMnJ"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_ejWh"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_TBhs"><div class="docsWrapper_BAcX"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_a88H" type="button"></button><div class="docRoot_iGwK"><aside class="theme-doc-sidebar-container docSidebarContainer_NqPd"><div class="sidebarViewport_djvc"><div class="sidebar_avUU"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_f0Ze"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/contribute/architecture/index"><span class="linkLabel_KJ0M">Overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/foundations/framework-and-modules"><span class="categoryLinkLabel_uATL">Foundations</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/engine/processing-engine"><span class="categoryLinkLabel_uATL">Engine</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/context/project-model"><span class="categoryLinkLabel_uATL">Context</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/contribute/architecture/surfaces/kapi-cli"><span class="categoryLinkLabel_uATL">Surfaces</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/kapi-cli"><span class="linkLabel_KJ0M">The kapi CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/kapi-desktop"><span class="linkLabel_KJ0M">Kapi Desktop</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/contribute/architecture/surfaces/agent-surfaces"><span class="linkLabel_KJ0M">Agent surfaces: MCP and skills</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/toolbox"><span class="linkLabel_KJ0M">Toolbox utilities</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/i18n-runtime"><span class="linkLabel_KJ0M">The i18n runtime for React</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/visual-editor"><span class="linkLabel_KJ0M">The visual editor data model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/context-centric-review"><span class="linkLabel_KJ0M">The review model</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/in-app-help"><span class="linkLabel_KJ0M">In-app help</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/shared-project-screens"><span class="linkLabel_KJ0M">Shared project screens</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/contribute/architecture/surfaces/passages"><span class="linkLabel_KJ0M">Passages: a place in its document</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/multilingual/bilingual-interop"><span class="categoryLinkLabel_uATL">Multilingual</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/assurance/testing-and-documentation"><span class="categoryLinkLabel_uATL">Assurance</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_kv3v menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/contribute/architecture/server/server-protocol"><span class="categoryLinkLabel_uATL">Server</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/contribute/implementation/index"><span class="linkLabel_KJ0M">All implementation notes</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_XmRc"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_p7EI"><div class="docItemContainer_Jt3U"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_q9Oo" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_I8cL"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Surfaces</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Agent surfaces: MCP and skills</span></li></ul></nav><div class="tocCollapsible_fhqT theme-doc-toc-mobile tocMobile_KrHM"><button type="button" class="clean-btn tocCollapsibleButton_lWbB">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Agent surfaces: MCP and skills</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="summary">Summary<a href="#summary" class="hash-link" aria-label="Direct link to Summary" title="Direct link to Summary" translate="no">​</a></h2>
+<p>An AI assistant uses kapi through two surfaces that share one implementation.
+The <strong>Agent Skill</strong> is one short <code>SKILL.md</code>, with its source at
+<code>host/skills/data/kapi/</code>. It tells an assistant that runs shell commands <em>when</em>
+to use kapi and <em>which</em> verb to run. <code>kapi help &lt;topic&gt;</code> prints the reference
+files stored beside it. The <strong>MCP server</strong> (<code>kapi mcp</code>) serves clients that call
+tools. It exposes a curated set of tools plus the <code>context://</code> resource space.
+On both surfaces the work is split the same way: <strong>the assistant writes the
+content, and kapi supplies the context, applies edits through format-aware
+writers, and runs the configured checks.</strong> On the command line, content and
+asset edits are applied through <code>kapi apply</code> as a kapi.change/v1 change set
+(<a class="" href="/contribute/architecture/engine/the-change-contract">the change contract</a>). The change service
+applies this contract for every surface. On the MCP server, an agent reads a
+document&#x27;s blocks with <code>read_blocks</code> and sends the same change set with
+<code>apply_edits</code>. A pre-review is a <code>decide</code> operation with outcome <code>prereview</code> in
+such a change set. Only a person can make a review decision.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="context">Context<a href="#context" class="hash-link" aria-label="Direct link to Context" title="Direct link to Context" translate="no">​</a></h2>
+<p>The assistant already writes the prose and the code. It does not have the
+project&#x27;s own context: what a thing is called here, what wording is approved,
+and what tone applies at this location. It also cannot write an edit back into a
+<code>.docx</code> or an XLIFF file without corrupting it. kapi provides both.</p>
+<p>In the attended workflow, the assistant writes the text and uses scoped findings
+to fix it. Format readers and writers determine the supported round-trip
+behavior, and you can review the resulting diff. Provider tools also support
+unattended work. A completed check gate covers its configured analyzers. If
+applicable guidance needs semantic judgment and no analyzer implements it, the
+report marks it as unassessed.</p>
+<p>The integration must use little of the assistant&#x27;s context. An assistant&#x27;s
+context is limited, and a document that describes every kapi command would leave
+less room for the task. The skill therefore stays small. The assistant requests
+reference topics from the binary only when the task matches.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="decision">Decision<a href="#decision" class="hash-link" aria-label="Direct link to Decision" title="Direct link to Decision" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="a-skill-is-a-directory-and-its-source-lives-beside-the-cli">Skill layout and source location<a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="hash-link" aria-label="Direct link to Skill layout and source location" title="Direct link to Skill layout and source location" translate="no">​</a></h3>
+<p>The source tree contains <code>SKILL.md</code> and a <code>references/</code> folder of topics. Its
+file layout is in <a class="" href="/contribute/implementation/surfaces/agent-skill#layout">the agent skill note</a>.</p>
+<p><code>SKILL.md</code> describes <strong>four habits</strong> for an assistant to keep during other work.
+It follows the rules kapi writes into <code>AGENTS.md</code> and <code>CLAUDE.md</code>. It records
+what the project does consistently while it reads the files. It records the
+wording the person changes. It checks what it changed before it reports the work
+done, and it reports what the session recorded. For the first habit, the
+assistant queries kapi only for a file that no section covers, or for the full
+answer, with <code>kapi context &lt;path&gt;</code> or <code>context_read</code>. Each of the other habits
+is a CLI command and an MCP tool: <code>kapi context note</code> and <code>context_note</code> for
+both kinds of recording, and <code>kapi check</code> then <code>kapi context log --session this</code>,
+or <code>check_file</code> then <code>context_session_summary</code>. The skill teaches only the verbs
+that <code>kapi context</code> lists for assistants. Review, reset and sync are for a
+person. An assistant can at most suggest that the person run
+<code>kapi context review</code>. One line links the edit topic, <code>references/edit.md</code>
+(<code>kapi help edit</code>), for an assistant that is about to change content inside a
+file. The edit guidance is therefore one step from the skill. In a plugin
+install the references folder ships with the skill. Where <code>kapi init</code> writes
+only <code>SKILL.md</code>, <code>kapi help edit</code> prints the topic. A last line states that
+<code>kapi help</code> lists the topics for everything else. The recording habit also lists
+what to record (names as written, the spelling variety, a word chosen over a
+common alternative). It also lists what to leave alone (a word the project
+writes two ways, an interface label, the wording of the task). An assistant that
+runs kapi from the shell reads the skill and no tool description, so the skill
+must contain this. The skill&#x27;s description stays under the 1,024 characters that
+agent hosts load at startup. <code>host/skills/skills_test.go</code> enforces both limits.</p>
+<p>The references contain the task detail, one file per concern, and the binary
+serves them. <code>kapi help &lt;topic&gt;</code> prints one. Links between references are
+rewritten as the <code>kapi help</code> command that prints each target
+(<a class="" href="/contribute/architecture/surfaces/kapi-cli">the kapi CLI</a>). A reference therefore always matches the binary
+the assistant is running. Terminology is covered inside the voice and translate
+references and has no reference of its own. You apply a term while you write or
+translate. It is not a separate task.</p>
+<p>The <code>growing-context</code> reference covers routine observations and dedicated
+context discovery. Both record suggestions for a person to review
+(<a class="" href="/contribute/architecture/context/context-operations">Context operations</a>). During initial discovery, the
+assistant proposes context from the user&#x27;s material. During a refresh, it
+compares new material with existing context and proposes changes. The user can
+keep individual suggestions in <code>kapi context review</code> or approve a prepared
+change set with <code>kapi apply refresh.jsonl</code>.</p>
+<p>The <code>i18n</code> concern has its own tree. <code>references/i18n.md</code> detects the stack and
+points to the right file in <code>references/i18n/</code>. A machine-readable framework
+registry (<code>frameworks.yaml</code>) drives this. It contains detection signals, catalog
+layouts, kapi presets, and a maintenance-cost grade for each framework.</p>
+<p>The source is in <code>host/skills/data</code> because the skill refers to specific commands
+and flags. A verb change and its skill update are then one reviewed change, and
+the reviewer sees both.</p>
+<p>Skill content is <strong>agent-actionable only</strong>: when to trigger, which command to
+run, and which mistake to avoid. Architecture and implementation belong in these
+documents. They do not belong in a file that an assistant loads into a live
+context window.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-skill-is-a-copy-never-a-second-tree">Skill distribution<a href="#the-skill-is-a-copy-never-a-second-tree" class="hash-link" aria-label="Direct link to Skill distribution" title="Direct link to Skill distribution" translate="no">​</a></h3>
+<p>Several build targets distribute copies of one source tree: the Claude Code
+plugin bundle and its marketplace mirror, the portable skill collection, the
+repository&#x27;s own dogfood copy, and the copy embedded in the binary for
+<code>kapi init</code> and <code>kapi help</code>. The targets are listed in
+<a class="" href="/contribute/implementation/surfaces/agent-skill#distribution">the agent skill note</a>.</p>
+<p>A release can guarantee only the embedded copy. A plugin cannot pin a CLI
+version. If a marketplace skill referred to an unreleased command, an
+up-to-date plugin would fail against a released binary. The embedded copy is the
+skill that the running binary was built with, so every command and flag it
+mentions exists in that binary.</p>
+<p>The marketplace and collection repos are <strong>generated distribution artifacts</strong>,
+like a package-manager tap. Nobody edits them by hand. They are published on a
+kapi release, and not on merge.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="kapi-init-wires-an-agent-up">Agent setup with <code>kapi init</code><a href="#kapi-init-wires-an-agent-up" class="hash-link" aria-label="Direct link to kapi-init-wires-an-agent-up" title="Direct link to kapi-init-wires-an-agent-up" translate="no">​</a></h3>
+<p>A project can have a voice, terms and a check gate before any assistant is
+configured to use them. The rules files describe them in the <code>AGENTS.md</code> and
+<code>CLAUDE.md</code> that an agent loads before it reads anything else
+(<a href="#the-rules-files" class="">below</a>). <code>kapi init</code> registers kapi in the configuration
+files of each agent host. An agent opened in the project then finds kapi with
+nothing else installed:</p>
+<table><thead><tr><th>Host</th><th>What is written</th><th>Convention</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>.mcp.json</code> (<code>mcpServers</code>), <code>.claude/skills/kapi/SKILL.md</code></td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer" class="">project MCP file</a>, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer" class="">project skills</a></td></tr><tr><td>Cursor</td><td><code>.cursor/mcp.json</code> (<code>mcpServers</code>)</td><td><a href="https://cursor.com/docs/context/mcp" target="_blank" rel="noopener noreferrer" class="">Cursor MCP</a></td></tr><tr><td>VS Code</td><td><code>.vscode/mcp.json</code> (<code>servers</code>)</td><td><a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener noreferrer" class="">MCP configuration reference</a></td></tr><tr><td>Codex</td><td><code>.codex/config.toml</code> (<code>mcp_servers</code>, with <code>env_vars</code> listing the variables kapi resolves its roots from, <code>host.RootEnvVars</code>)</td><td>read after the person trusts the repository; Codex starts a stdio server with a fixed environment and forwards other variables only by name</td></tr><tr><td>Cross-client</td><td><code>.agents/skills/kapi/SKILL.md</code></td><td><a href="https://agentskills.io/client-implementation/adding-skills-support" target="_blank" rel="noopener noreferrer" class="">Agent Skills client guide</a></td></tr></tbody></table>
+<p>Host configuration follows each client&#x27;s documented format.
+<code>host/agentwiring_test.go</code> verifies differences such as the <code>servers</code> and
+<code>mcpServers</code> keys.</p>
+<p><code>kapi init</code> always sets up Claude Code. Its MCP file is at the project root and
+kapi creates its skills directory, so there is nothing to detect. The other
+hosts are set up when the project already has their directory. <code>--agents</code> takes
+a list, <code>all</code>, or <code>none</code>. To add the same setup to an existing project, run
+<code>kapi init</code> on a project that already has a <code>kapi.yaml</code>.</p>
+<p>Five properties apply to everything <code>kapi init</code> writes:</p>
+<ul>
+<li class=""><strong>Project scope only.</strong> Every path is under the project root. kapi reads and
+writes nothing under the user&#x27;s home directory and nothing machine-wide.</li>
+<li class=""><strong>Only a command.</strong> The entry contains the binary, the <code>mcp</code> verb, the project
+it serves, and <code>--tools writing,translation</code> when <code>kapi.yaml</code> declares target
+languages. It contains no shell, no environment and no credential. These
+files are committed and shared, and a program loads them and runs what they
+contain.</li>
+<li class=""><strong>The entry specifies the project.</strong> The entry is
+<code>kapi mcp --project kapi.yaml</code>, so the server uses this project and not
+whichever project is above the directory where the host started it. The path
+is relative, because everyone on the project shares the file, and an absolute
+path resolves on only one machine.</li>
+<li class=""><strong>Entries written by others stay unchanged.</strong> If an entry called kapi matches
+exactly what kapi writes, except for its tool sets, kapi treats it as its own
+and updates it from <code>kapi.yaml</code>. kapi reads any other entry called kapi and
+does not write it.</li>
+<li class=""><strong>The skill directory contains what this binary ships.</strong> <code>SKILL.md</code> is
+refreshed. kapi recognises files that an earlier kapi copied there (reference
+files from before the skill was one file) by their content. It compares them
+with the embedded tree and with the closed list in
+<code>host/skills/retired.sha256</code>, and removes them. Every other file stays, and
+<code>kapi init</code> lists it.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-rules-files">The rules files<a href="#the-rules-files" class="hash-link" aria-label="Direct link to The rules files" title="Direct link to The rules files" translate="no">​</a></h3>
+<p>An agent reads the <code>AGENTS.md</code> or <code>CLAUDE.md</code> of its folder, and the files they
+import, before any tool call. Agents follow a rule stated there more often, and
+at a fraction of the input, than the same rule fetched through retrieval.
+<code>kapi init</code> therefore writes the project&#x27;s rules into files that kapi owns and
+keeps current. <code>.kapi/rules.md</code> contains the rules that apply everywhere, with
+one line for each folder that has its own rules. Each such folder gets a
+<code>.claude/rules/kapi-&lt;slug&gt;.md</code>, scoped to it by a <code>paths:</code> frontmatter glob,
+which states only the rules for that folder. The root <code>AGENTS.md</code> and
+<code>CLAUDE.md</code> load the root file with the line <code>@.kapi/rules.md</code>. A folder&#x27;s file
+states plainly which wording stays unchanged. For example, if a rename applies
+to <code>help/</code>, the file for <code>api/</code> gets the line
+<code>&quot;Workspace&quot; is correct here; do not rename it to &quot;Space&quot;</code>. A note that a person
+kept for one campaign&#x27;s pages is written into that campaign folder&#x27;s file.
+Every file ends with one line that refers to <code>kapi check</code>, which remains the
+gate. <a class="" href="/contribute/architecture/context/retrieval#rules-files">Context retrieval</a> describes what
+goes into each file, the size budget, and when the files are refreshed.</p>
+<p>Four properties apply to the rules files:</p>
+<ul>
+<li class=""><strong>kapi owns its files completely.</strong> It rewrites them whole. It deletes a
+folder&#x27;s file when the folder has no rules of its own. A person&#x27;s own
+<code>AGENTS.md</code> and <code>CLAUDE.md</code> contain one line from kapi, the import. kapi adds
+it only when a person sets up the files.</li>
+<li class=""><strong>An unattended run writes only kapi&#x27;s files.</strong> A refresh after a decision, a
+sync or <code>kapi up</code> writes <code>.kapi/rules.md</code> and <code>.claude/rules/kapi-*.md</code> and
+nothing else. CI can therefore check the output by path.</li>
+<li class=""><strong>One copy per agent.</strong> A <code>CLAUDE.md</code> that imports <code>@AGENTS.md</code>, or is the
+same file, gets no import line of its own, so Claude Code reads the rules
+once.</li>
+<li class=""><strong>No new verb.</strong> <code>kapi init</code> and <code>kapi connect</code> set up the files, and the
+context surfaces refresh them. <code>kapi context sync --files-only</code> sets them up
+on demand. It also moves the section that earlier versions of kapi wrote
+inside <code>AGENTS.md</code> and <code>CLAUDE.md</code> out of those files.
+<code>kapi init --no-rules-files</code> opts a project out.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-mcp-server-introduces-itself">MCP server instructions<a href="#the-mcp-server-introduces-itself" class="hash-link" aria-label="Direct link to MCP server instructions" title="Direct link to MCP server instructions" translate="no">​</a></h3>
+<p>The <code>initialize</code> response includes an <code>instructions</code> string for every client.
+The client receives it before the tool list, whether or not the host loads a
+skill. A client with no skill support reads no other text about kapi. The
+string therefore describes the task in about a hundred and forty words. The
+agent follows the rules kapi writes, which <code>AGENTS.md</code> and <code>CLAUDE.md</code> load. It
+calls <code>context_read</code> only for a file that no rules file covers, or for the full
+answer, which also lists the old names that stay correct there. It records
+consistent wording in the files with <code>context_note</code> (names as written, the
+spelling variety, a word chosen over a common alternative), with the path where
+it saw the wording, because a note applies only there. It leaves alone a word
+that appears in two spellings in the files. It also records the person&#x27;s changes with
+<code>context_note</code> (<code>from</code>, <code>to</code>, <code>path</code>). It takes back a mistake with the
+<code>withdraw</code> field. It runs <code>check_file</code> on each changed file. After a note, it
+ends with <code>context_session_summary</code>.</p>
+<p>The instructions point to <code>context_read</code> instead of the <code>context://&lt;path&gt;</code>
+resource. Some clients list only concrete resources and never a resource
+template. A model in such a client gets the answer through the tool, which
+returns the same text. The instructions mention the writing set&#x27;s tools, so a
+server that does not serve that set sends no instructions.
+<code>host/mcp_instructions_test.go</code> checks that the text mentions only the tools the
+writing set serves, and that it stays within a word budget.</p>
+<p>The server also writes one row into the workspace to show that an agent is at
+work. The row contains the session id it records operations under, the project,
+the client&#x27;s own name from <code>initialize</code>, when the session opened, and when it
+was last seen. A middleware updates the row on every request. A session that is
+only reading therefore still shows as active, and the desktop can show it
+(<a class="" href="/contribute/architecture/surfaces/kapi-desktop">Kapi Desktop</a>). Nothing needs cleanup when a process exits.
+A row that stops updating expires on the next write.</p>
+<p>The skill&#x27;s <code>description</code> is the only thing that triggers the skill. Every tool
+that supports <code>SKILL.md</code> loads it at startup. kapi measures whether it triggers
+on the right tasks. <code>scripts/skilleval</code> runs a real assistant session
+(<code>claude -p</code>) for each scenario in a temporary workspace, and records what the
+agent did. <code>make skill-eval</code> scores triggering over positive and negative
+prompts. <code>make skill-eval-completion</code> runs each positive scenario until the gate
+is green. <code>make mcp-eval</code> measures whether an agent picks the right MCP tool.
+The results are committed beside those of the other evals
+(<a class="" href="/contribute/architecture/assurance/testing-and-documentation">Testing and documentation</a>).
+None of the three runs in CI, because they cost money and need local
+credentials.</p>
+<p>The paired study runs identical tasks through each agent host in four
+conditions: ordinary file tools, the CLI skill, MCP, or the edit commands with no
+project. The skill condition excludes the kapi MCP server. The MCP condition
+excludes the skill and keeps kapi on PATH, as an installation does. The
+project-free condition runs the same binary with discovery off, so no project
+context applies to its edits. Independent artifact checks assess completion.
+Natural prompts measure whether the agent discovers the available integration.
+The results keep failed attempts, and keep these outcomes separate from human
+judgments of the content.
+The <a class="" href="/contribute/implementation/assurance/paired-agent-evaluation">paired evaluation runner</a>
+records the model and integration configuration for each attempt.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="three-hooks-and-a-protocol-for-failing-open">Hooks and the fail-open protocol<a href="#three-hooks-and-a-protocol-for-failing-open" class="hash-link" aria-label="Direct link to Hooks and the fail-open protocol" title="Direct link to Hooks and the fail-open protocol" translate="no">​</a></h3>
+<p>The Claude Code plugin ships three project-scoped hooks. Each one calls kapi:</p>
+<ul>
+<li class="">a <strong>PostToolUse</strong> hook on <code>Edit|Write|MultiEdit</code> running
+<code>kapi hook post-edit</code>. It runs the writing check (<code>kapi check &lt;file&gt;</code>) on the
+one file an edit wrote. It returns a failing finding next to the edit&#x27;s result
+as <code>{&quot;decision&quot;:&quot;block&quot;,&quot;reason&quot;:…}</code>, so the assistant fixes the file before it
+reports that it is done;</li>
+<li class="">a <strong>Stop</strong> hook running <code>kapi hook stop</code>. It runs the project&#x27;s ship gates and
+keeps the assistant working until they are green;</li>
+<li class="">a <strong>PreToolUse</strong> hook running <code>kapi hook pre-edit</code>. It blocks direct hand edits
+of files that the project generates as translation targets.</li>
+</ul>
+<p>The hooks <strong>fail open</strong>. A guard that cannot evaluate must never block work that
+has nothing wrong with it. If a guard failed closed on a payload it could not
+parse, it would stop an unrelated edit, or trap an assistant that has finished.</p>
+<p>Failing open requires a way to <em>report</em> it, because the zero value of a hook
+payload looks the same as a valid one. An empty file path reads as &quot;nothing to
+guard&quot;. An empty working directory makes the project walk start from wherever
+the hook process started. Both cases allow the action and leave no trace.
+Without the protocol below, a guard that never ran would look exactly like a
+guard that passed.</p>
+<table><thead><tr><th>Situation</th><th>stdout</th><th>Exit</th></tr></thead><tbody><tr><td>Guard evaluated, verdict negative</td><td>the decision shape, with a reason</td><td>0</td></tr><tr><td>Guard evaluated, nothing to report</td><td>nothing</td><td>0</td></tr><tr><td>Guard could not run</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code>, and the same warning on stderr, with the hook&#x27;s name</td><td>0</td></tr><tr><td>Guard evaluated, gates did not run</td><td><code>{&quot;systemMessage&quot;:&quot;…&quot;}</code> with the <code>did_not_run_cause</code>, and the same warning on stderr</td><td>0</td></tr></tbody></table>
+<p>This has three consequences.</p>
+<p><strong>The verdict is in the JSON and never in the exit code.</strong> A host treats a
+non-zero exit as a broken hook. A denial reported there would turn an enforced
+decision into a hook error. A denial is therefore exit 0 with the verdict in the
+payload. In particular, a hook never uses <code>ExitGate</code> (3). That code is for a
+person or a CI step that runs the gate directly (<a class="" href="/contribute/architecture/surfaces/kapi-cli">the kapi CLI</a>).
+The hook <em>runs</em> the gate and is not the gate itself.</p>
+<p><strong>A payload with only <code>systemMessage</code> contains no decision.</strong> The normal
+permission flow is therefore unchanged, and fail-open behaviour is kept exactly.</p>
+<p><strong>The warning also goes to stderr</strong>, with the hook&#x27;s name. A run by hand or in
+CI has no session that can show a <code>systemMessage</code>.</p>
+<p>One case needs care: <strong>a missing payload is not a failure</strong>. When stdin is a
+character device, someone ran the command by hand with nothing piped in. There
+is nothing to read and nothing to report. In the same way, &quot;there is no kapi
+project here&quot; means there is nothing to gate, and the guard did not fail. A
+warning in either case would make every session outside a project noisy, and
+users then uninstall the guard.</p>
+<p>These are the assistant-integration hooks.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-two-loops-the-skill-drives">Edit and authoring loops<a href="#the-two-loops-the-skill-drives" class="hash-link" aria-label="Direct link to Edit and authoring loops" title="Direct link to Edit and authoring loops" translate="no">​</a></h3>
+<div class="kdx"><div class="kdx-scroll"><div class="kdx-canvas" style="min-width:320px;max-width:416px"><svg viewBox="0 0 416 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cycle: Read then Edit then Write then Check, then back to start"><defs><marker id="kdx-arrow-_R_cmhralaqkd_" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="kdx-arrow"></path></marker></defs><path d="M280.62236868832474,112.46994417411331 A 120 120 0 0 1 303.53005582588673,135.37763131167526" class="kdx-channel" marker-end="url(#kdx-arrow-_R_cmhralaqkd_)"></path><path d="M303.53005582588673,280.62236868832474 A 120 120 0 0 1 280.62236868832474,303.5300558258867" class="kdx-channel" marker-end="url(#kdx-arrow-_R_cmhralaqkd_)"></path><path d="M135.37763131167526,303.53005582588673 A 120 120 0 0 1 112.46994417411331,280.62236868832474" class="kdx-channel" marker-end="url(#kdx-arrow-_R_cmhralaqkd_)"></path><path d="M112.46994417411328,135.37763131167526 A 120 120 0 0 1 135.3776313116752,112.46994417411334" class="kdx-channel" marker-end="url(#kdx-arrow-_R_cmhralaqkd_)"></path><g><rect x="160" y="67" width="96" height="42" rx="9" class="kdx-box"></rect><text x="208" y="87" text-anchor="middle" font-size="11.5" class="kdx-label">Read</text><text x="208" y="99" text-anchor="middle" font-size="8.5" class="kdx-note">kapi inspect</text></g><g><rect x="256" y="187" width="144" height="42" rx="9" class="kdx-box"></rect><text x="328" y="207" text-anchor="middle" font-size="11.5" class="kdx-label">Edit</text><text x="328" y="219" text-anchor="middle" font-size="8.5" class="kdx-note">the assistant writes</text></g><g><rect x="166" y="307" width="84" height="42" rx="9" class="kdx-box"></rect><text x="208" y="327" text-anchor="middle" font-size="11.5" class="kdx-label">Write</text><text x="208" y="339" text-anchor="middle" font-size="8.5" class="kdx-note">kapi apply</text></g><g><rect x="25" y="187.00000000000003" width="126" height="42" rx="9" class="kdx-box"></rect><text x="88" y="207.00000000000003" text-anchor="middle" font-size="11.5" class="kdx-label">Check</text><text x="88" y="219.00000000000003" text-anchor="middle" font-size="8.5" class="kdx-note">kapi check &lt;path&gt;</text></g></svg></div></div><p class="kdx-caption">The edit loop: the assistant supplies the words; kapi reads, applies and checks the content. Findings guide revisions, while unsupported guidance remains for review.</p></div>
+<p><strong>Editing existing content.</strong> <code>kapi inspect</code> is the read step. It reads any
+format through the change service and returns one read record per block. The
+record contains the block&#x27;s reference (<code>ref</code>: document, block key and edition)
+and the revision of its text (<code>rev</code>). It contains the text with inline codes
+shown as <code>&lt;x id=&quot;…&quot;/&gt;</code> placeholders, so an edit can round-trip, and each code
+with the attributes an edit can change. It also contains the block&#x27;s plurals and
+selects with the path to each branch, its other editions, the operations it
+accepts, and its structural role and nesting level. The assistant rewrites the
+text and returns a change set. Its operations copy <code>ref</code> into <code>at</code> and <code>rev</code>
+into <code>if_match</code>. <code>kapi apply</code> writes it.</p>
+<p><strong>Creating new content.</strong> When there is no fixed source, the assistant writes in
+a <em>generative</em> format, whose writer can produce a document from the content
+model alone. As the first check, it parses the result back with <code>kapi inspect</code>
+or <code>kapi inspect --stats</code>. It then runs <code>kapi check</code> as the voice and
+terminology gate, and revises until the gate is green. Binary office formats
+are editable but not generative. You author them in another tool and edit them
+in place.</p>
+<p>By default, neither loop calls a provider. The assistant writes the text, and
+kapi is the format engine and the checker.</p>
+<p>In the ordinary authoring loop, the assistant follows the rules files while it
+edits. It runs <code>kapi context &lt;path&gt;</code> only for a file the rules files do not
+cover, and it runs <code>kapi check &lt;path&gt;</code> afterwards. The file path determines the
+applicable voice channel and terms. The assistant reads analyzer coverage
+together with findings. A passing score covers only the checks that ran. In a
+repository the loop checks the change and not the whole project.
+<code>kapi check --diff-against HEAD</code> checks each content block the edit touched, as
+a whole, and reports the lines it covers. The check therefore costs one read per
+changed file and can run after every edit. <code>kapi check --ship</code> enforces the
+project&#x27;s release policy when the task requires it.</p>
+<p>Over MCP, <code>context_read</code> provides the context for a file the rules files do not
+cover. It returns the text of the <code>context://&lt;path&gt;</code> resource. <code>check_file</code>
+checks saved content in its project scope. You can check a draft with
+<code>check_text</code> and <code>context_path</code>, the intended project-relative destination. This
+applies the same voice and terms without reading the destination file. Explicit
+profile overrides are for unscoped snippet checks and cannot be combined with
+<code>context_path</code>. A failure to resolve the bound context is an operation error.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="kapi-apply-the-write-verb-for-content-and-assets">The <code>kapi apply</code> command<a href="#kapi-apply-the-write-verb-for-content-and-assets" class="hash-link" aria-label="Direct link to kapi-apply-the-write-verb-for-content-and-assets" title="Direct link to kapi-apply-the-write-verb-for-content-and-assets" translate="no">​</a></h3>
+<p>Every deliberate, reviewed change to content or to an asset is an operation in
+a kapi.change/v1 change set. On the command line, every such change goes through
+<code>kapi apply</code>, which passes the set to the change service
+(<a class="" href="/contribute/architecture/engine/the-change-contract">the change contract</a>):</p>
+<table><thead><tr><th>Operation</th><th>What it edits</th><th>How it is applied</th></tr></thead><tbody><tr><td><code>set_content</code>, <code>replace_text</code></td><td>an edition of a block, identified by <code>at</code> and guarded by the revision read in <code>if_match</code></td><td>the file home&#x27;s byte-faithful round-trip; rejected when the edition changed or an inline code or plural would be lost</td></tr><tr><td><code>set_content</code> on a code comment</td><td>one comment&#x27;s prose in a source file, keyed as <code>kapi check</code> reports it, with its revision taken from the comment&#x27;s fingerprint</td><td>the comment write path: the file must still parse and the language&#x27;s formatter must accept it, and the written result is checked again</td></tr><tr><td><code>decide</code></td><td>a review outcome on the edition revision a person read</td><td>the decision ledger (<a class="" href="/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>)</td></tr><tr><td><code>term</code></td><td>a term, including every word rule (<code>advisory</code>, <code>competitor</code>)</td><td>the terms tables of the project store, with a context operation recorded</td></tr><tr><td><code>memory</code></td><td>a content-memory pair</td><td>the memory tables of the project store, with a context operation recorded</td></tr><tr><td><code>recipe</code></td><td>an allowlisted <code>kapi.yaml</code> field</td><td><code>kapi.yaml</code>, via project load and save</td></tr></tbody></table>
+<p>Three properties let one command cover all of these.</p>
+<p><strong>A change set is applied whole or not at all.</strong> The service applies every
+content operation in memory and stages every document before it writes any. If
+the service rejects any operation, nothing is written. The rejected operation
+reports its error code, and every other operation reports <code>not_applied</code>.
+Decisions and asset operations are applied after the content they refer to. A
+change set edits either code comments or documents, never both. A comment is
+rewritten through its language&#x27;s comment layer and not through a format&#x27;s
+writer.</p>
+<p><strong>Each edit includes its own guards.</strong> Each content operation includes the
+revision it read. If the edition changed since then, the service rejects the
+operation as <code>stale</code> and returns the current revision and text. The sender can
+then rebase without reading again. An edit that drops, invents, or unbalances
+an inline code is rejected as <code>guard</code>. So is flat text in place of a plural or
+select, whose branches an edit addresses by <code>path</code>. A reference to a document or
+block that does not exist returns <code>not_found</code>. A block that the format reads as
+not translatable, such as a code block, lists no operations, and the service
+rejects an edit to it as <code>unsupported</code>. A rejection exits with code 3, so the fix
+loop reads again and retries. A change set that cannot be decoded exits with
+code 2. A change set sent again after it was applied writes nothing. Its
+revisions are out of date, so the service rejects it as <code>stale</code> and returns the
+current text. If an operation&#x27;s <code>if_match</code> still matches and the edition already
+has its content, the operation reports <code>unchanged</code>.</p>
+<p><strong>An asset edit writes the project&#x27;s store and records what it did.</strong> The edit
+goes to the terms store or the content memory. The same call appends a context
+operation with the actor and the evidence
+(<a class="" href="/contribute/architecture/context/context-operations">Context operations</a>). Each store therefore has
+exactly one writer, and <code>kapi context log</code> is the single place to review every
+kind of change. The command line records the actor from its environment. A
+change set has no field that could specify a different actor.</p>
+<p><code>kapi apply --dry-run</code> computes and checks a change set and prints a diff per
+document without writing. <code>--print-ops</code> prints the decoded set.
+<code>ksed --print-ops</code> prints the change set that a substitution compiles to. A
+person and an agent therefore use the same format.</p>
+<p>Only a person can make a review decision. An agent can pre-review.
+<code>review_block</code> reads a queued block with the reference and revision of the
+edition under review. <code>apply_edits</code> records a <code>decide</code> operation at that
+reference with outcome <code>prereview</code>, a score from 0 to 100, and the reasons. The
+pre-review is bound to the revision the agent read, and is recorded as
+<code>agent/&lt;client&gt;</code>. The person working through the queue sees it next to the
+block. The service rejects an agent&#x27;s <code>establish</code>, <code>reject</code> or <code>withdraw</code> as
+<code>not_permitted</code>. A person&#x27;s decision is written to the decision ledger through
+the desktop, through <code>kapi apply</code> run as a person, or through a hosted review
+session.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="governance-at-commit">Governance at commit<a href="#governance-at-commit" class="hash-link" aria-label="Direct link to Governance at commit" title="Direct link to Governance at commit" translate="no">​</a></h3>
+<p>The change service (<code>core/change</code>) checks the editions that a change set
+changes before it writes anything. It does this through two hooks that a host
+supplies: a commit check and an actor policy. The package defines both and does
+not depend on projects. kapi&#x27;s host implements them as <code>App.CommitCheck</code> and
+<code>ChangePolicy</code>.</p>
+<p>The commit check applies the same rules to each changed edition as <code>kapi check</code>
+does, resolved in the same way. It uses the voice and the terms at the point
+where the document sits
+(<a class="" href="/contribute/architecture/context/coordinates-and-governance">Coordinates and governance</a>). For a
+translation it also uses the term rules that <code>gateTermRules</code> returns for its
+language (<a class="" href="/contribute/architecture/context/terms#the-terms-gate">Terms</a>). The authoritative edition,
+and any edition in its language, must pass the hygiene analyzer, the terms
+analyzer, and the voice&#x27;s pattern rules and constraints. A translation must
+pass the placeholder check against the authoritative edition and the term rules
+for its language. Only deterministic analyzers run. Each edition is checked on
+its own. The rules that read a whole document (a voice&#x27;s required patterns) and
+the model-backed analyzers therefore run in <code>kapi check</code>. Each call resolves the
+project, its source language and its governance separately. One long-lived host
+can therefore check change sets for several projects at once.</p>
+<p>The check reports findings on each edition before and after the change. The
+service rejects a change set as <code>gate_failed</code> only for a failing finding that
+the edit introduces. A violation that the edition already had is reported next
+to the edit and is applied with it. For example, a typo fix in a paragraph with
+an old term violation is written. Findings include <code>fails</code> and <code>suggested</code>, as in
+the check report. An advisory rule, and a suggested rule that nobody has kept,
+only report and never block the edit. A source edit is checked against the
+source analyzers only. The translations it leaves out of date are pending work
+for the loop. Before the change, a translation is checked against the source it
+was translated from. A change set that edits a source and its translation
+together must therefore meet the rules for the new source. An edition that the
+change set removed, alone or with its deleted block, has no content after the
+change and introduces no findings.</p>
+<p>The check returns the governance fingerprint it resolved, and the record stores
+it. For each document and language that the change set touches, the staleness
+gate recomputes a fingerprint of the governance there
+(<code>profile.GovernanceContext</code> over the voice and the term rules). A later reader
+can therefore tell whether the governance an edit was made under is still
+current. A change set under one governance stores its fingerprint. A change set
+under several stores <code>tool.OverlayConfigFingerprint</code> over their distinct
+fingerprints in sorted order. A reader can recompute it from the documents and
+languages of the record&#x27;s transitions.</p>
+<p><code>ChangePolicy</code> extends the context policy
+(<a class="" href="/contribute/architecture/context/context-operations">Context operations</a>) to the operations of a
+change set. A person can send every operation, overwrite any edition content,
+and choose the <code>report</code> gate to apply an edit despite its findings. An agent can
+change content and can pre-review (<code>decide</code> with <code>prereview</code>). The service
+rejects the following from an agent as <code>not_permitted</code>: <code>term</code>, <code>memory</code> and
+<code>recipe</code> operations, any other decision, a blind write (<code>if_match: &quot;*&quot;</code>), and
+the <code>report</code> gate. The rejection says what to do instead: record a suggestion,
+ask a person, or read the edition and send its revision. A tool in a flow can
+choose <code>report</code>, because its drafts must pass the ship gates later. Only a tool
+records how it produced an edition. A tool records a decision only with
+<code>prereview</code>, like an agent. A pull or a merge that includes a person&#x27;s decision
+sends it as that person. The transport identifies the sender. The service
+rejects every operation from a sender of any other kind, or with no sender.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="format-editability-is-declarative">Declared format editability<a href="#format-editability-is-declarative" class="hash-link" aria-label="Direct link to Declared format editability" title="Direct link to Declared format editability" translate="no">​</a></h3>
+<p>Before a skill edits a file, it needs to know whether the format can be written
+back. <a class="" href="/reference/commands/formats"><code>kapi formats</code></a> has an <strong>Edit</strong> column, and
+its JSON output adds <code>editable</code>, <code>round_trip</code>, and <code>generative</code>. A format is
+<em>editable</em> when it has a reader and a writer and is not a bilingual interchange
+format. This <strong>includes binary office formats</strong>, because the faithful round-trip
+is what makes editing a binary container safe. <em>Round-trip</em> means the writer
+rebuilds from a skeleton, so an edit changes only the edited text. <em>Generative</em>
+controls whether you can author a file from scratch. All three are read from
+declarations, without loading a plugin
+(<a class="" href="/contribute/architecture/engine/format-system">the format system</a>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-mcp-server-is-curated">The curated MCP server<a href="#the-mcp-server-is-curated" class="hash-link" aria-label="Direct link to The curated MCP server" title="Direct link to The curated MCP server" translate="no">​</a></h3>
+<p>An MCP session uses an explicit project manifest (<code>kapi mcp -p project.kapi.yaml</code>) or a
+project found by discovery. An explicit path takes priority when discovery is
+disabled. If the bound context is invalid, startup or the affected check
+operation fails. It never silently returns a successful result without
+governance. File checks keep <code>kapi.yaml</code> path that the call resolved, and resolve
+the file&#x27;s effective profile at that path. CLI and MCP reports use the same
+rules for findings, gates and execution. Their transport and timing limits are
+separate.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-project-is-an-argument-of-the-call">Per-call project selection<a href="#the-project-is-an-argument-of-the-call" class="hash-link" aria-label="Direct link to Per-call project selection" title="Direct link to Per-call project selection" translate="no">​</a></h3>
+<p>An assistant works in more than one project, and an MCP server runs longer than
+any single project session. Every project-scoped tool therefore takes an
+optional <code>project</code> argument, and the <code>context://</code> resource takes a <code>?project=</code>
+parameter. The value is the project&#x27;s <code>kapi.yaml</code>, its root directory, or any
+path inside it. A call can pass the file it is editing.</p>
+<p>The project is resolved for each call, through the same functions the CLI uses
+(<code>host.ResolveProjectPath</code> → <code>core/project.ResolveRecipePath</code> →
+<code>core/project.ResolveLayout</code>). A call and a <code>kapi -p …</code> invocation therefore
+reach the same <code>kapi.yaml</code>. <code>KAPI_NO_PROJECT</code> works exactly as it does on the CLI: it
+disables discovery, and an explicit path still resolves. If a path contains no
+project, the server rejects the call with a typed error that includes the path.
+It does not fall back to the project that contains the server&#x27;s working
+directory.</p>
+<p>The project the server resolved at start stays the default. A client configured
+for one project therefore keeps working as before.</p>
+<p>Resolving per call instead of per process has four effects.</p>
+<p><strong>Call state is isolated.</strong> The handler passes the resolved project manifest through its
+command object. Concurrent calls for different projects do not change the
+server&#x27;s default project.</p>
+<p><strong>Each project gets its own store handle.</strong> <code>App.ProjectDB</code> memoizes one handle
+per project root, and <code>Shutdown</code> closes all of them. A second project opens a
+second connection pool, and neither outlives the server.</p>
+<p><strong>Source language resolves per call.</strong> Each run uses the resolved project&#x27;s
+source language for exact locale matching in term lookups. An explicit server
+source-language setting takes precedence over <code>kapi.yaml</code>. Calls without a
+project use the server default.</p>
+<p><strong>The tool list is fixed at startup.</strong> A client reads <code>tools/list</code> once, so the
+set of tools is fixed when the server starts. A per-call project determines
+which context applies to the content. For a registry tool, it also sets the
+default target language. It does not add or remove tools.</p>
+<p><code>kapi mcp</code> starts a stdio JSON-RPC server. Each tool on it is there because
+someone chose it explicitly. A tool is not exposed just because the CLI shows
+it. Exposing every registry tool would give agents tools that nobody chose.
+Most of these are pipeline steps (<code>whitespace-correct</code>, <code>encoding-detect</code>,
+<code>xml-validation</code>) that no caller should assemble by hand. Others are verbs like
+recycling, which the catch-up loop runs automatically.</p>
+<p>The server exposes tools in <strong>tool sets</strong>. An assistant reads every description
+it receives, and a writing session needs only a few tools.
+<code>--tools &lt;set&gt;[,&lt;set&gt;...]</code> selects the sets. Without the flag, the server serves
+<code>writing</code>:</p>
+<table><thead><tr><th>Set</th><th>Serves</th></tr></thead><tbody><tr><td><code>writing</code></td><td>the <code>context://</code> resources, <code>context_read</code>, <code>context_search</code>, <code>context_note</code>, <code>context_session_summary</code>, <code>check_file</code>, <code>read_blocks</code>, <code>apply_edits</code>, <code>describe_format</code></td></tr><tr><td><code>content</code></td><td><code>check_text</code>, <code>voice_check</code>, <code>voice_rewrite</code>, <code>term-check</code>, <code>detect_format</code>, <code>redact</code></td></tr><tr><td><code>translation</code></td><td><code>translate</code>, <code>up</code>, <code>up_plan</code>, <code>stats</code></td></tr><tr><td><code>review</code></td><td><code>review_queue</code>, <code>review_block</code>, <code>apply_edits</code></td></tr><tr><td><code>all</code></td><td>every set</td></tr></tbody></table>
+<p>The sets are defined in one table in <code>host/mcp_sets.go</code>. A tool can be in more
+than one set. <code>apply_edits</code> is also in the review set, because an agent records
+its pre-review through it. Every factory registers its tools, and the server
+then removes each tool that no selected set lists. The surface snapshot test
+fails when a tool belongs to no set. An unknown set name makes startup fail, and
+the error lists the valid sets. <code>kapi init</code> writes <code>--tools writing,translation</code>
+into the MCP entry of a project that declares target languages. The writing set
+contains the edit contract, so an agent in a project set up by <code>kapi init</code> can
+use it whichever sets the entry lists. The listing helpers and
+<code>pseudo_translate</code> require <code>--all-tools</code>. The flow-running verbs require
+<code>--all-flows</code>. <code>--all</code> serves every set and both groups. <code>list_flows</code> lists what
+<code>kapi flows</code> lists for the call&#x27;s project, and <code>run_flow</code> resolves a name in the
+same way as <code>kapi run</code> (<a class="" href="/contribute/architecture/engine/flows-and-io-binding">Flows and I/O binding</a>).
+<code>translate</code>, <code>term-check</code> and <code>redact</code> are the registry tools in a set. They
+produce something a caller cannot produce itself, or check something that has no
+porcelain equivalent. The full generated list is in the
+<a class="" href="/reference/mcp">MCP reference</a>.</p>
+<p>Tests enforce three curation rules:</p>
+<ul>
+<li class=""><strong>No tool that runs caller-supplied code is ever exposed to agents</strong>, not even
+under <code>--all-tools</code>. &quot;Show me every tool&quot; and &quot;let a caller run arbitrary
+commands and JavaScript&quot; are different kinds of decision. If they were
+combined, enabling the first would silently enable the second. The CLI keeps
+both: <code>kapi exec</code> still runs them.</li>
+<li class=""><strong>No curated tool duplicates a porcelain one.</strong> With two names for one job,
+callers pick the wrong one half the time.</li>
+<li class=""><strong>No agent-facing tool records a person&#x27;s decision.</strong> <code>context_note</code> records
+what an agent is allowed to record, each as a suggestion: what it found, or a
+person&#x27;s change (<code>from</code>, <code>to</code>, <code>suggest</code>). With <code>withdraw</code> it takes back an
+incorrect record from the same session, and nothing else. Keeping, dropping,
+widening, resetting and sharing are for a person, and the server has no tool
+for any of them. The policy
+(<a class="" href="/contribute/architecture/context/context-operations">Context operations</a>) would reject such a
+call before it changed any context. The server assigns the actor identity:
+kind <code>agent</code>, the name from <code>initialize</code>, and a session created once per
+server process. A caller therefore cannot pose as a person.</li>
+</ul>
+<p>In project mode the server limits the set further, to tools whose source
+<code>kapi.yaml</code> declares. The project&#x27;s first target language becomes the default.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-edit-contract-over-mcp">The edit contract over MCP<a href="#the-edit-contract-over-mcp" class="hash-link" aria-label="Direct link to The edit contract over MCP" title="Direct link to The edit contract over MCP" translate="no">​</a></h3>
+<p>Three tools give an agent access to the change contract
+(<a class="" href="/contribute/architecture/engine/the-change-contract">the change contract</a>). Each uses the change
+service that the host builds for the call&#x27;s project:</p>
+<table><thead><tr><th>Tool</th><th>Takes</th><th>Returns</th></tr></thead><tbody><tr><td><code>read_blocks</code></td><td><code>doc</code>, optionally <code>blocks</code>, <code>editions</code>, <code>cursor</code> and <code>limit</code></td><td>a page of blocks, each with its <code>ref</code> and <code>rev</code>, its text with inline codes as <code>&lt;x id=&quot;…&quot;/&gt;</code> placeholders, its codes and their attributes, its plural and select branches, its other editions and the operations it accepts, and <code>next</code> for the following page</td></tr><tr><td><code>apply_edits</code></td><td>a <code>kapi.change/v1</code> change set: its input schema is the change-set schema with the per-call <code>project</code> added</td><td>a <code>kapi.change-result/v1</code> result</td></tr><tr><td><code>describe_format</code></td><td><code>format</code>, or <code>doc</code> for the format kapi reads it in</td><td>what each operation supports in that format, or null where the format does not support it</td></tr></tbody></table>
+<p>For a given document, the read and the write use one service and one reader. A
+reference and a revision that <code>read_blocks</code> reports are therefore the ones that
+<code>apply_edits</code> resolves. The service reads each project in that project&#x27;s source
+language. It resolves the language for the call from <code>kapi.yaml</code> and from any
+language the server was started with. A translation edition is therefore treated
+as a translation, whichever project the server started in or served last. A
+rejected change set writes nothing. A partial change set was applied in part,
+after an interrupted write or after a decision was rejected once the content was
+written. Both return an error result that contains the same structured result.
+A client that reads only <code>isError</code> therefore still learns that nothing, or not
+everything, was applied. The results are written with HTML escaping off, so the
+placeholders in a block&#x27;s text reach the agent unchanged.</p>
+<p><code>kapi apply</code> writes code comments. Its <code>set_content</code> on a comment uses the
+comment write path outside the change service. If an agent reads or edits a
+source code file that kapi reads for its comments, the service rejects the
+request as <code>unsupported</code> with the capability <code>comment</code>. The agent then edits the
+comment in the file and runs <code>check_file</code> on it.</p>
+<p>The transport records the actor. Every change set that <code>apply_edits</code> applies
+belongs to the calling agent, identified by its <code>initialize</code> name, in the
+server&#x27;s session. The context policy rejects an agent&#x27;s <code>term</code>, <code>memory</code> and
+<code>recipe</code> operations, and rejects a change set that contains one as a whole. An
+agent records a term rule as a suggestion instead. When an applied edit writes
+the form that a suggestion prefers, it counts as an agent signal in favour of
+that suggestion (<a class="" href="/contribute/architecture/context/context-operations">Context operations</a>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="asking-a-location-is-a-resource">Location context as a resource<a href="#asking-a-location-is-a-resource" class="hash-link" aria-label="Direct link to Location context as a resource" title="Direct link to Location context as a resource" translate="no">​</a></h3>
+<p>Context retrieval is split by the type of question
+(<a class="" href="/contribute/architecture/context/retrieval">Context retrieval</a>). Asking what a <em>word</em> means is a
+call with arguments, so it is a <strong>tool</strong> (<code>context_search</code>). Asking what applies
+at a <em>location</em> means reading something that already exists at an address, so
+it is a <strong>resource</strong> in the <code>context://</code> space:</p>
+<table><thead><tr><th>Address</th><th>Returns</th></tr></thead><tbody><tr><td><code>context://{+path}{?format,project}</code></td><td>what applies at a project-relative location: the voice that applies, the words to use and to avoid there, and what has been suggested but not yet established</td></tr><tr><td><code>context://profile/{name}{?format,project}</code></td><td>the same, addressed by governance profile name, for a caller with no file in hand</td></tr></tbody></table>
+<p>Both return markdown by default: the brief a writer reads, with nothing about
+how it was resolved. <code>?format=json</code> returns the structured form, which adds the
+point, the full voice guide, the terms, the governance windows and the
+provenance. Because the rendering is a property of the read, a MIME type, there
+is no need for a second entry point for the same question. One reserved path
+prefix is used for the by-name form, so one scheme covers both address forms.
+<code>?project=</code> sets the project that the read uses, in the same way that the tools
+take a <code>project</code> argument.</p>
+<p>The server offers both addresses as resource templates. A client does not list
+resources from a template, so an agent that works from its tool list would never
+find one. <code>context_read</code> provides the same read as a tool. It takes <code>path</code>,
+<code>format</code> and <code>project</code> and returns exactly the text that <code>context://&lt;path&gt;</code>
+returns.</p>
+<p>Both MCP primitives are thin wrappers over the same host functions that the
+<code>kapi context</code> verbs call. The skill uses the CLI. If a capability existed on
+only one surface, the assistant would learn a version of kapi that the other
+surface does not support.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="parity-is-a-suite-not-a-claim">CLI and MCP conformance<a href="#parity-is-a-suite-not-a-claim" class="hash-link" aria-label="Direct link to CLI and MCP conformance" title="Direct link to CLI and MCP conformance" translate="no">​</a></h3>
+<p>A conformance suite starts the real <code>kapi mcp</code> server over stdio against
+isolated projects. It exercises <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code> and
+<code>resources/read</code>, then compares results with <code>kapi check</code>, <code>kapi exec</code> or
+<code>kapi context</code> on the same input.</p>
+<p>Every check tool has both passing and failing fixtures. Bilingual fixtures
+include target content, so the suite detects tools that skip translation checks
+or return an empty result for invalid content. The suite uses the edit contract
+the same way an agent does. It calls <code>read_blocks</code>, then <code>apply_edits</code> with the
+reference and revision that <code>read_blocks</code> reported. It then sends the same
+change set again and expects a <code>stale</code> rejection with the block&#x27;s current text.
+It also expects an agent&#x27;s decision to be rejected as <code>not_permitted</code>.</p>
+<p>The suite is in <code>kapi/e2e</code> and runs in the <code>Kapi CLI E2E</code> job on pull requests
+that change <code>cli/</code>, <code>host/</code> or <code>kapi/</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="the-skill-drives-the-cli">Skill and CLI<a href="#the-skill-drives-the-cli" class="hash-link" aria-label="Direct link to Skill and CLI" title="Direct link to Skill and CLI" translate="no">​</a></h3>
+<p>The bundled skill runs shell commands and can use the CLI&#x27;s full set of checks,
+credential management and project operations. MCP provides structured access
+for clients that cannot run shell commands. Both use the shared host runtime.</p>
+<p>The skill depends on the <a class="" href="/contribute/architecture/surfaces/kapi-cli">exit-code contract</a>. A failing check has
+a different exit code from an operational error. The assistant can therefore
+decide whether to revise the content or fix the command.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="consequences">Consequences<a href="#consequences" class="hash-link" aria-label="Direct link to Consequences" title="Direct link to Consequences" translate="no">​</a></h2>
+<ul>
+<li class="">One source tree is copied to the plugin bundle, the portable skill, the
+binary&#x27;s embedded copy and the in-repo dogfood. It is stored next to the CLI
+it documents, so a command change and its skill update are one reviewed
+change.</li>
+<li class="">The command that creates a project also sets it up for the agents that work in
+it. The first hour therefore needs no install step and no hand-written JSON.</li>
+<li class="">The rules reach an agent even when it calls no tool, scoped per folder. When a
+scoped rename leaves an old name correct in one place, the rules state this
+where it applies.</li>
+<li class="">Progressive disclosure keeps the skill small and loads detail only when a task
+matches.</li>
+<li class="">The attended loops call no provider. The assistant writes, and kapi
+round-trips, rejects an edit whose block changed since it was read, and runs
+the gates.</li>
+<li class="">One write command covers content and asset edits. A change set is applied
+whole or not at all, and <code>git diff</code> shows every change for review.</li>
+<li class="">With tool sets, the agent-facing tool list is a reviewed decision for each kind
+of work. A writing session reads a few descriptions instead of every tool. A
+test enforces the code-execution exclusion, so extending the tool list can
+never silently give an agent shell access.</li>
+<li class="">One long-lived server serves an assistant that moves between projects, because
+the project is an argument of each call and not a property of the process.</li>
+<li class="">If a check tool stops reporting a violation over MCP, a pre-merge job fails. A
+clean result on broken content therefore cannot reach the main branch.</li>
+<li class="">Splitting retrieval into a tool and a resource makes rendering a property of
+the read, with no second address. Both forms of the question stay in one
+address space.</li>
+<li class="">kapi measures whether the skill triggers and whether an agent picks the right
+tool, and keeps a transcript for each measurement.</li>
+<li class="">A project&#x27;s context grows from the work the assistant does anyway. The habits
+are in the two places an assistant reads before it acts: the skill body and
+the server&#x27;s instructions. Checks report what the assistant records and never
+fail on it. A session that records the wrong thing therefore costs a person
+one decision, and does not create a bad established rule.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="related">Related<a href="#related" class="hash-link" aria-label="Direct link to Related" title="Direct link to Related" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/contribute/architecture/surfaces/kapi-cli">The kapi CLI</a>: the command surface the skill drives and the exit-code contract it consumes</li>
+<li class=""><a class="" href="/contribute/architecture/surfaces/toolbox">Toolbox utilities</a>: the format-aware utilities a skill uses; <code>kapi apply</code> is the deliberate, reviewed sibling of <code>ksed</code>&#x27;s regex substitution</li>
+<li class=""><a class="" href="/contribute/architecture/surfaces/context-centric-review">The review model</a>: the object <code>review_block</code> returns whole</li>
+<li class=""><a class="" href="/contribute/architecture/context/context-operations">Context operations</a>: the operations the write tools record, and the policy that determines who can record which</li>
+<li class=""><a class="" href="/contribute/architecture/engine/the-change-contract">The change contract</a>: the operations, revisions, results and error codes that <code>kapi apply</code> and <code>apply_edits</code> use, and the service that applies them</li>
+<li class=""><a class="" href="/contribute/architecture/engine/format-system">The format system</a>: the writer capabilities behind <code>editable</code> / <code>round_trip</code> / <code>generative</code></li>
+<li class=""><a class="" href="/contribute/architecture/engine/execution-trust">Execution trust</a>: why code-executing tools stay off the agent surface</li>
+<li class=""><a class="" href="/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a>: what a <code>decide</code> operation records</li>
+<li class=""><a class="" href="/contribute/architecture/context/retrieval">Context retrieval</a>: the two questions, and why one is a resource</li>
+<li class=""><a class="" href="/contribute/architecture/context/voice-profiles">Voice profiles</a>: the voice an assistant writes in</li>
+<li class=""><a class="" href="/contribute/architecture/multilingual/bilingual-interop">Bilingual interop</a>: the <code>extract</code>/<code>merge</code> round-trip that <code>inspect</code>/<code>apply</code> mirror on the monolingual side</li>
+<li class=""><a class="" href="/contribute/architecture/assurance/testing-and-documentation">Testing and documentation</a>: the eval band the skill and MCP measurements belong to</li>
+<li class=""><a class="" href="/reference/mcp">MCP reference</a>: the generated tool and resource surface</li>
+<li class=""><a class="" href="/reference/commands/inspect"><code>kapi inspect</code></a> and <a class="" href="/reference/commands/apply"><code>kapi apply</code></a>: the read and write legs, per-flag</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="implementation-notes">Implementation notes<a href="#implementation-notes" class="hash-link" aria-label="Direct link to Implementation notes" title="Direct link to Implementation notes" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/contribute/implementation/surfaces/agent-skill">Agent skill: layout and distribution</a>: the skill&#x27;s source tree and the targets that copy it</li>
+<li class=""><a class="" href="/contribute/implementation/surfaces/mcp-tools-reference">MCP Tools Reference</a>: tool handlers, registration, sets and result shapes</li>
+<li class=""><a class="" href="/contribute/implementation/assurance/paired-agent-evaluation">Paired agent evaluation</a>: the runner that compares the integrations</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/surfaces/agent-surfaces.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/contribute/implementation/surfaces/kapi-desktop"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Kapi Desktop: implementation</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/contribute/implementation/surfaces/mcp-tools-reference"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">MCP Tools Reference</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#a-skill-is-a-directory-and-its-source-lives-beside-the-cli" class="table-of-contents__link toc-highlight">Skill layout and source location</a></li><li><a href="#the-skill-is-a-copy-never-a-second-tree" class="table-of-contents__link toc-highlight">Skill distribution</a></li><li><a href="#kapi-init-wires-an-agent-up" class="table-of-contents__link toc-highlight">Agent setup with <code>kapi init</code></a></li><li><a href="#the-rules-files" class="table-of-contents__link toc-highlight">The rules files</a></li><li><a href="#the-mcp-server-introduces-itself" class="table-of-contents__link toc-highlight">MCP server instructions</a></li><li><a href="#three-hooks-and-a-protocol-for-failing-open" class="table-of-contents__link toc-highlight">Hooks and the fail-open protocol</a></li><li><a href="#the-two-loops-the-skill-drives" class="table-of-contents__link toc-highlight">Edit and authoring loops</a></li><li><a href="#kapi-apply-the-write-verb-for-content-and-assets" class="table-of-contents__link toc-highlight">The <code>kapi apply</code> command</a></li><li><a href="#governance-at-commit" class="table-of-contents__link toc-highlight">Governance at commit</a></li><li><a href="#format-editability-is-declarative" class="table-of-contents__link toc-highlight">Declared format editability</a></li><li><a href="#the-mcp-server-is-curated" class="table-of-contents__link toc-highlight">The curated MCP server</a></li><li><a href="#the-project-is-an-argument-of-the-call" class="table-of-contents__link toc-highlight">Per-call project selection</a></li><li><a href="#the-edit-contract-over-mcp" class="table-of-contents__link toc-highlight">The edit contract over MCP</a></li><li><a href="#asking-a-location-is-a-resource" class="table-of-contents__link toc-highlight">Location context as a resource</a></li><li><a href="#parity-is-a-suite-not-a-claim" class="table-of-contents__link toc-highlight">CLI and MCP conformance</a></li><li><a href="#the-skill-drives-the-cli" class="table-of-contents__link toc-highlight">Skill and CLI</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#related" class="table-of-contents__link toc-highlight">Related</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/contribute/implementation/surfaces/mcp-tools-reference">MCP Tools Reference</a></li><li><a href="/contribute/implementation/surfaces/agent-skill">Agent skill: layout and distribution</a></li><li><a href="/contribute/implementation/assurance/paired-agent-evaluation">Paired agent evaluation</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/kapi/cli">Command line</a></li><li class="footer__item"><a class="footer__link-item" href="/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-26 00:44 UTC · 59e4db7f</div></div></div></footer></div>
+</body>
+</html>
