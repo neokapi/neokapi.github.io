@@ -49088,7 +49088,7 @@ import { fn } from 'storybook/test';</code></pre>
 
 plan: &quot;free&quot; | &quot;pro&quot; | &quot;team&quot; | &quot;enterprise&quot;
 
-status?: &quot;active&quot; | &quot;past_due&quot; | &quot;canceled&quot; | &quot;trialing&quot;</code></pre>
+status?: &quot;active&quot; | &quot;past_due&quot; | &quot;unpaid&quot; | &quot;paused&quot; | &quot;canceled&quot; | &quot;trialing&quot;</code></pre>
           </div>
         </div>
     
@@ -49176,14 +49176,19 @@ status?: &quot;active&quot; | &quot;past_due&quot; | &quot;canceled&quot; | &quo
               <pre><code>const AllCombinations = () =&gt; (
   &lt;div style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot;, gap: 12 }}&gt;
     {([&quot;free&quot;, &quot;pro&quot;, &quot;team&quot;, &quot;enterprise&quot;] as const).map((plan) =&gt;
-      ([&quot;active&quot;, &quot;trialing&quot;, &quot;past_due&quot;, &quot;canceled&quot;] as const).map((status) =&gt; (
-        &lt;div key={`${plan}-${status}`} style={{ display: &quot;flex&quot;, alignItems: &quot;center&quot;, gap: 8 }}&gt;
-          &lt;span style={{ width: 140, fontSize: 12, color: &quot;#888&quot; }}&gt;
-            {plan} / {status}
-          &lt;/span&gt;
-          &lt;SubscriptionBadge plan={plan} status={status} /&gt;
-        &lt;/div&gt;
-      )),
+      ([&quot;active&quot;, &quot;trialing&quot;, &quot;past_due&quot;, &quot;unpaid&quot;, &quot;paused&quot;, &quot;canceled&quot;] as const).map(
+        (status) =&gt; (
+          &lt;div
+            key={`${plan}-${status}`}
+            style={{ display: &quot;flex&quot;, alignItems: &quot;center&quot;, gap: 8 }}
+          &gt;
+            &lt;span style={{ width: 140, fontSize: 12, color: &quot;#888&quot; }}&gt;
+              {plan} / {status}
+            &lt;/span&gt;
+            &lt;SubscriptionBadge plan={plan} status={status} /&gt;
+          &lt;/div&gt;
+        ),
+      ),
     )}
   &lt;/div&gt;
 );</code></pre>
