@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Content Memory Matching Algorithm | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/nb/contribute/implementation/context/memory-matching-algorithm"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Content Memory Matching Algorithm | neokapi"><meta data-rh="true" name="description" content="The entry, the derived matching keys (plain, structural, generalized, cosmetic), the exact tiers and the point rules, automatic reuse, fuzzy search, the version chain, absorption and TMX mapping in the memory package."><meta data-rh="true" property="og:description" content="The entry, the derived matching keys (plain, structural, generalized, cosmetic), the exact tiers and the point rules, automatic reuse, fuzzy search, the version chain, absorption and TMX mapping in the memory package."><meta data-rh="true" name="keywords" content="content memory matching,cosmetic key,fuzzy match,memory,plain key,structural key,generalized key,version chain,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/nb/contribute/implementation/context/memory-matching-algorithm"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/memory-matching-algorithm" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/memory-matching-algorithm" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/memory-matching-algorithm" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/memory-matching-algorithm" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/memory-matching-algorithm" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Content memory","item":"https://neokapi.github.io/next/nb/contribute/architecture/context/content-memory"},{"@type":"ListItem","position":2,"name":"Content Memory Matching Algorithm","item":"https://neokapi.github.io/next/nb/contribute/implementation/context/memory-matching-algorithm"}]}</script><link rel="stylesheet" href="/next/nb/assets/css/styles.7b74e846.css">
-<script src="/next/nb/assets/js/runtime~main.e5ba9b3a.js" defer="defer"></script>
-<script src="/next/nb/assets/js/main.cff74c9c.js" defer="defer"></script>
+<script src="/next/nb/assets/js/runtime~main.a8a6bb05.js" defer="defer"></script>
+<script src="/next/nb/assets/js/main.fb2afc53.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -23,47 +23,47 @@ position. Each <code>Origin</code> has a <code>ContextFingerprint</code>: the go
 time the translation was produced. It is empty for an import, a seed, or a
 producer that ran without governance. <code>TargetKind</code> is the target&#x27;s
 <code>model.Origin.Kind</code> (<code>human</code>, <code>agent</code>, <code>memory</code>, <code>mt</code> or <code>ai</code>) and <code>ItemPath</code>
-the file the block sat in. A server approval takes the kind from the stored
+the file the block was in. A server approval takes the kind from the stored
 translation&#x27;s origin; the local absorber takes it from the target&#x27;s origin or,
-when the file carries none, from the flow&#x27;s write in the block history. Both are
+when the file has none, from the flow&#x27;s write in the block history. Both are
 empty when the writer did not have them.</p>
-<p><code>Locale</code>, <code>ProjectID</code>, <code>Point</code> and <code>Unit</code> show what the origin stands for: the
-language, the project whose approval it records, where that project held the text,
+<p><code>Locale</code>, <code>ProjectID</code>, <code>Point</code> and <code>Unit</code> show what the origin applies to: the
+language, the project whose approval it records, where that project had the text,
 and the text&#x27;s history key. A server approval writes one origin for each text, and
 has the unit in its <code>Key</code>. The absorber writes one for each file and language, with
-no <code>Unit</code>, because it stands for every text of the file that holds the pair.
+no <code>Unit</code>, because it applies to every text of the file that has the pair.
 <code>Source</code>, <code>Key</code>, <code>Locale</code> and <code>ProjectID</code> identify an origin (<code>Origin.Records</code>), so
 a writer that comes back replaces its own.</p>
 <p>An origin written before these fields existed is read by the verdict it records,
 where the review history has its person and its time. Otherwise it counts for a
-language only on an entry that holds no other, for a project only when the entry
-and its history contain no other, and for any text. An entry then held one
-approval origin for a unit and a language, whoever approved after, so a
-rejection on that unit removes such an origin once no other project stands by
-the pair there (<code>Entry.ApprovedElsewhere</code>).</p>
-<p><strong>Review history.</strong> Each <code>Decision</code> holds the locale, the action (<code>approved</code> or
-<code>rejected</code>), who decided and when, the note, the sorted reason codes, the unit,
-the item path and the project. Both stores keep the history in
+language only on an entry that has no other, for a project only when the entry
+and its history contain no other, and for any text. At that time an entry had
+one approval origin for a unit and a language, whoever approved after, so a
+rejection on that unit removes such an origin once the pair has no approval from
+another project there (<code>Entry.ApprovedElsewhere</code>).</p>
+<p><strong>Review history.</strong> Each <code>Decision</code> contains the locale, the action (<code>approved</code>
+or <code>rejected</code>), who decided and when, the note, the sorted reason codes, the
+unit, the item path and the project. Both stores keep the history in
 <code>memory_entry_decisions</code>, keyed by entry id with no foreign key to the entry,
 and implement <code>memory.DecisionHistory</code>: <code>RecordDecision</code> appends, and
 <code>Decisions</code> reads it whether or not the entry still exists. The instant is kept
 in UTC to the microsecond (<code>memory.DecisionTime</code>), so a decision is the same
 row in SQLite and PostgreSQL.</p>
-<p>Each row carries <code>pair_hash</code>, the hash of the two locales and the source and
+<p>Each row has <code>pair_hash</code>, the hash of the two locales and the source and
 target runs in their canonical form (<code>memory.PairHash</code> over
 <code>model.CanonicalRunsJSON</code>, the form a revision is taken over). An inline
 code&#x27;s data and every plural or select branch count, so a pair that differs
 only there has a hash of its own.
 <code>GetEntry</code> and <code>Entries</code> attach only the rows whose hash matches the pair the
-entry holds now (<code>memory.MatchingDecisions</code>), so an entry written under
-another pair&#x27;s id inherits none of that pair&#x27;s decisions. Lookups attach no
-history, so the matcher pays nothing for it.</p>
+entry has now (<code>memory.MatchingDecisions</code>), so an entry written under another
+pair&#x27;s id inherits none of that pair&#x27;s decisions. Lookups attach no history,
+so the matcher pays nothing for it.</p>
 <p><code>RecordDecision</code> is the server&#x27;s review path and the only writer of unmarked
 rows. A decision that arrives with an entry write (a bundle, a push, an
-import) is recorded through <code>memory.ImportedDecisions</code>: bound to the pair the
-write holds, with <code>imported</code> set. Its decider and time stay as the writer sent
+import) is recorded through <code>memory.ImportedDecisions</code>: bound to the pair in
+the write, with <code>imported</code> set. Its decider and time stay as the writer sent
 them. A decision whose <code>pairHash</code> is that of another pair is dropped, and one
-without a <code>pairHash</code> is bound to the pair written. A KMB bundle carries each
+without a <code>pairHash</code> is bound to the pair written. A KMB bundle contains each
 decision&#x27;s <code>pairHash</code>, and <code>kapi apply</code> writes a corrected pair without the
 history of the wording it replaces.</p>
 <p><code>recorded_by</code> is the authenticated user whose request wrote the row, kept apart
@@ -72,14 +72,14 @@ from the decider in the decision. It comes from the request context
 and the review endpoint sets the member reviewing. A write whose context
 contains nobody records it empty. The primary key (entry, pair,
 locale, unit, action, decider, instant, import mark) makes a repeated delivery
-a no-op and keeps an imported row from standing in for, or blocking, the
-server&#x27;s own record.</p>
+a no-op and keeps an imported row from replacing or blocking the server&#x27;s own
+record.</p>
 <p>Server promotion (<code>PromoteDecisionsToMemory</code>) records an approval or a
 rejection once its revision matches the stored translation, before it promotes
 or evicts the pair. It takes the ledger&#x27;s record after the write, and the
 row&#x27;s time is the record&#x27;s <code>VerdictAt</code>, or the server&#x27;s clock when the ledger
-holds none, and the approval origin&#x27;s <code>Reference</code> is the same time; the time in
-a payload is never stored. The push&#x27;s review gate gives a re-sent verdict the
+has none, and the approval origin&#x27;s <code>Reference</code> is the same time; the time in a
+payload is never stored. The push&#x27;s review gate gives a re-sent verdict the
 ledger&#x27;s decider, time, note, reasons, agent host and governing fingerprint
 (<code>withLedgerAttribution</code>), and the push passes <code>RecordHistoryFor</code> with
 the verdicts it gave, so a re-sent one promotes without a history row. The local absorber records no history: a local project&#x27;s
@@ -177,9 +177,9 @@ query for the cosmetic key.</p>
 placeholders (<code>memory.SameTextPlaceholders</code>) and can take the source&#x27;s inline
 codes. <code>edit.WithCodesOf</code> writes them: it pairs the codes of the source, of the
 entry&#x27;s source and of its target by id and type, and puts the source&#x27;s own code
-in each place of the target. When the source and the entry&#x27;s source hold the
-same, an address the target changed is kept if the code&#x27;s own data writes it
-once, as a Markdown link does. It must hold no character that some format
+in each place of the target. When the source and the entry&#x27;s source have the
+same codes, an address the target changed is kept if the code&#x27;s own data writes
+it once, as a Markdown link does. It must contain no character that some format
 escapes or ends an address with (a quote, a bracket, a space, an ampersand), and
 an edit must be allowed to write it (<code>change.RunsCodeURL</code>). An Office link
 refers to its address by a number of its own file, so it always takes the
@@ -187,8 +187,8 @@ source&#x27;s code. Of several exact matches, one approved with the codes of the
 source comes first. One that takes over other codes scores 0.99 at most.</p>
 <p><code>memory/leverage.Provider</code> looks up a block with <code>ReuseFor</code>, and reports a match
 whose codes do not pair up as <code>Unfit</code>, which is recorded and never filled. A
-text request carries no codes, and <code>memory.FirstReusable</code> matches it by its text
-placeholders. The provider reports the edit kind on the match: <code>None</code> for
+text request contains no codes, and <code>memory.FirstReusable</code> matches it by its
+text placeholders. The provider reports the edit kind on the match: <code>None</code> for
 an exact tier, <code>Cosmetic</code> otherwise. The <code>recycle</code> tool fills based on the kind
 alone, on its block, flattened-text and segment paths. It fills nothing that its
 provider did not classify. Extract&#x27;s pre-fill, the <code>kapi up</code> plan and the review
@@ -197,28 +197,28 @@ editor lists get their codes from <code>WithCodesOf</code>. A block with no exac
 to the drafter, which requests its prior version.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="codes-of-a-stored-translation">Codes of a stored translation<a href="#codes-of-a-stored-translation" class="hash-link" aria-label="Direkte lenke til Codes of a stored translation" title="Direkte lenke til Codes of a stored translation" translate="no">​</a></h3>
 <p>A draft in the block store is an overlay on its block, and it is found by the
-words of the block. <code>TargetOverlay.SourceCodes</code> holds the codes of the source
-the draft was made from. <code>TargetOverlay.For(block)</code> returns the draft for the
-block as it was read now. It writes the block&#x27;s own codes (<code>edit.WithCodesOf</code>),
-and turns an approved draft whose codes changed into a draft for review. A
-draft stored without the codes of its source is used only when its codes hold
-what the block&#x27;s do (<code>edit.OwnCodes</code>). <code>kapi merge</code>, the pre-fill of
-<code>kapi extract</code> and a run&#x27;s lookup of stored drafts read through <code>For</code>.
-<code>kapi pull</code> writes no code the server sent (<a class="" href="/next/nb/contribute/architecture/server/push-and-pull">push and
-pull</a>).</p>
+words of the block. <code>TargetOverlay.SourceCodes</code> contains the codes of the
+source the draft was made from. <code>TargetOverlay.For(block)</code> returns the draft
+for the block as it was read now. It writes the block&#x27;s own codes
+(<code>edit.WithCodesOf</code>), and turns an approved draft whose codes changed into a
+draft for review. A draft stored without the codes of its source is used only
+when its codes have the same content as the block&#x27;s (<code>edit.OwnCodes</code>).
+<code>kapi merge</code>, the pre-fill of <code>kapi extract</code> and a run&#x27;s lookup of stored
+drafts read through <code>For</code>. <code>kapi pull</code> writes no code the server sent (<a class="" href="/next/nb/contribute/architecture/server/push-and-pull">push
+and pull</a>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="entries-for-texts-with-other-links">Entries for texts with other links<a href="#entries-for-texts-with-other-links" class="hash-link" aria-label="Direkte lenke til Entries for texts with other links" title="Direkte lenke til Entries for texts with other links" translate="no">​</a></h3>
-<p><code>edit.CodesKey</code> gives what the codes of a text hold: where its links lead, its
-images with their descriptions, its variables. It is empty for a text without
-such codes.</p>
+<p><code>edit.CodesKey</code> returns what the codes of a text contain: where its links lead,
+its images with their descriptions, its variables. It is empty for a text
+without such codes.</p>
 <p>The server&#x27;s ID of a promoted entry (<code>tmseed-</code>) is a hash of the two languages
 and the two texts. For a pair with a code key, the ID also covers the keys of
 both texts. An entry promoted before the keys were part of the ID stays under
-the ID of its words, and so does its review history. It stands for the pair
-whose links it holds. A rejection withdraws the approval from both IDs.</p>
+the ID of its words, and so does its review history. It applies to the pair
+whose links it has. A rejection withdraws the approval from both IDs.</p>
 <p>An entry learned from the committed translations (<code>record:</code>) is identified by its
 source text and its point. <code>recordPair.set</code> writes each translation with the
-codes of the source the entry holds. The text of the record that has these
-codes gives the translation where there is one.</p>
+codes of the source in the entry. The text of the record that has these codes
+gives the translation where there is one.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="entity-adaptation">Entity Adaptation<a href="#entity-adaptation" class="hash-link" aria-label="Direkte lenke til Entity Adaptation" title="Direkte lenke til Entity Adaptation" translate="no">​</a></h2>
 <p>When a generalized match is found, the match result contains adaptation
 information. It is used to substitute entity values from the current source into
@@ -260,22 +260,23 @@ translations. Both the in-memory and the SQLite backends implement it:</p>
 <div class="language-go codeBlockContainer_RAxh theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_b1p4"><pre tabindex="0" class="prism-code language-go codeBlock_wHi8 thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_V5XO"><div class="token-line" style="color:#393A34"><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> VersionQuery </span><span class="token keyword" style="color:#00009f">struct</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Unit    </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// required</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Point   </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// narrow to one point; empty = every point the block has sat at</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Project </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// one project&#x27;s answers, and those that name none; empty = every project&#x27;s</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Locale  model</span><span class="token punctuation" style="color:#393A34">.</span><span class="token plain">LocaleID </span><span class="token comment" style="color:#999988;font-style:italic">// the answers in one language; empty = every language&#x27;s</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Limit   </span><span class="token builtin">int</span><span class="token plain">    </span><span class="token comment" style="color:#999988;font-style:italic">// newest first; zero = DefaultVersionLimit (10)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token keyword" style="color:#00009f">type</span><span class="token plain"> Version </span><span class="token keyword" style="color:#00009f">struct</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    Entry              Entry</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    ContextFingerprint </span><span class="token builtin">string</span><span class="token plain"> </span><span class="token comment" style="color:#999988;font-style:italic">// what it was approved under, in the language and project asked for; empty if ungoverned</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">Versions</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">ctx</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> q VersionQuery</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> excludeID </span><span class="token builtin">string</span><span class="token punctuation" style="color:#393A34">)</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">(</span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain">Version</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token builtin">error</span><span class="token punctuation" style="color:#393A34">)</span><br></div></code></pre></div></div>
 <p><code>Locale</code> is applied before <code>Limit</code>. The server writes an entry for each language
 pair, and kapi&#x27;s absorber one for each source and point with every language it
-has there, so the newest entry of a unit can hold no text in the requested
+has there, so the newest entry of a unit can have no text in the requested
 language.</p>
 <p>An entry records the project and the unit whose approval made it. Another
 approval of the same pair shares the entry, whether another project gave it or
 the same one on another unit. With <code>Project</code>, the result contains the languages
 whose last verdict by that project in the review history approves the requested
-unit, dated by that approval. So a chain holds an entry of another unit when the
-history has an approval of this one: SQLite and PostgreSQL select by the unit on
-<code>tm_entries</code> and by the project and the unit on <code>memory_entry_decisions</code>. A
-language that is not in the history counts for the entry&#x27;s own project and unit
-only, as approved before the history was kept. An imported decision does not
-count. The fingerprint and the point are those the unit&#x27;s own origin recorded,
-so a draft with the point where its project holds the text finds it, and what
-was written on the entry about another text is left out.</p>
-<p>Without <code>Project</code> the history is not read, and the chain holds the entries of
-the unit.</p>
+unit, dated by that approval. So a chain contains an entry of another unit when
+the history has an approval of this one: SQLite and PostgreSQL select by the
+unit on <code>tm_entries</code> and by the project and the unit on
+<code>memory_entry_decisions</code>. A language that is not in the history counts for the
+entry&#x27;s own project and unit only, as approved before the history was kept. An
+imported decision does not count. The fingerprint and the point are those the
+unit&#x27;s own origin recorded, so a draft with the point where its project has the
+text finds it, and what was written on the entry about another text is left
+out.</p>
+<p>Without <code>Project</code> the history is not read, and the chain contains the entries
+of the unit.</p>
 <p><code>review.PriorVersionOf</code> passes over an answer that is the block&#x27;s current source
 and translation: once a text is approved, it is the newest answer of its own
 chain, and what a reviewer reads is the one before it.</p>
@@ -291,20 +292,20 @@ and for the <code>previous_versions</code> shelf of the context graph.</p>
 <li class="">The document is read as coverage reads it
 (<a class="" href="/next/nb/contribute/implementation/context/decision-ledger#following-a-text">Following a text</a>). So the text has the
 decision and the write that are its own, whatever its name was.</li>
-<li class=""><code>said</code> lists the translation the file holds, with the source in its record,
-and the ones before it. Each write contains the translation it replaced
+<li class=""><code>said</code> lists the translation in the file, with the source in its record, and
+the ones before it. Each write contains the translation it replaced
 (<code>Before</code>). A rejected translation is left out.</li>
 <li class="">In a format with a key for each text, the writes are those under the text&#x27;s
 own key. In a format that counts its texts, the list ends at a translation that
 the record gives to texts with different sources (<code>ofOneText</code>).</li>
 <li class=""><code>worded</code> takes the words from the memory. It requests the entries with the
-translation the file holds, then for those with the name the text had. The
-entry must have the source and the translation at the revisions of the record.</li>
+translation in the file, then for those with the name the text had. The entry
+must have the source and the translation at the revisions of the record.</li>
 </ol>
 <p>The previous wording is there when a run or Kapi Desktop read the project between
 the translation and the change of the source. A sentence that two files share has
 one entry, under the name it had in the first. The other file finds it only while
-it still holds the translation.</p>
+it still contains the translation.</p>
 <p>A <code>textVersions</code> serves one run or one request. It reads each document, each
 translation&#x27;s writes and each result of the memory once, so a run with many
 changed texts does the work of one pass over the document.</p>
@@ -395,6 +396,6 @@ its indexes retrieve.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="code-map">Code map<a href="#code-map" class="hash-link" aria-label="Direkte lenke til Code map" title="Direkte lenke til Code map" translate="no">​</a></h2>
 <p>This table lists where the parts of <a class="" href="/next/nb/contribute/architecture/context/content-memory">Content memory</a>
 are in the code. The store is the <code>memory/</code> package.</p>
-<table><thead><tr><th>Concept</th><th>Code</th></tr></thead><tbody><tr><td>The entry&#x27;s point, unit and fingerprint</td><td><code>Point</code>, <code>Entry.Unit</code> and each origin&#x27;s <code>ContextFingerprint</code></td></tr><tr><td>How an approved target was made, and its file</td><td>each origin&#x27;s <code>TargetKind</code> and <code>ItemPath</code>; columns <code>target_kind</code> and <code>item_path</code> on <code>tm_entry_origins</code></td></tr><tr><td>The language, project, point and text an origin stands for</td><td>each origin&#x27;s <code>Locale</code>, <code>ProjectID</code>, <code>Point</code> and <code>Unit</code>; columns <code>locale</code>, <code>project_id</code>, <code>point</code> and <code>unit</code> on <code>tm_entry_origins</code></td></tr><tr><td>A pair&#x27;s review history</td><td><code>Entry.Decisions</code>, <code>memory.DecisionHistory</code>; table <code>memory_entry_decisions</code></td></tr><tr><td>The cosmetic key</td><td><code>edit.WordsKey</code> in the edit classifier, <code>core/edit</code></td></tr><tr><td>A block&#x27;s history key</td><td><code>model.Block.ChainKey</code></td></tr><tr><td>A version chain</td><td><code>memory.VersionReader.Versions</code></td></tr><tr><td>The gated prior version</td><td><code>memory/leverage.PriorVersionFor</code></td></tr><tr><td>The versions of a text in a project</td><td><code>host/textversions.go</code></td></tr><tr><td>The producer interface</td><td><code>core/memory.Provider</code>, with <code>Lookup</code> and <code>PriorVersion</code>; <code>memory/leverage.Provider</code> adapts the <code>memory</code> package to it; <code>core/memory.NullProvider</code> returns nothing</td></tr><tr><td>Granting a corpus to a tool</td><td>the config key <code>core/memory.ConfigKey</code> (<code>memory</code>)</td></tr><tr><td>The store interface below the provider</td><td><code>memory.ContentMemory</code>, taking a <code>*model.Block</code>, with <code>LookupSegment</code> and <code>LookupText</code></td></tr><tr><td>The shared backend&#x27;s tables</td><td><code>memory/schema</code></td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/memory-matching-algorithm.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/content-memory"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Content memory</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/redaction"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Redaction and clearance</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-entry" class="table-of-contents__link toc-highlight">The entry</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#the-exact-tiers-and-the-point-rules" class="table-of-contents__link toc-highlight">The exact tiers and the point rules</a></li><li><a href="#automatic-reuse" class="table-of-contents__link toc-highlight">Automatic reuse</a><ul><li><a href="#codes-of-a-stored-translation" class="table-of-contents__link toc-highlight">Codes of a stored translation</a></li><li><a href="#entries-for-texts-with-other-links" class="table-of-contents__link toc-highlight">Entries for texts with other links</a></li></ul></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity Adaptation</a></li><li><a href="#the-lookup-interface" class="table-of-contents__link toc-highlight">The lookup interface</a></li><li><a href="#version-chains" class="table-of-contents__link toc-highlight">Version chains</a><ul><li><a href="#versions-in-a-project" class="table-of-contents__link toc-highlight">Versions in a project</a></li><li><a href="#producer-contract" class="table-of-contents__link toc-highlight">The contract for producers</a></li></ul></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#fuzzy-candidate-retrieval" class="table-of-contents__link toc-highlight">Fuzzy Candidate Retrieval</a><ul><li><a href="#sqlite-fts5-trigram-tokenizer" class="table-of-contents__link toc-highlight">SQLite: FTS5 Trigram Tokenizer</a></li><li><a href="#a-second-sql-dialect" class="table-of-contents__link toc-highlight">A second SQL dialect</a></li><li><a href="#performance" class="table-of-contents__link toc-highlight">Performance</a></li></ul></li><li><a href="#storage-backends" class="table-of-contents__link toc-highlight">Storage Backends</a></li><li><a href="#tmx-element-mapping" class="table-of-contents__link toc-highlight">TMX element mapping</a></li><li><a href="#code-map" class="table-of-contents__link toc-highlight">Code map</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/content-memory">Content memory</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Content Memory Matching Algorithm</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 11:10 UTC · 258c98c0</div></div></div></footer></div>
+<table><thead><tr><th>Concept</th><th>Code</th></tr></thead><tbody><tr><td>The entry&#x27;s point, unit and fingerprint</td><td><code>Point</code>, <code>Entry.Unit</code> and each origin&#x27;s <code>ContextFingerprint</code></td></tr><tr><td>How an approved target was made, and its file</td><td>each origin&#x27;s <code>TargetKind</code> and <code>ItemPath</code>; columns <code>target_kind</code> and <code>item_path</code> on <code>tm_entry_origins</code></td></tr><tr><td>The language, project, point and text an origin applies to</td><td>each origin&#x27;s <code>Locale</code>, <code>ProjectID</code>, <code>Point</code> and <code>Unit</code>; columns <code>locale</code>, <code>project_id</code>, <code>point</code> and <code>unit</code> on <code>tm_entry_origins</code></td></tr><tr><td>A pair&#x27;s review history</td><td><code>Entry.Decisions</code>, <code>memory.DecisionHistory</code>; table <code>memory_entry_decisions</code></td></tr><tr><td>The cosmetic key</td><td><code>edit.WordsKey</code> in the edit classifier, <code>core/edit</code></td></tr><tr><td>A block&#x27;s history key</td><td><code>model.Block.ChainKey</code></td></tr><tr><td>A version chain</td><td><code>memory.VersionReader.Versions</code></td></tr><tr><td>The gated prior version</td><td><code>memory/leverage.PriorVersionFor</code></td></tr><tr><td>The versions of a text in a project</td><td><code>host/textversions.go</code></td></tr><tr><td>The producer interface</td><td><code>core/memory.Provider</code>, with <code>Lookup</code> and <code>PriorVersion</code>; <code>memory/leverage.Provider</code> adapts the <code>memory</code> package to it; <code>core/memory.NullProvider</code> returns nothing</td></tr><tr><td>Granting a corpus to a tool</td><td>the config key <code>core/memory.ConfigKey</code> (<code>memory</code>)</td></tr><tr><td>The store interface below the provider</td><td><code>memory.ContentMemory</code>, taking a <code>*model.Block</code>, with <code>LookupSegment</code> and <code>LookupText</code></td></tr><tr><td>The shared backend&#x27;s tables</td><td><code>memory/schema</code></td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/memory-matching-algorithm.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/nb/contribute/architecture/context/content-memory"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Content memory</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/nb/contribute/architecture/context/redaction"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Redaction and clearance</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-entry" class="table-of-contents__link toc-highlight">The entry</a></li><li><a href="#derived-matching-keys" class="table-of-contents__link toc-highlight">Derived matching keys</a></li><li><a href="#the-exact-tiers-and-the-point-rules" class="table-of-contents__link toc-highlight">The exact tiers and the point rules</a></li><li><a href="#automatic-reuse" class="table-of-contents__link toc-highlight">Automatic reuse</a><ul><li><a href="#codes-of-a-stored-translation" class="table-of-contents__link toc-highlight">Codes of a stored translation</a></li><li><a href="#entries-for-texts-with-other-links" class="table-of-contents__link toc-highlight">Entries for texts with other links</a></li></ul></li><li><a href="#entity-adaptation" class="table-of-contents__link toc-highlight">Entity Adaptation</a></li><li><a href="#the-lookup-interface" class="table-of-contents__link toc-highlight">The lookup interface</a></li><li><a href="#version-chains" class="table-of-contents__link toc-highlight">Version chains</a><ul><li><a href="#versions-in-a-project" class="table-of-contents__link toc-highlight">Versions in a project</a></li><li><a href="#producer-contract" class="table-of-contents__link toc-highlight">The contract for producers</a></li></ul></li><li><a href="#absorbing-the-committed-translations" class="table-of-contents__link toc-highlight">Absorbing the committed translations</a></li><li><a href="#fuzzy-candidate-retrieval" class="table-of-contents__link toc-highlight">Fuzzy Candidate Retrieval</a><ul><li><a href="#sqlite-fts5-trigram-tokenizer" class="table-of-contents__link toc-highlight">SQLite: FTS5 Trigram Tokenizer</a></li><li><a href="#a-second-sql-dialect" class="table-of-contents__link toc-highlight">A second SQL dialect</a></li><li><a href="#performance" class="table-of-contents__link toc-highlight">Performance</a></li></ul></li><li><a href="#storage-backends" class="table-of-contents__link toc-highlight">Storage Backends</a></li><li><a href="#tmx-element-mapping" class="table-of-contents__link toc-highlight">TMX element mapping</a></li><li><a href="#code-map" class="table-of-contents__link toc-highlight">Code map</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/nb/contribute/architecture/context/content-memory">Content memory</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Content Memory Matching Algorithm</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 11:31 UTC · 00e20130</div></div></div></footer></div>
 </body>
 </html>
