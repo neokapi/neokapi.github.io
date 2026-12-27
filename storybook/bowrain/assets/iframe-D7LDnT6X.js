@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-1QGUO_jz.js";e();
