@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/305 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/305 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1347 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">188/1347 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">143/305 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">207/305 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">17/1350 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">192/1350 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -38694,9 +38694,9 @@ initialChapter?: number = 0</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NeedsYou</h2>
       <div class="badges">
-        <label for="c-150-project-screens-needs-you-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-150-project-screens-needs-you-props" class="badge ok as-toggle">5 prop types</label>
         <label for="c-150-project-screens-needs-you-info" class="badge info as-toggle">1 info</label>
-        <label for="c-150-project-screens-needs-you-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-150-project-screens-needs-you-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -38730,7 +38730,7 @@ initialChapter?: number = 0</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">5 prop types</span>
             </div>
             <pre><code>Component: ../packages/project-screens/src/NeedsYou.tsx::NeedsYou</code></pre>
             <pre><code>Props:</code></pre>
@@ -38748,6 +38748,11 @@ error?: unknown
  * Draws a link to Review, narrowed to a kind and a language.
  */
 link: (to: QueueFilter, props: NeedsYouLinkProps) =&gt; ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt;
+
+/**
+ * The first look at the project runs, so the counts can still grow.
+ */
+looking?: boolean = false
 
 paused?: readonly PausedWork[] = []</code></pre>
           </div>
@@ -38830,6 +38835,22 @@ import { NeedsYou } from '@neokapi/project-screens';</code></pre>
         ),
       },
     ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Looking</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The first look at a project runs, and nothing it files is here yet.</div>
+              <pre><code>const Looking = () =&gt; (
+  &lt;NeedsYou
+    link={(_to, props) =&gt; &lt;a href=&quot;#review&quot; {...props} /&gt;}
+    counts={{ kinds: [], languages: [] }}
+    looking
   /&gt;
 );</code></pre>
               
@@ -40566,7 +40587,7 @@ import { OutputView } from '@neokapi/kapi-lab';</code></pre>
       <div class="badges">
         <label for="c-161-pages-overviewpage-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-161-pages-overviewpage-stories" class="badge ok as-toggle">11 stories · 1 incomplete</label>
+        <label for="c-161-pages-overviewpage-stories" class="badge ok as-toggle">13 stories · 5 incomplete</label>
         
         
       </div>
@@ -40660,17 +40681,26 @@ import { EMPTY_FEED } from './fixtures/contextFeed';</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Something Waits</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Suggestions and translations wait; the first steps are not hidden yet.</div>
+              <div class="hint">Suggestions and translations wait. The person has checked the files, the one step done so far.</div>
               <pre><code>const SomethingWaits = () =&gt; (
   &lt;OverviewPage
     tabID=&quot;tab-fernwell&quot;
     projectName=&quot;Fernwell&quot;
     languages
     given={{
-      summary: MAP_PENDING,
+      summary: {
+        ...MAP_PENDING,
+        steps: [
+          { id: &quot;decide&quot;, done: false, count: MAP_PENDING.awaiting },
+          { id: &quot;check&quot;, done: true },
+          { id: &quot;fix&quot;, done: false, count: MAP_PENDING.findings ?? 0 },
+          { id: &quot;connect&quot;, done: false },
+          { id: &quot;share&quot;, done: false },
+        ],
+      },
       waiting: WAITING,
       feed: HOME_FEED,
       convergence: convergenceRead(),
@@ -40680,12 +40710,12 @@ import { EMPTY_FEED } from './fixtures/contextFeed';</code></pre>
     onOpenReview={fn()}
   /&gt;
 );</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `...MAP_PENDING` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Something Waits Dark</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
@@ -40695,7 +40725,16 @@ import { EMPTY_FEED } from './fixtures/contextFeed';</code></pre>
     projectName=&quot;Fernwell&quot;
     languages
     given={{
-      summary: MAP_PENDING,
+      summary: {
+        ...MAP_PENDING,
+        steps: [
+          { id: &quot;decide&quot;, done: false, count: MAP_PENDING.awaiting },
+          { id: &quot;check&quot;, done: true },
+          { id: &quot;fix&quot;, done: false, count: MAP_PENDING.findings ?? 0 },
+          { id: &quot;connect&quot;, done: false },
+          { id: &quot;share&quot;, done: false },
+        ],
+      },
       waiting: WAITING,
       feed: HOME_FEED,
       convergence: convergenceRead(),
@@ -40705,7 +40744,81 @@ import { EMPTY_FEED } from './fixtures/contextFeed';</code></pre>
     onOpenReview={fn()}
   /&gt;
 );</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...MAP_PENDING` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Looking Through The Files</span>
+                <span class="badge info">incomplete example</span>
+              </div>
               
+              <div class="hint">A folder that was just opened: kapi looks through its files, and no step is done.</div>
+              <pre><code>const LookingThroughTheFiles = () =&gt; (
+  &lt;OverviewPage
+    tabID=&quot;tab-fernwell&quot;
+    projectName=&quot;Fernwell&quot;
+    languages={false}
+    given={{
+      summary: {
+        ...MAP_PENDING,
+        looking: true,
+        awaiting: 0,
+        findings: null,
+        steps: [
+          { id: &quot;decide&quot;, done: false },
+          { id: &quot;check&quot;, done: false },
+          { id: &quot;fix&quot;, done: false },
+          { id: &quot;connect&quot;, done: false },
+          { id: &quot;share&quot;, done: false },
+        ],
+      },
+      waiting: NOTHING_WAITING,
+      feed: EMPTY_FEED,
+      convergence: convergenceRead(),
+    }}
+    deeperLookModel={{ connected: true, provider: &quot;demo&quot;, model: &quot;demo-stub&quot; }}
+    onNavigate={fn()}
+    onOpenReview={fn()}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...MAP_PENDING` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Looking Through The Files Dark</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const LookingThroughTheFilesDark = () =&gt; (
+  &lt;OverviewPage
+    tabID=&quot;tab-fernwell&quot;
+    projectName=&quot;Fernwell&quot;
+    languages={false}
+    given={{
+      summary: {
+        ...MAP_PENDING,
+        looking: true,
+        awaiting: 0,
+        findings: null,
+        steps: [
+          { id: &quot;decide&quot;, done: false },
+          { id: &quot;check&quot;, done: false },
+          { id: &quot;fix&quot;, done: false },
+          { id: &quot;connect&quot;, done: false },
+          { id: &quot;share&quot;, done: false },
+        ],
+      },
+      waiting: NOTHING_WAITING,
+      feed: EMPTY_FEED,
+      convergence: convergenceRead(),
+    }}
+    deeperLookModel={{ connected: true, provider: &quot;demo&quot;, model: &quot;demo-stub&quot; }}
+    onNavigate={fn()}
+    onOpenReview={fn()}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...MAP_PENDING` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -50506,7 +50619,7 @@ before applying the edit over it.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ReviewView</h2>
       <div class="badges">
-        <label for="c-214-project-screens-review-props" class="badge ok as-toggle">24 prop types</label>
+        <label for="c-214-project-screens-review-props" class="badge ok as-toggle">25 prop types</label>
         
         <label for="c-214-project-screens-review-stories" class="badge ok as-toggle">12 stories · 4 incomplete</label>
         
@@ -50537,7 +50650,7 @@ document and holds the acts that decide it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">24 prop types</span>
+              <span class="badge ok">25 prop types</span>
             </div>
             <pre><code>Component: ../packages/project-screens/src/ReviewView.tsx::ReviewView</code></pre>
             <pre><code>Props:</code></pre>
@@ -50593,6 +50706,11 @@ keyboard?: boolean = true
 later?: { count: number; onShow: () =&gt; void; }
 
 loadingMore?: boolean = false
+
+/**
+ * The first look at the project runs, so an empty list is not the whole of it.
+ */
+looking?: boolean = false
 
 /**
  * A filter of the host&#39;s own, after the language.

@@ -9,7 +9,7 @@
         "pages-overviewpage--something-waits": {
           "id": "pages-overviewpage--something-waits",
           "name": "Something Waits",
-          "snippet": "const SomethingWaits = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "snippet": "const SomethingWaits = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        steps: [\n          { id: \"decide\", done: false, count: MAP_PENDING.awaiting },\n          { id: \"check\", done: true },\n          { id: \"fix\", done: false, count: MAP_PENDING.findings ?? 0 },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
           "template": [
             "const SomethingWaits = () => (\n  <OverviewPage",
             {
@@ -33,7 +33,7 @@
             {
               "kind": "attr",
               "arg": "given",
-              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "text": "\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        steps: [\n          { id: \"decide\", done: false, count: MAP_PENDING.awaiting },\n          { id: \"check\", done: true },\n          { id: \"fix\", done: false, count: MAP_PENDING.findings ?? 0 },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
               "space": "\n    "
             },
             {
@@ -72,12 +72,13 @@
             },
             "\n  />\n);"
           ],
-          "description": "Suggestions and translations wait; the first steps are not hidden yet."
+          "description": "Suggestions and translations wait. The person has checked the files, the one step done so far.",
+          "warning": "Incomplete snippet: `...MAP_PENDING` could not be resolved statically."
         },
         "pages-overviewpage--something-waits-dark": {
           "id": "pages-overviewpage--something-waits-dark",
           "name": "Something Waits Dark",
-          "snippet": "const SomethingWaitsDark = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "snippet": "const SomethingWaitsDark = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        steps: [\n          { id: \"decide\", done: false, count: MAP_PENDING.awaiting },\n          { id: \"check\", done: true },\n          { id: \"fix\", done: false, count: MAP_PENDING.findings ?? 0 },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
           "template": [
             "const SomethingWaitsDark = () => (\n  <OverviewPage",
             {
@@ -101,7 +102,7 @@
             {
               "kind": "attr",
               "arg": "given",
-              "text": "\n    given={{\n      summary: MAP_PENDING,\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "text": "\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        steps: [\n          { id: \"decide\", done: false, count: MAP_PENDING.awaiting },\n          { id: \"check\", done: true },\n          { id: \"fix\", done: false, count: MAP_PENDING.findings ?? 0 },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: WAITING,\n      feed: HOME_FEED,\n      convergence: convergenceRead(),\n    }}",
               "space": "\n    "
             },
             {
@@ -139,7 +140,145 @@
               "space": "\n    "
             },
             "\n  />\n);"
-          ]
+          ],
+          "warning": "Incomplete snippet: `...MAP_PENDING` could not be resolved statically."
+        },
+        "pages-overviewpage--looking-through-the-files": {
+          "id": "pages-overviewpage--looking-through-the-files",
+          "name": "Looking Through The Files",
+          "snippet": "const LookingThroughTheFiles = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages={false}\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        looking: true,\n        awaiting: 0,\n        findings: null,\n        steps: [\n          { id: \"decide\", done: false },\n          { id: \"check\", done: false },\n          { id: \"fix\", done: false },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: NOTHING_WAITING,\n      feed: EMPTY_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const LookingThroughTheFiles = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        looking: true,\n        awaiting: 0,\n        findings: null,\n        steps: [\n          { id: \"decide\", done: false },\n          { id: \"check\", done: false },\n          { id: \"fix\", done: false },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: NOTHING_WAITING,\n      feed: EMPTY_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A folder that was just opened: kapi looks through its files, and no step is done.",
+          "warning": "Incomplete snippet: `...MAP_PENDING` could not be resolved statically."
+        },
+        "pages-overviewpage--looking-through-the-files-dark": {
+          "id": "pages-overviewpage--looking-through-the-files-dark",
+          "name": "Looking Through The Files Dark",
+          "snippet": "const LookingThroughTheFilesDark = () => (\n  <OverviewPage\n    tabID=\"tab-fernwell\"\n    projectName=\"Fernwell\"\n    languages={false}\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        looking: true,\n        awaiting: 0,\n        findings: null,\n        steps: [\n          { id: \"decide\", done: false },\n          { id: \"check\", done: false },\n          { id: \"fix\", done: false },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: NOTHING_WAITING,\n      feed: EMPTY_FEED,\n      convergence: convergenceRead(),\n    }}\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}\n    onNavigate={fn()}\n    onOpenReview={fn()}\n  />\n);",
+          "template": [
+            "const LookingThroughTheFilesDark = () => (\n  <OverviewPage",
+            {
+              "kind": "attr",
+              "arg": "tabID",
+              "text": "\n    tabID=\"tab-fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "projectName",
+              "text": "\n    projectName=\"Fernwell\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n    languages={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "given",
+              "text": "\n    given={{\n      summary: {\n        ...MAP_PENDING,\n        looking: true,\n        awaiting: 0,\n        findings: null,\n        steps: [\n          { id: \"decide\", done: false },\n          { id: \"check\", done: false },\n          { id: \"fix\", done: false },\n          { id: \"connect\", done: false },\n          { id: \"share\", done: false },\n        ],\n      },\n      waiting: NOTHING_WAITING,\n      feed: EMPTY_FEED,\n      convergence: convergenceRead(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deeperLookModel",
+              "text": "\n    deeperLookModel={{ connected: true, provider: \"demo\", model: \"demo-stub\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNavigate",
+              "text": "\n    onNavigate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenReview",
+              "text": "\n    onOpenReview={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabID",
+                "projectName",
+                "languages",
+                "given",
+                "deeperLookModel",
+                "onNavigate",
+                "onOpenReview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...MAP_PENDING` could not be resolved statically."
         },
         "pages-overviewpage--nothing-waits": {
           "id": "pages-overviewpage--nothing-waits",
