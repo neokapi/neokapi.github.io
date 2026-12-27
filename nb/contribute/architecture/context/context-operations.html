@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Context operations | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/nb/contribute/architecture/context/context-operations"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Context operations | neokapi"><meta data-rh="true" name="description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance in force when it was made. Checks report suggestions and never fail on one. When a person keeps a suggestion, kapi writes the rule into the store that checks read."><meta data-rh="true" property="og:description" content="Architecture decision: every change to a project&#x27;s context is an appended operation with an actor, a subject, evidence and the governance in force when it was made. Checks report suggestions and never fail on one. When a person keeps a suggestion, kapi writes the rule into the store that checks read."><meta data-rh="true" name="keywords" content="context operations,suggestion,note,review,keep,drop,withdraw,contested,reset,widen,narrow,attest,evidence,policy,actor,operation log,lifetime window,as-of fold,context atlas,architecture decision,neokapi"><link data-rh="true" rel="icon" href="/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/nb/contribute/architecture/context/context-operations"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/architecture/context/context-operations" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/architecture/context/context-operations" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/architecture/context/context-operations" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Context operations","item":"https://neokapi.github.io/nb/contribute/architecture/context/context-operations"}]}</script><link rel="stylesheet" href="/nb/assets/css/styles.7b74e846.css">
-<script src="/nb/assets/js/runtime~main.23cac85c.js" defer="defer"></script>
-<script src="/nb/assets/js/main.2b87b2e0.js" defer="defer"></script>
+<script src="/nb/assets/js/runtime~main.002cea8a.js" defer="defer"></script>
+<script src="/nb/assets/js/main.995a841e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -100,10 +100,10 @@ correction away from it, a withdrawal, and content changing to a rejected form
 <p>Evidence refers to a file by its path in the project. The log is shared, and an
 absolute path means something on one machine alone. kapi accepts either form of
 a path, records the path in the project, and rejects a file outside it.</p>
-<p>Evidence that quotes a file also contains the block that holds the quote, so a
+<p>Evidence that quotes a file also contains the block with the quote, so a
 surface can show the sentence in its document. The block is recorded when the
 operation is, as <code>Evidence.Unit</code>, and a push shares it with the rest of the log.
-When several blocks of the file hold the quote, no block is recorded, because
+When several blocks of the file contain the quote, no block is recorded, because
 kapi cannot detect which one was meant. A surface then shows that the place is
 unknown.</p>
 <p>A suggestion with a person signal and no evidence against it is established.
@@ -166,17 +166,17 @@ Accepting it writes the profile. An edit with no field left to change is no
 question: the profile has the values already, or a later write replaced it.</li>
 <li class="">A record of where context came from, such as an <code>import</code>, is no question. A
 pull by a release before 1.5 recorded the arrival of terms as a plain note.
-The fold reads such a note as the <code>import</code> record it stands for.</li>
+The fold reads such a note as the <code>import</code> record it represents.</li>
 </ul>
 <p>Accepting a change to a voice profile takes the revision that was shown. The
-question carries a <code>revision</code> over the profile as it is now, the profile as the
+question includes a <code>revision</code> over the profile as it is now, the profile as the
 change leaves it, and the records the decision settles. A decision that accepts
 the change states that revision, and one that states another is rejected with
 &quot;the question changed, read it again&quot;. A decision that sets the change aside
 takes no revision.</p>
 <p>A voice profile on a server belongs to every project of the workspace. A
 decision about an edit of it is therefore recorded in the log of each project,
-in one transaction with the write of the profile. The logs of two projects hold
+in one transaction with the write of the profile. The logs of two projects contain
 the same suggestion when its operation has the same id and the same content.
 A question shows a voice&#x27;s present values to members who may read the voice.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="keeping-writes-through-the-existing-appliers">Writing kept rules through the existing appliers<a href="#keeping-writes-through-the-existing-appliers" class="hash-link" aria-label="Direkte lenke til Writing kept rules through the existing appliers" title="Direkte lenke til Writing kept rules through the existing appliers" translate="no">​</a></h3>
@@ -196,15 +196,15 @@ changed it.</li>
 applies.</li>
 <li class="">An agent&#x27;s or a tool&#x27;s term is recorded as an <code>edit</code> that admission keeps
 as a suggestion. The store is not changed until a person keeps it.</li>
-<li class="">The subject also carries the term&#x27;s status and language when they are not the
+<li class="">The subject also includes the term&#x27;s status and language when they are not the
 usual ones, and keeping the suggestion writes both. Every place where you can
 keep a suggestion shows them, in one sentence that all of them share
 (<code>rulesview.Sentence</code>). A person therefore keeps exactly what they read.</li>
 <li class=""><code>replaces</code> and <code>do_not_translate</code> change a whole concept, and the card of a
 suggestion does not show that concept. An agent&#x27;s or a tool&#x27;s entry with
 either one is rejected, and a person applies it.</li>
-<li class="">An entry that cannot be carried out is rejected, and nothing is recorded. An
-example is a <code>replaces</code> with a term that the project does not hold, or one
+<li class="">An entry that cannot be applied is rejected, and nothing is recorded. An
+example is a <code>replaces</code> with a term that the project does not have, or one
 that would change whether the other terms of that concept fail a check.</li>
 <li class="">A check reads a term rule in another language than the project is written in
 from the terms store only, where each term has its language beside it. Such a
@@ -244,27 +244,27 @@ answered as its author. Every checkout receives it with an ordinary pull.</li>
 <p>Both sides derive the rows from the rule and the terms that are already there,
 with one shared function. A rule that was kept in two places is therefore one
 term. A push that brings a kept rule together with its store write adds nothing
-to it, in whatever order the log holds the two, and the words keep the status
+to it, in whatever order the two are in the log, and the words keep the status
 that their author gave them. If the push and its rule differ on a word, the
 approval writes the version of the rule, and the reviewer sees that version.</p>
-<p>Each project&#x27;s log holds its own share of a term that several projects have.
+<p>Each project&#x27;s log contains its own share of a term that several projects have.
 An answer writes the term in each of these logs, so it needs the right to change
 the term and to review rules in every one of those projects. If the member lacks
-it in one of them, the whole answer stands as a suggestion.</p>
-<p>A rule can have a lifetime that the terms store cannot hold. Such a rule is
+it in one of them, the whole answer is recorded as a suggestion.</p>
+<p>A rule can have a lifetime that the terms store cannot record. Such a rule is
 rejected when it is recorded, kept or approved, and the error message gives the
 reason.</p>
-<p>A server carries out the answers of a log that holds no store write for them, once
+<p>A server applies the answers of a log that contains no store write for them, once
 per project and with the rights that the members who answered have today. It
 leaves a rule alone if somebody has written its words since the answer. If an
-answer cannot be carried out, the rule becomes a suggestion again, and a verdict
+answer cannot be applied, the rule becomes a suggestion again, and a verdict
 records who gave the answer and why it lapsed (<code>workspace.GateLapse</code>):</p>
 <ul>
 <li class="">the member may no longer decide about the term, or has left;</li>
 <li class="">the answer came with an API token that lacks the permission to decide about
 it, or that is gone;</li>
 <li class="">the preferred word in the terms is the word that the rule avoids;</li>
-<li class="">the terms store cannot hold the rule&#x27;s dates.</li>
+<li class="">the terms store cannot record the rule&#x27;s dates.</li>
 </ul>
 <p>After that, a rule is in force or it waits for a person.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="reading-a-checkouts-context-files-is-an-operation-too">Importing a checkout&#x27;s context files<a href="#reading-a-checkouts-context-files-is-an-operation-too" class="hash-link" aria-label="Direkte lenke til Importing a checkout&#x27;s context files" title="Direkte lenke til Importing a checkout&#x27;s context files" translate="no">​</a></h3>
@@ -444,7 +444,7 @@ write that its author may not make is also a suggestion. A pinned collection
 governs nothing and belongs to the members who pin it.</p>
 <p>A checkout runs the same <code>Admit</code> on its own log (<code>host.AdmittedLog</code>). Each
 append by the context ledger or the projector is evaluated with an actor
-chosen in this order: the actor in the context operation, otherwise the actor
+selected in this order: the actor in the context operation, otherwise the actor
 set on the call (<code>contextop.WithActor</code>), otherwise the command&#x27;s actor. A
 checkout has no member roles. The principal therefore has every permission
 there (<code>contextop.LocalAuthority</code>), and the result depends only on
@@ -458,7 +458,7 @@ machine (<code>projector.LocalKinds</code>).</li>
 no name. A command identifies its person by their version-control identity,
 or by their account on the machine.</li>
 </ul>
-<p>Some store writes carry out a decision that the log already evaluated, such
+<p>Some store writes apply a decision that the log already evaluated, such
 as writing a kept rule or removing one that no longer applies. These follow
 from that decision and are recorded without a second evaluation. Such a write
 is conditional on the project&#x27;s log being unchanged since admission read it.
@@ -478,7 +478,7 @@ through <code>contextop.Judge</code> with the checkout&#x27;s own principal
 <li class="">These stay suggestions: an agent&#x27;s or a tool&#x27;s governed write (as it was
 where it was recorded), a governed write with no actor, a write that
 admission would reject, and a write of a kind the registry does not list.</li>
-<li class="">A store write that carries out a decision is also evaluated by its actor.
+<li class="">A store write that applies a decision is also evaluated by its actor.
 Its writer declared its cause and its id, so only a person&#x27;s write of this
 kind takes effect. A rule that an agent&#x27;s session settled is established in
 the pulling checkout&#x27;s log, but it reaches no store until a person keeps it.</li>
@@ -505,7 +505,7 @@ Its <code>Base</code> is the governance write that was the head when its author 
 or empty for the first write. The head is the last governance write that no
 verdict demotes, in the order in which the server accepted the log&#x27;s
 operations. Admission and the server&#x27;s projection both use that order. Neither
-uses the writes&#x27; ids, which the writers choose. A governance write&#x27;s id must
+uses the writes&#x27; ids, which the writers set. A governance write&#x27;s id must
 sort after its base. Its id may contain an instant at most a bounded interval
 past the server&#x27;s clock
 (<a class="" href="/nb/contribute/implementation/context/context-operations#governance-write-ids">the bound</a>),
@@ -515,7 +515,7 @@ permission (<code>contextop.NeedProject</code>).</p>
 <p>Admission rejects a governance write whose <code>Base</code> is not the head
 (<code>contextop.RefusedStale</code>). Of two edits made over the same head, only the
 first is applied. The second is rejected at append, and a person reconciles
-the two. A pushed write that holds what the head holds is accepted, so two
+the two. A pushed write with the same content as the head is accepted, so two
 checkouts of one commit can push at the same time. One whose id sorts before
 the head is left out of the log, because the head already has the same content.</p>
 <p>A write that its author may not make is
@@ -541,9 +541,9 @@ yet: the push includes a governance write over the head;</li>
 <li class="">only the head changed, or the checkout never matched a head that it has:
 <code>kapi.yaml</code> is behind, and nothing is sent. Once the server has any
 governance, it is the project&#x27;s governance source;</li>
-<li class="">both changed, and <code>kapi.yaml</code> holds every field the head changed since the
+<li class="">both changed, and <code>kapi.yaml</code> contains every field the head changed since the
 agreement: the push includes a governance write over the head, which loses
-nothing of it. A list holds the head&#x27;s change when it has the entries the
+nothing of it. A list contains the head&#x27;s change when it has the entries the
 head added and none that the head removed, whatever else it lists;</li>
 <li class="">both changed otherwise: the push fails before anything is sent. The error
 message lists the fields that differ between <code>kapi.yaml</code> and the head, and the
@@ -562,13 +562,13 @@ pull records nothing, because the sync state does not distinguish an edit made
 in the checkout from a head that the checkout has not taken.</p>
 <p>The history of the repository distinguishes them. A governance write contains
 the git commit its <code>kapi.yaml</code> was read from (<code>projector.Governance.Commit</code>),
-when <code>kapi.yaml</code> at that commit holds the governance the write holds. The write
+when <code>kapi.yaml</code> at that commit contains the same governance as the write. The write
 has no commit when <code>kapi.yaml</code> has uncommitted changes, when the checkout is
 outside git and when it is made on the server. The commit is not part of the
 digest. At a push, a head with a commit counts as matched when the commit
-is an ancestor of the checkout&#x27;s <code>HEAD</code> and <code>kapi.yaml</code> there holds the head&#x27;s
+is an ancestor of the checkout&#x27;s <code>HEAD</code> and <code>kapi.yaml</code> there contains the head&#x27;s
 governance: the project manifest changed since in the repository, so the push
-writes over the head. This is how a fresh clone in CI, which holds no sync
+writes over the head. This is how a fresh clone in CI, which has no sync
 state, sends a change to <code>kapi.yaml</code>. A head without a commit, or with a commit
 outside the history, such as one a shallow clone lacks, leaves <code>kapi.yaml</code>
 behind.</p>
@@ -585,11 +585,11 @@ the MCP <code>update_project</code> tool changes the target languages. Each surf
 takes the same path. The server records the change as a governance write over
 the head, as that person. A target-language change alters the list in the
 document and in the settings. A converge-policy change alters the settings
-only, because the policy sits in the project manifest&#x27;s server block, outside the
+only, because the policy is in the project manifest&#x27;s server block, outside the
 governance document. The server files each changed field as a pending change
 to <code>kapi.yaml</code> (<code>defaults.target_languages</code>, <code>server.converge</code>) and runs by the new
 value at once. The next pull writes the fields into <code>kapi.yaml</code>, which then
-holds the head&#x27;s governance. Target languages wait with the list they were
+contains the head&#x27;s governance. Target languages wait with the list they were
 changed from, so a pull brings what was added and removed into a list the
 checkout changed too, and keeps the checkout&#x27;s own languages. A change that a
 later push followed with other values waits no longer. Language codes are
@@ -680,20 +680,20 @@ person is the workspace&#x27;s only member.</p>
 Every governed operation, including the settling, takes effect only through
 its judgement. No push may write under the server&#x27;s writer name. A store
 rejects a context object with no actor.</p>
-<p>A writer id belongs to one workspace, one project and one remote, and the
-account that pushes its first segment holds it. The workspace mints it from 80
+<p>A writer id belongs to one workspace, one project, one remote and the
+account that pushes its first segment. The workspace mints it from 80
 random bits the first time it pushes the project to that remote, so the server
 first receives it with that push, and an id read from one remote project&#x27;s log
 refers to nothing the workspace writes anywhere else. The store records the
-holder on the transaction that stores the segment, so of two first pushes under
+account on the transaction that stores the segment, so of two first pushes under
 one writer id only one is stored. The server rejects a push under a writer id
-that another account holds (<code>context_writer_account</code>). A writer id a claim token
-holds passes to the member who redeemed the claim, and to no one else. To push
-again from that checkout, use a new, empty data directory (<code>KAPI_DATA_DIR</code>),
-which mints a new writer id; operations recorded only in the old directory stay
-there. The error message lists these steps. A checkout never reads the origin of
-an operation from a segment&#x27;s name: an operation is its own when a push of a
-segment holding it was confirmed in this workspace
+that belongs to another account (<code>context_writer_account</code>). A writer id that
+belongs to a claim token passes to the member who redeemed the claim, and to no
+one else. To push again from that checkout, use a new, empty data directory
+(<code>KAPI_DATA_DIR</code>), which mints a new writer id; operations recorded only in the
+old directory stay there. The error message lists these steps. A checkout never
+reads the origin of an operation from a segment&#x27;s name: an operation is its own
+when a push of a segment containing it was confirmed in this workspace
 (<code>workspace_sync_segments.pushed</code>), and pulled otherwise.</p>
 <p>A claim token acts as the claim principal (<code>principal.ClaimOf</code>). It is not a
 member. It writes only to the project it claims. It has only the permissions
@@ -724,7 +724,7 @@ it. The proposer in the concept itself is never taken as a member.</li>
 again, also with the same words.</li>
 <li class="">A write that cannot be read may have changed any concept. A concept whose
 words no later write changed then has no author. Admission rejects a terms
-write whose content the project does not hold. A log that cannot be read at
+write whose content the project does not have. A log that cannot be read at
 all is an error, and no card is shown.</li>
 <li class="">Each project&#x27;s card reads that project&#x27;s log. A concept that a member
 widens into another project is credited there to that member.</li>
@@ -748,20 +748,20 @@ a delete, either end of a relation it puts, and the ends of a relation it
 deletes. A widened concept lands in every bound project. A voice profile or a
 widening lands in the workspace and in every bound project. Admission reads
 the landing from the workspace&#x27;s logs, counting every operation in them. A
-removal or a narrowing that stands as a suggestion takes a concept out of no
+removal or a narrowing that is only a suggestion takes a concept out of no
 project, so a concept in force is found wherever it applies. Admission
 therefore never finds fewer projects than the write reaches. The server
 records a terms write in the log of each bound project it reaches. It
-records a removal in the logs that contain what it removes. The workspace&#x27;s
-lock is held while admission reads and writes.</p>
-<p>A terms write that stands as a suggestion in several logs has one id and is one
-suggestion. A keep or a drop lands in every project whose log holds it open, so
+records a removal in the logs that contain what it removes. The workspace is
+locked while admission reads and writes.</p>
+<p>A terms write that is a suggestion in several logs has one id and is one
+suggestion. A keep or a drop lands in every project whose log has it open, so
 it needs the permission in each. It settles the suggestion in the log that
 records it: the server records its members&#x27; answers in each of those logs, as one
 append. Only an operation of the suggestion&#x27;s own kind settles it. A keep or a
 drop that refers to a store write of another kind is rejected.</p>
 <p>What a push changes in a concept or a voice profile reaches the logs of the other
-projects that hold it, and a change to a field that somebody else changed
+projects that have it, and a change to a field that somebody else changed
 meanwhile is rejected (<a class="" href="/nb/contribute/architecture/context/terms#changed-in-two-places">Terms</a>).</p>
 <p>A member&#x27;s permission can be limited to a region: some of the project&#x27;s
 <a class="" href="/nb/contribute/architecture/context/coordinates-and-governance">coordinates</a>. A terms write then needs the
@@ -771,19 +771,19 @@ region at every point it changes, in every project where it lands:</p>
 <li class="">the coordinates of a concept it deletes, widens or narrows;</li>
 <li class="">both ends of a relation it puts or deletes, and the ends the relation had;</li>
 <li class="">for a keep or a drop, the points of the suggestion it settles, as the terms
-stand when the answer is recorded.</li>
+are when the answer is recorded.</li>
 </ul>
 <p>A concept without coordinates applies to the whole project, and so does a point
 that cannot be found. Only a permission without a limit reaches those. A write
-that reaches a point outside the region stands as a suggestion, whole. What is
+that reaches a point outside the region is recorded as a suggestion, whole. What is
 in force stays in force when a permission is limited later.</p>
-<p>If no project holds a concept or relation, a write must create it or
+<p>If no project has a concept or relation, a write must create it or
 repeat a removal that already took effect. For a repeated removal, the
 pusher must be able to read the project receiving the push. Its log must
 show an admitted removal of that same concept or relation still in force.
 The push records the operation under the usual review policy and changes
 nothing else. A suggestion cannot establish removal. Losing an endpoint
-can hide a relation without removing it. Once a project holds the item
+can hide a relation without removing it. Once a project has the item
 again, admission checks the live holders as usual.</p>
 <h3 class="anchor anchorTargetStickyNavbar_vfwQ" id="a-reset-goes-back-to-an-earlier-point">Reset<a href="#a-reset-goes-back-to-an-earlier-point" class="hash-link" aria-label="Direkte lenke til Reset" title="Direkte lenke til Reset" translate="no">​</a></h3>
 <p><code>host.App.ResetContext</code> (<code>kapi context reset --before &lt;point&gt;</code>) rewinds a
@@ -908,7 +908,7 @@ context any other way evaluates what it pulls itself (see above).</p>
 accepted first. A governed operation with no member behind it takes effect
 only through the marker that admission recorded for it. Versions of a concept
 in two projects are ordered by when the server accepted them, never by the ids
-a client chose. Pushing requires a permission that writes to the project. A
+a client set. Pushing requires a permission that writes to the project. A
 member who can only view the project cannot push. Admission evaluates a write
 by the principal that made it. An operation pushed by a narrowed token is
 therefore demoted by the token&#x27;s scopes, in the same way as the request was
@@ -926,10 +926,10 @@ membership, or from the workspace role with the workspace&#x27;s override;</li>
 <p>A tool never has review permission. A token whose scopes do not parse is
 rejected and is never resolved to its role. A write that lands in a project
 other than the one the principal was resolved on is evaluated by what the
-member holds there. A write that lands in several projects is evaluated by the
+member may do there. A write that lands in several projects is evaluated by the
 intersection over them, of the permissions and of the regions they reach. The
 server resolves the principal once per request. The push worker reads the
-principal that the commit recorded in its manifest, with what it holds in each
+principal that the commit recorded in its manifest, with what it may do in each
 project of the workspace. The review gate uses the same resolver to
 resolve the principal recorded in a stored write&#x27;s stamp. The operation kinds,
 their effects and <code>PersonDecides</code> stay in <code>core/contextop</code>.</p>
@@ -973,6 +973,6 @@ the digest that reads these operations.</li>
 <ul>
 <li class=""><a class="" href="/nb/contribute/implementation/context/context-operations">Context operations</a>: the record, settling, scope rules, ids, admission at a server and the command surfaces.</li>
 <li class=""><a class="" href="/nb/contribute/implementation/context/context-atlas">Context atlas</a>: the atlas document, field by field.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/implementation/context/redaction"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Redaction</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/implementation/context/context-operations"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Context operations</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">Operations</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Suggestions and kept rules in checks</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Settling suggestions by evidence</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Contested rules</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Review</a></li><li><a href="#what-a-person-is-asked" class="table-of-contents__link toc-highlight">What a person is asked</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Writing kept rules through the existing appliers</a></li><li><a href="#an-answer-takes-effect-where-it-is-given" class="table-of-contents__link toc-highlight">Answers given on a server</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Importing a checkout&#39;s context files</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Scope and widening</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Coverage on typed axes</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">Lifetime windows</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">Reading the log as of an instant</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">The context atlas</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">One policy function</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">Kind registry</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Admission</a></li><li><a href="#governance-writes" class="table-of-contents__link toc-highlight">Governance writes</a></li><li><a href="#system-writes" class="table-of-contents__link toc-highlight">System writes</a></li><li><a href="#who-wrote-an-item" class="table-of-contents__link toc-highlight">Who wrote an item</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Effect reach</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">Reset</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Operation ids</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Surfaces</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/nb/contribute/implementation/context/context-operations">Context operations</a></li><li><a href="/nb/contribute/implementation/context/context-atlas">Context atlas</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 09:20 UTC · db79565d</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/architecture/context/context-operations.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/implementation/context/redaction"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Redaction</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/implementation/context/context-operations"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Context operations</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#summary" class="table-of-contents__link toc-highlight">Summary</a></li><li><a href="#context" class="table-of-contents__link toc-highlight">Context</a></li><li><a href="#decision" class="table-of-contents__link toc-highlight">Decision</a><ul><li><a href="#an-operation-is-the-unit" class="table-of-contents__link toc-highlight">Operations</a></li><li><a href="#suggestions-report-kept-rules-fail-checks" class="table-of-contents__link toc-highlight">Suggestions and kept rules in checks</a></li><li><a href="#suggestions-settle-by-evidence" class="table-of-contents__link toc-highlight">Settling suggestions by evidence</a></li><li><a href="#disagreements-are-contested-until-a-person-chooses" class="table-of-contents__link toc-highlight">Contested rules</a></li><li><a href="#review-is-where-a-person-decides" class="table-of-contents__link toc-highlight">Review</a></li><li><a href="#what-a-person-is-asked" class="table-of-contents__link toc-highlight">What a person is asked</a></li><li><a href="#keeping-writes-through-the-existing-appliers" class="table-of-contents__link toc-highlight">Writing kept rules through the existing appliers</a></li><li><a href="#an-answer-takes-effect-where-it-is-given" class="table-of-contents__link toc-highlight">Answers given on a server</a></li><li><a href="#reading-a-checkouts-context-files-is-an-operation-too" class="table-of-contents__link toc-highlight">Importing a checkout&#39;s context files</a></li><li><a href="#scope-is-set-by-evidence-and-widened-deliberately" class="table-of-contents__link toc-highlight">Scope and widening</a></li><li><a href="#coverage-reads-the-projects-typed-axes" class="table-of-contents__link toc-highlight">Coverage on typed axes</a></li><li><a href="#a-rule-holds-for-a-window-of-time" class="table-of-contents__link toc-highlight">Lifetime windows</a></li><li><a href="#the-log-can-be-read-as-of-an-instant" class="table-of-contents__link toc-highlight">Reading the log as of an instant</a></li><li><a href="#the-atlas-reads-the-whole-context-at-once" class="table-of-contents__link toc-highlight">The context atlas</a></li><li><a href="#one-policy-function" class="table-of-contents__link toc-highlight">One policy function</a></li><li><a href="#one-registry-of-kinds" class="table-of-contents__link toc-highlight">Kind registry</a></li><li><a href="#admission" class="table-of-contents__link toc-highlight">Admission</a></li><li><a href="#governance-writes" class="table-of-contents__link toc-highlight">Governance writes</a></li><li><a href="#system-writes" class="table-of-contents__link toc-highlight">System writes</a></li><li><a href="#who-wrote-an-item" class="table-of-contents__link toc-highlight">Who wrote an item</a></li><li><a href="#effect-reach" class="table-of-contents__link toc-highlight">Effect reach</a></li><li><a href="#a-reset-goes-back-to-an-earlier-point" class="table-of-contents__link toc-highlight">Reset</a></li><li><a href="#operation-ids" class="table-of-contents__link toc-highlight">Operation ids</a></li></ul></li><li><a href="#consequences" class="table-of-contents__link toc-highlight">Consequences</a></li><li><a href="#surfaces" class="table-of-contents__link toc-highlight">Surfaces</a></li><li><a href="#see-also" class="table-of-contents__link toc-highlight">See also</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Implementation notes</p><ul><li><a href="/nb/contribute/implementation/context/context-operations">Context operations</a></li><li><a href="/nb/contribute/implementation/context/context-atlas">Context atlas</a></li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 11:36 UTC · d2632bc5</div></div></div></footer></div>
 </body>
 </html>

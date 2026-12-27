@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">The server protocol wire | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/nb/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/nb/contribute/implementation/server/server-wire"><meta data-rh="true" property="og:locale" content="nb"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="nb"><meta data-rh="true" name="docsearch:language" content="nb"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="The server protocol wire | neokapi"><meta data-rh="true" name="description" content="Implementation note on the HTTP wire between kapi&#x27;s server client (host/venue/client, host/venue/auth) and a server: route prefixes and authorization, sign-in, projects and workspaces, the push and pull routes and their bodies, streams, runs of the update loop, context objects, the read views, error bodies, and the fallbacks kapi uses with an older server."><meta data-rh="true" property="og:description" content="Implementation note on the HTTP wire between kapi&#x27;s server client (host/venue/client, host/venue/auth) and a server: route prefixes and authorization, sign-in, projects and workspaces, the push and pull routes and their bodies, streams, runs of the update loop, context objects, the read views, error bodies, and the fallbacks kapi uses with an older server."><meta data-rh="true" name="keywords" content="server protocol,wire,REST,host/venue/client,push init,push commit,upload grant,tree,ref,pull,streams,tags,update loop,runs,SSE,context objects,error envelope,implementation note"><link data-rh="true" rel="icon" href="/nb/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/nb/contribute/implementation/server/server-wire"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/nb/contribute/implementation/server/server-wire" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qps/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/qpa/contribute/implementation/server/server-wire" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/contribute/implementation/server/server-wire" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Server protocol","item":"https://neokapi.github.io/nb/contribute/architecture/server/server-protocol"},{"@type":"ListItem","position":2,"name":"The server protocol wire","item":"https://neokapi.github.io/nb/contribute/implementation/server/server-wire"}]}</script><link rel="stylesheet" href="/nb/assets/css/styles.7b74e846.css">
-<script src="/nb/assets/js/runtime~main.23cac85c.js" defer="defer"></script>
-<script src="/nb/assets/js/main.2b87b2e0.js" defer="defer"></script>
+<script src="/nb/assets/js/runtime~main.002cea8a.js" defer="defer"></script>
+<script src="/nb/assets/js/main.995a841e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -50,7 +50,7 @@ can pull the log on the next sync.</p>
 can each be repeated:</p>
 <ol>
 <li class="">Read the token, and the person&#x27;s own workspace.</li>
-<li class="">Move the project there. The edit holds the project&#x27;s row, so of two people
+<li class="">Move the project there. The edit locks the project&#x27;s row, so of two people
 with one token the first gets the project.</li>
 <li class="">Record who redeemed the claim. That person continues the writer ids the
 checkout pushed under.</li>
@@ -78,7 +78,7 @@ covers the content, the order, the verdicts and the missing translations
 them. The response repeats the languages it covers. <code>refused_languages</code> lists
 those the caller may not translate into. <code>lacks</code> maps a language to positions in
 <code>keys</code>, written as pairs: the first and the last position of each unbroken
-stretch. For example, <code>{&quot;nb&quot;: [0, 3, 7, 7]}</code> stands for the blocks 0 to 3 and 7.
+stretch. For example, <code>{&quot;nb&quot;: [0, 3, 7, 7]}</code> means the blocks 0 to 3 and 7.
 After 20,000 stretches, the server returns one stretch per item and language,
 from the first such block to the last. That stretch can cover a block
 that has a translation, and the server compares again when it applies the push.
@@ -125,7 +125,7 @@ determine at commit time.</p>
 <code>units</code>, <code>units_truncated</code>, <code>proposed</code>), and <code>terms</code>, <code>translations</code> and <code>ledger</code>
 (the outcomes of the push&#x27;s parts) once applied. <code>translations</code>
 (<code>venue.PushTranslations</code>) is <code>{taken, refused}</code>, two counts by language. In <code>terms</code>
-(<code>venue.PushTermsOutcome</code>), <code>keeps_ids</code> means that the server holds the direct
+(<code>venue.PushTermsOutcome</code>), <code>keeps_ids</code> means that the server stores the direct
 edits under the ids in the push, except those listed in <code>suggested</code>. The push id
 <code>unchanged</code> identifies a
 push that ended at negotiation. It has no status to query.</p>
@@ -137,18 +137,18 @@ waits for is <code>open_push</code> in the sync cache. The MCP tool <code>projec
 seconds after it was called, because several agents end a call after 60.</p>
 <p>Three more fields report the <a class="" href="/nb/contribute/architecture/server/push-and-pull#retired-items">retired items</a>.
 <code>retired</code> and <code>returned</code> list item paths in path order. <code>outside_recipe</code> is
-<code>{count, items}</code> for a <code>whole_recipe</code> push, where <code>items</code> holds the first 20
-paths.</p>
-<p>The scope carries the checkout&#x27;s declaration of what it read. <code>kapi push</code> sends
-a pattern that matched no file, and each missing file git still tracks, as an
-exclusion (<code>!&lt;path&gt;</code>). The server applies the same rule to the patterns of a
-client that does not (<code>venue.Scope.Enumerated</code>).</p>
+<code>{count, items}</code> for a <code>whole_recipe</code> push, where <code>items</code> contains the first
+20 paths.</p>
+<p>The scope contains the checkout&#x27;s declaration of what it read. <code>kapi push</code>
+sends a pattern that matched no file, and each missing file git still tracks,
+as an exclusion (<code>!&lt;path&gt;</code>). The server applies the same rule to the patterns
+of a client that does not (<code>venue.Scope.Enumerated</code>).</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="bases-and-merges">Bases and conflicts<a href="#bases-and-merges" class="hash-link" aria-label="Direkte lenke til Bases and conflicts" title="Direkte lenke til Bases and conflicts" translate="no">​</a></h2>
 <p>This section implements
 <a class="" href="/nb/contribute/architecture/server/push-and-pull#concurrent-edits">concurrent edits</a>.</p>
-<p><strong>The bases.</strong> <code>pushed_blocks</code> holds one row per block of a stream, keyed by
-<code>project_id</code>, <code>stream</code> and <code>block_id</code>. A row holds hashes, not text:</p>
-<table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>source_revision</code></td><td>the source runs with their codes (<code>venue.SourceRevision</code>), under the project&#x27;s source language</td></tr><tr><td><code>content_hash</code>, <code>context_hash</code>, <code>translatable</code></td><td>the rest of what the block&#x27;s record hash covers, so the server can compute the record a file that holds the base would send. The hash of the place in a table, of the look and of what is not shown is the <code>@layout</code> property of the stored block.</td></tr><tr><td><code>gone</code></td><td>the file no longer holds the block, and the server keeps it because of a change made there</td></tr></tbody></table>
+<p><strong>The bases.</strong> <code>pushed_blocks</code> has one row per block of a stream, keyed by
+<code>project_id</code>, <code>stream</code> and <code>block_id</code>. A row contains hashes and no text:</p>
+<table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>source_revision</code></td><td>the source runs with their codes (<code>venue.SourceRevision</code>), under the project&#x27;s source language</td></tr><tr><td><code>content_hash</code>, <code>context_hash</code>, <code>translatable</code></td><td>the rest of what the block&#x27;s record hash covers, so the server can compute the record a file with the base would send. The hash of the place in a table, of the look and of what is not shown is the <code>@layout</code> property of the stored block.</td></tr><tr><td><code>gone</code></td><td>the file no longer contains the block, and the server keeps it because of a change made there</td></tr></tbody></table>
 <p>Two source texts are the same text when their <code>source_revision</code> is. The digest
 leaves out the block&#x27;s name, properties and overlays. A reader that starts to
 report an inline code differently gives a block another digest though nobody
@@ -156,37 +156,37 @@ edited the file. For a corrected block that opens a conflict, and every other
 block takes the new reading.</p>
 <p><strong>The served tree.</strong> <code>POST …/tree</code> lists a block with a correction twice under
 one key: as it is stored, then as its file last pushed it. A producer therefore
-finds a match for a file that holds either text and sends neither. It resolves
-the block&#x27;s key against both texts, so a block whose key comes from its text,
-such as a Markdown paragraph, stays one block. A block marked <code>gone</code> is not
-listed.</p>
+finds a match for a file that contains either text and sends neither. It
+resolves the block&#x27;s key against both texts, so a block whose key comes from
+its text, such as a Markdown paragraph, stays one block. A block marked <code>gone</code>
+is not listed.</p>
 <p><strong>Apply.</strong> The worker settles the sources (<code>jobs.mergeSources</code>) after it has read
 the stored rows and before the review gate. When the stored text stays, the
 worker puts it into the pushed block with its status, its origin and its source
-overlays, so the gate evaluates the source the stream will hold. A stored
+overlays, so the gate evaluates the source the stream will have. A stored
 translation replaces the pushed one, with its decision and its edition write,
-when it was derived from that text, when it stands approved, or when both have
-the same words. Any other pushed translation gets the file&#x27;s <code>source_revision</code>
-as its derivation, and a status above <code>translated</code> is lowered. The <code>basis</code> of a
-decision that has none becomes the file&#x27;s <code>source_revision</code>, also for a declared
-block the push did not send. A decision on the source text itself is left out,
-because the stream does not hold the text it approves.</p>
+when it was derived from that text, when it is approved, or when both have the
+same words. Any other pushed translation gets the file&#x27;s <code>source_revision</code> as its
+derivation, and a status above <code>translated</code> is lowered. The <code>basis</code> of a decision
+that has none becomes the file&#x27;s <code>source_revision</code>, also for a declared block the
+push did not send. A decision on the source text itself is left out, because the
+stream does not have the text it approves.</p>
 <p>The number of statements does not grow with the push: one read of the blocks to
 settle, one of the history for the blocks without a base, one of the answered
 conflicts, and one write each for bases, new conflicts and ended ones.</p>
 <p>The read of the blocks to settle (<code>HeldSources</code>) compares each stored block of
 the declared files with its base in the database. It returns the blocks the push
 sent, those without a base, those whose text differs from the base, those marked
-<code>gone</code>, and those with an open conflict. Every other block holds what its file
-last pushed and never reaches the worker, so a push that changes nothing brings
-back no rows.</p>
+<code>gone</code>, and those with an open conflict. Every other block has the content its
+file last pushed and never reaches the worker, so a push that changes nothing
+brings back no rows.</p>
 <ul>
 <li class=""><strong>A pushed block</strong> is compared by <code>source_revision</code>. A block with the stored
 hash in <code>expected_hash</code> states that its text was written over the
 stored one, so it lands.</li>
 <li class=""><strong>A declared block the push did not send</strong> has only the content hash of its
 text in the manifest. That hash does not cover inline codes. If the stored
-text and the base differ in a code alone, the file counts as holding the base
+text and the base differ in a code alone, the file counts as having the base
 until the next push that sends the block.</li>
 <li class=""><strong>A block the declared tree no longer lists</strong> is kept when its stored text
 differs from the base.</li>
@@ -201,13 +201,13 @@ reads as a push and the file&#x27;s text replaces it. Edits made before
 the change log recorded correlation ids read the same way.</p>
 <p><strong>The answer.</strong> <code>PushStatusResponse</code> has <code>merges</code>, a <code>venue.PushMerges</code>, present
 when the push met a correction:</p>
-<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>kept</code></td><td>how many blocks keep the server&#x27;s text while the file holds the base</td></tr><tr><td><code>kept_units</code></td><td><code>[{item, unit}]</code>, those blocks, up to <code>venue.MergedUnitLimit</code></td></tr><tr><td><code>conflicts</code></td><td>how many blocks have an open conflict</td></tr><tr><td><code>conflict_units</code></td><td><code>[{item, unit, id, field}]</code>, those blocks, up to the same limit</td></tr></tbody></table>
-<p><strong>The conflicts.</strong> <code>block_conflicts</code> holds <code>id</code>, <code>project_id</code>, <code>stream</code>,
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>kept</code></td><td>how many blocks keep the server&#x27;s text while the file has the base</td></tr><tr><td><code>kept_units</code></td><td><code>[{item, unit}]</code>, those blocks, up to <code>venue.MergedUnitLimit</code></td></tr><tr><td><code>conflicts</code></td><td>how many blocks have an open conflict</td></tr><tr><td><code>conflict_units</code></td><td><code>[{item, unit, id, field}]</code>, those blocks, up to the same limit</td></tr></tbody></table>
+<p><strong>The conflicts.</strong> <code>block_conflicts</code> has the columns <code>id</code>, <code>project_id</code>, <code>stream</code>,
 <code>block_id</code>, <code>field</code> (<code>source</code>, or <code>removed</code> for a block its file dropped),
 <code>server_revision</code>, <code>pushed_revision</code>, <code>pushed_content_hash</code>, <code>pushed_source</code>
 (the file&#x27;s runs), <code>pushed_by</code>, <code>push_id</code>, <code>status</code> (<code>open</code>, <code>resolved</code>, <code>ended</code>),
 <code>resolution</code> (<code>server</code>, <code>pushed</code>, <code>text</code>), <code>resolved_by</code> and the times. The
-server&#x27;s text is the stored block&#x27;s, so the row holds only the pushed one. The
+server&#x27;s text is the stored block&#x27;s, so the row contains only the pushed one. The
 text of the base is not kept anywhere. A unique index on the open rows keeps
 one open conflict per block. A push that repeats a pair of revisions a person
 answered with <code>server</code> does not open it again.</p>
@@ -224,18 +224,18 @@ is <code>409</code> with the code <code>stale</code> and the entry as it reads n
 conflict, the response is <code>404</code> with the code <code>conflict_ended</code>, also to the
 second of two equal answers. A push that is being applied makes the answer wait,
 up to the limit of a request&#x27;s write, and then <code>503</code> with <code>Retry-After</code>.</p>
-<p>One expression, <code>sourceEditable</code>, holds the rules of a restricted and of a
-published block. The queue&#x27;s count and its pages apply it, so they hold only
-what the member can answer. The route applies it to the conflict&#x27;s own block
-twice: when it reads the conflict, and in <code>answerConflictTx</code>, which holds the
-row until the answer commits. An answer that writes a source also passes the
-stream policy, as every edit does. There, <code>streamPolicy.settlesPush</code> lifts the
-rule for a synced source. Both the queue and the route ask for permission to
-view the project&#x27;s content too.</p>
-<p><code>store.WithConflictAnswer</code> puts the answer on the block write that carries it
-out. <code>BeginBlockWrite</code> takes the stream&#x27;s shared write lock, checks both
-revisions, resolves the conflict and sets the base to <code>pushed_revision</code>. The
-edit follows on the same transaction, and a rejected edit takes the answer back.
+<p>One expression, <code>sourceEditable</code>, contains the rules of a restricted and of a
+published block. The queue&#x27;s count and its pages apply it, so they include
+only what the member can answer. The route applies it to the conflict&#x27;s own
+block twice: when it reads the conflict, and in <code>answerConflictTx</code>, which
+locks the row until the answer commits. An answer that writes a source also
+passes the stream policy, as every edit does. There,
+<code>streamPolicy.settlesPush</code> lifts the rule for a synced source. Both the queue
+and the route ask for permission to view the project&#x27;s content too.</p>
+<p><code>store.WithConflictAnswer</code> puts the answer on the block write that applies it.
+<code>BeginBlockWrite</code> takes the stream&#x27;s shared write lock, checks both revisions,
+resolves the conflict and sets the base to <code>pushed_revision</code>. The edit follows
+on the same transaction, and a rejected edit takes the answer back.
 <code>AnswerConflict</code> does the same for an answer that writes no source.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="retired-items">Retired items in the store<a href="#retired-items" class="hash-link" aria-label="Direkte lenke til Retired items in the store" title="Direkte lenke til Retired items in the store" translate="no">​</a></h2>
 <p>The PostgreSQL backend keeps a retired item&#x27;s row on main with
@@ -243,19 +243,19 @@ edit follows on the same transaction, and a rejected edit takes the answer back.
 blocks move to the reserved stream value <code>~retired</code> (<code>store.StreamRetired</code>):
 <code>blocks</code>, <code>translations</code>, <code>annotations</code>, <code>overlays_ext</code>, <code>block_history</code>,
 <code>proposed_source_changes</code> and <code>pre_reviews</code>. A read of content is limited to its
-stream, so it never includes them. A read of <code>items</code> carries the condition
+stream, so it never includes them. A read of <code>items</code> has the condition
 <code>retired_at IS NULL</code>.
 <code>TestEveryStoreReadLeavesARetiredItemOut</code> calls every read method of the store
 and fails when one returns a retired item.</p>
 <p>A returning file takes its blocks back by key, then by content and context. A
 retired block that nothing matches stays under <code>~retired</code>, where a later push
-of the same words finds it. If main already holds a block at the key, its
-translation of a language stands, and the retired one fills a missing language.</p>
+of the same words finds it. If main already has a block at the key, its
+translation of a language stays, and the retired one fills a missing language.</p>
 <p><code>store.PlanReturn</code> makes these decisions. The push worker returns everything a
 push brings back (<code>PushApplier.ReturnItem</code>) right after its renames, and before
 the review gate. A block written later that would still bring retired content
-back fails the push (<code>StoreBlocksForItem</code>). A retired row that fills a row main
-holds takes, for each language it fills, its history and, under a changed key,
+back fails the push (<code>StoreBlocksForItem</code>). A retired row that fills a row on
+main takes, for each language it fills, its history and, under a changed key,
 its decision and the record of who wrote it by hand.</p>
 <p>Before the gate, the worker reads each pushed file&#x27;s rows on the same
 transaction, under the stream&#x27;s lock. A block&#x27;s <code>expected_hash</code> is compared with
@@ -266,12 +266,12 @@ fails the push. Stored properties that the push does not list in
 properties. For a block of no item, the row is found by id alone.</p>
 <p>The gate then reads, on the push&#x27;s transaction (<code>PushApplier.GetBlocks</code>,
 <code>UnitDecisionsOf</code>, <code>EditionWriters</code> and <code>LastTargetAuthors</code>): the live and the
-retired rows of each file a push carries, the ledger entry of each unit with a
+retired rows of each file in a push, the ledger entry of each unit with a
 decision, and who wrote each translation. A withdrawal is rejected even when no
 row of the block exists. For a block of no item, the row is found by id. On
 main, a retired row with that id is evaluated as the row the block writes, with
-the status the ledger gave it while it was retired, unless main holds the id or
-a file&#x27;s rows include it. Permissions and the separation-of-duties mode are
+the status the ledger gave it while it was retired, unless main has the id or a
+file&#x27;s rows include it. Permissions and the separation-of-duties mode are
 looked up before the transaction (<code>review.LanguagePermits.Prepare</code>).</p>
 <p>No stream can have the name <code>~retired</code>. The API, the MCP server, the push worker
 and the store reject it, and the <code>streams</code> table has a check constraint. Git
@@ -284,7 +284,7 @@ separated by commas. The three methods select different reads.</p>
 <table><thead><tr><th>Method</th><th>Additional query</th><th>Result</th></tr></thead><tbody><tr><td><code>PullSince</code></td><td><code>decisions_since=&lt;n&gt;</code></td><td>A live page with decisions from the given ledger position. Zero requests the whole ledger.</td></tr><tr><td><code>Pull</code></td><td>None</td><td>A live page with the whole ledger when available.</td></tr><tr><td><code>PullAt</code></td><td><code>at=&lt;tag&gt;</code></td><td>A page of the tag&#x27;s translations. The cursor starts at zero within the tag.</td></tr></tbody></table>
 <p><a href="https://github.com/neokapi/neokapi/blob/main/host/venue/client/sync_types.go" target="_blank" rel="noopener noreferrer" class=""><code>client.RichPullResponse</code></a>
 has the following fields.</p>
-<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>cursor</code>, <code>has_more</code></td><td>The next content cursor and whether there is another page.</td></tr><tr><td><code>blocks</code></td><td><code>SyncBlock</code> records with runs, targets per locale, overlays, skeleton, properties and <code>unit</code>.</td></tr><tr><td><code>terms</code>, <code>media</code></td><td>Terminology and asset entries.</td></tr><tr><td><code>contexts</code></td><td>Available collections with their <code>owner</code>, on every live page.</td></tr><tr><td><code>decisions</code></td><td>The records for this read, which can include records already seen.</td></tr><tr><td><code>decisions_position</code></td><td>An opaque positive <code>int64</code> to pass as <code>decisions_since</code> on the next request.</td></tr><tr><td><code>ref</code></td><td>The stream&#x27;s ref on the last live page when available. An absent ref leaves prior observations alone. An empty context or decisions component of a supplied ref clears that observation.</td></tr><tr><td><code>at</code></td><td>The requested tag. <code>PullAt</code> rejects a missing or different value.</td></tr></tbody></table>
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>cursor</code>, <code>has_more</code></td><td>The next content cursor and whether there is another page.</td></tr><tr><td><code>blocks</code></td><td><code>SyncBlock</code> records with runs, targets per locale, overlays, skeleton, properties and <code>unit</code>.</td></tr><tr><td><code>terms</code>, <code>media</code></td><td>Terminology and asset entries.</td></tr><tr><td><code>contexts</code></td><td>Available collections with their <code>owner</code>, on every live page.</td></tr><tr><td><code>decisions</code></td><td>The records for this read, which can include records the client already has.</td></tr><tr><td><code>decisions_position</code></td><td>An opaque positive <code>int64</code> to pass as <code>decisions_since</code> on the next request.</td></tr><tr><td><code>ref</code></td><td>The stream&#x27;s ref on the last live page when available. An absent ref leaves prior observations alone. An empty context or decisions component of a supplied ref clears that observation.</td></tr><tr><td><code>at</code></td><td>The requested tag. <code>PullAt</code> rejects a missing or different value.</td></tr></tbody></table>
 <p>The PostgreSQL reader selects rows with <code>written_xid &gt;= decisions_since</code>
 and returns the snapshot&#x27;s <code>xmin</code>. A transaction still open at the read
 can commit afterwards and appear in the next read. This inclusive bound
@@ -316,10 +316,10 @@ history is used.</p>
 five times.</p>
 <p>Changes to <code>kapi.yaml</code> approved on the server:</p>
 <table><thead><tr><th>Route</th><th>Method</th><th>Response</th></tr></thead><tbody><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes</code></td><td>GET</td><td><code>[{id, path, value, was, status, created_by, created_at}]</code>, oldest first; 404 means none</td></tr><tr><td><code>/api/v1/&lt;ws&gt;/projects/&lt;project&gt;/recipe-changes/&lt;id&gt;/applied</code></td><td>POST</td><td>200 or 204; marking twice is harmless</td></tr></tbody></table>
-<p><code>was</code> is what the field held before the change, or before the first of several
-that no pull took in between. It is absent where nobody recorded it. Once a
-push has written the project&#x27;s governance, a change to <code>kapi.yaml</code> that the
-project no longer runs by is left out of the list.</p>
+<p><code>was</code> is the value of the field before the change, or before the first of
+several that no pull took in between. It is absent where nobody recorded it.
+Once a push has written the project&#x27;s governance, a change to <code>kapi.yaml</code> that
+the project no longer runs by is left out of the list.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="assets">Assets<a href="#assets" class="hash-link" aria-label="Direkte lenke til Assets" title="Direkte lenke til Assets" translate="no">​</a></h2>
 <table><thead><tr><th>Route</th><th>Method</th><th>Body and response</th></tr></thead><tbody><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/upload-url</code></td><td>POST</td><td><code>{blob_key, content_type, size}</code> → <code>{upload_url, exists}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;</code></td><td>POST</td><td><code>client.AssetInput</code> → <code>client.AssetResponse</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;?item_name=&lt;path&gt;</code></td><td>GET</td><td><code>{assets: [...]}</code></td></tr><tr><td><code>&lt;P&gt;/assets/&lt;ref&gt;/&lt;asset id&gt;/variants</code></td><td>GET</td><td><code>{variants: [...]}</code></td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="streams">Streams<a href="#streams" class="hash-link" aria-label="Direkte lenke til Streams" title="Direkte lenke til Streams" translate="no">​</a></h2>
@@ -351,7 +351,7 @@ recycles every text again in each pass and counts it under <code>via_memory</cod
 <code>Standing</code> accounts for both.</p>
 <p>The event stream is server-sent events. Each frame is <code>id: &lt;seq&gt;</code> and
 <code>data: &lt;convergence.Event JSON&gt;</code>. A client that reconnects sends
-<code>Last-Event-ID</code> with the last id it saw, and the server replays the events
+<code>Last-Event-ID</code> with the last id it received, and the server replays the events
 after it. Comment frames keep an idle connection open. The stream ends after
 the event whose <code>type</code> is <code>done</code>. A clean close before that event counts as a
 dropped connection, and the client reconnects. A stream may also end with a
@@ -379,34 +379,36 @@ review. Its <code>changeset_id</code> is the pusher&#x27;s open change-set for t
 <code>waiting</code> lists every governed term of theirs that waits in it, not only those
 of this batch. The client keeps the latest response of a sync
 (<code>contextremote.Remote.WaitingForReview</code>), and the review page is
-<code>&lt;server&gt;/&lt;ws&gt;/context/changes/&lt;changeset_id&gt;</code>. The change-set holds the
-release as one <code>log.release</code> operation, <code>{project_id, ops, changes, digest, terms}</code>, where <code>terms</code> states that <code>changes</code> holds the terms its approval
-writes. A change is <code>{kind, id, locale, text, before, after, stated}</code>. <code>stated</code>
-marks a term that a rule among the changes states in full, and a client shows
-every change without it. Only the server writes one: a client operation of that
-type is rejected.</p>
+<code>&lt;server&gt;/&lt;ws&gt;/context/changes/&lt;changeset_id&gt;</code>. The change-set contains the
+release as one <code>log.release</code> operation,
+<code>{project_id, ops, changes, digest, terms}</code>, where <code>terms</code> states that
+<code>changes</code> contains the terms its approval writes. A change is
+<code>{kind, id, locale, text, before, after, stated}</code>. <code>stated</code> marks a term that a
+rule among the changes states in full, and a client shows every change without
+it. Only the server writes one: a client operation of that type is rejected.</p>
 <p><code>POST /:ws/changesets/:id/approve</code> takes <code>{comment, shown}</code>. <code>shown</code> lists the
 digest of every <code>log.release</code> in the change-set as the client displayed it. For a
-change-set that holds one, an approval without <code>shown</code> gets 428 <code>update_app</code>, and
-one with other digests 409 <code>change_edited</code>. A merge of a release whose difference
-moved since the approval gets 409 <code>stale</code>: the server stores the new difference in
-the operation, and the change-set goes back to <code>in_review</code>. So does a change-set
-with a release whose other operations conflict with an edit since.</p>
+change-set that contains one, an approval without <code>shown</code> gets 428 <code>update_app</code>,
+and one with other digests 409 <code>change_edited</code>. A merge of a release whose
+difference moved since the approval gets 409 <code>stale</code>: the server stores the new
+difference in the operation, and the change-set goes back to <code>in_review</code>. So does
+a change-set with a release whose other operations conflict with an edit since.</p>
 <p><code>left_to_review</code> lists, by their text, the rules that a decision in this batch
 was about when the server recorded that decision as a suggestion because
 <a class="" href="/nb/contribute/architecture/context/terms#governed-writes-in-a-shared-log">somebody else&#x27;s change to the rule waits</a>.
-The ledger outcome of a content push (<code>venue.PushLedgerOutcome</code>) carries the
+The ledger outcome of a content push (<code>venue.PushLedgerOutcome</code>) includes the
 same list. <code>kapi context sync</code>, <code>kapi push</code> and <code>kapi up</code> print it.</p>
 <p><code>outside_region</code> lists, by its first term, each concept of the batch at a point
 <a class="" href="/nb/contribute/architecture/context/context-operations#effect-reach">outside the region</a>
-its pusher manages terms in. The server recorded the change that holds it as a
-suggestion. <code>venue.PushLedgerOutcome</code> and <code>venue.PushTermsOutcome</code> carry the
-same list, for the context log and for the terminology edits of a content push.</p>
+its pusher manages terms in. The server recorded the change that contains it as
+a suggestion. <code>venue.PushLedgerOutcome</code> and <code>venue.PushTermsOutcome</code> include
+the same list, for the context log and for the terminology edits of a content
+push.</p>
 <p><code>in_effect</code> lists, by their text, the terms and rules that the batch put in
 force without a reviewer, because its pusher <a class="" href="/nb/contribute/architecture/context/terms#an-owner-who-decides-alone">owns the workspace and nobody else
 may approve
 them</a>.
-<code>venue.PushLedgerOutcome</code> carries the same list.</p>
+<code>venue.PushLedgerOutcome</code> includes the same list.</p>
 <p>A read requests at most 200 names and about 6 KiB of query. The response is a
 sequence of frames in name order: a 4-byte big-endian name length, the name, an
 8-byte big-endian data length, the data. A frame with name length 0 ends the
@@ -419,7 +421,7 @@ response. A name that does not exist in the project has no frame.</p>
 changes too).</p>
 <p>The authors route returns who pushed an entry, so that a checkout can show who
 wrote the other version of a field. It needs the permission to view the
-project&#x27;s content, leaves out an entry the project&#x27;s log does not hold, and
+project&#x27;s content, leaves out an entry that is not in the project&#x27;s log, and
 never returns an email address.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="read-views">Read views<a href="#read-views" class="hash-link" aria-label="Direkte lenke til Read views" title="Direkte lenke til Read views" translate="no">​</a></h2>
 <p>Kapi Desktop shows a connected project as it is on the server, through four
@@ -433,11 +435,11 @@ body.</p>
 <p>A count reads the source text of every block of the stream, one row at a time,
 and picks the texts that may write one of the requested wordings. With
 <code>?counts=false</code> the <code>decide</code> route returns without it. It then reads the first
-50 files the suggestions were seen in, and marks each question with a count to
-come <code>uncounted</code>.</p>
+50 files the suggestions were found in, and marks each question with a count
+to come <code>uncounted</code>.</p>
 <p>Requests for the same wordings of the same stream while the texts are being read
 share one read. A server process runs two such reads at a time, and
-the others wait. The read holds texts and no response: the permissions of a
+the others wait. The read returns texts and no response: the permissions of a
 member are checked for each request. It ends when the last request that waits
 for it does, and a request its client closed is logged with status 499. A
 request that joined a read under way gets the mark below when the read ends,
@@ -467,6 +469,6 @@ or a 503 where the table has a code.</p>
 mismatch, or a preview into the wrong stream kind. These rejections are 400 or
 409 with a message for a person to read.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="fallbacks">Fallbacks for older servers<a href="#fallbacks" class="hash-link" aria-label="Direkte lenke til Fallbacks for older servers" title="Direkte lenke til Fallbacks for older servers" translate="no">​</a></h2>
-<table><thead><tr><th>When the server</th><th>kapi</th></tr></thead><tbody><tr><td>returns 404 or 405 to <code>POST …/tree</code></td><td>sends the scope in the query</td></tr><tr><td>fails the upload grant</td><td>uploads through the proxy route</td></tr><tr><td>returns no <code>parts</code> at init</td><td>rejects a push that contains terms or context objects</td></tr><tr><td>omits <code>keeps_ids</code> for the terms it applied</td><td>sends the new concepts and relations again until a pull</td></tr><tr><td>returns 404 or 405 to <code>…/context/objects/read</code></td><td>reads objects one at a time</td></tr><tr><td>returns 404, 405 or 501 to <code>POST …/wordings</code></td><td>pulls without the <code>unsent</code> rule</td></tr><tr><td>returns no <code>position</code> for a list with <code>since</code></td><td>compares the whole list on every pull</td></tr><tr><td>returns 404 to <code>…/recipe-changes</code></td><td>treats it as nothing pending</td></tr><tr><td>returns 404 to <code>…/convergence/streams/&lt;s&gt;</code></td><td>reads the run list instead</td></tr><tr><td>omits <code>ref</code></td><td>treats the ref as not reported, and never as empty</td></tr><tr><td>omits <code>at</code> on a pull at a tag</td><td>rejects the page</td></tr><tr><td>makes a tag with <code>snapshot: false</code></td><td>reports that a pull at that tag cannot be read</td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/server/server-wire.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Server protocol</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/architecture/server/push-and-pull"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Push, pull and the sync tree</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#base" class="table-of-contents__link toc-highlight">Base, prefixes and authorization</a></li><li><a href="#sign-in" class="table-of-contents__link toc-highlight">Sign-in</a></li><li><a href="#projects" class="table-of-contents__link toc-highlight">Projects, workspaces and tokens</a><ul><li><a href="#claim" class="table-of-contents__link toc-highlight">Claiming a project</a></li></ul></li><li><a href="#tree-and-ref" class="table-of-contents__link toc-highlight">The tree and the ref</a></li><li><a href="#push" class="table-of-contents__link toc-highlight">Push</a><ul><li><a href="#push-init" class="table-of-contents__link toc-highlight">Init</a></li><li><a href="#push-upload" class="table-of-contents__link toc-highlight">Upload</a></li><li><a href="#push-commit" class="table-of-contents__link toc-highlight">Commit</a></li><li><a href="#push-status" class="table-of-contents__link toc-highlight">Status</a></li></ul></li><li><a href="#bases-and-merges" class="table-of-contents__link toc-highlight">Bases and conflicts</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Retired items in the store</a></li><li><a href="#pull" class="table-of-contents__link toc-highlight">Pull</a></li><li><a href="#assets" class="table-of-contents__link toc-highlight">Assets</a></li><li><a href="#streams" class="table-of-contents__link toc-highlight">Streams</a></li><li><a href="#convergence" class="table-of-contents__link toc-highlight">Runs</a></li><li><a href="#context-objects" class="table-of-contents__link toc-highlight">Context objects</a></li><li><a href="#read-views" class="table-of-contents__link toc-highlight">Read views</a></li><li><a href="#errors" class="table-of-contents__link toc-highlight">Errors</a></li><li><a href="#fallbacks" class="table-of-contents__link toc-highlight">Fallbacks for older servers</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decisions</p><ul><li><a href="/nb/contribute/architecture/server/server-protocol">Server protocol</a></li><li><a href="/nb/contribute/architecture/server/push-and-pull">Push, pull and the sync tree</a></li><li><a href="/nb/contribute/architecture/server/streams-and-previews">Streams and previews</a></li><li><a href="/nb/contribute/architecture/server/server-convergence">The update loop on the server</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">The server protocol wire</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 09:20 UTC · db79565d</div></div></div></footer></div>
+<table><thead><tr><th>When the server</th><th>kapi</th></tr></thead><tbody><tr><td>returns 404 or 405 to <code>POST …/tree</code></td><td>sends the scope in the query</td></tr><tr><td>fails the upload grant</td><td>uploads through the proxy route</td></tr><tr><td>returns no <code>parts</code> at init</td><td>rejects a push that contains terms or context objects</td></tr><tr><td>omits <code>keeps_ids</code> for the terms it applied</td><td>sends the new concepts and relations again until a pull</td></tr><tr><td>returns 404 or 405 to <code>…/context/objects/read</code></td><td>reads objects one at a time</td></tr><tr><td>returns 404, 405 or 501 to <code>POST …/wordings</code></td><td>pulls without the <code>unsent</code> rule</td></tr><tr><td>returns no <code>position</code> for a list with <code>since</code></td><td>compares the whole list on every pull</td></tr><tr><td>returns 404 to <code>…/recipe-changes</code></td><td>treats it as nothing pending</td></tr><tr><td>returns 404 to <code>…/convergence/streams/&lt;s&gt;</code></td><td>reads the run list instead</td></tr><tr><td>omits <code>ref</code></td><td>treats the ref as not reported, and never as empty</td></tr><tr><td>omits <code>at</code> on a pull at a tag</td><td>rejects the page</td></tr><tr><td>makes a tag with <code>snapshot: false</code></td><td>reports that a pull at that tag cannot be read</td></tr></tbody></table></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/server/server-wire.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Rediger denne siden</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumenter side"><a class="pagination-nav__link pagination-nav__link--prev" href="/nb/contribute/architecture/server/server-protocol"><div class="pagination-nav__sublabel">Forrige</div><div class="pagination-nav__label">Server protocol</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/nb/contribute/architecture/server/push-and-pull"><div class="pagination-nav__sublabel">Neste</div><div class="pagination-nav__label">Push, pull and the sync tree</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#base" class="table-of-contents__link toc-highlight">Base, prefixes and authorization</a></li><li><a href="#sign-in" class="table-of-contents__link toc-highlight">Sign-in</a></li><li><a href="#projects" class="table-of-contents__link toc-highlight">Projects, workspaces and tokens</a><ul><li><a href="#claim" class="table-of-contents__link toc-highlight">Claiming a project</a></li></ul></li><li><a href="#tree-and-ref" class="table-of-contents__link toc-highlight">The tree and the ref</a></li><li><a href="#push" class="table-of-contents__link toc-highlight">Push</a><ul><li><a href="#push-init" class="table-of-contents__link toc-highlight">Init</a></li><li><a href="#push-upload" class="table-of-contents__link toc-highlight">Upload</a></li><li><a href="#push-commit" class="table-of-contents__link toc-highlight">Commit</a></li><li><a href="#push-status" class="table-of-contents__link toc-highlight">Status</a></li></ul></li><li><a href="#bases-and-merges" class="table-of-contents__link toc-highlight">Bases and conflicts</a></li><li><a href="#retired-items" class="table-of-contents__link toc-highlight">Retired items in the store</a></li><li><a href="#pull" class="table-of-contents__link toc-highlight">Pull</a></li><li><a href="#assets" class="table-of-contents__link toc-highlight">Assets</a></li><li><a href="#streams" class="table-of-contents__link toc-highlight">Streams</a></li><li><a href="#convergence" class="table-of-contents__link toc-highlight">Runs</a></li><li><a href="#context-objects" class="table-of-contents__link toc-highlight">Context objects</a></li><li><a href="#read-views" class="table-of-contents__link toc-highlight">Read views</a></li><li><a href="#errors" class="table-of-contents__link toc-highlight">Errors</a></li><li><a href="#fallbacks" class="table-of-contents__link toc-highlight">Fallbacks for older servers</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decisions</p><ul><li><a href="/nb/contribute/architecture/server/server-protocol">Server protocol</a></li><li><a href="/nb/contribute/architecture/server/push-and-pull">Push, pull and the sync tree</a></li><li><a href="/nb/contribute/architecture/server/streams-and-previews">Streams and previews</a></li><li><a href="/nb/contribute/architecture/server/server-convergence">The update loop on the server</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">The server protocol wire</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/nb/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-27 11:36 UTC · d2632bc5</div></div></div></footer></div>
 </body>
 </html>
