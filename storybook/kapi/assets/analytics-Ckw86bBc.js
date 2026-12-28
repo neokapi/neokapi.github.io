@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{r as t,t as n}from"./useApi-C63xbyak.js";function r(e,t={}){(async()=>n.reportUsage(e,t))().catch(()=>void 0)}function i(e){r(`app_action_used`,{action:e})}function a(){return(a=e((()=>{t()})))()}export{a as n,i as t};
