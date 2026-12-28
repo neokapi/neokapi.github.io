@@ -1,1 +1,0 @@
-import"./iframe-CkP83PFC.js";import{X as e,Z as t}from"./DocsRenderer-VNB4F7I7-BDZa_PSN.js";t();export{e as createCopyToClipboardFunction};
