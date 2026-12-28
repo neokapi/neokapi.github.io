@@ -1,0 +1,1 @@
+import"./iframe-sRassal4.js";import{X as e,Z as t}from"./DocsRenderer-VNB4F7I7-DOBsZx0C.js";t();export{e as createCopyToClipboardFunction};
