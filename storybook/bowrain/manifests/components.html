@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/289 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">172/289 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/289 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1379 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">163/1379 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/289 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">172/289 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/289 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">35/1381 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">163/1381 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -14047,7 +14047,7 @@ import { SidebarProvider } from '@neokapi/ui';</code></pre>
       <div class="badges">
         <label for="c-69-project-screens-rules-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-69-project-screens-rules-stories" class="badge err as-toggle">2/28 story errors</label>
+        <label for="c-69-project-screens-rules-stories" class="badge err as-toggle">2/30 story errors</label>
         
         
       </div>
@@ -14105,6 +14105,11 @@ defaultSelected?: string
 error?: unknown
 
 /**
+ * What a keep does that its question does not state. Absent, nothing is stated for one.
+ */
+keepConsequence?: KeepConsequence
+
+/**
  * Take the keyboard.
  */
 keyboard?: boolean = true
@@ -14137,25 +14142,21 @@ navigate: (target: ScreenTarget) =&gt; void
 /**
  * Record an answer. A rejection puts the question back and says so, as does
  * a result that names whose change still waits (proposed_by). Absent, the
- * pane draws no Keep, Not a rule or Later.
+ * pane draws no Keep, Not a rule or Later. `forms` is there for a keep whose
+ * pick showed other forms of its words.
  */
-onAnswer?: (d: RuleDecision, answer: RuleAnswer, pick: DecidePick) =&gt; Promise&lt;RuleDecideResult | null | undefined&gt;
+onAnswer?: (d: RuleDecision, answer: RuleAnswer, pick: DecidePick, forms?: FormAnswer | undefined) =&gt; Promise&lt;RuleDecideResult | null | undefined&gt;
+
+/**
+ * Report such a keep, so what it does can be read.
+ */
+onAsk?: (asked: KeepAsked) =&gt; void
 
 /**
  * Assign a question to a member, or to no one. A rejection puts the
  * assignment back and says so. Absent, no assignment is drawn.
  */
 onAssign?: (d: RuleDecision, userId: string | null) =&gt; Promise&lt;unknown&gt;
-
-/**
- * Report the form typed for Other…, so its consequence can be read.
- */
-onOtherForm?: (d: RuleDecision, form: string) =&gt; void
-
-/**
- * What keeping a name with a typed form does. Absent states nothing for Other….
- */
-otherConsequence?: OtherConsequence
 
 /**
  * Reads a place in its document. Another function reads the place on screen again.
@@ -14182,8 +14183,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../../packages/project-screens/src/stories/Rules.stories.tsx: (253:10)
-&gt; 253 |   render: KeptBy.render,
+../../packages/project-screens/src/stories/Rules.stories.tsx: (273:10)
+&gt; 273 |   render: KeptBy.render,
       |           ^</code></pre>
             </div>
             <div class="note err">
@@ -14197,8 +14198,8 @@ view: RulesDecideView | null</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-../../packages/project-screens/src/stories/Rules.stories.tsx: (277:10)
-&gt; 277 |   render: KeptByGrouped.render,
+../../packages/project-screens/src/stories/Rules.stories.tsx: (297:10)
+&gt; 297 |   render: KeptByGrouped.render,
       |           ^</code></pre>
             </div>
           
@@ -14213,6 +14214,7 @@ import {
   readKapiMart,
   NAME_VIEW,
   WORD_VIEW,
+  FORMS_VIEW,
   DECIDE_IDS,
   VOICE_VIEW,
   VOICE_REFUSED_VIEW,
@@ -14328,6 +14330,42 @@ import { fn } from 'storybook/test';</code></pre>
               <pre><code>const YesOrNoRuleDark = () =&gt; (
   &lt;DecideView
     view={WORD_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Other Forms</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The other forms of the words a rule avoids. A keep adds the ones that are shown.</div>
+              <pre><code>const OtherForms = () =&gt; (
+  &lt;DecideView
+    view={FORMS_VIEW}
+    passage={readKapiMart}
+    keyboard={false}
+    onAnswer={fn(async () =&gt; undefined)}
+    navigate={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Other forms (dark)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OtherFormsDark = () =&gt; (
+  &lt;DecideView
+    view={FORMS_VIEW}
     passage={readKapiMart}
     keyboard={false}
     onAnswer={fn(async () =&gt; undefined)}
