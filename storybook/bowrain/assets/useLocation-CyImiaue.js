@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,i as n,l as r,t as i}from"./useMatch-DbG8qLcD.js";import{n as a,t as o}from"./useRouter-CvSL6u4G.js";function s(e){let t=a();return r(t.stores.location,n(e,t))}function c(){return(c=e((()=>{t(),o(),i()})))()}export{s as n,c as t};
