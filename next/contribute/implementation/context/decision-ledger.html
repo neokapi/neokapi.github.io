@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Decision ledger | neokapi</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="robots" content="noindex, nofollow"><meta data-rh="true" property="og:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" name="twitter:image" content="https://neokapi.github.io/next/img/og-card.png"><meta data-rh="true" property="og:url" content="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:site" content="@neokapi"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Decision ledger | neokapi"><meta data-rh="true" name="description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" property="og:description" content="How a ledger entry is addressed and projected, how document keys are adopted, how a record is looked up, matched with its text and graded against the content, how stale and rejected blocks become work and are counted, how the plan prices them, how the record absorber reads a contradicted pairing, how a server responds to a pushed record, and the shards."><meta data-rh="true" name="keywords" content="decision ledger,core/state,WorkStore,document adoption,pairing,basis,revision,stale,rejected,record absorber,shards,implementation note,neokapi"><link data-rh="true" rel="icon" href="/next/img/favicon.png"><link data-rh="true" rel="canonical" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/nb/contribute/implementation/context/decision-ledger" hreflang="nb"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qps/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/qpa/contribute/implementation/context/decision-ledger" hreflang="en"><link data-rh="true" rel="alternate" href="https://neokapi.github.io/next/contribute/implementation/context/decision-ledger" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Block state and the decision record","item":"https://neokapi.github.io/next/contribute/architecture/context/block-state-and-decisions"},{"@type":"ListItem","position":2,"name":"Decision ledger","item":"https://neokapi.github.io/next/contribute/implementation/context/decision-ledger"}]}</script><link rel="stylesheet" href="/next/assets/css/styles.ad4a6e1f.css">
-<script src="/next/assets/js/runtime~main.7c4d8a47.js" defer="defer"></script>
-<script src="/next/assets/js/main.66650953.js" defer="defer"></script>
+<script src="/next/assets/js/runtime~main.eab06465.js" defer="defer"></script>
+<script src="/next/assets/js/main.ebf9c447.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -512,13 +512,38 @@ only <code>shippable</code> includes it. A locale spread over several collection
 weakest state among them.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vfwQ" id="stale-and-rejected-blocks-as-work">Stale and rejected blocks as work<a href="#stale-and-rejected-blocks-as-work" class="hash-link" aria-label="Direct link to Stale and rejected blocks as work" title="Direct link to Stale and rejected blocks as work" translate="no">​</a></h2>
 <p><strong>A stale block is work, and is also reported.</strong> The fan-out of the update loop
-treats a basis-stale block in the same way as a block with no translation:</p>
+treats a basis-stale block with a draft of a run in the same way as a block with
+no translation:</p>
 <ul>
 <li class="">It is in the pending set on any scope, gated or not. Without this, the
 <code>draft</code> tally would read an ungated scope as complete.</li>
 <li class=""><code>kapi up --plan</code> prices it with the same recycle-versus-AI split.</li>
 <li class="">The pass produces a translation of the current source.</li>
 </ul>
+<p><strong>An edit is left for a person.</strong> <code>reviewedDocument.leftForPerson</code> finds the stale
+blocks with a translation that somebody wrote. It reads the block history for the
+revision of the translation on disk (<code>loopWrites.edited</code>). An edit is a write by a
+person or an agent, a change outside kapi, or a pulled translation that a person or
+an agent wrote on the server. The record has no more than that: an agent that
+writes into the file is recorded as <code>external</code>, as a person in an editor is. So
+one rule covers all of them. These cases need more than the row of the block:</p>
+<ul>
+<li class="">An <code>external</code> row is no edit when an earlier row already left the same wording. A
+read that overlaps a run records the draft of that run so.</li>
+<li class="">A paragraph added above gives a block another name in a format that counts its
+blocks. A run then writes the edit under the new name. The edit is found under
+the earlier name when no other block of the document has the same translation
+(<code>reviewedDocument.somebodyWrote</code>).</li>
+<li class="">An approved translation without any row counts as an edit.</li>
+</ul>
+<p>The run gets each of these blocks as <code>tool.UnitReviewFeedback.Held</code> with its
+translation (<code>tool.ReviewFeedbackGrant.Written</code>). <code>recycle</code> and <code>translate</code> write
+nothing for a held block. A step that is not handed the grant, such as
+<code>pseudo-translate</code> or the tool of a plugin, can write a translation. The document
+follower then puts the edit back before the writer gets the block
+(<code>flowDoc.leaveWritten</code>). <code>Redraft</code> overrides <code>Held</code> for the one block that a person
+asked for. A delivery leaves the block too (<code>reviewedDocument.writtenOrApproved</code>),
+and the plan counts it in <code>left_for_person</code> and in no other field.</p>
 <p>A file can have its translations beside the source, as an Xcode string catalog
 or an XLIFF file does. Each block then has its translation when a run reads it,
 and a drafting step leaves a block that has one. So the run first takes out each
@@ -526,8 +551,8 @@ translation that is stale or rejected (<code>tool.ReviewFeedbackGrant.Owed</code
 <code>App.owedHook</code>), and its steps work on the block as on one with no translation.
 Where no step makes another, the run puts the translation back: the file is
 unchanged and the block stays stale. Two kinds of translation stay in the block:
-a stale one that somebody edited, and one that is left for a person after
-<code>tool.MaxRejections</code> rejections. A flow with no step that writes a translation
+one that is left for a person because somebody wrote it, and one that is left for
+a person after <code>tool.MaxRejections</code> rejections. A flow with no step that writes a translation
 takes out none.</p>
 <p>A draft made in place of such a translation is stored with a stamp of it
 (<code>TargetOverlay.InPlaceOf</code>). A stored translation with the same wording and no
@@ -563,10 +588,23 @@ person&#x27;s or an agent&#x27;s
 (<a class="" href="/next/contribute/architecture/context/context-store-and-graph#edits-are-recorded-as-content-edit">the context store and graph</a>).
 A decision on that translation starts from that write: its basis, by revision
 and by hash, and the producer&#x27;s stamp. Coverage grades the write&#x27;s basis by
-revision, whoever wrote the translation (<code>madeFromSource</code>). An edit made outside
-kapi has no recorded source, so nothing grades it. Withdrawing an approval has
-the same effect. On the server, a rejection also clears the draft mark, which
-schedules a new draft.</p>
+revision, whoever wrote the translation (<code>madeFromSource</code>). Withdrawing an
+approval returns the translation to the grade of its write. On the server, a
+rejection also clears the draft mark, which schedules a new draft.</p>
+<p>An edit made outside kapi has no recorded source. Its row has the hash of the
+source that was beside it when a read found it. The translation is stale once
+the block has another source (<code>reviewedDocument.besideEarlier</code>). An edit found
+beside the present source has no grade, because the source can have changed
+before that read. These cases have no grade either:</p>
+<ul>
+<li class="">The translation is a copy of the source that was beside it.</li>
+<li class="">The latest change to the block left another translation beside the present
+source. Somebody then put the edit back.</li>
+<li class="">The format counts its blocks, and several blocks of the document have the
+translation, or another block has the source that was beside it. The edit can
+belong to that other block.</li>
+</ul>
+<p>A translation with nothing on record has no grade.</p>
 <p><strong>A rejected block is work, whatever the basis shows.</strong> A comparison of the two
 halves of the pairing shows whether a translation matches the current source.
 It does not show whether the project accepts that translation. A reviewer who
@@ -666,13 +704,14 @@ mark, and the block needs a draft again.</p>
 <p><strong>The stale count is split by the next step for the block.</strong> A stale block
 that the loop has not yet drafted against the current source needs a
 pass of the update loop. A stale block that the loop has drafted needs a person&#x27;s
-review. Both are stale and both withhold the scope, but the work is different.
+review, and one that somebody wrote needs a person to bring it up to date. All are stale and both withhold the scope, but the work is different.
 So the count is published as its two halves and as a total:
 <code>convergence.LocaleCoverage.StaleAwaitingDraft</code> and <code>StaleAwaitingReview</code>
 locally, and <code>stale_awaiting_draft_blocks</code> and <code>stale_awaiting_review_blocks</code>
 in the dashboard stats. Each side, local and remote, computes the split from data it already
-stores. Locally, the test is whether the record still describes the
-translation on disk. On the server, the test is whether the row&#x27;s draft mark
+stores. Locally, the block waits for a person when the decision no longer
+describes the translation on disk, or when somebody wrote that translation
+(<code>leftForPerson</code>). On the server, the test is whether the row&#x27;s draft mark
 refers to the block&#x27;s current source, which is the <code>Owed</code> half of the grouped
 tally. <code>Owed</code> stays a subset of <code>Stale</code>. So the derive step can subtract it
 from a produced count that already includes the stale blocks.</p>
@@ -697,9 +736,11 @@ merged, the plan and the run summary would disagree.</p>
 selects them from coverage, computed in the same way as the run computes it
 before that pass (<code>localesNeedingPass</code>, with the bound checks unless the run
 skips them). A pass drafts every unanswered block of each language it works
-on. A language gets no pass when nothing is missing, stale, rejected, failing
-a check or below its gate. Its unanswered blocks are then no work, and the plan
-skips their exact lookups.</p>
+on, except for the ones that are left for a person. A language gets no pass when
+nothing is missing, rejected, failing a check or below its gate, and each stale
+block waits for a person (<code>stale_awaiting_review</code>). Its unanswered blocks are then
+no work, and the plan skips their exact lookups. The plan still counts the edits
+among the waiting blocks (<code>left_for_person</code>).</p>
 <p>The drafting step determines whether a block costs a provider call. The step
 returns a stored draft when the project block store has a translation of the
 same source, made under its current configuration fingerprint and the
@@ -757,8 +798,7 @@ against the source that the target really translates:</p>
 that basis: the decision&#x27;s, or the write&#x27;s where nobody decided. It is found by
 its revision, or by its hash for a decision recorded before revisions.</li>
 <li class="">For an edit made outside kapi that a read recorded beside an earlier source,
-this is the wording with the hash in that record
-(<code>reviewedDocument.earlierOriginal</code>).</li>
+this is the wording with the hash in that record.</li>
 <li class="">For a source rewrite that affects every locale, this is the wording in the
 block store when the pass last read the working tree.</li>
 </ul>
@@ -770,6 +810,11 @@ project has removed. Once the target has also changed, the record describes
 neither half of the content on disk. The absorber then absorbs the pair as it
 is. So a person who rewrites a sentence and its translation together keeps the
 pairing they wrote.</p>
+<p>A run also records the edits made outside kapi in each file that it absorbs
+(<code>observedEdits</code>). An edit then has the source that is beside it before the run
+replaces either of them. If that record fails, the run stops. The digest of the
+file would otherwise mark it as read, and the edit would never get stale. A plan
+records nothing.</p>
 <p><strong>An identical translation counts only with an approval.</strong> The absorber drops
 a target equal to its source when it has no approval. Such a pair is far more
 often a catalog that copies its untranslated entries than a translation that
@@ -809,7 +854,9 @@ that its commit check used (<code>CheckOutcome.Governing</code>), in the block h
 only. The next draft of the block then gets that wording as its earlier version.
 The staleness gate does not count such a translation as stale when the context
 changes, and a push does not send the value. A translation typed into the file
-outside kapi records no context, because nothing checked it. The server ledger
+outside kapi records the context in force when a read found it
+(<code>observedRead.govern</code>), although nothing checked the translation against it. The
+value has the same use there. The server ledger
 has the same column for a decision, so a push and a pull agree on it. An
 undecided translation stores the stamp on its edition&#x27;s origin.</p>
 <p>The fingerprint is independent of the record&#x27;s identity signals. Neither can
@@ -1016,6 +1063,6 @@ package:</p>
 become <code>decision.record</code> operations.</li>
 <li class=""><code>core/profile.GovernanceContext</code> computes the governing fingerprint that both
 a decision and a produced target store.</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a><ul><li><a href="#equal-texts" class="table-of-contents__link toc-highlight">Equal texts</a></li><li><a href="#filing" class="table-of-contents__link toc-highlight">Filing</a></li><li><a href="#where-a-decision-is-filed" class="table-of-contents__link toc-highlight">Where a decision is filed</a></li><li><a href="#reading-a-snapshot" class="table-of-contents__link toc-highlight">Reading a snapshot</a></li><li><a href="#entries-under-several-keys" class="table-of-contents__link toc-highlight">Entries under several keys</a></li></ul></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-29 16:03 UTC · 5a72c65c</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_NDP6"><a href="https://github.com/neokapi/neokapi/tree/main/web/docs/contribute/implementation/context/decision-ledger.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_xhfs" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_HJox"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/next/contribute/architecture/context/block-state-and-decisions"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Block state and the decision record</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/next/contribute/architecture/context/freshness"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Freshness and the composite ref</div></a></nav></div></div><div class="col col--3"><div class="decision-column"><div class="tableOfContents_bkbJ thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#addressing-an-entry" class="table-of-contents__link toc-highlight">Entry addresses</a></li><li><a href="#the-journal-and-the-operation" class="table-of-contents__link toc-highlight">Journal and operation</a></li><li><a href="#what-an-entry-holds" class="table-of-contents__link toc-highlight">Entry contents</a></li><li><a href="#adopting-document-keys" class="table-of-contents__link toc-highlight">Adopting document keys</a></li><li><a href="#looking-a-record-up" class="table-of-contents__link toc-highlight">Looking up a record</a></li><li><a href="#the-document-key-and-its-fallback" class="table-of-contents__link toc-highlight">Document key and fallback</a></li><li><a href="#the-two-halves-of-the-pairing" class="table-of-contents__link toc-highlight">Pairing halves</a></li><li><a href="#following-a-text" class="table-of-contents__link toc-highlight">Following a text</a><ul><li><a href="#equal-texts" class="table-of-contents__link toc-highlight">Equal texts</a></li><li><a href="#filing" class="table-of-contents__link toc-highlight">Filing</a></li><li><a href="#where-a-decision-is-filed" class="table-of-contents__link toc-highlight">Where a decision is filed</a></li><li><a href="#reading-a-snapshot" class="table-of-contents__link toc-highlight">Reading a snapshot</a></li><li><a href="#entries-under-several-keys" class="table-of-contents__link toc-highlight">Entries under several keys</a></li></ul></li><li><a href="#a-venue-grades-by-revision" class="table-of-contents__link toc-highlight">Server grading by revision</a></li><li><a href="#ship-states" class="table-of-contents__link toc-highlight">Ship states</a></li><li><a href="#stale-and-rejected-blocks-as-work" class="table-of-contents__link toc-highlight">Stale and rejected blocks as work</a></li><li><a href="#pricing-the-plan" class="table-of-contents__link toc-highlight">Pricing the plan</a></li><li><a href="#the-record-absorber" class="table-of-contents__link toc-highlight">Record absorber</a></li><li><a href="#what-governed-the-decision" class="table-of-contents__link toc-highlight">Governing context of a decision</a></li><li><a href="#a-venue-answers-a-pushed-record" class="table-of-contents__link toc-highlight">Responses to a pushed record</a></li><li><a href="#the-shards" class="table-of-contents__link toc-highlight">Shards</a></li><li><a href="#the-corestate-surface" class="table-of-contents__link toc-highlight">The <code>core/state</code> package</a></li></ul></div><nav class="decision-links thin-scrollbar" aria-label="Implementation notes"><p>Decision</p><ul><li><a href="/next/contribute/architecture/context/block-state-and-decisions">Block state and the decision record</a></li></ul><p>Implementation notes</p><ul><li aria-current="page">Decision ledger</li></ul></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/next/kapi/get-started/first-project">Get started</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/overview">Kapi</a></li><li class="footer__item"><a class="footer__link-item" href="/next/framework/architecture">Framework</a></li><li class="footer__item"><a class="footer__link-item" href="/next/kapi/desktop/overview">Kapi Desktop</a></li><li class="footer__item"><a class="footer__link-item" href="/next/commands">Commands</a></li><li class="footer__item"><a class="footer__link-item" href="/next/toolbox/overview">CLI tools</a></li><li class="footer__item"><a class="footer__link-item" href="/next/react/introduction">neokapi-i18n</a></li><li class="footer__item"><a class="footer__link-item" href="/next/reference">Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/formats">Format Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/next/format-maturity">Format maturity</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/neokapi/neokapi" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/neokapi/homebrew-tap" target="_blank" rel="noopener noreferrer" class="footer__link-item">Homebrew Tap<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_Mkf1"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 neokapi contributors. Built with Docusaurus. · built 2026-12-29 16:25 UTC · 61b8a94d</div></div></div></footer></div>
 </body>
 </html>
