@@ -2355,7 +2355,24 @@ queryClient?: QueryClient</code></pre>
               </div>
               
               
-              <pre><code>const GithubSetup = () =&gt; &lt;AppPage path=&quot;/github/setup?installation_id=1&quot; /&gt;;</code></pre>
+              <pre><code>const GithubSetup = () =&gt; (
+  &lt;AppPage
+    path=&quot;/github/setup?installation_id=1&quot;
+    api={{
+      listInstallationRepos: async () =&gt; [
+        { full_name: &quot;acme/website&quot;, default_branch: &quot;main&quot;, private: false },
+      ],
+      detectInstallationRepo: async () =&gt; ({
+        monorepo_markers: [],
+        signals: [{ id: &quot;locale-dir&quot;, label: &quot;locale catalogs&quot;, dir: &quot;src/locales&quot;, files: 2 }],
+        proposed_patterns: &quot;src/locales/**/*.json&quot;,
+        match_count: 2,
+        match_preview: [&quot;src/locales/en.json&quot;, &quot;src/locales/fr.json&quot;],
+        truncated: false,
+      }),
+    }}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
