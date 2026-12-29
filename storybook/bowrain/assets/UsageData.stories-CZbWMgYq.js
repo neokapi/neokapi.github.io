@@ -1,0 +1,15 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Jn as t,_r as n,ar as r,ir as i,nr as a,or as o,qn as s,rr as c,vr as l}from"./iframe-sEQxdHI8.js";import{n as u,t as d}from"./runtime-BJFAgf8r.js";import{t as f}from"./react-D_lY8FQD.js";import{t as p}from"./jsx-runtime-tLXMZmm6.js";import{t as m}from"./src-CmtWNO-g.js";import{r as h,t as g}from"./runtime-CH0o3C3x.js";import{i as _}from"./tooltip-CkUUy_B0.js";import{t as v}from"./card-Dfkpifhu.js";import{n as y,t as b}from"./ErrorNotice-B32MHopN.js";function x({failed:e}){let[t,n]=S.useState(!0);return C.jsx(`div`,{style:{width:`100vw`,height:`100vh`,overflow:`hidden`},children:C.jsx(s,{workspaces:[T],activeWorkspace:T,onSelectWorkspace:w(),place:`content`,tab:`documents`,onOpen:w(),pickerSlot:C.jsx(r,{projects:[{id:`p-1`,name:`Marketing website`}],projectId:`p-1`,onPick:w()}),noticeSlot:t&&C.jsx(a,{onAnswer:()=>n(!1),onClose:()=>n(!1),error:e&&C.jsx(b,{title:g(`7jpw4bFOQMm`,`Your answer could not be saved`),error:Error(`The server is not reachable`),variant:`inline`})}),children:C.jsx(`p`,{className:`p-6 text-sm text-muted-foreground`,children:g(`1UHFczFbQMb`,`The page`)})})})}var S,C,w,T,E,D,O,k,A;function j(){return(j=e((()=>{d(),h(),S=f(),m(),t(),o(),i(),l(),y(),C=p(),u(),{fn:w}=__STORYBOOK_MODULE_TEST__,T={id:`ws-1`,name:`Fernwell`,slug:`fernwell`,description:``,logo_url:``,type:`personal`,role:`owner`},E={title:`Components/UsageData`,component:x,decorators:[e=>C.jsx(n,{children:C.jsx(_,{children:C.jsx(e,{})})})],parameters:{layout:`fullscreen`}},D={},O={args:{failed:!0}},k={render:()=>C.jsx(()=>{let[e,t]=S.useState(!1);return C.jsx(`div`,{className:`max-w-4xl p-6`,children:C.jsx(v,{className:`px-4 py-1`,children:C.jsx(c,{allowed:e,onChange:t})})})},{})},A=[`Question`,`NotSaved`,`Setting`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{}`,...D.parameters?.docs?.source},description:{story:`Both answers have the same weight, and the page below stays in reach.`,...D.parameters?.docs?.description}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{ args: { failed: true } }`,...O.parameters?.docs?.source},description:{story:`The answer did not reach the server, so the question stays.`,...O.parameters?.docs?.description}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  render: () => {
+    const Line = () => {
+      const [allowed, setAllowed] = useState(false);
+      return (
+        <div className="max-w-4xl p-6">
+          <Card className="px-4 py-1">
+            <UsageDataSetting allowed={allowed} onChange={setAllowed} />
+          </Card>
+        </div>
+      );
+    };
+    return <Line />;
+  },
+}`,...k.parameters?.docs?.source},description:{story:`The answer in the account settings.`,...k.parameters?.docs?.description}}}})))()}j();export{O as NotSaved,D as Question,k as Setting,A as __namedExportsOrder,E as default};

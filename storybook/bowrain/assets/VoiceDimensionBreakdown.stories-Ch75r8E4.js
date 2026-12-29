@@ -1,7 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{at as t,it as n}from"./iframe-D90E1O6b.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{a as i,i as a,n as o,r as s}from"./fixtures-Qc2WxeJU.js";var c,l,u,d,f,p;function m(){return(m=e((()=>{t(),s(),c=r(),l={title:`Brand/VoiceDimensionBreakdown`,component:n,tags:[`autodocs`],decorators:[e=>c.jsx(`div`,{style:{maxWidth:400,padding:24},children:c.jsx(e,{})})]},u={args:{dimensions:i}},d={args:{dimensions:o}},f={args:{dimensions:a}},p=[`Mixed`,`Excellent`,`Poor`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
-  args: { dimensions: sampleDimensions },
-}`,...u.parameters?.docs?.source},description:{story:`Mixed scores across dimensions.`,...u.parameters?.docs?.description}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
-  args: { dimensions: excellentDimensions },
-}`,...d.parameters?.docs?.source},description:{story:`All dimensions scoring well.`,...d.parameters?.docs?.description}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
-  args: { dimensions: poorDimensions },
-}`,...f.parameters?.docs?.source},description:{story:`Poor scores across the board.`,...f.parameters?.docs?.description}}}})))()}m();export{d as Excellent,u as Mixed,f as Poor,p as __namedExportsOrder,l as default};
