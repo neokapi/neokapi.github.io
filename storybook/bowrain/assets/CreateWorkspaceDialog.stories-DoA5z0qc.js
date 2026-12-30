@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Qn as t,Zn as n}from"./iframe-ByVGYW8U.js";import{n as r,t as i}from"./runtime-BJFAgf8r.js";import{n as a,r as o}from"./decorators-WW3QoCJO.js";var s,c,l,u;function d(){return(d=e((()=>{i(),t(),a(),r(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Workspace/Settings/CreateWorkspaceDialog`,component:n,tags:[`autodocs`],decorators:[o]},l={args:{open:!0,onOpenChange:s(),onCreate:s()}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
-  args: { open: true, onOpenChange: fn(), onCreate: fn() },
-}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};

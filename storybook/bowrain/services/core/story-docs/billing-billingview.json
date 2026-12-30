@@ -4,7 +4,7 @@
       "id": "billing-billingview",
       "name": "BillingView",
       "path": "../packages/ui/src/stories/billing/BillingView.stories.tsx",
-      "import": "import { BillingUnavailable, BillingView } from '@neokapi/ui';\nimport { Button, Input, PageContainer, PageHeader } from '@neokapi/ui-primitives';\nimport {\n  plans,\n  previewOf,\n  readOnly,\n  account,\n  editorSeats,\n  unsold,\n  overview,\n  paid,\n  invoices,\n} from './billingFixtures';\nimport { fn } from 'storybook/test';\nimport { NetworkError } from '../../errors';",
+      "import": "import { BillingUnavailable, BillingView } from '@neokapi/ui';\nimport { Button, Input, PageContainer, PageHeader } from '@neokapi/ui-primitives';\nimport {\n  plans,\n  previewOf,\n  readOnly,\n  account,\n  editorSeats,\n  unsold,\n  overview,\n  trialPreview,\n  offered,\n  paid,\n  invoices,\n} from './billingFixtures';\nimport { fn } from 'storybook/test';\nimport { NetworkError } from '../../errors';",
       "stories": {
         "billing-billingview--after-the-trial": {
           "id": "billing-billingview--after-the-trial",
@@ -273,6 +273,191 @@
             "\n  />\n);"
           ],
           "warning": "Incomplete snippet: `done`, `FormOfStripe` could not be resolved statically."
+        },
+        "billing-billingview--start-the-trial": {
+          "id": "billing-billingview--start-the-trial",
+          "name": "Start The Trial",
+          "snippet": "const StartTheTrial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={offered()}\n    account={account(undefined, 1)}\n    seats={editorSeats(1)}\n    invoices={[]}\n  />\n);",
+          "template": [
+            "const StartTheTrial = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": "\n    overview={offered()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={account(undefined, 1)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "seats",
+              "text": "\n    seats={editorSeats(1)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invoices",
+              "text": "\n    invoices={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "overview",
+                "account",
+                "seats",
+                "invoices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A new workspace: the trial starts when the owner enters a card.",
+          "warning": "Incomplete snippet: `done`, `FormOfStripe` could not be resolved statically."
+        },
+        "billing-billingview--trial-with-a-card": {
+          "id": "billing-billingview--trial-with-a-card",
+          "name": "Trial With A Card",
+          "snippet": "const TrialWithACard = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
+          "template": [
+            "const TrialWithACard = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invoices",
+              "text": "\n    invoices={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "invoices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...trialWithCard()`, `done`, `FormOfStripe` could not be resolved statically."
+        },
+        "billing-billingview--trial-with-a-card-cancelled": {
+          "id": "billing-billingview--trial-with-a-card-cancelled",
+          "name": "Trial With A Card Cancelled",
+          "snippet": "const TrialWithACardCancelled = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
+          "template": [
+            "const TrialWithACardCancelled = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invoices",
+              "text": "\n    invoices={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "invoices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The owner cancelled, and the trial goes on to its last day.",
+          "warning": "Incomplete snippet: `...trialWithCard({ cancelAt: \"2027-01-24T09:00:00Z\" })`, `done`, `FormOfStripe` could not be resolved statically."
         },
         "billing-billingview--test-mode": {
           "id": "billing-billingview--test-mode",
