@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/296 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/296 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/296 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">39/1414 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">168/1414 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/296 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/296 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/296 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">39/1418 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">169/1418 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4874,7 +4874,7 @@ virtualizeThreshold?: number = 80</code></pre>
       <div class="badges">
         <label for="c-25-billing-billingview-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-25-billing-billingview-stories" class="badge ok as-toggle">28 stories · 28 incomplete</label>
+        <label for="c-25-billing-billingview-stories" class="badge ok as-toggle">29 stories · 29 incomplete</label>
         
         
       </div>
@@ -4963,11 +4963,12 @@ import {
   readOnly,
   account,
   editorSeats,
+  paid,
+  tooManyEditors,
   unsold,
   overview,
   trialPreview,
   offered,
-  paid,
   invoices,
 } from './billingFixtures';
 import { fn } from 'storybook/test';
@@ -5005,6 +5006,39 @@ import { NetworkError } from '../../errors';</code></pre>
     account={account(undefined, 3)}
     seats={editorSeats(3)}
     invoices={[]}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `done`, `FormOfStripe` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Too Many Editors</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The workspace is read-only until the owner adds seats or removes editors.</div>
+              <pre><code>const TooManyEditors = () =&gt; (
+  &lt;BillingView
+    plans={plans}
+    mode=&quot;page&quot;
+    actions={{
+      preview: previewOf(paid({ seats: 1, amount: 2000 })),
+      change: fn(done),
+      cancel: fn(done),
+      keep: fn(done),
+      pay: fn(done),
+      openForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
+      finishForm: fn(done),
+      confirmWithBank: fn(async () =&gt; {}),
+      refresh: fn(async () =&gt; true),
+      openStripe: fn(async () =&gt; {}),
+      openInBrowser: fn(async () =&gt; {}),
+      openPeople: fn(),
+    }}
+    PaymentForm={FormOfStripe}
+    overview={tooManyEditors(3, 1)}
+    account={account(paid({ seats: 1, amount: 2000 }), 3)}
+    seats={editorSeats(3, { paidSeats: 1 })}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `done`, `FormOfStripe` could not be resolved statically.</div>
@@ -45894,9 +45928,9 @@ import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ReadOnlyNotice</h2>
       <div class="badges">
-        <label for="c-210-components-readonlynotice-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-210-components-readonlynotice-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-210-components-readonlynotice-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-210-components-readonlynotice-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -45923,11 +45957,21 @@ import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/ReadOnlyNotice.tsx::ReadOnlyNotice</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * The editors and the paid seats of a workspace with too many editors.
+ */
+editors?: number
+
+/**
+ * Opens the People page for the owner of a workspace with too many editors.
+ */
+onOpenPeople?: () =&gt; void
+
+/**
  * Opens the Billing page for the owner. Absent on that page.
  */
 onSubscribe?: () =&gt; void
@@ -45937,7 +45981,9 @@ onSubscribe?: () =&gt; void
  */
 owner?: boolean = false
 
-reason: &quot;no_subscription&quot; | &quot;payment_failed&quot; | &quot;subscription_ended&quot; | &quot;trial_ended&quot; | &quot;trial_offered&quot;</code></pre>
+reason: &quot;trial_offered&quot; | &quot;trial_ended&quot; | &quot;subscription_ended&quot; | &quot;payment_failed&quot; | &quot;no_subscription&quot; | &quot;too_many_editors&quot;
+
+seats?: number</code></pre>
           </div>
         </div>
     
@@ -45962,7 +46008,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TheOwner = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner onSubscribe={fn()} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;trial_ended&quot;
+    owner
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -45974,7 +46025,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TheOwnerOnBilling = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner onSubscribe={undefined} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;trial_ended&quot;
+    owner
+    onSubscribe={undefined}
+    onOpenPeople={fn()}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -45986,7 +46042,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const AMember = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner={false} onSubscribe={fn()} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;trial_ended&quot;
+    owner={false}
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -45998,7 +46059,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const AFailedPayment = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;payment_failed&quot; owner onSubscribe={fn()} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;payment_failed&quot;
+    owner
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -46010,7 +46076,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TrialNotStarted = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;trial_offered&quot; owner onSubscribe={fn()} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;trial_offered&quot;
+    owner
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -46022,7 +46093,50 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const NoSubscription = () =&gt; (
-  &lt;ReadOnlyNotice reason=&quot;no_subscription&quot; owner onSubscribe={fn()} /&gt;
+  &lt;ReadOnlyNotice
+    reason=&quot;no_subscription&quot;
+    owner
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Too Many Editors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The owner adds seats, or removes editors.</div>
+              <pre><code>const TooManyEditors = () =&gt; (
+  &lt;ReadOnlyNotice
+    reason=&quot;too_many_editors&quot;
+    owner
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+    editors={4}
+    seats={1}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Too Many Editors For A Member</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TooManyEditorsForAMember = () =&gt; (
+  &lt;ReadOnlyNotice
+    reason=&quot;too_many_editors&quot;
+    owner={false}
+    onSubscribe={fn()}
+    onOpenPeople={fn()}
+    editors={4}
+    seats={1}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -61487,7 +61601,7 @@ import { fn } from 'storybook/test';</code></pre>
       <div class="badges">
         <label for="c-293-workspace-access-workspacemembers-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-293-workspace-access-workspacemembers-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-293-workspace-access-workspacemembers-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -61570,6 +61684,16 @@ import { sampleWorkspace, viewerWorkspace } from './fixtures';</code></pre>
               
               <div class="hint">In a read-only workspace, the role Owner opens the dialog that hands it over.</div>
               <pre><code>const ReadOnly = () =&gt; &lt;WorkspaceMembers workspace={sampleWorkspace} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Too Many Editors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With more editors than paid seats, the owner changes roles and removes people.</div>
+              <pre><code>const TooManyEditors = () =&gt; &lt;WorkspaceMembers workspace={sampleWorkspace} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
