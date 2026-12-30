@@ -1,0 +1,19 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./react-D_lY8FQD.js";import{t as n}from"./jsx-runtime-tLXMZmm6.js";import{n as r,r as i,t as a}from"./runtime-CH0o3C3x.js";import{A as o,C as s,D as c,E as l,F as u,I as d,L as f,M as p,N as ee,O as m,P as h,S as g,T as _,_ as v,a as y,b as te,d as b,f as x,g as S,h as C,i as w,j as T,k as E,m as D,n as O,o as k,p as A,r as j,t as M,u as N,v as P,w as F,y as I}from"./storybook-decorator-0mzvSlLx.js";import{i as L,n as R,r as z,t as B}from"./dist-CVbRPBrq.js";import{n as V,t as H}from"./dist-DniOMpW4.js";var U,W,G;function K(){return(K=e((()=>{i(),f(),L(),u(),ee(),T(),R(),E(),V(),c(),_(),s(),t(),C(),U=n(),W=({workspaceName:e,role:t,joinURL:n})=>U.jsxs(m,{lang:`en`,dir:`ltr`,children:[U.jsx(p,{}),U.jsx(l,{children:r(`fnUmMBYYUIR`,`You've been invited to join {workspaceName} on Bowrain`,{},{workspaceName:e})}),U.jsx(d,{style:P,children:U.jsxs(h,{style:k,children:[U.jsxs(F,{style:A,children:[U.jsx(g,{style:v,children:a(`iNTJXFZObfa`,`Bowrain`)}),U.jsx(g,{style:te,children:a(`KX3CdMhGcq`,`Your content, in context.`)})]}),U.jsxs(F,{style:y,children:[U.jsx(o,{as:`h1`,style:G,children:a(`kIWZl51zjmR`,`You're invited`)}),U.jsx(g,{style:I,children:r(`fdoIKpX8Wvs`,`You've been invited to join {=m0}{workspaceName}{/=m0} on Bowrain as {=m2}{role}{/=m2}.`,{"=m0":U.jsx(`strong`,{children:e}),"=m2":U.jsx(`strong`,{children:t})},{workspaceName:e,role:t})}),U.jsx(g,{style:I,children:a(`eLgGviPUbJn`,`Accept the invitation to work with the workspace's shared context: its terms, its voice, and the rules your content goes by.`)}),U.jsx(F,{style:w,children:U.jsx(z,{href:n,style:j,children:a(`e6WFA1kEk1I`,`Accept Invitation`)})}),U.jsx(B,{style:D}),U.jsx(g,{style:N,children:a(`e3nbQxeay21`,`Button not working? Copy and paste this link into your browser:`)}),U.jsx(H,{href:n,style:S,children:n})]}),U.jsxs(F,{style:b,children:[U.jsx(g,{style:x,children:a(`8GcVKMXn3T`,`© Bowrain. All rights reserved.`)}),U.jsx(g,{style:x,children:a(`4V8sJYLQR1N`,`If you didn't request this invitation, you can safely ignore this email.`)})]})]})})]}),G={color:`#0f172a`,fontSize:`26px`,fontWeight:`700`,margin:`0 0 16px`,lineHeight:`1.2`}})))()}var q,J,Y,X,Z,Q;function $(){return($=e((()=>{K(),O(),q=n(),J={title:`Emails/Invite`,component:W,tags:[`autodocs`],parameters:{layout:`padded`},decorators:[(e,{args:t})=>q.jsx(M,{children:q.jsx(W,{...t})})]},Y={args:{workspaceName:`Acme Translations`,role:`editor`,joinURL:`https://app.bowrain.com/invite/abc123`}},X={args:{workspaceName:`Globex Corp`,role:`owner`,joinURL:`https://app.bowrain.com/invite/xyz789`}},Z={args:{workspaceName:`Startup Inc`,role:`viewer`,joinURL:`https://app.bowrain.com/invite/viewer-456`}},Q=[`Default`,`OwnerInvite`,`ViewerInvite`],Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+  args: {
+    workspaceName: "Acme Translations",
+    role: "editor",
+    joinURL: "https://app.bowrain.com/invite/abc123",
+  },
+}`,...Y.parameters?.docs?.source}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+  args: {
+    workspaceName: "Globex Corp",
+    role: "owner",
+    joinURL: "https://app.bowrain.com/invite/xyz789",
+  },
+}`,...X.parameters?.docs?.source}}},Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  args: {
+    workspaceName: "Startup Inc",
+    role: "viewer",
+    joinURL: "https://app.bowrain.com/invite/viewer-456",
+  },
+}`,...Z.parameters?.docs?.source}}}})))()}$();export{Y as Default,X as OwnerInvite,Z as ViewerInvite,Q as __namedExportsOrder,J as default};

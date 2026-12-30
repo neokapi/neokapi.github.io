@@ -4,12 +4,12 @@
       "id": "billing-billingview",
       "name": "BillingView",
       "path": "../packages/ui/src/stories/billing/BillingView.stories.tsx",
-      "import": "import { BillingUnavailable, BillingView } from '@neokapi/ui';\nimport { Button, Input, PageContainer, PageHeader } from '@neokapi/ui-primitives';\nimport {\n  plans,\n  previewOf,\n  readOnly,\n  account,\n  editorSeats,\n  paid,\n  tooManyEditors,\n  unsold,\n  overview,\n  trialPreview,\n  offered,\n  invoices,\n} from './billingFixtures';\nimport { fn } from 'storybook/test';\nimport { NetworkError } from '../../errors';",
+      "import": "import { BillingUnavailable, BillingView } from '@neokapi/ui';\nimport { Button, Input, PageContainer, PageHeader } from '@neokapi/ui-primitives';\nimport {\n  plans,\n  previewOf,\n  readOnly,\n  account,\n  editorSeats,\n  paid,\n  tooManyEditors,\n  unsold,\n  overview,\n  trialPreview,\n  offered,\n  purchases,\n  invoices,\n} from './billingFixtures';\nimport { fn } from 'storybook/test';\nimport { NetworkError } from '../../errors';",
       "stories": {
         "billing-billingview--after-the-trial": {
           "id": "billing-billingview--after-the-trial",
           "name": "After The Trial",
-          "snippet": "const AfterTheTrial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"trial_ended\")}\n    account={account(undefined, 3)}\n    seats={editorSeats(3)}\n    invoices={[]}\n  />\n);",
+          "snippet": "const AfterTheTrial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"trial_ended\")}\n    account={account(undefined, 3)}\n    seats={editorSeats(3)}\n    invoices={[]}\n  />\n);",
           "template": [
             "const AfterTheTrial = () => (\n  <BillingView",
             {
@@ -27,7 +27,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -85,7 +85,7 @@
         "billing-billingview--too-many-editors": {
           "id": "billing-billingview--too-many-editors",
           "name": "Too Many Editors",
-          "snippet": "const TooManyEditors = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(paid({ seats: 1, amount: 2000 })),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={tooManyEditors(3, 1)}\n    account={account(paid({ seats: 1, amount: 2000 }), 3)}\n    seats={editorSeats(3, { paidSeats: 1 })}\n  />\n);",
+          "snippet": "const TooManyEditors = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(paid({ seats: 1, amount: 2000 })),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={tooManyEditors(3, 1)}\n    account={account(paid({ seats: 1, amount: 2000 }), 3)}\n    seats={editorSeats(3, { paidSeats: 1 })}\n  />\n);",
           "template": [
             "const TooManyEditors = () => (\n  <BillingView",
             {
@@ -103,7 +103,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(paid({ seats: 1, amount: 2000 })),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(paid({ seats: 1, amount: 2000 })),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -154,7 +154,7 @@
         "billing-billingview--without-a-subscription": {
           "id": "billing-billingview--without-a-subscription",
           "name": "Without A Subscription",
-          "snippet": "const WithoutASubscription = () => (\n  <BillingView\n    plans={plans}\n    mode=\"member\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"no_subscription\")}\n  />\n);",
+          "snippet": "const WithoutASubscription = () => (\n  <BillingView\n    plans={plans}\n    mode=\"member\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"no_subscription\")}\n  />\n);",
           "template": [
             "const WithoutASubscription = () => (\n  <BillingView",
             {
@@ -172,7 +172,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -209,7 +209,7 @@
         "billing-billingview--trial-without-an-end": {
           "id": "billing-billingview--trial-without-an-end",
           "name": "Trial Without An End",
-          "snippet": "const TrialWithoutAnEnd = () => (\n  <BillingView\n    plans={unsold}\n    mode=\"unsold\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"team\", { status: \"trialing\" }), paymentOpen: false }}\n    seats={editorSeats(2, { trial: true })}\n  />\n);",
+          "snippet": "const TrialWithoutAnEnd = () => (\n  <BillingView\n    plans={unsold}\n    mode=\"unsold\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"team\", { status: \"trialing\" }), paymentOpen: false }}\n    seats={editorSeats(2, { trial: true })}\n  />\n);",
           "template": [
             "const TrialWithoutAnEnd = () => (\n  <BillingView",
             {
@@ -227,7 +227,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -271,7 +271,7 @@
         "billing-billingview--trial": {
           "id": "billing-billingview--trial",
           "name": "Trial",
-          "snippet": "const Trial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\", { status: \"trialing\", trialEndsAt: \"2027-01-24T09:00:00Z\" })}\n    account={account(undefined, 2)}\n    seats={editorSeats(2, { trial: true })}\n    invoices={[]}\n  />\n);",
+          "snippet": "const Trial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\", { status: \"trialing\", trialEndsAt: \"2027-01-24T09:00:00Z\" })}\n    account={account(undefined, 2)}\n    seats={editorSeats(2, { trial: true })}\n    invoices={[]}\n  />\n);",
           "template": [
             "const Trial = () => (\n  <BillingView",
             {
@@ -289,7 +289,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -346,7 +346,7 @@
         "billing-billingview--start-the-trial": {
           "id": "billing-billingview--start-the-trial",
           "name": "Start The Trial",
-          "snippet": "const StartTheTrial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={offered()}\n    account={account(undefined, 1)}\n    seats={editorSeats(1)}\n    invoices={[]}\n  />\n);",
+          "snippet": "const StartTheTrial = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={offered()}\n    account={account(undefined, 1)}\n    seats={editorSeats(1)}\n    invoices={[]}\n  />\n);",
           "template": [
             "const StartTheTrial = () => (\n  <BillingView",
             {
@@ -364,7 +364,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -422,7 +422,7 @@
         "billing-billingview--trial-with-a-card": {
           "id": "billing-billingview--trial-with-a-card",
           "name": "Trial With A Card",
-          "snippet": "const TrialWithACard = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
+          "snippet": "const TrialWithACard = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
           "template": [
             "const TrialWithACard = () => (\n  <BillingView",
             {
@@ -440,7 +440,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: trialPreview,\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -476,7 +476,7 @@
         "billing-billingview--trial-with-a-card-cancelled": {
           "id": "billing-billingview--trial-with-a-card-cancelled",
           "name": "Trial With A Card Cancelled",
-          "snippet": "const TrialWithACardCancelled = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
+          "snippet": "const TrialWithACardCancelled = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[]}\n  />\n);",
           "template": [
             "const TrialWithACardCancelled = () => (\n  <BillingView",
             {
@@ -494,7 +494,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -531,7 +531,7 @@
         "billing-billingview--test-mode": {
           "id": "billing-billingview--test-mode",
           "name": "Test Mode",
-          "snippet": "const TestMode = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"team\", { status: \"trialing\" }), testMode: true }}\n  />\n);",
+          "snippet": "const TestMode = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"team\", { status: \"trialing\" }), testMode: true }}\n  />\n);",
           "template": [
             "const TestMode = () => (\n  <BillingView",
             {
@@ -549,7 +549,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -586,7 +586,7 @@
         "billing-billingview--team": {
           "id": "billing-billingview--team",
           "name": "Team",
-          "snippet": "const Team = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const Team = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const Team = () => (\n  <BillingView",
             {
@@ -604,7 +604,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -630,10 +630,133 @@
           ],
           "warning": "Incomplete snippet: `args: paying(paid({ seats: 4 }), 3)`, `done`, `FormOfStripe` could not be resolved statically."
         },
+        "billing-billingview--new-purchases": {
+          "id": "billing-billingview--new-purchases",
+          "name": "New Purchases",
+          "snippet": "const NewPurchases = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    purchases={purchases}\n    user={{ name: \"Mika Aaltonen\", email: \"mika@acme.example\" }}\n  />\n);",
+          "template": [
+            "const NewPurchases = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "purchases",
+              "text": "\n    purchases={purchases}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "user",
+              "text": "\n    user={{ name: \"Mika Aaltonen\", email: \"mika@acme.example\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "purchases",
+                "user"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The owner can withdraw from each purchase of the last 14 days.",
+          "warning": "Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done`, `FormOfStripe` could not be resolved statically."
+        },
+        "billing-billingview--withdraw-from-a-purchase": {
+          "id": "billing-billingview--withdraw-from-a-purchase",
+          "name": "Withdraw From A Purchase",
+          "snippet": "const WithdrawFromAPurchase = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    purchases={purchases}\n    user={{ name: \"Mika Aaltonen\", email: \"mika@acme.example\" }}\n  />\n);",
+          "template": [
+            "const WithdrawFromAPurchase = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "purchases",
+              "text": "\n    purchases={purchases}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "user",
+              "text": "\n    user={{ name: \"Mika Aaltonen\", email: \"mika@acme.example\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "purchases",
+                "user"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done`, `FormOfStripe` could not be resolved statically."
+        },
         "billing-billingview--one-seat-more": {
           "id": "billing-billingview--one-seat-more",
           "name": "One Seat More",
-          "snippet": "const OneSeatMore = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const OneSeatMore = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const OneSeatMore = () => (\n  <BillingView",
             {
@@ -651,7 +774,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -681,7 +804,7 @@
         "billing-billingview--fewer-seats": {
           "id": "billing-billingview--fewer-seats",
           "name": "Fewer Seats",
-          "snippet": "const FewerSeats = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const FewerSeats = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const FewerSeats = () => (\n  <BillingView",
             {
@@ -699,7 +822,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -729,7 +852,7 @@
         "billing-billingview--more-editors-than-seats": {
           "id": "billing-billingview--more-editors-than-seats",
           "name": "More Editors Than Seats",
-          "snippet": "const MoreEditorsThanSeats = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const MoreEditorsThanSeats = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const MoreEditorsThanSeats = () => (\n  <BillingView",
             {
@@ -747,7 +870,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -777,7 +900,7 @@
         "billing-billingview--with-a-credit": {
           "id": "billing-billingview--with-a-credit",
           "name": "With A Credit",
-          "snippet": "const WithACredit = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: async (choice) => {\n        const preview = await previewOf(paid({ seats: 4 }))(choice);\n        return { ...preview, creditUsed: 312, dueNow: preview.dueNow - 312 };\n      },\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const WithACredit = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: async (choice) => {\n        const preview = await previewOf(paid({ seats: 4 }))(choice);\n        return { ...preview, creditUsed: 312, dueNow: preview.dueNow - 312 };\n      },\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const WithACredit = () => (\n  <BillingView",
             {
@@ -795,7 +918,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: async (choice) => {\n        const preview = await previewOf(paid({ seats: 4 }))(choice);\n        return { ...preview, creditUsed: 312, dueNow: preview.dueNow - 312 };\n      },\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: async (choice) => {\n        const preview = await previewOf(paid({ seats: 4 }))(choice);\n        return { ...preview, creditUsed: 312, dueNow: preview.dueNow - 312 };\n      },\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -825,7 +948,7 @@
         "billing-billingview--scheduled-decrease": {
           "id": "billing-billingview--scheduled-decrease",
           "name": "Scheduled Decrease",
-          "snippet": "const ScheduledDecrease = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const ScheduledDecrease = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const ScheduledDecrease = () => (\n  <BillingView",
             {
@@ -843,7 +966,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -872,7 +995,7 @@
         "billing-billingview--cancelled": {
           "id": "billing-billingview--cancelled",
           "name": "Cancelled",
-          "snippet": "const Cancelled = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const Cancelled = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const Cancelled = () => (\n  <BillingView",
             {
@@ -890,7 +1013,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -919,7 +1042,7 @@
         "billing-billingview--payment-needs-confirmation": {
           "id": "billing-billingview--payment-needs-confirmation",
           "name": "Payment Needs Confirmation",
-          "snippet": "const PaymentNeedsConfirmation = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const PaymentNeedsConfirmation = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const PaymentNeedsConfirmation = () => (\n  <BillingView",
             {
@@ -937,7 +1060,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -966,7 +1089,7 @@
         "billing-billingview--payment-failed": {
           "id": "billing-billingview--payment-failed",
           "name": "Payment Failed",
-          "snippet": "const PaymentFailed = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[{ ...invoices[0], id: \"in_4\", number: \"BWR-0004\", status: \"open\", total: 2500 }, ...invoices.slice(1)]}\n  />\n);",
+          "snippet": "const PaymentFailed = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    invoices={[{ ...invoices[0], id: \"in_4\", number: \"BWR-0004\", status: \"open\", total: 2500 }, ...invoices.slice(1)]}\n  />\n);",
           "template": [
             "const PaymentFailed = () => (\n  <BillingView",
             {
@@ -984,7 +1107,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1020,7 +1143,7 @@
         "billing-billingview--waits-for-the-bank": {
           "id": "billing-billingview--waits-for-the-bank",
           "name": "Waits For The Bank",
-          "snippet": "const WaitsForTheBank = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const WaitsForTheBank = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const WaitsForTheBank = () => (\n  <BillingView",
             {
@@ -1038,7 +1161,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1065,10 +1188,86 @@
           "description": "A change whose payment the card's bank has not confirmed.",
           "warning": "Incomplete snippet: `args: paying( paid({ seats: 2, waiting: { plan: \"team\", seats: 3, amount: 6000, expiresAt: \"2027-01-17T09:00:00Z\" }, }), 2, )`, `done`, `FormOfStripe` could not be resolved statically."
         },
+        "billing-billingview--payment-before-the-form": {
+          "id": "billing-billingview--payment-before-the-form",
+          "name": "Payment Before The Form",
+          "snippet": "const PaymentBeforeTheForm = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"trial_ended\")}\n    account={account(undefined, 3)}\n    seats={editorSeats(3)}\n    invoices={[]}\n  />\n);",
+          "template": [
+            "const PaymentBeforeTheForm = () => (\n  <BillingView",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={plans}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"page\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "PaymentForm",
+              "text": "\n    PaymentForm={FormOfStripe}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": "\n    overview={readOnly(\"trial_ended\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={account(undefined, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "seats",
+              "text": "\n    seats={editorSeats(3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invoices",
+              "text": "\n    invoices={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "mode",
+                "actions",
+                "PaymentForm",
+                "overview",
+                "account",
+                "seats",
+                "invoices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Before the form opens, the owner asks for a start before the days for a withdrawal are over.",
+          "warning": "Incomplete snippet: `done`, `FormOfStripe` could not be resolved statically."
+        },
         "billing-billingview--payment-form-open": {
           "id": "billing-billingview--payment-form-open",
           "name": "Payment Form Open",
-          "snippet": "const PaymentFormOpen = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"trial_ended\")}\n    account={account(undefined, 3)}\n    seats={editorSeats(3)}\n    invoices={[]}\n  />\n);",
+          "snippet": "const PaymentFormOpen = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={readOnly(\"trial_ended\")}\n    account={account(undefined, 3)}\n    seats={editorSeats(3)}\n    invoices={[]}\n  />\n);",
           "template": [
             "const PaymentFormOpen = () => (\n  <BillingView",
             {
@@ -1086,7 +1285,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1144,7 +1343,7 @@
         "billing-billingview--card-at-stripe": {
           "id": "billing-billingview--card-at-stripe",
           "name": "Card At Stripe",
-          "snippet": "const CardAtStripe = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    account={{ subscription: paid(), editors: 1 }}\n  />\n);",
+          "snippet": "const CardAtStripe = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    account={{ subscription: paid(), editors: 1 }}\n  />\n);",
           "template": [
             "const CardAtStripe = () => (\n  <BillingView",
             {
@@ -1162,7 +1361,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1199,7 +1398,7 @@
         "billing-billingview--member": {
           "id": "billing-billingview--member",
           "name": "Member",
-          "snippet": "const Member = () => (\n  <BillingView\n    plans={plans}\n    mode=\"member\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\", { seatCount: 3 })}\n    seats={editorSeats(3, { paidSeats: 3 })}\n  />\n);",
+          "snippet": "const Member = () => (\n  <BillingView\n    plans={plans}\n    mode=\"member\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\", { seatCount: 3 })}\n    seats={editorSeats(3, { paidSeats: 3 })}\n  />\n);",
           "template": [
             "const Member = () => (\n  <BillingView",
             {
@@ -1217,7 +1416,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1261,7 +1460,7 @@
         "billing-billingview--on-stripes-pages": {
           "id": "billing-billingview--on-stripes-pages",
           "name": "On Stripes Pages",
-          "snippet": "const OnStripesPages = () => (\n  <BillingView\n    plans={{ ...plans, publishable_key: \"\" }}\n    mode=\"stripe\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const OnStripesPages = () => (\n  <BillingView\n    plans={{ ...plans, publishable_key: \"\" }}\n    mode=\"stripe\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const OnStripesPages = () => (\n  <BillingView",
             {
@@ -1279,7 +1478,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1309,7 +1508,7 @@
         "billing-billingview--desktop-app": {
           "id": "billing-billingview--desktop-app",
           "name": "Desktop App",
-          "snippet": "const DesktopApp = () => (\n  <BillingView\n    plans={plans}\n    mode=\"browser\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
+          "snippet": "const DesktopApp = () => (\n  <BillingView\n    plans={plans}\n    mode=\"browser\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n  />\n);",
           "template": [
             "const DesktopApp = () => (\n  <BillingView",
             {
@@ -1327,7 +1526,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1357,7 +1556,7 @@
         "billing-billingview--nothing-to-buy": {
           "id": "billing-billingview--nothing-to-buy",
           "name": "Nothing To Buy",
-          "snippet": "const NothingToBuy = () => (\n  <BillingView\n    plans={unsold}\n    mode=\"unsold\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"enterprise\"), stripeSubscriptionId: undefined, paymentOpen: false }}\n    seats={editorSeats(1)}\n  />\n);",
+          "snippet": "const NothingToBuy = () => (\n  <BillingView\n    plans={unsold}\n    mode=\"unsold\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={{ ...overview(\"enterprise\"), stripeSubscriptionId: undefined, paymentOpen: false }}\n    seats={editorSeats(1)}\n  />\n);",
           "template": [
             "const NothingToBuy = () => (\n  <BillingView",
             {
@@ -1375,7 +1574,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1419,7 +1618,7 @@
         "billing-billingview--loading": {
           "id": "billing-billingview--loading",
           "name": "Loading",
-          "snippet": "const Loading = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\")}\n  />\n);",
+          "snippet": "const Loading = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\")}\n  />\n);",
           "template": [
             "const Loading = () => (\n  <BillingView",
             {
@@ -1437,7 +1636,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
@@ -1473,7 +1672,7 @@
         "billing-billingview--offline": {
           "id": "billing-billingview--offline",
           "name": "Offline",
-          "snippet": "const Offline = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\")}\n    accountError={new NetworkError(\"Failed to fetch\")}\n  />\n);",
+          "snippet": "const Offline = () => (\n  <BillingView\n    plans={plans}\n    mode=\"page\"\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}\n    PaymentForm={FormOfStripe}\n    overview={overview(\"team\")}\n    accountError={new NetworkError(\"Failed to fetch\")}\n  />\n);",
           "template": [
             "const Offline = () => (\n  <BillingView",
             {
@@ -1491,7 +1690,7 @@
             {
               "kind": "attr",
               "arg": "actions",
-              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
+              "text": "\n    actions={{\n      preview: previewOf(),\n      change: fn(done),\n      cancel: fn(done),\n      keep: fn(done),\n      pay: fn(done),\n      withdraw: fn(async () => \"done\" as const),\n      openForm: fn(async () => ({ id: \"cs_1\", clientSecret: \"cs_1_secret\" })),\n      finishForm: fn(done),\n      confirmWithBank: fn(async () => {}),\n      refresh: fn(async () => true),\n      openStripe: fn(async () => {}),\n      openInBrowser: fn(async () => {}),\n      openPeople: fn(),\n    }}",
               "space": "\n    "
             },
             {
