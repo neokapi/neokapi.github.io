@@ -1,0 +1,1 @@
+import"./react-D_lY8FQD.js";import{_ as e,c as t}from"./emotion-BWSOY4i0.js";t();export{e as color};
