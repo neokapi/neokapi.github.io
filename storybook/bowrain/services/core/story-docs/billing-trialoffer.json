@@ -4,12 +4,12 @@
       "id": "billing-trialoffer",
       "name": "TrialOffer",
       "path": "../packages/ui/src/stories/billing/TrialOffer.stories.tsx",
-      "import": "import { TrialOffer } from '@neokapi/ui';\nimport { plans } from './billingFixtures';\nimport { fn } from 'storybook/test';",
+      "import": "import { TrialOffer } from '@neokapi/ui';\nimport { plans, pro } from './billingFixtures';\nimport { fn } from 'storybook/test';",
       "stories": {
         "billing-trialoffer--offer": {
           "id": "billing-trialoffer--offer",
           "name": "Offer",
-          "snippet": "const Offer = () => (\n  <TrialOffer\n    plans={plans}\n    onStart={fn()}\n    now={new Date(\"2027-01-10T09:00:00Z\")}\n  />\n);",
+          "snippet": "const Offer = () => (\n  <TrialOffer\n    plans={plans}\n    suggested=\"team\"\n    onStart={fn()}\n    onOtherPlan={fn()}\n    now={new Date(\"2027-01-10T09:00:00Z\")}\n  />\n);",
           "template": [
             "const Offer = () => (\n  <TrialOffer",
             {
@@ -20,8 +20,20 @@
             },
             {
               "kind": "attr",
+              "arg": "suggested",
+              "text": "\n    suggested=\"team\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
               "arg": "onStart",
               "text": "\n    onStart={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOtherPlan",
+              "text": "\n    onOtherPlan={fn()}",
               "space": "\n    "
             },
             {
@@ -35,7 +47,9 @@
               "spread": true,
               "except": [
                 "plans",
+                "suggested",
                 "onStart",
+                "onOtherPlan",
                 "now"
               ],
               "separator": "\n    ",
@@ -44,6 +58,61 @@
             },
             "\n  />\n);"
           ]
+        },
+        "billing-trialoffer--one-plan": {
+          "id": "billing-trialoffer--one-plan",
+          "name": "One Plan",
+          "snippet": "const OnePlan = () => (\n  <TrialOffer\n    plans={{ ...plans, plans: [pro] }}\n    suggested=\"team\"\n    onStart={fn()}\n    onOtherPlan={fn()}\n    now={new Date(\"2027-01-10T09:00:00Z\")}\n  />\n);",
+          "template": [
+            "const OnePlan = () => (\n  <TrialOffer",
+            {
+              "kind": "attr",
+              "arg": "plans",
+              "text": "\n    plans={{ ...plans, plans: [pro] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "suggested",
+              "text": "\n    suggested=\"team\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStart",
+              "text": "\n    onStart={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOtherPlan",
+              "text": "\n    onOtherPlan={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date(\"2027-01-10T09:00:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "plans",
+                "suggested",
+                "onStart",
+                "onOtherPlan",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A server that sells one plan, for one person.",
+          "warning": "Incomplete snippet: `...plans` could not be resolved statically."
         }
       }
     }
