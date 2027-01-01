@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/300 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/300 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/300 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">39/1447 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">178/1447 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">35/300 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">174/300 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">9/300 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">39/1435 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">171/1435 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -3432,10 +3432,10 @@ import { offered, trialPreview } from '@neokapi/ui/stories/billing/billingFixtur
               
               <pre><code>const StartTrial = () =&gt; (
   &lt;AppPage
-    path=&quot;/acme/settings/billing/pay?seats=1&quot;
+    path=&quot;/acme/settings/billing/pay?plan=team&quot;
     api={{
       billingGetOverview: async () =&gt; offered(),
-      billingPreviewChange: async (_ws, choice) =&gt; trialPreview(choice),
+      billingPreviewPlan: async (_ws, plan) =&gt; trialPreview(plan),
     }}
   /&gt;
 );</code></pre>
@@ -4951,17 +4951,17 @@ virtualizeThreshold?: number = 80</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> BillingView</h2>
       <div class="badges">
-        <label for="c-25-billing-billingview-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-25-billing-billingview-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-25-billing-billingview-stories" class="badge ok as-toggle">36 stories · 36 incomplete</label>
+        <label for="c-25-billing-billingview-stories" class="badge ok as-toggle">29 stories · 29 incomplete</label>
         
         
       </div>
     </div>
     <div class="meta" title="../packages/ui/src/stories/billing/BillingView.stories.tsx">billing-billingview · ../packages/ui/src/stories/billing/BillingView.stories.tsx</div>
     
-    <div class="hint">The Billing page below its title: the plan, the editors with their seats, the credits
-with their usage, and the invoices. Each purchase can be undone where it is shown.</div>
+    <div class="hint">The Billing page below its title: the plan, the credits with their usage, and the
+invoices. Each purchase can be undone where it is shown.</div>
     
   </div>
 
@@ -4981,7 +4981,7 @@ with their usage, and the invoices. Each purchase can be undone where it is show
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">13 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/billing/BillingView.tsx::BillingView</code></pre>
             <pre><code>Props:</code></pre>
@@ -5031,11 +5031,6 @@ purchases?: Purchase[]
 returnedForm?: ReturnedForm
 
 /**
- * The people who take a seat. Absent while they load.
- */
-seats?: EditorSeats
-
-/**
  * The person who uses the page.
  */
 user?: { name?: string | undefined; email: string; }</code></pre>
@@ -5054,12 +5049,9 @@ user?: { name?: string | undefined; email: string; }</code></pre>
 import { PageContainer, PageHeader } from '@neokapi/ui-primitives';
 import {
   plans,
-  previewOf,
+  planPreview,
   readOnly,
   account,
-  editorSeats,
-  paid,
-  tooManyEditors,
   unsold,
   overview,
   trialPreview,
@@ -5067,6 +5059,7 @@ import {
   trialPurchase,
   purchases,
   invoices,
+  paid,
 } from './billingFixtures';
 import { fn } from 'storybook/test';
 import { FormOfStripe } from './FormOfStripe';
@@ -5086,8 +5079,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5099,48 +5091,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={readOnly(&quot;trial_ended&quot;)}
-    account={account(undefined, 3)}
-    seats={editorSeats(3)}
+    account={account()}
     invoices={[]}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Too Many Editors</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">The workspace is read-only until the owner adds seats or removes editors.</div>
-              <pre><code>const TooManyEditors = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(paid({ seats: 1, amount: 2000 })),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-    overview={tooManyEditors(3, 1)}
-    account={account(paid({ seats: 1, amount: 2000 }), 3)}
-    seats={editorSeats(3, { paidSeats: 1 })}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `done` could not be resolved statically.</div>
@@ -5157,8 +5112,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;member&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5170,7 +5124,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={readOnly(&quot;no_subscription&quot;)}
@@ -5190,8 +5143,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={unsold}
     mode=&quot;unsold&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5203,11 +5155,9 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={{ ...overview(&quot;team&quot;, { status: &quot;trialing&quot; }), paymentOpen: false }}
-    seats={editorSeats(2, { trial: true })}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `done`, `...overview(&quot;team&quot;, { status: &quot;trialing&quot; })` could not be resolved statically.</div>
@@ -5224,8 +5174,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5237,12 +5186,10 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={overview(&quot;team&quot;, { status: &quot;trialing&quot;, trialEndsAt: &quot;2027-01-24T09:00:00Z&quot; })}
-    account={account(undefined, 2)}
-    seats={editorSeats(2, { trial: true })}
+    account={account()}
     invoices={[]}
   /&gt;
 );</code></pre>
@@ -5261,7 +5208,6 @@ import { NetworkError } from '../../errors';</code></pre>
     mode=&quot;page&quot;
     actions={{
       preview: trialPreview,
-      change: fn(done),
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5273,12 +5219,10 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={offered()}
-    account={account(undefined, 1)}
-    seats={editorSeats(1)}
+    account={account()}
     invoices={[]}
   /&gt;
 );</code></pre>
@@ -5296,8 +5240,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: trialPreview,
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5309,7 +5252,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     invoices={[]}
@@ -5331,8 +5273,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: trialPreview,
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5344,7 +5285,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     invoices={[]}
@@ -5366,8 +5306,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: trialPreview,
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5379,7 +5318,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     invoices={[]}
@@ -5399,8 +5337,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5412,7 +5349,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     invoices={[]}
@@ -5432,8 +5368,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5445,7 +5380,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={{ ...overview(&quot;team&quot;, { status: &quot;trialing&quot; }), testMode: true }}
@@ -5465,8 +5399,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5478,12 +5411,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying(paid({ seats: 4 }), 3)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `args: paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5497,8 +5429,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5510,14 +5441,13 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     purchases={purchases}
     user={{ name: &quot;Mika Aaltonen&quot;, email: &quot;mika@acme.example&quot; }}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5531,8 +5461,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5544,14 +5473,13 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     purchases={purchases}
     user={{ name: &quot;Mika Aaltonen&quot;, email: &quot;mika@acme.example&quot; }}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5565,8 +5493,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5578,14 +5505,13 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     purchases={purchases}
     user={{ name: &quot;Mika Aaltonen&quot;, email: &quot;mika@acme.example&quot; }}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5599,8 +5525,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5612,177 +5537,13 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     purchases={purchases}
     user={{ name: &quot;Mika Aaltonen&quot;, email: &quot;mika@acme.example&quot; }}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">One Seat More</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">One seat more: the amount to pay is on the button that confirms.</div>
-              <pre><code>const OneSeatMore = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying(paid({ seats: 4 }), 3)`, `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Fewer Seats</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">Fewer seats, down to one for each editor.</div>
-              <pre><code>const FewerSeats = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying(paid({ seats: 4 }), 3)`, `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">More Editors Than Seats</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">More editors than seats, after a change of the seats at Stripe.</div>
-              <pre><code>const MoreEditorsThanSeats = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying(paid({ seats: 2 }), 3)`, `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">With A Credit</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">An earlier credit pays a part of the change.</div>
-              <pre><code>const WithACredit = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: async (choice) =&gt; {
-        const preview = await previewOf(paid({ seats: 4 }))(choice);
-        return { ...preview, creditUsed: 312, dueNow: preview.dueNow - 312 };
-      },
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...Team.args`, `done` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Scheduled Decrease</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              
-              <pre><code>const ScheduledDecrease = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying( paid({ seats: 3, nextPayment: { at: PERIOD_END, amount: 2500 }, scheduled: { plan: &quot;team&quot;, seats: 1, amount: 2000, at: PERIOD_END }, }), )`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5796,8 +5557,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5809,7 +5569,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
@@ -5828,8 +5587,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5841,12 +5599,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying( paid({ status: &quot;past_due&quot;, nextPayment: undefined, openInvoice: { amount: 2500, confirm: true }, }), )`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying( paid({ status: &quot;past_due&quot;, nextPayment: undefined, openInvoice: { amount: 6125, confirm: true }, }), )`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5860,8 +5617,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5873,45 +5629,12 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
-    invoices={[{ ...invoices[0], id: &quot;in_4&quot;, number: &quot;BWR-0004&quot;, status: &quot;open&quot;, total: 2500 }, ...invoices.slice(1)]}
+    invoices={[{ ...invoices[0], id: &quot;in_4&quot;, number: &quot;BWR-0004&quot;, status: &quot;open&quot;, total: 6125 }, ...invoices.slice(1)]}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ status: &quot;past_due&quot;, nextPayment: undefined, openInvoice: { amount: 2500 } }))`, `done`, `...invoices[0]` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Waits For The Bank</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              <div class="hint">A change whose payment the card&#39;s bank has not confirmed.</div>
-              <pre><code>const WaitsForTheBank = () =&gt; (
-  &lt;BillingView
-    plans={plans}
-    mode=&quot;page&quot;
-    actions={{
-      preview: previewOf(),
-      change: fn(done),
-      cancel: fn(done),
-      keep: fn(done),
-      pay: fn(done),
-      withdraw: fn(async () =&gt; &quot;done&quot; as const),
-      buy: fn(),
-      openCardForm: fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; })),
-      finishForm: fn(done),
-      confirmWithBank: fn(async () =&gt; {}),
-      refresh: fn(async () =&gt; true),
-      openStripe: fn(async () =&gt; {}),
-      openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
-    }}
-    PaymentForm={FormOfStripe}
-  /&gt;
-);</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying( paid({ seats: 2, waiting: { plan: &quot;team&quot;, seats: 3, amount: 6000, expiresAt: &quot;2027-01-17T09:00:00Z&quot; }, }), 2, )`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ status: &quot;past_due&quot;, nextPayment: undefined, openInvoice: { amount: 6125 } }))`, `done`, `...invoices[0]` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5925,8 +5648,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5938,7 +5660,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     bought=&quot;trial&quot;
@@ -5958,8 +5679,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -5971,12 +5691,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `args: paying(paid({ seats: 4 }), 3)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `args: paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5990,8 +5709,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6003,10 +5721,9 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
-    account={{ subscription: paid(), editors: 1 }}
+    account={{ subscription: paid() }}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
@@ -6023,8 +5740,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;member&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6036,11 +5752,9 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
-    overview={overview(&quot;team&quot;, { seatCount: 3 })}
-    seats={editorSeats(3, { paidSeats: 3 })}
+    overview={overview(&quot;team&quot;)}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `done` could not be resolved statically.</div>
@@ -6057,8 +5771,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={{ ...plans, publishable_key: &quot;&quot; }}
     mode=&quot;stripe&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6070,12 +5783,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 2 }), 2)`, `...plans`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `...plans`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -6083,14 +5795,13 @@ import { NetworkError } from '../../errors';</code></pre>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">The desktop app. The owner changes the plan in the browser.</div>
+              <div class="hint">The desktop app. The owner manages the plan in the browser.</div>
               <pre><code>const DesktopApp = () =&gt; (
   &lt;BillingView
     plans={plans}
     mode=&quot;browser&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6102,12 +5813,11 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...paying(paid({ seats: 3 }), 2)`, `done` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...paying(paid())`, `done` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -6121,8 +5831,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={unsold}
     mode=&quot;unsold&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6134,11 +5843,9 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={{ ...overview(&quot;enterprise&quot;), stripeSubscriptionId: undefined, paymentOpen: false }}
-    seats={editorSeats(1)}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `done`, `...overview(&quot;enterprise&quot;)` could not be resolved statically.</div>
@@ -6155,8 +5862,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6168,7 +5874,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={overview(&quot;team&quot;)}
@@ -6188,8 +5893,7 @@ import { NetworkError } from '../../errors';</code></pre>
     plans={plans}
     mode=&quot;page&quot;
     actions={{
-      preview: previewOf(),
-      change: fn(done),
+      preview: planPreview,
       cancel: fn(done),
       keep: fn(done),
       pay: fn(done),
@@ -6201,7 +5905,6 @@ import { NetworkError } from '../../errors';</code></pre>
       refresh: fn(async () =&gt; true),
       openStripe: fn(async () =&gt; {}),
       openInBrowser: fn(async () =&gt; {}),
-      openPeople: fn(),
     }}
     PaymentForm={FormOfStripe}
     overview={overview(&quot;team&quot;)}
@@ -30244,7 +29947,7 @@ import { InviteEmail } from './invite';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InviteManager</h2>
       <div class="badges">
-        <label for="c-125-workspace-access-invitemanager-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-125-workspace-access-invitemanager-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-125-workspace-access-invitemanager-info" class="badge info as-toggle">1 info</label>
         <label for="c-125-workspace-access-invitemanager-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -30280,16 +29983,11 @@ import { InviteEmail } from './invite';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/InviteManager.tsx::InviteManager</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Opens the Billing page. Absent for a person who cannot buy a seat.
- */
-onOpenBilling?: () =&gt; void
-
-/**
  * Whether the server sends the invitation. Without that, it is a link to copy.
  */
 sendsEmail?: boolean = true
@@ -41953,7 +41651,7 @@ testMode?: boolean = false</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { PaymentPage } from '@neokapi/ui';
-import { trialPreview, previewOf, plans } from './billingFixtures';
+import { trialPreview, planPreview, plans } from './billingFixtures';
 import { fn } from 'storybook/test';
 import { FormOfStripe } from './FormOfStripe';
 import { NetworkError } from '../../errors';</code></pre>
@@ -41972,7 +41670,7 @@ import { NetworkError } from '../../errors';</code></pre>
     order={{
       kind: &quot;plan&quot;,
       name: &quot;Team&quot;,
-      preview: await trialPreview({ plan: &quot;team&quot;, seats: 1 }),
+      preview: await trialPreview(&quot;team&quot;),
     }}
     publishableKey=&quot;pk_test_1&quot;
     open={fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; }))}
@@ -41996,7 +41694,7 @@ import { NetworkError } from '../../errors';</code></pre>
     order={{
       kind: &quot;plan&quot;,
       name: &quot;Team&quot;,
-      preview: await trialPreview({ plan: &quot;team&quot;, seats: 1 }),
+      preview: await trialPreview(&quot;team&quot;),
     }}
     publishableKey=&quot;pk_test_1&quot;
     open={fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; }))}
@@ -42020,7 +41718,7 @@ import { NetworkError } from '../../errors';</code></pre>
     order={{
       kind: &quot;plan&quot;,
       name: &quot;Team&quot;,
-      preview: await previewOf()({ plan: &quot;team&quot;, seats: 3 }),
+      preview: await planPreview(&quot;team&quot;),
     }}
     publishableKey=&quot;pk_test_1&quot;
     open={fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; }))}
@@ -42064,7 +41762,7 @@ import { NetworkError } from '../../errors';</code></pre>
     order={{
       kind: &quot;plan&quot;,
       name: &quot;Team&quot;,
-      preview: await trialPreview({ plan: &quot;team&quot;, seats: 1 }),
+      preview: await trialPreview(&quot;team&quot;),
     }}
     publishableKey=&quot;pk_test_1&quot;
     open={fn(async () =&gt; ({ id: &quot;cs_1&quot;, clientSecret: &quot;cs_1_secret&quot; }))}
@@ -42089,7 +41787,7 @@ import { NetworkError } from '../../errors';</code></pre>
     order={{
       kind: &quot;plan&quot;,
       name: &quot;Team&quot;,
-      preview: await trialPreview({ plan: &quot;team&quot;, seats: 1 }),
+      preview: await trialPreview(&quot;team&quot;),
     }}
     publishableKey=&quot;pk_test_1&quot;
     open={fn(async () =&gt; {
@@ -42881,16 +42579,17 @@ import { fn } from 'storybook/test';</code></pre>
     onSelect={fn()}
     plan=&quot;team&quot;
     name=&quot;Team&quot;
-    price=&quot;$20&quot;
-    period=&quot;per seat per month&quot;
-    credits=&quot;3M AI credits per seat each month, shared by the workspace&quot;
+    price=&quot;$49&quot;
+    period=&quot;a month for each workspace&quot;
+    credits=&quot;2M AI credits each month, shared by the workspace&quot;
     features={[
+      { label: &quot;Everyone included&quot;, included: true },
       { label: &quot;25 markets&quot;, included: true },
       { label: &quot;3 brands&quot;, included: true },
       { label: &quot;Git and custom connectors&quot;, included: true },
       { label: &quot;Single sign-on&quot;, included: false },
     ]}
-    description=&quot;For teams with one editor or more&quot;
+    description=&quot;Plus VAT where it applies&quot;
     recommended
   /&gt;
 );</code></pre>
@@ -42933,10 +42632,11 @@ import { fn } from 'storybook/test';</code></pre>
     onSelect={fn()}
     plan=&quot;team&quot;
     name=&quot;Team&quot;
-    price=&quot;$20&quot;
-    period=&quot;per seat per month&quot;
-    credits=&quot;3M AI credits per seat each month, shared by the workspace&quot;
+    price=&quot;$49&quot;
+    period=&quot;a month for each workspace&quot;
+    credits=&quot;2M AI credits each month, shared by the workspace&quot;
     features={[
+      { label: &quot;Everyone included&quot;, included: true },
       { label: &quot;25 markets&quot;, included: true },
       { label: &quot;3 brands&quot;, included: true },
       { label: &quot;Git and custom connectors&quot;, included: true },
@@ -43053,10 +42753,11 @@ recommendedPlan?: &quot;enterprise&quot; | &quot;team&quot; = &quot;team&quot;</
   &lt;PlanComparisonTable
     features={[
       {
-        label: &quot;AI credits&quot;,
-        values: { team: &quot;3M per seat each month&quot;, enterprise: &quot;Agreed with you&quot; },
+        label: &quot;Price&quot;,
+        values: { team: &quot;$49 a month for each workspace&quot;, enterprise: &quot;Agreed with you&quot; },
       },
-      { label: &quot;Editors&quot;, values: { team: &quot;$20 per seat per month&quot;, enterprise: &quot;Unlimited&quot; } },
+      { label: &quot;AI credits&quot;, values: { team: &quot;2M each month&quot;, enterprise: &quot;Agreed with you&quot; } },
+      { label: &quot;Members&quot;, values: { team: &quot;Unlimited&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Markets&quot;, values: { team: &quot;25&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Brands&quot;, values: { team: &quot;3&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Git connectors&quot;, values: { team: true, enterprise: true } },
@@ -43079,10 +42780,11 @@ recommendedPlan?: &quot;enterprise&quot; | &quot;team&quot; = &quot;team&quot;</
   &lt;PlanComparisonTable
     features={[
       {
-        label: &quot;AI credits&quot;,
-        values: { team: &quot;3M per seat each month&quot;, enterprise: &quot;Agreed with you&quot; },
+        label: &quot;Price&quot;,
+        values: { team: &quot;$49 a month for each workspace&quot;, enterprise: &quot;Agreed with you&quot; },
       },
-      { label: &quot;Editors&quot;, values: { team: &quot;$20 per seat per month&quot;, enterprise: &quot;Unlimited&quot; } },
+      { label: &quot;AI credits&quot;, values: { team: &quot;2M each month&quot;, enterprise: &quot;Agreed with you&quot; } },
+      { label: &quot;Members&quot;, values: { team: &quot;Unlimited&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Markets&quot;, values: { team: &quot;25&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Brands&quot;, values: { team: &quot;3&quot;, enterprise: &quot;Unlimited&quot; } },
       { label: &quot;Git connectors&quot;, values: { team: true, enterprise: true } },
@@ -45227,7 +44929,7 @@ import { sampleProject } from '../fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProjectMemberManager</h2>
       <div class="badges">
-        <label for="c-208-workspace-projects-projectmembermanager-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-208-workspace-projects-projectmembermanager-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-208-workspace-projects-projectmembermanager-info" class="badge info as-toggle">1 info</label>
         <label for="c-208-workspace-projects-projectmembermanager-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -45263,16 +44965,11 @@ import { sampleProject } from '../fixtures';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/ProjectMemberManager.tsx::ProjectMemberManager</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
- * Opens the Billing page. Absent for a person who cannot buy a seat.
- */
-onOpenBilling?: () =&gt; void
-
-projectId: string
+            <pre><code>projectId: string
 
 projectLanguages: string[]
 
@@ -45701,9 +45398,9 @@ testId?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PurchaseEmail</h2>
       <div class="badges">
-        <label for="c-211-emails-purchase-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-211-emails-purchase-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-211-emails-purchase-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-211-emails-purchase-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -45737,7 +45434,7 @@ extract it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">10 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: ../emails/src/purchase.tsx::PurchaseEmail</code></pre>
             <pre><code>Props:</code></pre>
@@ -45761,17 +45458,12 @@ boughtOn: string
  */
 credits: string
 
-kind: &quot;trial&quot; | &quot;plan&quot; | &quot;seats&quot; | &quot;credit_pack&quot;
+kind: &quot;trial&quot; | &quot;plan&quot; | &quot;credit_pack&quot;
 
 /**
- * The price of a seat for a month without VAT.
+ * The price of the plan for a month without VAT.
  */
-seatPrice: string
-
-/**
- * The seats of the subscription, or the number that was added.
- */
-seats: string
+price: string
 
 /**
  * The day of the first payment after a trial.
@@ -45814,9 +45506,8 @@ import { PurchaseEmail } from './purchase';</code></pre>
   &lt;PurchaseEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
-    seatPrice=&quot;$20&quot;
+    credits=&quot;1,000,000&quot;
+    price=&quot;$49&quot;
     trialEnds=&quot;January 25, 2027&quot;
     withdrawUntil=&quot;January 25, 2027&quot;
     billingURL=&quot;https://app.bowrain.cloud/acme/settings/billing&quot;
@@ -45837,37 +45528,13 @@ import { PurchaseEmail } from './purchase';</code></pre>
   &lt;PurchaseEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
-    seatPrice=&quot;$20&quot;
+    credits=&quot;1,000,000&quot;
+    price=&quot;$49&quot;
     trialEnds=&quot;January 25, 2027&quot;
     withdrawUntil=&quot;January 25, 2027&quot;
     billingURL=&quot;https://app.bowrain.cloud/acme/settings/billing&quot;
     kind=&quot;plan&quot;
-    amount=&quot;$50&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Seats</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Seats = () =&gt; (
-  &lt;PurchaseEmail
-    workspaceName=&quot;Acme Translations&quot;
-    boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;1&quot;
-    credits=&quot;500,000&quot;
-    seatPrice=&quot;$20&quot;
-    trialEnds=&quot;January 25, 2027&quot;
-    withdrawUntil=&quot;January 25, 2027&quot;
-    billingURL=&quot;https://app.bowrain.cloud/acme/settings/billing&quot;
-    kind=&quot;seats&quot;
-    amount=&quot;$12.50&quot;
+    amount=&quot;$61.25&quot;
   /&gt;
 );</code></pre>
               
@@ -45883,14 +45550,13 @@ import { PurchaseEmail } from './purchase';</code></pre>
   &lt;PurchaseEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
-    seatPrice=&quot;$20&quot;
+    credits=&quot;1,000,000&quot;
+    price=&quot;$49&quot;
     trialEnds=&quot;January 25, 2027&quot;
     withdrawUntil=&quot;January 25, 2027&quot;
     billingURL=&quot;https://app.bowrain.cloud/acme/settings/billing&quot;
     kind=&quot;credit_pack&quot;
-    amount=&quot;$6.25&quot;
+    amount=&quot;$18.75&quot;
   /&gt;
 );</code></pre>
               
@@ -46888,9 +46554,9 @@ import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ReadOnlyNotice</h2>
       <div class="badges">
-        <label for="c-213-components-readonlynotice-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-213-components-readonlynotice-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-213-components-readonlynotice-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-213-components-readonlynotice-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -46917,21 +46583,11 @@ import { ListDetailEmpty } from '@neokapi/ui-primitives';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: ../packages/ui/src/components/ReadOnlyNotice.tsx::ReadOnlyNotice</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * The editors and the paid seats of a workspace with too many editors.
- */
-editors?: number
-
-/**
- * Opens the People page for the owner of a workspace with too many editors.
- */
-onOpenPeople?: () =&gt; void
-
-/**
  * Opens the Billing page for the owner. Absent on that page.
  */
 onSubscribe?: () =&gt; void
@@ -46941,9 +46597,7 @@ onSubscribe?: () =&gt; void
  */
 owner?: boolean = false
 
-reason: &quot;trial_offered&quot; | &quot;trial_ended&quot; | &quot;subscription_ended&quot; | &quot;payment_failed&quot; | &quot;no_subscription&quot; | &quot;too_many_editors&quot;
-
-seats?: number</code></pre>
+reason: &quot;trial_offered&quot; | &quot;trial_ended&quot; | &quot;subscription_ended&quot; | &quot;payment_failed&quot; | &quot;no_subscription&quot;</code></pre>
           </div>
         </div>
     
@@ -46968,12 +46622,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TheOwner = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;trial_ended&quot;
-    owner
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner onSubscribe={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -46985,12 +46634,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TheOwnerOnBilling = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;trial_ended&quot;
-    owner
-    onSubscribe={undefined}
-    onOpenPeople={fn()}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner onSubscribe={undefined} /&gt;
 );</code></pre>
               
             </div>
@@ -47002,12 +46646,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const AMember = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;trial_ended&quot;
-    owner={false}
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;trial_ended&quot; owner={false} onSubscribe={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -47019,12 +46658,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const AFailedPayment = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;payment_failed&quot;
-    owner
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;payment_failed&quot; owner onSubscribe={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -47036,12 +46670,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const TrialNotStarted = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;trial_offered&quot;
-    owner
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;trial_offered&quot; owner onSubscribe={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -47053,50 +46682,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const NoSubscription = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;no_subscription&quot;
-    owner
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Too Many Editors</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              <div class="hint">The owner adds seats, or removes editors.</div>
-              <pre><code>const TooManyEditors = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;too_many_editors&quot;
-    owner
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-    editors={4}
-    seats={1}
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Too Many Editors For A Member</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const TooManyEditorsForAMember = () =&gt; (
-  &lt;ReadOnlyNotice
-    reason=&quot;too_many_editors&quot;
-    owner={false}
-    onSubscribe={fn()}
-    onOpenPeople={fn()}
-    editors={4}
-    seats={1}
-  /&gt;
+  &lt;ReadOnlyNotice reason=&quot;no_subscription&quot; owner onSubscribe={fn()} /&gt;
 );</code></pre>
               
             </div>
@@ -58361,7 +57947,7 @@ billingURL: string
 endDate: string
 
 /**
- * The price of one seat for a month, with its currency.
+ * The price of the plan for a month, with its currency.
  */
 price: string
 
@@ -58396,7 +57982,7 @@ import { TrialEndingEmail } from './trial-ending';</code></pre>
   &lt;TrialEndingEmail
     workspaceName=&quot;Acme Translations&quot;
     endDate=&quot;January 11, 2027&quot;
-    price=&quot;$20&quot;
+    price=&quot;$49&quot;
     billingURL=&quot;https://app.bowrain.cloud/acme/settings/billing&quot;
   /&gt;
 );</code></pre>
@@ -62289,9 +61875,9 @@ uiLocale?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WithdrawalEmail</h2>
       <div class="badges">
-        <label for="c-294-emails-withdrawal-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-294-emails-withdrawal-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-294-emails-withdrawal-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-294-emails-withdrawal-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -62323,7 +61909,7 @@ extract it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: ../emails/src/withdrawal.tsx::WithdrawalEmail</code></pre>
             <pre><code>Props:</code></pre>
@@ -62342,12 +61928,7 @@ boughtOn: string
  */
 credits: string
 
-kind: &quot;trial&quot; | &quot;plan&quot; | &quot;seats&quot; | &quot;credit_pack&quot;
-
-/**
- * The seats of the subscription, or the number that was added.
- */
-seats: string
+kind: &quot;trial&quot; | &quot;plan&quot; | &quot;credit_pack&quot;
 
 /**
  * The day and the time of the withdrawal.
@@ -62385,8 +61966,7 @@ import { WithdrawalEmail } from './withdrawal';</code></pre>
   &lt;WithdrawalEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
+    credits=&quot;1,000,000&quot;
     withdrawnAt=&quot;January 14, 2027, 09:30 UTC&quot;
     kind=&quot;trial&quot;
     amount=&quot;$0&quot;
@@ -62405,31 +61985,10 @@ import { WithdrawalEmail } from './withdrawal';</code></pre>
   &lt;WithdrawalEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
+    credits=&quot;1,000,000&quot;
     withdrawnAt=&quot;January 14, 2027, 09:30 UTC&quot;
     kind=&quot;plan&quot;
-    amount=&quot;$50&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Seats</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Seats = () =&gt; (
-  &lt;WithdrawalEmail
-    workspaceName=&quot;Acme Translations&quot;
-    boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;1&quot;
-    credits=&quot;500,000&quot;
-    withdrawnAt=&quot;January 14, 2027, 09:30 UTC&quot;
-    kind=&quot;seats&quot;
-    amount=&quot;$12.50&quot;
+    amount=&quot;$61.25&quot;
   /&gt;
 );</code></pre>
               
@@ -62445,11 +62004,10 @@ import { WithdrawalEmail } from './withdrawal';</code></pre>
   &lt;WithdrawalEmail
     workspaceName=&quot;Acme Translations&quot;
     boughtOn=&quot;January 11, 2027&quot;
-    seats=&quot;2&quot;
-    credits=&quot;500,000&quot;
+    credits=&quot;1,000,000&quot;
     withdrawnAt=&quot;January 14, 2027, 09:30 UTC&quot;
     kind=&quot;credit_pack&quot;
-    amount=&quot;$6.25&quot;
+    amount=&quot;$18.75&quot;
   /&gt;
 );</code></pre>
               
@@ -62759,7 +62317,7 @@ import { fn } from 'storybook/test';</code></pre>
       <div class="badges">
         <label for="c-297-workspace-access-workspacemembers-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-297-workspace-access-workspacemembers-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-297-workspace-access-workspacemembers-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -62842,16 +62400,6 @@ import { sampleWorkspace, viewerWorkspace } from './fixtures';</code></pre>
               
               <div class="hint">In a read-only workspace, the role Owner opens the dialog that hands it over.</div>
               <pre><code>const ReadOnly = () =&gt; &lt;WorkspaceMembers workspace={sampleWorkspace} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Too Many Editors</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              <div class="hint">With more editors than paid seats, the owner changes roles and removes people.</div>
-              <pre><code>const TooManyEditors = () =&gt; &lt;WorkspaceMembers workspace={sampleWorkspace} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">

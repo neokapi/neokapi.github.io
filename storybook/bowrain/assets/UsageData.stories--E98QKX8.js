@@ -1,0 +1,15 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BJFAgf8r.js";import{t as r}from"./react-D_lY8FQD.js";import{t as i}from"./jsx-runtime-tLXMZmm6.js";import{t as a}from"./src-CKMezfxH.js";import{a as o,n as s}from"./runtime-B1YQ1-U7.js";import{a as c,n as l,o as u,t as d}from"./AppShell-BgT2L__w.js";import{i as f}from"./tooltip-CkUUy_B0.js";import{t as p}from"./card-Dfkpifhu.js";import{n as m,t as h}from"./ErrorNotice-Bk7CqslL.js";import{n as g,t as _}from"./ThemeContext-DsXW_tWC.js";import{n as v,r as y,t as b}from"./UsageData-CIx2UEOX.js";function x({failed:e}){let[t,n]=S.useState(!0);return C.jsx(`div`,{style:{width:`100vw`,height:`100vh`,overflow:`hidden`},children:C.jsx(d,{workspaces:[T],activeWorkspace:T,onSelectWorkspace:w(),place:`content`,tab:`documents`,onOpen:w(),pickerSlot:C.jsx(c,{projects:[{id:`p-1`,name:`Marketing website`}],projectId:`p-1`,onPick:w()}),noticeSlot:t&&C.jsx(b,{onAnswer:()=>n(!1),onClose:()=>n(!1),error:e&&C.jsx(h,{title:s(`7jpw4bFOQMm`,`Your answer could not be saved`),error:Error(`The server is not reachable`),variant:`inline`})}),children:C.jsx(`p`,{className:`p-6 text-sm text-muted-foreground`,children:s(`1UHFczFbQMb`,`The page`)})})})}var S,C,w,T,E,D,O,k,A;function j(){return(j=e((()=>{n(),o(),S=r(),a(),l(),u(),y(),g(),m(),C=i(),t(),{fn:w}=__STORYBOOK_MODULE_TEST__,T={id:`ws-1`,name:`Fernwell`,slug:`fernwell`,description:``,logo_url:``,type:`personal`,role:`owner`},E={title:`Components/UsageData`,component:x,decorators:[e=>C.jsx(_,{children:C.jsx(f,{children:C.jsx(e,{})})})],parameters:{layout:`fullscreen`}},D={},O={args:{failed:!0}},k={render:()=>C.jsx(()=>{let[e,t]=S.useState(!1);return C.jsx(`div`,{className:`max-w-4xl p-6`,children:C.jsx(p,{className:`px-4 py-1`,children:C.jsx(v,{allowed:e,onChange:t})})})},{})},A=[`Question`,`NotSaved`,`Setting`],D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{}`,...D.parameters?.docs?.source},description:{story:`Both answers have the same weight, and the page below stays in reach.`,...D.parameters?.docs?.description}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{ args: { failed: true } }`,...O.parameters?.docs?.source},description:{story:`The answer did not reach the server, so the question stays.`,...O.parameters?.docs?.description}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  render: () => {
+    const Line = () => {
+      const [allowed, setAllowed] = useState(false);
+      return (
+        <div className="max-w-4xl p-6">
+          <Card className="px-4 py-1">
+            <UsageDataSetting allowed={allowed} onChange={setAllowed} />
+          </Card>
+        </div>
+      );
+    };
+    return <Line />;
+  },
+}`,...k.parameters?.docs?.source},description:{story:`The answer in the account settings.`,...k.parameters?.docs?.description}}}})))()}j();export{O as NotSaved,D as Question,k as Setting,A as __namedExportsOrder,E as default};

@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BJFAgf8r.js";import{t as r}from"./jsx-runtime-tLXMZmm6.js";import{n as i,t as a}from"./PlanCard-Dex6oJxn.js";var o,s,c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),i(),o=r(),t(),{fn:s}=__STORYBOOK_MODULE_TEST__,c={title:`Billing/PlanCard`,component:a,tags:[`autodocs`],args:{onSelect:s()}},l={plan:`team`,name:`Team`,price:`$49`,period:`a month for each workspace`,credits:`2M AI credits each month, shared by the workspace`,features:[{label:`Everyone included`,included:!0},{label:`25 markets`,included:!0},{label:`3 brands`,included:!0},{label:`Git and custom connectors`,included:!0},{label:`Single sign-on`,included:!1}]},u={plan:`enterprise`,name:`Enterprise`,price:`Custom`,credits:`Additional AI credits`,ctaLabel:`Contact sales`,features:[{label:`Everything in Team`,included:!0},{label:`Single sign-on`,included:!0},{label:`Dedicated support`,included:!0}]},d={args:{...l,description:`Plus VAT where it applies`,recommended:!0}},f={args:{...u,description:`For large organizations`}},p={args:{...l,current:!0}},m={render:()=>o.jsxs(`div`,{style:{display:`grid`,gridTemplateColumns:`repeat(2, 1fr)`,gap:16,maxWidth:640},children:[o.jsx(a,{...l,recommended:!0}),o.jsx(a,{...u})]})},h=[`TeamRecommended`,`Enterprise`,`CurrentPlan`,`AllPlans`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: { ...team, description: "Plus VAT where it applies", recommended: true },
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: { ...enterprise, description: "For large organizations" },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{ args: { ...team, current: true } }`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, maxWidth: 640 }}>
+      <PlanCard {...team} recommended />
+      <PlanCard {...enterprise} />
+    </div>
+  ),
+}`,...m.parameters?.docs?.source}}}})))()}g();export{m as AllPlans,p as CurrentPlan,f as Enterprise,d as TeamRecommended,h as __namedExportsOrder,c as default};
