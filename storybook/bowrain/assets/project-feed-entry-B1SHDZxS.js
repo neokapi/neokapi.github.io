@@ -1,0 +1,1 @@
+import"./react-D_lY8FQD.js";import"./jsx-runtime-tLXMZmm6.js";import{n as e,r as t,t as n}from"./project-feed-entry-HEdJ67JJ.js";e();export{n as ProjectFeedEntryRoute,t as useLoadedEntry};
